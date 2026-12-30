@@ -1,0 +1,44 @@
+{
+  "id": "r90",
+  "name": "R-90 Dzwon",
+  "category": "revolver",
+  "role": "Łamany pistolet na jeden potężny strzał: mocno kopie, z daleka słabnie.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "automatic": false,
+  "damage": 120,
+  "fireRateHz": 1.35,
+  "heatPerShot": 40,
+  "projectileSpeed": 90,
+  "projectileLifetimeS": 2,
+  "spreadDeg": 0.3,
+  "damageFalloff": {
+    "startM": 12,
+    "endM": 30,
+    "minScale": 0.45
+  },
+  "recoil": {
+    "verticalDeg": 3.5,
+    "horizontalDeg": 0.8,
+    "recoverDegPerS": 8
+  },
+  "recoilScale": 2.4,
+  "tags": ["#gun"],
+  "model": "r90",
+  "previewPitch": 0.16,
+  "ironSight": {
+    "rear": [0, 0.102, 0.039],
+    "front": [0, 0.102, -0.159],
+    "eyeReliefM": 0.39
+  },
+  "grip": {
+    "offset": [-0.0038, -0.006, 0.004],
+    "pose": "gripPistol",
+    "firePose": "gripPistolFire",
+    "support": {
+      "offset": [-0.03, 0.065, 0],
+      "rotation": [0.9, 0.2, -1.1],
+      "pose": "supportPistol"
+    }
+  }
+}

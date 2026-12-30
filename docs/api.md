@@ -3650,6 +3650,10 @@ Zdarzenie `enemy_ordnance { id, owner }`: ładunek (granat, rakieta, mina) nale�
 
 `SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.
 
+## Bronie: rozrzut w biegu
+
+Broń pociskowa: opcjonalne `sprintSpreadScale` (liczba >= 1) zastępuje `tuning.weapons.sprintSpreadScale` dla tej broni. `measure(gun, runs, compensation, cases = scenarios)` w `balance/weaponEffective.ts` przyjmuje też broń `spread` i rzuca błąd, gdy scenariusz przekracza zasięg pocisku. Liczniki osiągnięć: `kills_sg8`, `kills_pm45`, `kills_r90`.
+
 ## Tryb foto
 
 `Scene.photo?(): PhotoHost | null` (`src/scenes/index.ts`), tylko odczyt świata; `null` = teraz niedostępny. `PhotoHost { origin: { position, yaw, pitch }; sweep(from, to): Vec3 }` (`src/core/photo.ts`). Scena z `photo()` musi w `render` przyjmować obcą kamerę i chować wtedy ręce gracza. `PauseMenu.show(canReturnToHub, canPhoto)`. Znaczniki w świecie chowa się po nazwie obiektu (`WORLD_MARKERS` w `src/ui/photoMode.ts`).

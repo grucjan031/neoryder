@@ -504,10 +504,12 @@ describe('stan sklepu', () => {
       'FAMAS-F3',
       'Halny',
       'M260',
+      'PM-45 Szerszeń',
       'QBZ-195',
       'M417N',
       'SCAR-X',
       'Rozpraszacz',
+      'SG-8 Zawieja',
       'Pistolet maszynowy',
       'SVD-30',
     ]);

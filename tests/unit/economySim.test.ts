@@ -37,7 +37,7 @@ describe('Ekonomia warsztatu R28', () => {
     expect(sim.rows.filter((x) => x.session === 'story')).toHaveLength(20);
     expect(sim.rows.filter((x) => x.session === 'side')).toHaveLength(6);
     // Z ostrzami żywiołów i dwoma rdzeniami ostrza, które odsłaniają w warsztacie.
-    expect(sim.total).toBe(124);
+    expect(sim.total).toBe(127);
     expect(sim.missing).toEqual([]);
     expect(sim.marks.path).toBeGreaterThanOrEqual(sim.marks.drone!);
     expect(sim.marks.all).toBeGreaterThanOrEqual(sim.marks.half!);

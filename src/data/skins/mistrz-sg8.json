@@ -1,0 +1,19 @@
+{
+  "id": "mistrz-sg8",
+  "achievement": "mistrz-sg8",
+  "name": "Wzorzec: SG-8 Zawieja",
+  "description": "Szron na lufie po nocnej zawiei.",
+  "rarity": "mistrzowski",
+  "weapons": ["sg8"],
+  "colors": {
+    "armor": "#2b3138",
+    "trim": "#b9c4cf",
+    "grip": "#161a1f",
+    "accent": "#e8f2ff"
+  },
+  "pattern": "stripes",
+  "patternColor": "#8796a6",
+  "patternScale": 3,
+  "metalness": 0.5,
+  "roughness": 0.42
+}

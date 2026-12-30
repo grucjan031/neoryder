@@ -32,7 +32,7 @@ Liczniki (`counter`) to zamknięty zbiór `ACHIEVEMENT_COUNTERS`: `parry_success
 | Upadek Brandta | Kurtyna Brandta |
 | Weteran hut    | Żar hut         |
 
-Dziesięć naszywek mistrzowskich ma kategorię „Walka”. Każda wymaga 150 zabójstw jedną bronią i daje 10 NOX oraz jej własny skin „Wzorzec”. Liczniki `kills_blaster`, `kills_pistol`, `kills_rifle`, `kills_scatter`, `kills_sniper`, `kills_beam`, `kills_emp`, `kills_revolver` („Sześć komór”), `kills_smg` („Ulewa ołowiu”) i `kills_crossbow` („Cewka i bełt”) korzystają z broni gracza w chwili trafienia oznaczonego `#gun`. Zmiana broni między tym trafieniem a śmiercią celu zachowuje przypisanie.
+Trzynaście naszywek mistrzowskich ma kategorię „Walka”. Każda wymaga 150 zabójstw jedną bronią i daje 10 NOX oraz jej własny skin „Wzorzec”. Liczniki `kills_blaster`, `kills_pistol`, `kills_rifle`, `kills_scatter`, `kills_sniper`, `kills_beam`, `kills_emp`, `kills_revolver` („Sześć komór”), `kills_smg` („Ulewa ołowiu”), `kills_crossbow` („Cewka i bełt”), `kills_sg8` („Osiem komór”), `kills_pm45` („Żądło w biegu”) i `kills_r90` („Jedno uderzenie”) korzystają z broni gracza w chwili trafienia oznaczonego `#gun`. Zmiana broni między tym trafieniem a śmiercią celu zachowuje przypisanie.
 
 ### Pozostałe naszywki i ich nagrody walutowe
 

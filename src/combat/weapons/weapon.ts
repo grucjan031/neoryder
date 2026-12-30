@@ -466,7 +466,10 @@ export class Weapon {
       (input.moving || input.sprinting
         ? (projectile?.moveSpreadScale ?? 1)
         : 1) *
-      (input.sprinting ? this.ctx.tuning.weapons.sprintSpreadScale : 1) *
+      (input.sprinting
+        ? (projectile?.sprintSpreadScale ??
+          this.ctx.tuning.weapons.sprintSpreadScale)
+        : 1) *
       (input.airborne ? this.ctx.tuning.weapons.airSpreadScale : 1);
     const bloomScale = 1 + ((bloom?.adsScale ?? 1) - 1) * aim;
     this.publishSpread(

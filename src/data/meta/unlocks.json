@@ -258,6 +258,9 @@
     },
     "minLevel": 3
   },
+  { "id": "weapon:sg8", "cost": { "data": 170 }, "minLevel": 6 },
+  { "id": "weapon:pm45", "cost": { "data": 180 }, "minLevel": 7 },
+  { "id": "weapon:r90", "cost": { "data": 200 }, "minLevel": 8 },
   {
     "id": "weapon:crossbow",
     "cost": {

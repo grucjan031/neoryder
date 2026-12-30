@@ -1,0 +1,19 @@
+{
+  "id": "mistrz-pm45",
+  "achievement": "mistrz-pm45",
+  "name": "Wzorzec: PM-45 Szerszeń",
+  "description": "Czarno-bursztynowe pasy szerszenia.",
+  "rarity": "mistrzowski",
+  "weapons": ["pm45"],
+  "colors": {
+    "armor": "#2a2414",
+    "trim": "#d99a1c",
+    "grip": "#141109",
+    "accent": "#ffc229"
+  },
+  "pattern": "hex",
+  "patternColor": "#7a5a14",
+  "patternScale": 3,
+  "metalness": 0.5,
+  "roughness": 0.42
+}

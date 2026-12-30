@@ -25,10 +25,13 @@ PISTOLS = {
     "revolver": 290,
     "stunner": 220,
     "emp_pistol": 320,
+    "r90": 230,
 }
-MODELS = (*RIFLES, *PISTOLS)
+MODELS = (*RIFLES, *PISTOLS, "pm45", "sg8")
 SUPPORT = {k: (0, v[-1] / 1000, 0.012) for k, v in RIFLES.items()}
 SUPPORT.update(stunner=(0, -0.02, -0.105), emp_pistol=(0, -0.02, -0.105))
+SUPPORT.update(r90=(0, -0.032, -0.100))
+SUPPORT.update(pm45=(0, 0.18, 0.012), sg8=(0, 0.27, 0.018))
 BULLPUPS = {"rifle_auga9", "rifle_famasf3", "rifle_qbz195"}
 # Promien plaszcza emitera przed lozem (srednica 22-30 mm), zebra chlodzenia siegaja o 2 mm wyzej.
 BARREL_R = {
@@ -46,6 +49,8 @@ BARREL_R = {
 
 
 class Shell:
+    screw_sides = 12
+
     def __init__(self, api):
         self.api = api
         self.parts = {n: [] for n in ("frame", "grip", "trim", "vents", "cell")}
@@ -88,6 +93,30 @@ class Shell:
                 z=z * 0.001,
             )
         )
+
+    def ring(self, group, section, z=55, n=40):
+        """Obrecz wokol osi lufy: zamkniety przekroj (y, promien) obrocony bez denek."""
+        import bmesh
+
+        bm = bmesh.new()
+        loops = [
+            [
+                bm.verts.new(
+                    (
+                        r * 0.001 * math.cos(math.pi / n + math.tau * i / n),
+                        y * 0.001,
+                        (z + r * math.sin(math.pi / n + math.tau * i / n)) * 0.001,
+                    )
+                )
+                for i in range(n)
+            ]
+            for y, r in section
+        ]
+        for a, b in zip(loops, loops[1:] + loops[:1]):
+            for i in range(n):
+                bm.faces.new((a[i - 1], a[i], b[i], b[i - 1]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        self.parts[group].append(bm)
 
     def wire(self, group, points, r, n=10):
         # Kolejne przekroje tworza ciagly przewod.
@@ -132,6 +161,7 @@ class Shell:
         import bmesh
 
         bm = bmesh.new()
+        n = self.screw_sides
         sign = 1 if x > 0 else -1
         loops = []
         for depth, r in [(0, 3.8), (1, 4.2), (1.6, 3.7), (1.6, 1.9), (0.45, 1.6)]:
@@ -140,15 +170,15 @@ class Shell:
                     bm.verts.new(
                         (
                             (x + sign * depth) * 0.001,
-                            (y + r * math.cos(i * math.tau / 12)) * 0.001,
-                            (z + r * math.sin(i * math.tau / 12)) * 0.001,
+                            (y + r * math.cos(i * math.tau / n)) * 0.001,
+                            (z + r * math.sin(i * math.tau / n)) * 0.001,
                         )
                     )
-                    for i in range(12)
+                    for i in range(n)
                 ]
             )
         for a, b in zip(loops, loops[1:]):
-            for i in range(12):
+            for i in range(n):
                 bm.faces.new((a[i - 1], a[i], b[i], b[i - 1]))
         bm.faces.new(loops[-1])
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -298,6 +328,15 @@ class Shell:
                 key, parent=root, location=tuple(t * 0.001 for t in p), size=0.009
             )
         return root
+
+
+class LeanShell(Shell):
+    """Mniejsze bronie zestawu: cienkie nakladki bez fazy i osmiokatne lby srub."""
+
+    screw_sides = 8
+
+    def profile(self, group, points, width, bevel=1.5, x=0):
+        super().profile(group, points, width, 0 if width <= 4 else bevel, x)
 
 
 def tube_stock(s, back):
@@ -861,8 +900,294 @@ def sidearm(s, k):
     )
 
 
+def break_pistol(s):
+    """R-90: wysoki blok zamkowy na osi lamania, bardzo gruba lufa i drewniany chwyt."""
+    back = -51
+    end = PISTOLS["r90"] + back
+    s.handle(True)
+    # Okladziny chwytu to osobny wezel z wlasnym materialem (drewno), guma zostaje na stopce.
+    s.parts["wood"], s.parts["grip"] = s.parts["grip"], []
+    s.panel("grip", -47, -16, -108, -99, 19, 2)
+    s.profile(
+        "frame",
+        [
+            (back + 4, 6), (30, 0), (46, -12), (60, -8), (58, 74), (44, 88),
+            (back + 10, 88), (back, 76), (back, 18),
+        ],
+        22,
+        4,
+    )
+    # Gruba krotka lufa z duzym otworem; czolo ramy konczy sie dokladnie na wylocie.
+    s.spin(
+        "frame",
+        [(48, 29), (end - 16, 29), (end - 12, 33), (end, 33), (end, 21), (end - 44, 20)],
+        n=40,
+    )
+    # Obrecze sa otwartymi pierscieniami: denka `spin` zaslonilyby przelot lufy.
+    s.ring("trim", [(68, 29), (70, 31), (80, 31), (82, 29)])
+    s.ring("trim", [(end - 30, 29), (end - 28, 31), (end - 20, 31), (end - 18, 29)])
+    s.ring("trim", [(end - 2, 27), (end, 26), (end, 22), (end - 2, 22)])
+    s.spin("vents", [(end - 43.6, 15), (end - 43, 15)], n=24)
+    # Drewniane lozysko pod lufa: druga pionowa bryla, plaskie od spodu pod dodatek.
+    s.profile(
+        "wood",
+        [(62, -4), (108, -4), (116, 8), (116, 36), (62, 36), (58, 24)],
+        17,
+        3,
+    )
+    # Zawias lamania: sworzen na wylot przez blok, z lbem po obu stronach.
+    pin = [(50 + 12 * math.cos(math.tau * i / 16), 10 + 12 * math.sin(math.tau * i / 16)) for i in range(16)]
+    s.profile("trim", pin, 26, 2)
+    cap = [(50 + 5 * math.cos(math.tau * i / 8), 10 + 5 * math.sin(math.tau * i / 8)) for i in range(8)]
+    s.profile("trim", cap, 29, 1)
+    # Szczelina lamania miedzy blokiem a lufa i zaczep z dzwignia na lewym boku.
+    for side in (-1, 1):
+        s.profile("trim", [(40, 24), (44, 24), (53, 74), (49, 74)], 1.5, 0.3, side * 22)
+    s.profile("trim", [(-18, 66), (30, 72), (42, 82), (36, 88), (26, 80), (-18, 76)], 3, 1, -24)
+    s.profile("trim", [(-26, 63), (-14, 63), (-10, 70), (-14, 79), (-26, 79), (-30, 71)], 4, 1.5, -26)
+    # Zebro nad lufa niesie muszke i gniazdo optyki.
+    s.panel("trim", 36, end - 8, 80, 88, 7, 1)
+    for i in range(7):
+        y = 44 + i * 7
+        s.panel("trim", y, y + 4, 87, 89, 8, 0.5)
+    for side in (-1, 1):
+        for i in range(5):
+            y = -34 + i * 7
+            s.profile("trim", [(y, 26), (y + 3, 26), (y + 8, 56), (y + 5, 56)], 1, 0.3, side * 22)
+        s.panel("vents", 8, 34, 40, 46, 1, 0.3, side * 22)
+        for y, z in [(-36, 16), (-38, 68), (22, 12)]:
+            s.screw(y, z, side * 21)
+        s.screw(96, 14, side * 16)
+    s.panel("cell", -42, -19, -109, -105, 19.3, 0.8)
+    sy, fy = back + 12, end - 20
+    s.sights(sy, fy, 88)
+    root = s.finish("r90", end, 55, (0, (sy + fy) / 2, 88), (0, 88, -4))
+    s.api.PALETTE.setdefault("mat_weapon_wood", ((0.16, 0.065, 0.022, 1), None))
+    s.api.mesh_object("grip_wood", s.api.bm_merge(*s.parts["wood"]), "mat_weapon_wood", parent=root)
+    return root
+
+
+def seat_sights(s, rear, front, base):
+    """Cokoly pod przyrzadami tam, gdzie bron nie ma pod nimi zebow szyny."""
+    for y in (rear, front):
+        s.panel("trim", y - 3, y + 3, base - 1, base + 3.5, 5, 0.4)
+
+
+def front_grip(s, at, lift):
+    """Przedni uchwyt pochylony do przodu, z karbami; `at` to y wezla podparcia."""
+    y0, z0 = at - 180, lift
+    s.panel("trim", y0 + 168, y0 + 194, z0 + 30, z0 + 40, 12.5, 1.5)
+    s.panel("frame", y0 + 164, y0 + 196, z0 + 24, z0 + 38, 11, 2)
+    s.profile(
+        "grip",
+        [(y0 + y, z0 + z) for y, z in ((162, 28), (192, 28), (216, -50), (212, -56), (190, -56), (184, -50))],
+        12,
+        3,
+    )
+    s.panel("trim", y0 + 187, y0 + 217, z0 - 61, z0 - 54, 13.5, 1.5)
+    for i in range(7):
+        z = -46 + i * 10
+        y = 215.5 - (z + 50) * 24 / 78
+        s.profile(
+            "grip",
+            [(y0 + y - 3, z0 + z), (y0 + y + 2, z0 + z), (y0 + y + 0.5, z0 + z + 4), (y0 + y - 4, z0 + z + 4)],
+            10.5,
+            0.5,
+        )
+    for side in (-1, 1):
+        s.screw(y0 + 178, z0 + 31, side * 11)
+        s.screw(y0 + 204, z0 - 36, side * 12)
+
+
+def machine_pistol(s):
+    """PM-45: tloczony pistolet maszynowy, lufa w calosci w tlumiku, kolba z drutu na prawym boku."""
+    end, axis, base = 300, 55, 84
+    s.handle(True)
+    # Dolna skrzynka z cienkiej blachy i okragly zamek nad nia (wezszy u gory).
+    s.profile(
+        "frame",
+        [(-68, 26), (-56, 14), (118, 14), (130, 28), (130, 62), (-68, 62)],
+        17,
+        3,
+    )
+    s.spin("frame", [(-66, 13), (-60, 17), (122, 17), (130, 14)], z=66, n=32)
+    s.panel("frame", -48, 12, 7, 18, 14, 2)
+    # Scieta pokrywa tylu z pierscieniem i dwiema srubami.
+    s.spin("trim", [(-74, 8), (-70, 12), (-66, 12)], z=64, n=16)
+    s.ring("trim", [(-73, 12), (-71, 15), (-67, 15), (-65, 12)], z=64, n=20)
+    for x, z in ((-5, 69), (5, 59)):
+        s.spin("grip", [(-75.5, 2), (-74, 2.6)], z=z, x=x, n=12)
+    # Okno wyrzutowe po prawej z obramowaniem.
+    s.panel("grip", 14, 62, 58, 74, 0.8, 0.3, 16.8, 4)
+    for lo, hi in ((55.5, 58.5), (73.5, 76.5)):
+        s.panel("trim", 11, 65, lo, hi, 1.2, 0.4, 16.4, 1)
+    for y in (11, 62):
+        s.panel("trim", y, y + 3, 57, 75, 1.2, 0.4, 16.4, 1)
+    # Raczka zamka na gorze i siodlo pod optyke.
+    s.spin("trim", [(70, 4), (73, 6), (81, 6), (84, 4)], z=85, n=20)
+    s.panel("trim", 68, 86, 80, 84, 7, 1)
+    s.panel("trim", 14, 56, 80, 84, 8, 0.8)
+    for side in (-1, 1):
+        for i in range(5):
+            y = -52 + i * 8
+            s.profile(
+                "grip", [(y, 62), (y + 3, 62), (y + 6, 76), (y + 3, 76)], 0.6, 0.2, side * 16.6
+            )
+        for i in range(3):
+            y = 66 + i * 9
+            s.profile(
+                "vents", [(y, 34), (y + 3.5, 34), (y + 8, 52), (y + 4.5, 52)], 0.6, 0.2, side * 17.6
+            )
+        s.panel("trim", -44, 118, 20, 24, 0.8, 0.3, side * 17.4)
+        for y, z in ((-56, 34), (112, 34)):
+            s.screw(y, z, side * 17)
+        s.panel("trim", -8, 40, 30, 46, 0.8, 0.4, side * 17.4, 4)
+    # Magazynek pod chwytem z waskim okienkiem zasilania i podzialka.
+    # Grupa chwytu: magazynek nie moze podnosic obrysu ramy (z niego skaluje sie kolimator).
+    s.profile("grip", [(-42, -96), (-14, -96), (-12, -172), (-40, -172)], 10, 2)
+    s.panel("trim", -45, -8, -180, -170, 13, 2)
+    for side in (-1, 1):
+        s.panel("trim", -33, -22, -164, -110, 0.6, 0.2, side * 10, 2)
+        s.panel("cell", -29, -26, -160, -114, 0.6, 0.2, side * 10.6, 1)
+        for i in range(4):
+            s.panel("trim", -22, -17, -152 + i * 12, -150.5 + i * 12, 0.7, 0.2, side * 10.4, 0.5)
+    s.screw(-27, -175, 13)
+    s.screw(-27, -175, -13)
+    # Tlumik: rura z otwartym wylotem, dno otworu w glebi.
+    s.spin(
+        "frame",
+        [(126, 15), (134, 21), (end - 4, 21), (end, 19.5), (end, 10), (end - 46, 9)],
+        z=axis,
+        n=32,
+    )
+    for y in (138, 214, end - 12):
+        s.ring("trim", [(y, 20.6), (y + 2, 23), (y + 9, 23), (y + 11, 20.6)], z=axis, n=32)
+    s.spin("vents", [(end - 45.6, 4), (end - 45, 4)], z=axis, n=16)
+    for y0, y1 in ((154, 208), (232, end - 22)):
+        for deg in (25, 62, 118, 155, 205, 335):
+            x = 20.9 * math.cos(math.radians(deg))
+            z = axis + 20.9 * math.sin(math.radians(deg))
+            s.wire("grip", [(x, y0, z), (x, y0 + 2, z), (x, y1 - 2, z), (x, y1, z)], 1.9, 6)
+    front_grip(s, 180, 0)
+    # Zlozona kolba z drutu wzdluz prawego boku.
+    s.wire(
+        "trim",
+        [
+            (15, -64, 50), (22, -55, 50), (23, -40, 50), (23, 40, 50), (23, 108, 50),
+            (23, 117, 46), (23, 120, 39), (23, 117, 32), (23, 108, 28), (23, 40, 28),
+            (23, -40, 28), (22, -55, 28), (15, -64, 28),
+        ],
+        2.5,
+        8,
+    )
+    s.spin("frame", [(-62, 4), (-52, 4)], z=50, x=19, n=12)
+    s.spin("frame", [(-62, 4), (-52, 4)], z=28, x=19, n=12)
+    rear, front = -30, 113
+    s.sights(rear, front, base, flush=True)
+    seat_sights(s, rear, front, base)
+    s.panel("frame", 44, 54, 6, 17, 5, 1)
+    # Dwie listwy pod optyke po bokach linii celowania: kolimator nie chowa sie za szczerbinka.
+    for side in (-1, 1):
+        s.panel("trim", 20, 48, 78, 96, 1.5, 0.5, side * 9, 1.5)
+    return s.finish("pm45", end, axis, (0, 34, 96), (0, 96, 14))
+
+
+def auto_shotgun(s):
+    """SG-8: lufa w azurowej oslonie, beben o osmiu komorach i szkieletowa kolba."""
+    end, axis, base = 430, 70, 101
+    s.handle()
+    s.profile(
+        "frame",
+        [(-62, 26), (-44, 6), (190, 6), (206, 22), (206, 84), (192, 96), (-46, 96), (-62, 80)],
+        24,
+        6,
+    )
+    s.rail(-18, 176, 96)
+    # Okno wyrzutowe po prawej.
+    s.panel("grip", 22, 84, 58, 80, 0.8, 0.3, 24, 5)
+    for lo, hi in ((55, 59), (79, 83)):
+        s.panel("trim", 18, 88, lo, hi, 1.5, 0.5, 23.6, 1)
+    for y in (18, 84):
+        s.panel("trim", y, y + 4, 57, 81, 1.5, 0.5, 23.6, 1)
+    s.spin("trim", [(62, 3.5), (65, 5), (75, 5), (78, 3.5)], z=69, x=26, n=20)
+    for side in (-1, 1):
+        s.panel("frame", -30, 196, 24, 40, 2, 1, side * 24.5, 6)
+        s.panel("trim", -26, 190, 46, 50, 0.8, 0.3, side * 24.3)
+        for i in range(4):
+            y = 112 + i * 15
+            s.profile(
+                "vents", [(y, 56), (y + 5, 56), (y + 11, 78), (y + 6, 78)], 0.7, 0.2, side * 24.4
+            )
+        for i in range(5):
+            y = -44 + i * 9
+            s.profile(
+                "grip", [(y, 56), (y + 3, 56), (y + 9, 84), (y + 6, 84)], 0.6, 0.2, side * 24.3
+            )
+        for y, z in ((-48, 32), (96, 62), (186, 32)):
+            s.screw(y, z, side * 26.5 if 24 <= z <= 40 else side * 24)
+    # Lufa z otwartym wylotem i hamulec: dwa pierscienie, miedzy nimi cztery okna.
+    s.spin("frame", [(200, 17), (408, 17), (408, 12), (368, 11)], z=axis, n=32)
+    s.ring("frame", [(398, 16.6), (398, 24), (407, 24), (408, 16.6)], z=axis, n=32)
+    s.ring("frame", [(422, 12), (422, 24), (427, 24), (end, 22), (end, 12)], z=axis, n=32)
+    for deg in (45, 135, 225, 315):
+        x = 20 * math.cos(math.radians(deg))
+        z = axis + 20 * math.sin(math.radians(deg))
+        s.wire("frame", [(x, 405, z), (x, 414, z), (x, 424, z)], 4, 6)
+    s.spin("vents", [(367.4, 6), (368, 6)], z=axis, n=16)
+    # Rura gazowa pod lufa.
+    s.spin("trim", [(200, 8), (380, 8), (383, 10.5), (394, 10.5), (398, 7)], z=44, n=16)
+    s.panel("frame", 382, 396, 44, 60, 5, 1)
+    # Oslona: obrecze i podluzne listwy, miedzy nimi przeswity.
+    for y in (206, 254, 302, 350):
+        s.ring("frame", [(y, 25.5), (y, 30), (y + 9, 30), (y + 9, 25.5)], z=axis, n=24)
+    s.ring("trim", [(359, 26), (361, 30.5), (365, 30.5), (367, 26)], z=axis, n=24)
+    for deg in (0, 45, 90, 135, 180, 225, 315):
+        x = 27.5 * math.cos(math.radians(deg))
+        z = axis + 27.5 * math.sin(math.radians(deg))
+        s.wire("frame", [(x, 204, z), (x, 260, z), (x, 320, z), (x, 360, z)], 2.6, 6)
+    front_grip(s, 270, 6)
+    # Beben: osiem komor wokol osi, pokrywy z przodu i z tylu.
+    drum = -46
+    s.panel("frame", 66, 154, -6, 10, 14, 2)
+    s.spin("frame", [(52, 44), (56, 50), (66, 50), (68, 46)], z=drum, n=24)
+    s.spin("frame", [(66, 30), (152, 30)], z=drum, n=20)
+    s.spin("frame", [(150, 46), (152, 50), (162, 50), (168, 44)], z=drum, n=24)
+    for i in range(8):
+        a = math.tau * i / 8 + math.pi / 8
+        x, z = 36 * math.cos(a), drum + 36 * math.sin(a)
+        s.spin("trim", [(68, 13.6), (80, 13.6), (82, 12.4), (136, 12.4), (138, 13.6), (150, 13.6)], z=z, x=x, n=12)
+        s.spin("grip", [(167, 8), (170, 8)], z=z, x=x, n=12)
+    s.spin("trim", [(168, 13), (172, 13), (175, 9)], z=drum, n=16)
+    s.ring("trim", [(174, 4), (174, 7), (177, 6), (177, 4)], z=drum, n=16)
+    s.panel("grip", 175, 176.4, drum - 1.4, drum + 1.4, 6, 0.2)
+    for side in (-1, 1):
+        s.panel("trim", 53, 67, drum - 9, drum + 9, 0.8, 0.3, side * 49.8, 3)
+        s.panel("cell", 56, 64, drum - 5, drum + 5, 0.8, 0.3, side * 50.6, 2)
+    # Kolba szkieletowa: dwie rurki i waska stopka daleko pod linia przyrzadow.
+    s.panel("trim", -68, -58, 24, 82, 15, 3)
+    for side in (-1, 1):
+        s.screw(-63, 66, side * 15)
+    s.wire("trim", [(0, -66, 68), (0, -110, 68), (0, -160, 68), (0, -200, 68)], 5, 8)
+    s.wire("trim", [(0, -66, 34), (0, -100, 30), (0, -160, 18), (0, -200, 12)], 5, 8)
+    s.profile("grip", [(-216, 4), (-204, -2), (-196, 6), (-196, 76), (-202, 84), (-216, 76)], 11, 3)
+    for i in range(4):
+        s.panel("grip", -219, -215, 12 + i * 16, 20 + i * 16, 9, 0.6)
+    rear, front = -36, 388
+    # Kolumna pod muszke: od oslony do wysokosci szyny.
+    s.panel("frame", front - 8, front + 8, 90, base - 3, 6, 1)
+    s.sights(rear, front, base, flush=True)
+    seat_sights(s, rear, front, base)
+    return s.finish("sg8", end, axis, (0, 60, base), (0, 390, 33.5))
+
+
 def build(api, k):
-    s = Shell(api)
+    s = (LeanShell if k in ("pm45", "sg8") else Shell)(api)
+    if k == "r90":
+        return break_pistol(s)
+    if k == "pm45":
+        return machine_pistol(s)
+    if k == "sg8":
+        return auto_shotgun(s)
     return rifle(s, k) if k in RIFLES else sidearm(s, k)
 
 

@@ -139,6 +139,9 @@ describe('dane meta F4 przechodzą schematy', () => {
     expect(loaded.get('blade:staffBlade')?.cost.data).toBeGreaterThan(0);
     const levelPrices = new Map<string, [number, number]>([
       ['weapon:rifle', [32, 1]],
+      ['weapon:sg8', [170, 6]],
+      ['weapon:pm45', [180, 7]],
+      ['weapon:r90', [200, 8]],
       ['weapon:ar19', [64, 3]],
       ['weapon:ak94', [96, 5]],
       ['weapon:augA9', [120, 7]],

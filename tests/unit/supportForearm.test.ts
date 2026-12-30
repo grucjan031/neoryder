@@ -25,6 +25,8 @@ describe('przedramię dłoni podpierającej w kadrze', () => {
     'arcCaster',
     'clusterLauncher',
     'crossbow',
+    'sg8',
+    'pm45',
   ] as const;
 
   it.each(twoHanded)(

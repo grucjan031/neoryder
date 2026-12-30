@@ -1607,6 +1607,40 @@
         "shot_revolver_3.mp3": 6.7
       }
     },
+    "shot_r90": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_r90_1.mp3", "shot_r90_2.mp3", "shot_r90_3.mp3"],
+      "sampleGains": {
+        "shot_r90_1.mp3": 2.08,
+        "shot_r90_2.mp3": 2.2,
+        "shot_r90_3.mp3": 2.82
+      }
+    },
     "shot_rifle": {
       "volume": 0.4,
       "pitch": [0.93, 1.1],
@@ -2023,6 +2057,40 @@
         "shot_smg_3.mp3": 6.7
       }
     },
+    "shot_pm45": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_pm45_1.mp3", "shot_pm45_2.mp3", "shot_pm45_3.mp3"],
+      "sampleGains": {
+        "shot_pm45_1.mp3": 0.73,
+        "shot_pm45_2.mp3": 1.26,
+        "shot_pm45_3.mp3": 0.84
+      }
+    },
     "shot_scatter": {
       "volume": 0.4,
       "pitch": [0.93, 1.1],
@@ -2059,6 +2127,40 @@
         "shot_scatter_1.mp3": 15.78,
         "shot_scatter_2.mp3": 15.43,
         "shot_scatter_3.mp3": 9.55
+      }
+    },
+    "shot_sg8": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_sg8_1.mp3", "shot_sg8_2.mp3", "shot_sg8_3.mp3"],
+      "sampleGains": {
+        "shot_sg8_1.mp3": 1.53,
+        "shot_sg8_2.mp3": 1.48,
+        "shot_sg8_3.mp3": 1.17
       }
     },
     "shot_sniper": {
@@ -11938,6 +12040,14 @@
       "event": "weapon_fired",
       "when": {
         "actorIsPlayer": true,
+        "weapon": "r90"
+      },
+      "sound": "shot_r90"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
         "weapon": "rifle"
       },
       "sound": "shot_rifle"
@@ -12034,9 +12144,25 @@
       "event": "weapon_fired",
       "when": {
         "actorIsPlayer": true,
+        "weapon": "pm45"
+      },
+      "sound": "shot_pm45"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
         "weapon": "scatter"
       },
       "sound": "shot_scatter"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "sg8"
+      },
+      "sound": "shot_sg8"
     },
     {
       "event": "weapon_fired",

@@ -41,10 +41,10 @@ const summary = (over: Partial<RunSummary> = {}): RunSummary => ({
 });
 
 describe('dane osiągnięć (S4b-01)', () => {
-  it('ma 45 osiągnięć w czterech kategoriach z unikalnymi id', () => {
+  it('ma 48 osiągnięć w czterech kategoriach z unikalnymi id', () => {
     const list = loadAchievements(achievementsData);
-    expect(list).toHaveLength(45);
-    expect(new Set(list.map((def) => def.id)).size).toBe(45);
+    expect(list).toHaveLength(48);
+    expect(new Set(list.map((def) => def.id)).size).toBe(48);
     for (const category of ACHIEVEMENT_CATEGORIES)
       expect(list.some((def) => def.category === category)).toBe(true);
   });

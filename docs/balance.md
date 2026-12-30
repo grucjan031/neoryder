@@ -941,6 +941,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Pistolet (pistol)                        | tunnelRat      |   0.017 |   1560.000 |             1.017 |           127.869 |
 | Pistolet (pistol)                        | turret         |   0.517 |    135.484 |             4.767 |            73.427 |
 | Pistolet (pistol)                        | warden         |   0.267 |    168.750 |             2.267 |            99.265 |
+| PM-45 Szerszeń (pm45)                    | absorber       |   0.950 |     67.368 |             7.950 |            40.252 |
+| PM-45 Szerszeń (pm45)                    | assaulter      |   0.817 |     73.469 |             7.283 |            41.190 |
+| PM-45 Szerszeń (pm45)                    | bastion        |   0.950 |     73.684 |             7.950 |            44.025 |
+| PM-45 Szerszeń (pm45)                    | bladeDancer    |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | blinker        |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | bombDrone      |   0.283 |     70.588 |             1.883 |            53.097 |
+| PM-45 Szerszeń (pm45)                    | bomber         |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | broodMother    |   1.083 |     73.846 |             9.983 |            40.067 |
+| PM-45 Szerszeń (pm45)                    | caller         |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | carapace       |   1.750 |     68.571 |            16.050 |            37.383 |
+| PM-45 Szerszeń (pm45)                    | chainer        |   0.817 |     75.918 |             7.283 |            42.563 |
+| PM-45 Szerszeń (pm45)                    | chimera        |   4.583 |     48.000 |            28.850 |            38.128 |
+| PM-45 Szerszeń (pm45)                    | colossus       |   1.217 |     73.973 |            10.650 |            42.254 |
+| PM-45 Szerszeń (pm45)                    | crawler        |   0.150 |    120.000 |             1.217 |            73.973 |
+| PM-45 Szerszeń (pm45)                    | crusher        |   1.217 |     69.863 |            10.650 |            39.906 |
+| PM-45 Szerszeń (pm45)                    | drone          |   0.150 |    120.000 |             1.217 |            73.973 |
+| PM-45 Szerszeń (pm45)                    | engineer       |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | engineerTurret |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | executor       |   4.583 |     48.000 |            28.850 |            38.128 |
+| PM-45 Szerszeń (pm45)                    | flamer         |   0.817 |     73.469 |             7.283 |            41.190 |
+| PM-45 Szerszeń (pm45)                    | grenadier      |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | gunner         |   0.550 |     81.818 |             4.583 |            49.091 |
+| PM-45 Szerszeń (pm45)                    | hacker         |   0.283 |     84.706 |             1.883 |            63.717 |
+| PM-45 Szerszeń (pm45)                    | heavyGunner    |   1.083 |     73.846 |             9.983 |            40.067 |
+| PM-45 Szerszeń (pm45)                    | helixGuard     |   0.950 |     68.421 |             7.950 |            40.881 |
+| PM-45 Szerszeń (pm45)                    | helixMedic     |   0.417 |     76.800 |             2.550 |            62.745 |
+| PM-45 Szerszeń (pm45)                    | hunter         |   0.683 |     70.244 |             5.250 |            45.714 |
+| PM-45 Szerszeń (pm45)                    | illusionist    |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | jammer         |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | laserTurret    |   1.083 |     73.846 |             9.983 |            40.067 |
+| PM-45 Szerszeń (pm45)                    | leaper         |   0.550 |     80.000 |             4.583 |            48.000 |
+| PM-45 Szerszeń (pm45)                    | minelayer      |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | monk           |   0.683 |     67.317 |             5.250 |            43.810 |
+| PM-45 Szerszeń (pm45)                    | mortarman      |   0.683 |     73.171 |             5.250 |            47.619 |
+| PM-45 Szerszeń (pm45)                    | netter         |   0.683 |     70.244 |             5.250 |            45.714 |
+| PM-45 Szerszeń (pm45)                    | pistolero      |   0.417 |     72.000 |             2.550 |            58.824 |
+| PM-45 Szerszeń (pm45)                    | poisoner       |   0.417 |     76.800 |             2.550 |            62.745 |
+| PM-45 Szerszeń (pm45)                    | ram            |   1.483 |     67.416 |            13.350 |            37.453 |
+| PM-45 Szerszeń (pm45)                    | rocketeer      |   0.950 |     73.684 |             7.950 |            44.025 |
+| PM-45 Szerszeń (pm45)                    | rozstrojony    |   0.550 |     81.818 |             4.583 |            49.091 |
+| PM-45 Szerszeń (pm45)                    | sentinelMech   |   4.583 |     49.091 |            28.850 |            38.995 |
+| PM-45 Szerszeń (pm45)                    | shade          |   0.683 |     73.171 |             5.250 |            47.619 |
+| PM-45 Szerszeń (pm45)                    | shieldDrone    |   0.417 |     72.000 |             2.550 |            58.824 |
+| PM-45 Szerszeń (pm45)                    | shielder       |   1.217 |     73.973 |            10.650 |            42.254 |
+| PM-45 Szerszeń (pm45)                    | shotgunner     |   0.683 |     76.098 |             5.250 |            49.524 |
+| PM-45 Szerszeń (pm45)                    | signaler       |   0.550 |     72.727 |             4.583 |            43.636 |
+| PM-45 Szerszeń (pm45)                    | sniper         |   0.417 |     84.000 |             2.550 |            68.627 |
+| PM-45 Szerszeń (pm45)                    | spider         |   0.817 |     67.347 |             7.283 |            37.757 |
+| PM-45 Szerszeń (pm45)                    | spotter        |   0.550 |     69.091 |             4.583 |            41.455 |
+| PM-45 Szerszeń (pm45)                    | swarmNest      |   0.550 |     76.364 |             4.583 |            45.818 |
+| PM-45 Szerszeń (pm45)                    | tunnelRat      |   0.283 |     91.765 |             1.883 |            69.027 |
+| PM-45 Szerszeń (pm45)                    | turret         |   0.950 |     73.684 |             7.950 |            44.025 |
+| PM-45 Szerszeń (pm45)                    | warden         |   0.550 |     81.818 |             4.583 |            49.091 |
 | QBZ-195 (qbz195)                         | absorber       |   0.283 |    225.882 |             1.617 |           197.938 |
 | QBZ-195 (qbz195)                         | assaulter      |   0.283 |    211.765 |             1.617 |           185.567 |
 | QBZ-195 (qbz195)                         | bastion        |   0.283 |    247.059 |             1.617 |           216.495 |
@@ -994,6 +1047,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | QBZ-195 (qbz195)                         | tunnelRat      |   0.083 |    312.000 |             0.617 |           210.811 |
 | QBZ-195 (qbz195)                         | turret         |   0.283 |    247.059 |             1.617 |           216.495 |
 | QBZ-195 (qbz195)                         | warden         |   0.217 |    207.692 |             1.283 |           175.325 |
+| R-90 Dzwon (r90)                         | absorber       |   0.017 |   3840.000 |             3.017 |           106.077 |
+| R-90 Dzwon (r90)                         | assaulter      |   0.017 |   3600.000 |             3.017 |            99.448 |
+| R-90 Dzwon (r90)                         | bastion        |   0.017 |   4200.000 |             3.017 |           116.022 |
+| R-90 Dzwon (r90)                         | bladeDancer    |   0.017 |   2520.000 |             3.017 |            69.613 |
+| R-90 Dzwon (r90)                         | blinker        |   0.017 |   2520.000 |             3.017 |            69.613 |
+| R-90 Dzwon (r90)                         | bombDrone      |   0.017 |   1200.000 |             3.017 |            33.149 |
+| R-90 Dzwon (r90)                         | bomber         |   0.017 |   2400.000 |             3.017 |            66.298 |
+| R-90 Dzwon (r90)                         | broodMother    |   0.017 |   4800.000 |             3.017 |           132.597 |
+| R-90 Dzwon (r90)                         | caller         |   0.017 |   2400.000 |             3.017 |            66.298 |
+| R-90 Dzwon (r90)                         | carapace       |   0.017 |   7200.000 |             3.017 |           198.895 |
+| R-90 Dzwon (r90)                         | chainer        |   0.017 |   3720.000 |             3.017 |           102.762 |
+| R-90 Dzwon (r90)                         | chimera        |   0.767 |    286.957 |             9.017 |           121.996 |
+| R-90 Dzwon (r90)                         | colossus       |   0.017 |   5400.000 |             3.017 |           149.171 |
+| R-90 Dzwon (r90)                         | crawler        |   0.017 |   1080.000 |             3.017 |            29.834 |
+| R-90 Dzwon (r90)                         | crusher        |   0.017 |   5100.000 |             3.017 |           140.884 |
+| R-90 Dzwon (r90)                         | drone          |   0.017 |   1080.000 |             3.017 |            29.834 |
+| R-90 Dzwon (r90)                         | engineer       |   0.017 |   3300.000 |             3.017 |            91.160 |
+| R-90 Dzwon (r90)                         | engineerTurret |   0.017 |   2400.000 |             3.017 |            66.298 |
+| R-90 Dzwon (r90)                         | executor       |   0.767 |    286.957 |             9.017 |           121.996 |
+| R-90 Dzwon (r90)                         | flamer         |   0.017 |   3600.000 |             3.017 |            99.448 |
+| R-90 Dzwon (r90)                         | grenadier      |   0.017 |   3300.000 |             3.017 |            91.160 |
+| R-90 Dzwon (r90)                         | gunner         |   0.017 |   2700.000 |             3.017 |            74.586 |
+| R-90 Dzwon (r90)                         | hacker         |   0.017 |   1440.000 |             3.017 |            39.779 |
+| R-90 Dzwon (r90)                         | heavyGunner    |   0.017 |   4800.000 |             3.017 |           132.597 |
+| R-90 Dzwon (r90)                         | helixGuard     |   0.017 |   3900.000 |             3.017 |           107.735 |
+| R-90 Dzwon (r90)                         | helixMedic     |   0.017 |   1920.000 |             3.017 |            53.039 |
+| R-90 Dzwon (r90)                         | hunter         |   0.017 |   2880.000 |             3.017 |            79.558 |
+| R-90 Dzwon (r90)                         | illusionist    |   0.017 |   3300.000 |             3.017 |            91.160 |
+| R-90 Dzwon (r90)                         | jammer         |   0.017 |   3300.000 |             3.017 |            91.160 |
+| R-90 Dzwon (r90)                         | laserTurret    |   0.017 |   4800.000 |             3.017 |           132.597 |
+| R-90 Dzwon (r90)                         | leaper         |   0.017 |   2640.000 |             3.017 |            72.928 |
+| R-90 Dzwon (r90)                         | minelayer      |   0.017 |   2520.000 |             3.017 |            69.613 |
+| R-90 Dzwon (r90)                         | monk           |   0.017 |   2760.000 |             3.017 |            76.243 |
+| R-90 Dzwon (r90)                         | mortarman      |   0.017 |   3000.000 |             3.017 |            82.873 |
+| R-90 Dzwon (r90)                         | netter         |   0.017 |   2880.000 |             3.017 |            79.558 |
+| R-90 Dzwon (r90)                         | pistolero      |   0.017 |   1800.000 |             3.017 |            49.724 |
+| R-90 Dzwon (r90)                         | poisoner       |   0.017 |   1920.000 |             3.017 |            53.039 |
+| R-90 Dzwon (r90)                         | ram            |   0.017 |   6000.000 |             3.017 |           165.746 |
+| R-90 Dzwon (r90)                         | rocketeer      |   0.017 |   4200.000 |             3.017 |           116.022 |
+| R-90 Dzwon (r90)                         | rozstrojony    |   0.017 |   2700.000 |             3.017 |            74.586 |
+| R-90 Dzwon (r90)                         | sentinelMech   |   0.767 |    293.478 |             9.017 |           124.769 |
+| R-90 Dzwon (r90)                         | shade          |   0.017 |   3000.000 |             3.017 |            82.873 |
+| R-90 Dzwon (r90)                         | shieldDrone    |   0.017 |   1800.000 |             3.017 |            49.724 |
+| R-90 Dzwon (r90)                         | shielder       |   0.017 |   5400.000 |             3.017 |           149.171 |
+| R-90 Dzwon (r90)                         | shotgunner     |   0.017 |   3120.000 |             3.017 |            86.188 |
+| R-90 Dzwon (r90)                         | signaler       |   0.017 |   2400.000 |             3.017 |            66.298 |
+| R-90 Dzwon (r90)                         | sniper         |   0.017 |   2100.000 |             3.017 |            58.011 |
+| R-90 Dzwon (r90)                         | spider         |   0.017 |   3300.000 |             3.017 |            91.160 |
+| R-90 Dzwon (r90)                         | spotter        |   0.017 |   2280.000 |             3.017 |            62.983 |
+| R-90 Dzwon (r90)                         | swarmNest      |   0.017 |   2520.000 |             3.017 |            69.613 |
+| R-90 Dzwon (r90)                         | tunnelRat      |   0.017 |   1560.000 |             3.017 |            43.094 |
+| R-90 Dzwon (r90)                         | turret         |   0.017 |   4200.000 |             3.017 |           116.022 |
+| R-90 Dzwon (r90)                         | warden         |   0.017 |   2700.000 |             3.017 |            74.586 |
 | Rewolwer (revolver)                      | absorber       |   0.017 |   3840.000 |             2.150 |           148.837 |
 | Rewolwer (revolver)                      | assaulter      |   0.017 |   3600.000 |             2.150 |           139.535 |
 | Rewolwer (revolver)                      | bastion        |   0.017 |   4200.000 |             2.150 |           162.791 |
@@ -1206,6 +1312,59 @@ Miara: dla każdego wroga każda ścieżka musi mieć TTK paczki w [mediana / 2,
 | Rozpraszacz (scatter)                    | tunnelRat      |   0.017 |   1560.000 |             2.683 |            48.447 |
 | Rozpraszacz (scatter)                    | turret         |   0.017 |   4200.000 |             2.683 |           130.435 |
 | Rozpraszacz (scatter)                    | warden         |   0.017 |   2700.000 |             2.683 |            83.851 |
+| SG-8 Zawieja (sg8)                       | absorber       |   0.333 |    192.000 |             2.867 |           111.628 |
+| SG-8 Zawieja (sg8)                       | assaulter      |   0.333 |    180.000 |             2.867 |           104.651 |
+| SG-8 Zawieja (sg8)                       | bastion        |   0.333 |    210.000 |             2.867 |           122.093 |
+| SG-8 Zawieja (sg8)                       | bladeDancer    |   0.017 |   2520.000 |             1.283 |           163.636 |
+| SG-8 Zawieja (sg8)                       | blinker        |   0.017 |   2520.000 |             1.283 |           163.636 |
+| SG-8 Zawieja (sg8)                       | bombDrone      |   0.017 |   1200.000 |             1.283 |            77.922 |
+| SG-8 Zawieja (sg8)                       | bomber         |   0.017 |   2400.000 |             1.283 |           155.844 |
+| SG-8 Zawieja (sg8)                       | broodMother    |   0.333 |    240.000 |             2.867 |           139.535 |
+| SG-8 Zawieja (sg8)                       | caller         |   0.017 |   2400.000 |             1.283 |           155.844 |
+| SG-8 Zawieja (sg8)                       | carapace       |   0.650 |    184.615 |             5.633 |           106.509 |
+| SG-8 Zawieja (sg8)                       | chainer        |   0.333 |    186.000 |             2.867 |           108.140 |
+| SG-8 Zawieja (sg8)                       | chimera        |   1.283 |    171.429 |             9.983 |           110.184 |
+| SG-8 Zawieja (sg8)                       | colossus       |   0.333 |    270.000 |             2.867 |           156.977 |
+| SG-8 Zawieja (sg8)                       | crawler        |   0.017 |   1080.000 |             1.283 |            70.130 |
+| SG-8 Zawieja (sg8)                       | crusher        |   0.333 |    255.000 |             2.867 |           148.256 |
+| SG-8 Zawieja (sg8)                       | drone          |   0.017 |   1080.000 |             1.283 |            70.130 |
+| SG-8 Zawieja (sg8)                       | engineer       |   0.333 |    165.000 |             2.867 |            95.930 |
+| SG-8 Zawieja (sg8)                       | engineerTurret |   0.017 |   2400.000 |             1.283 |           155.844 |
+| SG-8 Zawieja (sg8)                       | executor       |   1.283 |    171.429 |             9.983 |           110.184 |
+| SG-8 Zawieja (sg8)                       | flamer         |   0.333 |    180.000 |             2.867 |           104.651 |
+| SG-8 Zawieja (sg8)                       | grenadier      |   0.333 |    165.000 |             2.867 |            95.930 |
+| SG-8 Zawieja (sg8)                       | gunner         |   0.017 |   2700.000 |             1.283 |           175.325 |
+| SG-8 Zawieja (sg8)                       | hacker         |   0.017 |   1440.000 |             1.283 |            93.506 |
+| SG-8 Zawieja (sg8)                       | heavyGunner    |   0.333 |    240.000 |             2.867 |           139.535 |
+| SG-8 Zawieja (sg8)                       | helixGuard     |   0.333 |    195.000 |             2.867 |           113.372 |
+| SG-8 Zawieja (sg8)                       | helixMedic     |   0.017 |   1920.000 |             1.283 |           124.675 |
+| SG-8 Zawieja (sg8)                       | hunter         |   0.017 |   2880.000 |             1.283 |           187.013 |
+| SG-8 Zawieja (sg8)                       | illusionist    |   0.333 |    165.000 |             2.867 |            95.930 |
+| SG-8 Zawieja (sg8)                       | jammer         |   0.333 |    165.000 |             2.867 |            95.930 |
+| SG-8 Zawieja (sg8)                       | laserTurret    |   0.333 |    240.000 |             2.867 |           139.535 |
+| SG-8 Zawieja (sg8)                       | leaper         |   0.017 |   2640.000 |             1.283 |           171.429 |
+| SG-8 Zawieja (sg8)                       | minelayer      |   0.017 |   2520.000 |             1.283 |           163.636 |
+| SG-8 Zawieja (sg8)                       | monk           |   0.017 |   2760.000 |             1.283 |           179.221 |
+| SG-8 Zawieja (sg8)                       | mortarman      |   0.017 |   3000.000 |             1.283 |           194.805 |
+| SG-8 Zawieja (sg8)                       | netter         |   0.017 |   2880.000 |             1.283 |           187.013 |
+| SG-8 Zawieja (sg8)                       | pistolero      |   0.017 |   1800.000 |             1.283 |           116.883 |
+| SG-8 Zawieja (sg8)                       | poisoner       |   0.017 |   1920.000 |             1.283 |           124.675 |
+| SG-8 Zawieja (sg8)                       | ram            |   0.333 |    300.000 |             2.867 |           174.419 |
+| SG-8 Zawieja (sg8)                       | rocketeer      |   0.333 |    210.000 |             2.867 |           122.093 |
+| SG-8 Zawieja (sg8)                       | rozstrojony    |   0.017 |   2700.000 |             1.283 |           175.325 |
+| SG-8 Zawieja (sg8)                       | sentinelMech   |   1.283 |    175.325 |             9.983 |           112.688 |
+| SG-8 Zawieja (sg8)                       | shade          |   0.017 |   3000.000 |             1.283 |           194.805 |
+| SG-8 Zawieja (sg8)                       | shieldDrone    |   0.017 |   1800.000 |             1.283 |           116.883 |
+| SG-8 Zawieja (sg8)                       | shielder       |   0.333 |    270.000 |             2.867 |           156.977 |
+| SG-8 Zawieja (sg8)                       | shotgunner     |   0.017 |   3120.000 |             1.283 |           202.597 |
+| SG-8 Zawieja (sg8)                       | signaler       |   0.017 |   2400.000 |             1.283 |           155.844 |
+| SG-8 Zawieja (sg8)                       | sniper         |   0.017 |   2100.000 |             1.283 |           136.364 |
+| SG-8 Zawieja (sg8)                       | spider         |   0.333 |    165.000 |             2.867 |            95.930 |
+| SG-8 Zawieja (sg8)                       | spotter        |   0.017 |   2280.000 |             1.283 |           148.052 |
+| SG-8 Zawieja (sg8)                       | swarmNest      |   0.017 |   2520.000 |             1.283 |           163.636 |
+| SG-8 Zawieja (sg8)                       | tunnelRat      |   0.017 |   1560.000 |             1.283 |           101.299 |
+| SG-8 Zawieja (sg8)                       | turret         |   0.333 |    210.000 |             2.867 |           122.093 |
+| SG-8 Zawieja (sg8)                       | warden         |   0.017 |   2700.000 |             1.283 |           175.325 |
 | Pistolet maszynowy (smg)                 | absorber       |   0.483 |    132.414 |             5.483 |            58.359 |
 | Pistolet maszynowy (smg)                 | assaulter      |   0.483 |    124.138 |             5.483 |            54.711 |
 | Pistolet maszynowy (smg)                 | bastion        |   0.550 |    127.273 |             7.250 |            48.276 |
@@ -2202,6 +2361,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  29.767 |     70.549 | 1 (0.000) → 2 (8.017) → 3 (19.767)   |
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | goliat          |  52.317 |     36.317 | 1 (0.000) → 2 (16.317) → 3 (34.783)  |
+| PM-45 Szerszeń (pm45)                    | infernex        |  57.983 |     36.217 | 1 (0.000) → 2 (17.383) → 3 (37.217)  |
+| PM-45 Szerszeń (pm45)                    | kane            |  61.083 |     32.742 | 1 (0.000) → 2 (19.417) → 3 (40.317)  |
+| PM-45 Szerszeń (pm45)                    | lind            | 108.283 |     31.399 | 1 (0.000) → 2 (46.117) → 3 (84.150)  |
+| PM-45 Szerszeń (pm45)                    | orbisDirector   |  20.217 |     35.614 | 1 (0.000) → 2 (4.983) → 3 (13.350)   |
+| PM-45 Szerszeń (pm45)                    | orbisStrikeLead |  16.983 |     40.334 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | paragon         |  52.583 |     30.428 | 1 (0.000) → 2 (13.750) → 3 (31.017)  |
+| PM-45 Szerszeń (pm45)                    | scrapMech       |  46.783 |     40.613 | 1 (0.000) → 2 (16.717) → 3 (32.083)  |
+| PM-45 Szerszeń (pm45)                    | securityChief   |  25.483 |     35.317 | 1 (0.000) → 2 (7.283) → 3 (16.983)   |
+| PM-45 Szerszeń (pm45)                    | twin            |  61.883 |     33.935 | 1 (0.000) → 2 (19.683) → 3 (40.183)  |
+| PM-45 Szerszeń (pm45)                    | twin_echo       |  11.183 |     42.921 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
 | QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
@@ -2213,6 +2383,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | QBZ-195 (qbz195)                         | securityChief   |  10.383 |     86.677 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
 | QBZ-195 (qbz195)                         | twin            |  20.983 |    100.079 | 1 (0.000) → 2 (4.850) → 3 (13.083)   |
 | QBZ-195 (qbz195)                         | twin_echo       |   2.283 |    210.219 | 1 (0.000)                            |
+| R-90 Dzwon (r90)                         | goliat          |  18.767 |    101.243 | 1 (0.000) → 2 (4.517) → 3 (12.017)   |
+| R-90 Dzwon (r90)                         | infernex        |  18.767 |    111.901 | 1 (0.000) → 2 (4.517) → 3 (12.017)   |
+| R-90 Dzwon (r90)                         | kane            |  21.017 |     95.163 | 1 (0.000) → 2 (6.767) → 3 (14.267)   |
+| R-90 Dzwon (r90)                         | lind            |  32.267 |    105.372 | 1 (0.000) → 2 (11.267) → 3 (23.267)  |
+| R-90 Dzwon (r90)                         | orbisDirector   |   7.517 |     95.787 | 1 (0.000) → 2 (1.517) → 3 (5.267)    |
+| R-90 Dzwon (r90)                         | orbisStrikeLead |   4.517 |    151.661 | 1 (0.000)                            |
+| R-90 Dzwon (r90)                         | paragon         |  14.267 |    112.150 | 1 (0.000) → 2 (3.017) → 3 (9.017)    |
+| R-90 Dzwon (r90)                         | scrapMech       |  18.017 |    105.458 | 1 (0.000) → 2 (4.517) → 3 (12.017)   |
+| R-90 Dzwon (r90)                         | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.517) → 3 (5.267)    |
+| R-90 Dzwon (r90)                         | twin            |  21.017 |     99.921 | 1 (0.000) → 2 (4.517) → 3 (14.267)   |
+| R-90 Dzwon (r90)                         | twin_echo       |   2.267 |    211.765 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | goliat          |  13.683 |    138.855 | 1 (0.000) → 2 (3.217) → 3 (8.450)    |
 | Rewolwer (revolver)                      | infernex        |  16.250 |    129.231 | 1 (0.000) → 2 (3.750) → 3 (9.517)    |
 | Rewolwer (revolver)                      | kane            |  14.217 |    140.680 | 1 (0.000) → 2 (3.750) → 3 (8.983)    |
@@ -2257,6 +2438,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rozpraszacz (scatter)                    | securityChief   |   8.850 |    101.695 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | twin            |  22.017 |     95.382 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | Rozpraszacz (scatter)                    | twin_echo       |   3.350 |    143.284 | 1 (0.000)                            |
+| SG-8 Zawieja (sg8)                       | goliat          |  16.783 |    113.208 | 1 (0.000) → 2 (3.500) → 3 (9.983)    |
+| SG-8 Zawieja (sg8)                       | infernex        |  20.183 |    104.046 | 1 (0.000) → 2 (5.317) → 3 (12.750)   |
+| SG-8 Zawieja (sg8)                       | kane            |  20.183 |     99.092 | 1 (0.000) → 2 (5.317) → 3 (12.750)   |
+| SG-8 Zawieja (sg8)                       | lind            |  32.833 |    103.553 | 1 (0.000) → 2 (12.117) → 3 (23.900)  |
+| SG-8 Zawieja (sg8)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.283) → 3 (3.817)    |
+| SG-8 Zawieja (sg8)                       | orbisStrikeLead |   3.817 |    179.476 | 1 (0.000)                            |
+| SG-8 Zawieja (sg8)                       | paragon         |  15.833 |    101.053 | 1 (0.000) → 2 (3.183) → 3 (9.667)    |
+| SG-8 Zawieja (sg8)                       | scrapMech       |  16.150 |    117.647 | 1 (0.000) → 2 (3.500) → 3 (9.983)    |
+| SG-8 Zawieja (sg8)                       | securityChief   |   9.350 |     96.257 | 1 (0.000) → 2 (1.600) → 3 (5.633)    |
+| SG-8 Zawieja (sg8)                       | twin            |  23.900 |     87.866 | 1 (0.000) → 2 (5.950) → 3 (15.833)   |
+| SG-8 Zawieja (sg8)                       | twin_echo       |   2.550 |    188.235 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | goliat          |  46.650 |     40.729 | 1 (0.000) → 2 (13.950) → 3 (30.950)  |
 | Pistolet maszynowy (smg)                 | infernex        |  50.983 |     41.190 | 1 (0.000) → 2 (15.983) → 3 (33.650)  |
 | Pistolet maszynowy (smg)                 | kane            |  54.783 |     36.507 | 1 (0.000) → 2 (17.883) → 3 (35.817)  |
@@ -2521,6 +2713,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Pistolet (pistol)                        | securityChief   |  13.267 |     67.839 | 1 (0.000) → 2 (2.267) → 3 (7.767)    |
 | Pistolet (pistol)                        | twin            |  29.767 |     70.549 | 1 (0.000) → 2 (8.017) → 3 (19.767)   |
 | Pistolet (pistol)                        | twin_echo       |   4.767 |    100.699 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | goliat          |  52.317 |     36.317 | 1 (0.000) → 2 (16.317) → 3 (34.783)  |
+| PM-45 Szerszeń (pm45)                    | infernex        |  57.983 |     36.217 | 1 (0.000) → 2 (17.383) → 3 (37.217)  |
+| PM-45 Szerszeń (pm45)                    | kane            |  61.083 |     32.742 | 1 (0.000) → 2 (19.417) → 3 (40.317)  |
+| PM-45 Szerszeń (pm45)                    | lind            | 108.283 |     31.399 | 1 (0.000) → 2 (46.117) → 3 (84.150)  |
+| PM-45 Szerszeń (pm45)                    | orbisDirector   |  20.217 |     35.614 | 1 (0.000) → 2 (4.983) → 3 (13.350)   |
+| PM-45 Szerszeń (pm45)                    | orbisStrikeLead |  16.983 |     40.334 | 1 (0.000)                            |
+| PM-45 Szerszeń (pm45)                    | paragon         |  52.583 |     30.428 | 1 (0.000) → 2 (13.750) → 3 (31.017)  |
+| PM-45 Szerszeń (pm45)                    | scrapMech       |  46.783 |     40.613 | 1 (0.000) → 2 (16.717) → 3 (32.083)  |
+| PM-45 Szerszeń (pm45)                    | securityChief   |  25.483 |     35.317 | 1 (0.000) → 2 (7.283) → 3 (16.983)   |
+| PM-45 Szerszeń (pm45)                    | twin            |  61.883 |     33.935 | 1 (0.000) → 2 (19.683) → 3 (40.183)  |
+| PM-45 Szerszeń (pm45)                    | twin_echo       |  11.183 |     42.921 | 1 (0.000)                            |
 | QBZ-195 (qbz195)                         | goliat          |  20.583 |     92.308 | 1 (0.000) → 2 (4.517) → 3 (12.350)   |
 | QBZ-195 (qbz195)                         | infernex        |  20.983 |    100.079 | 1 (0.000) → 2 (4.783) → 3 (12.683)   |
 | QBZ-195 (qbz195)                         | kane            |  23.617 |     84.686 | 1 (0.000) → 2 (7.283) → 3 (15.317)   |
@@ -2532,6 +2735,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | QBZ-195 (qbz195)                         | securityChief   |  10.383 |     86.677 | 1 (0.000) → 2 (1.483) → 3 (6.683)    |
 | QBZ-195 (qbz195)                         | twin            |  20.983 |    100.079 | 1 (0.000) → 2 (4.850) → 3 (13.083)   |
 | QBZ-195 (qbz195)                         | twin_echo       |   2.283 |    210.219 | 1 (0.000)                            |
+| R-90 Dzwon (r90)                         | goliat          |  18.767 |    101.243 | 1 (0.000) → 2 (4.517) → 3 (12.017)   |
+| R-90 Dzwon (r90)                         | infernex        |  18.767 |    111.901 | 1 (0.000) → 2 (4.517) → 3 (12.017)   |
+| R-90 Dzwon (r90)                         | kane            |  21.017 |     95.163 | 1 (0.000) → 2 (6.767) → 3 (14.267)   |
+| R-90 Dzwon (r90)                         | lind            |  32.267 |    105.372 | 1 (0.000) → 2 (11.267) → 3 (23.267)  |
+| R-90 Dzwon (r90)                         | orbisDirector   |   7.517 |     95.787 | 1 (0.000) → 2 (1.517) → 3 (5.267)    |
+| R-90 Dzwon (r90)                         | orbisStrikeLead |   4.517 |    151.661 | 1 (0.000)                            |
+| R-90 Dzwon (r90)                         | paragon         |  14.267 |    112.150 | 1 (0.000) → 2 (3.017) → 3 (9.017)    |
+| R-90 Dzwon (r90)                         | scrapMech       |  18.017 |    105.458 | 1 (0.000) → 2 (4.517) → 3 (12.017)   |
+| R-90 Dzwon (r90)                         | securityChief   |   9.017 |     99.815 | 1 (0.000) → 2 (1.517) → 3 (5.267)    |
+| R-90 Dzwon (r90)                         | twin            |  21.017 |     99.921 | 1 (0.000) → 2 (4.517) → 3 (14.267)   |
+| R-90 Dzwon (r90)                         | twin_echo       |   2.267 |    211.765 | 1 (0.000)                            |
 | Rewolwer (revolver)                      | goliat          |  13.683 |    138.855 | 1 (0.000) → 2 (3.217) → 3 (8.450)    |
 | Rewolwer (revolver)                      | infernex        |  16.250 |    129.231 | 1 (0.000) → 2 (3.750) → 3 (9.517)    |
 | Rewolwer (revolver)                      | kane            |  14.217 |    140.680 | 1 (0.000) → 2 (3.750) → 3 (8.983)    |
@@ -2576,6 +2790,17 @@ Symulacja korzysta z progów HP i wzorców faz z danych bossa oraz długości ni
 | Rozpraszacz (scatter)                    | securityChief   |   8.850 |    101.695 | 1 (0.000) → 2 (2.017) → 3 (5.350)    |
 | Rozpraszacz (scatter)                    | twin            |  22.017 |     95.382 | 1 (0.000) → 2 (5.350) → 3 (13.017)   |
 | Rozpraszacz (scatter)                    | twin_echo       |   3.350 |    143.284 | 1 (0.000)                            |
+| SG-8 Zawieja (sg8)                       | goliat          |  16.783 |    113.208 | 1 (0.000) → 2 (3.500) → 3 (9.983)    |
+| SG-8 Zawieja (sg8)                       | infernex        |  20.183 |    104.046 | 1 (0.000) → 2 (5.317) → 3 (12.750)   |
+| SG-8 Zawieja (sg8)                       | kane            |  20.183 |     99.092 | 1 (0.000) → 2 (5.317) → 3 (12.750)   |
+| SG-8 Zawieja (sg8)                       | lind            |  32.833 |    103.553 | 1 (0.000) → 2 (12.117) → 3 (23.900)  |
+| SG-8 Zawieja (sg8)                       | orbisDirector   |   6.267 |    114.894 | 1 (0.000) → 2 (1.283) → 3 (3.817)    |
+| SG-8 Zawieja (sg8)                       | orbisStrikeLead |   3.817 |    179.476 | 1 (0.000)                            |
+| SG-8 Zawieja (sg8)                       | paragon         |  15.833 |    101.053 | 1 (0.000) → 2 (3.183) → 3 (9.667)    |
+| SG-8 Zawieja (sg8)                       | scrapMech       |  16.150 |    117.647 | 1 (0.000) → 2 (3.500) → 3 (9.983)    |
+| SG-8 Zawieja (sg8)                       | securityChief   |   9.350 |     96.257 | 1 (0.000) → 2 (1.600) → 3 (5.633)    |
+| SG-8 Zawieja (sg8)                       | twin            |  23.900 |     87.866 | 1 (0.000) → 2 (5.950) → 3 (15.833)   |
+| SG-8 Zawieja (sg8)                       | twin_echo       |   2.550 |    188.235 | 1 (0.000)                            |
 | Pistolet maszynowy (smg)                 | goliat          |  46.650 |     40.729 | 1 (0.000) → 2 (13.950) → 3 (30.950)  |
 | Pistolet maszynowy (smg)                 | infernex        |  50.983 |     41.190 | 1 (0.000) → 2 (15.983) → 3 (33.650)  |
 | Pistolet maszynowy (smg)                 | kane            |  54.783 |     36.507 | 1 (0.000) → 2 (17.883) → 3 (35.817)  |

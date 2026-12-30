@@ -1,0 +1,34 @@
+{
+  "id": "sg8",
+  "name": "SG-8 Zawieja",
+  "category": "shotgun",
+  "role": "Strzelba automatyczna: trzymasz spust i czyścisz tłum z bliska, pojedynczy strzał jest słaby.",
+  "source": "shop",
+  "fireMode": "spread",
+  "automatic": true,
+  "damage": 9,
+  "fireRateHz": 3.2,
+  "heatPerShot": 11,
+  "projectileSpeed": 45,
+  "projectileLifetimeS": 0.3,
+  "spreadDeg": 7,
+  "recoilScale": 0.8,
+  "tags": ["#gun"],
+  "pellets": 6,
+  "model": "sg8",
+  "ironSight": {
+    "rear": [0, 0.115, 0.036],
+    "front": [0, 0.115, -0.388],
+    "eyeReliefM": 0.36
+  },
+  "grip": {
+    "offset": [0.0003, -0.014, 0.032],
+    "pose": "gripRifle",
+    "firePose": "gripRifleFire",
+    "support": {
+      "offset": [0.0429, 0.0132, 0.0221],
+      "pose": "gripPistol",
+      "rotation": [-1.975, 1.1501, -0.4293]
+    }
+  }
+}

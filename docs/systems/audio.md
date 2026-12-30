@@ -99,6 +99,8 @@ przechodzą 1:1).
   ACR-X metaliczne dźwięczenie (−30), M260 stłumiony łomot z klekotem (−30), QBZ-195 najkrótszy, suchy stuk (−32),
   SVD-30 ostry trzask z długim echem (−28), Halny ton narastający zamiast opadającego (−29).
   Skrypt wypisuje `sampleGains`. Pochodzą od nagrań ElevenLabs, więc obejmuje je ta sama uwaga o licencji.
+- SG-8, PM-45 i R-90 buduje `tools/audio/categoryShots.py` tą samą metodą z nagrań swoich kategorii:
+  Zawieja sucha i szybka (−29 dBA), Szerszeń stłumiony (−33), Dzwon głęboki z długim wybrzmieniem (−27).
 - Próbki wczytują się w tle (`fetch` + `decodeAudioData`) po utworzeniu kontekstu audio, najwyżej
   `tuning.audio.sampleParallel` (6) naraz. Pole `scope` (`hub` / `mission`) mówi, gdzie dźwięk jest potrzebny:
   scena wczytuje z góry wspólne i swoje, a pozostałe dopiero przy pierwszym użyciu. Dopóki próbka się nie
@@ -112,7 +114,7 @@ przechodzą 1:1).
   ciszę, wyrównuje poziom do dawnej syntezy, robi pętle bez szwu i zapisuje `sfx.json`, `loops.json`,
   `uiSamples.json` i dziennik. Nie nadpisuje plików, których sam nie utworzył.
 - Strzał gracza ma osobny dźwięk dla każdej broni (`when.weapon` = id broni: `shot_pistol`, `shot_revolver`,
-  `shot_rifle`, `shot_ar19`, `shot_ak94`, `shot_augA9`, `shot_scarX`, `shot_famasF3`, `shot_acrX`, `shot_m260`, `shot_qbz195`, `shot_svd30`, `shot_halny`, `shot_smg`, `shot_scatter`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
+  `shot_rifle`, `shot_ar19`, `shot_ak94`, `shot_augA9`, `shot_scarX`, `shot_famasF3`, `shot_acrX`, `shot_m260`, `shot_qbz195`, `shot_svd30`, `shot_halny`, `shot_smg`, `shot_scatter`, `shot_sg8`, `shot_pm45`, `shot_r90`, `shot_sniper`, `shot_beam`, `shot_arc`, `shot_crossbow`,
   `shot_grenade` dla `clusterLauncher`, `emp`), a moc — dla każdej mocy (`when.power`: `power_grab`,
   `power_chain`, `power_shockwave`, `power_barrier`, `power_focus`, `spell_<id>` dla nowych spelli). Broń lub moc bez własnej reguły gra
   `blasterShot` / `push`. Egzekucja gra `execute`.

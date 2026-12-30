@@ -1,0 +1,36 @@
+{
+  "id": "pm45",
+  "name": "PM-45 Szerszeń",
+  "category": "smg",
+  "role": "Celny w biegu i ślizgu, z tłumikiem. Wolniejszy od pistoletu maszynowego, mocniejszy w głowę.",
+  "source": "shop",
+  "fireMode": "projectile",
+  "automatic": true,
+  "damage": 9,
+  "fireRateHz": 8,
+  "heatPerShot": 5,
+  "projectileSpeed": 65,
+  "projectileLifetimeS": 1.2,
+  "spreadDeg": 2.1,
+  "moveSpreadScale": 1,
+  "sprintSpreadScale": 1,
+  "headshotMultiplier": 2.2,
+  "recoilScale": 0.6,
+  "tags": ["#gun"],
+  "model": "pm45",
+  "ironSight": {
+    "rear": [0, 0.098, 0.03],
+    "front": [0, 0.098, -0.113],
+    "eyeReliefM": 0.36
+  },
+  "grip": {
+    "offset": [-0.0038, -0.006, 0.004],
+    "pose": "gripPistol",
+    "firePose": "gripPistolFire",
+    "support": {
+      "offset": [0.0429, 0.0132, 0.0221],
+      "pose": "gripPistol",
+      "rotation": [-1.975, 1.1501, -0.4293]
+    }
+  }
+}

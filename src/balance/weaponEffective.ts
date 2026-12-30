@@ -10,9 +10,11 @@ import { Stats } from '../core/stats';
 import { tuning } from '../core/tuning';
 import { enemyDefinitions, PACK_SIZE, PLAYER_STATS } from './simulator';
 
-type Gun = Extract<WeaponDefinition, { fireMode: 'projectile' }>;
+type Gun = Extract<WeaponDefinition, { fireMode: 'projectile' | 'spread' }>;
+type Single = Extract<WeaponDefinition, { fireMode: 'projectile' }>;
+/** Raport zbiorczy obejmuje broń jednopociskową; strzelby porównuje się `measure` osobno. */
 export const guns = [...weaponDefinitions.values()].filter(
-  (w): w is Gun =>
+  (w): w is Single =>
     w.fireMode === 'projectile' &&
     w.category !== 'gadget' &&
     (w.source !== 'legendary' || w.id === 'halny'),
@@ -70,8 +72,7 @@ function fire(
   seed: string,
   compensation: number,
   shot: (
-    x: number,
-    y: number,
+    pellets: readonly { x: number; y: number }[],
     time: number,
     shots: number,
     locks: number,
@@ -81,9 +82,8 @@ function fire(
   let pitch = 0,
     yaw = 0,
     locks = 0,
-    recovery: number,
-    x = 0,
-    y = 0;
+    recovery: number;
+  const pellets: { x: number; y: number }[] = [];
   const weapon = new Weapon(
     1,
     { rng: new Rng(seed), bus, tuning },
@@ -91,8 +91,7 @@ function fire(
     {
       projectiles: {
         spawn: ({ dir }) => {
-          x = dir.x / -dir.z;
-          y = dir.y / -dir.z;
+          pellets.push({ x: dir.x / -dir.z, y: dir.y / -dir.z });
           return 1;
         },
       },
@@ -120,10 +119,11 @@ function fire(
     input.dir.z = -Math.cos(yaw * rad) * Math.cos(pitch * rad);
     const before = weapon.shots;
     recovery = 0;
+    pellets.length = 0;
     weapon.step(SIM_DT, input);
     if (weapon.shots !== before) {
       if (weapon.overheated) locks++;
-      if (shot(x, y, tick * SIM_DT, weapon.shots, locks)) return locks;
+      if (shot(pellets, tick * SIM_DT, weapon.shots, locks)) return locks;
     } else if (pitch || yaw) {
       // Weapon zgłasza powrót tylko po puszczeniu. Gracz prowadzi też automat
       // między strzałami w tym samym tempie, bez podwójnego naliczania.
@@ -142,10 +142,14 @@ export function measure(
   g: Gun,
   runs = model.runs,
   compensation = model.compensation,
+  cases: typeof scenarios = scenarios,
 ) {
   if (!Number.isSafeInteger(runs) || runs < 2)
     throw new Error('Potrzeba co najmniej dwóch prób');
-  const totals = scenarios.map((s) => ({
+  const reachM = g.projectileSpeed * g.projectileLifetimeS;
+  if (cases.some((s) => s.d > reachM))
+    throw new Error('Cel poza zasięgiem broni ' + g.id);
+  const totals = cases.map((s) => ({
     s,
     targets: enemies.map((e) => ({
       hp: e.maxHealth,
@@ -174,25 +178,26 @@ export function measure(
         aim,
         model.seed + ':' + i,
         compensation,
-        (x, y, time, shots, locks) => {
-          for (const { s, targets } of group) {
-            const hit = zone(x * s.d, y * s.d, s.head);
-            if (hit === 'miss') continue;
-            for (const t of targets) {
-              if (t.kills === model.pack) continue;
-              t.hits++;
-              t.left -= t.loss * (hit === 'head' ? multiplier : 1);
-              if (t.left > 0) continue;
-              t.left = t.hp;
-              if (++t.kills === model.pack) {
-                t.time += time;
-                t.square += time * time;
-                t.shots += shots;
-                t.locks += locks;
-                pending--;
+        (pellets, time, shots, locks) => {
+          for (const { x, y } of pellets)
+            for (const { s, targets } of group) {
+              const hit = zone(x * s.d, y * s.d, s.head);
+              if (hit === 'miss') continue;
+              for (const t of targets) {
+                if (t.kills === model.pack) continue;
+                t.hits++;
+                t.left -= t.loss * (hit === 'head' ? multiplier : 1);
+                if (t.left > 0) continue;
+                t.left = t.hp;
+                if (++t.kills === model.pack) {
+                  t.time += time;
+                  t.square += time * time;
+                  t.shots += shots;
+                  t.locks += locks;
+                  pending--;
+                }
               }
             }
-          }
           return !pending;
         },
       );
@@ -207,7 +212,9 @@ export function measure(
         means.reduce((a, b) => a * b, 1),
         1 / means.length,
       ),
-      hit: sum('hits') / sum('shots'),
+      hit:
+        sum('hits') /
+        (sum('shots') * (g.fireMode === 'spread' ? g.pellets : 1)),
       locks: sum('locks') / runs / targets.length,
       error: Math.max(
         ...targets.map(
