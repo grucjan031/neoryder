@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  openMissionBriefing,
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+} from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy dolny róg; ekrany stacji mają tam przyciski.
 test.beforeEach(async ({ page }) => {
@@ -74,7 +79,7 @@ test('M02: tablica po M01, trzy cele, Nadia, Egzekutor, zachodnia brama i trwał
   await expect(
     page.locator('[data-mission="m03-list-przewozowy"]'),
   ).toBeDisabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Punkt kontrolny',
   );

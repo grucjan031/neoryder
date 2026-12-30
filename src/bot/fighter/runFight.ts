@@ -510,13 +510,11 @@ export async function runFight(
               ? hurt
                 ? 1
                 : 4
-              : type === 'puzzle'
-                ? 5
-                : type === 'elite'
-                  ? config.skill === 'good' && config.level >= 10 && !hurt
-                    ? 1
-                    : 4
-                  : 2;
+              : type === 'elite'
+                ? config.skill === 'good' && config.level >= 10 && !hurt
+                  ? 1
+                  : 4
+                : 2;
         const next = [...nodes].sort(
           (a, b) => value(a.type) - value(b.type) || (a.id < b.id ? -1 : 1),
         )[0];
@@ -572,20 +570,6 @@ export async function runFight(
       result.layer = Math.max(result.layer, node.layer);
       const room = entered!;
       const fight = FIGHT.has(node.type);
-      if (node.type === 'puzzle') {
-        scene.step(SIM_DT, {
-          ...input,
-          held: new Set(['map']),
-          pressed: new Set(['map']),
-        });
-        for (let i = 0; i < 600 && scene.query('screen') === 'room'; i++) {
-          scene.step(SIM_DT, { ...input, held: new Set(), pressed: new Set() });
-          await Promise.resolve();
-        }
-        if (scene.query('screen') === 'room')
-          throw new Error(`Zagadka ${room['layout'].id} nie daje się pominąć.`);
-        continue;
-      }
       fighter.enterRoom();
       const meter = fight ? new RoomMeter(room, bus, node, fighter) : null;
       let outcome: RoomResult['outcome'] = 'timeout';

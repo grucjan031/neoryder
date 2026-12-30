@@ -129,20 +129,11 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   expect(details.y).toBeGreaterThanOrEqual(cover.y + cover.height);
   await expect(race).toBeInViewport({ ratio: 1 });
 });
-test('po finale kafelek tygodnia pokazuje oba mutatory i cel', async ({
+test('kafelek tygodnia jest zablokowany: dostępny wkrótce', async ({
   page,
 }) => {
   await complete(page, 'm20-cisza');
   const card = page.locator('[data-mode=weekly]');
-  await expect(card).toBeEnabled();
-  const weekly = (await query(page, 'weekly')) as {
-    goal: number;
-    mutators: { name: string }[];
-  };
-  expect(weekly.mutators).toHaveLength(2);
-  await card.click();
-  const selection = page.locator('.mission-card[data-selection=weekly]');
-  for (const m of weekly.mutators)
-    await expect(selection).toContainText(m.name);
-  await expect(selection).toContainText('Przetrwaj ' + weekly.goal + ' fal');
+  await expect(card).toHaveAttribute('aria-disabled', 'true');
+  await expect(card).toContainText('Dostępne wkrótce');
 });

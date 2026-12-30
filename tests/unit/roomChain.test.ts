@@ -22,7 +22,7 @@ describe('pickRoomChain', () => {
     const pool = Array.from({ length: 14 }, (_, i) => `run${i + 1}`);
     for (let s = 0; s < 40; s++) {
       const rooms = pickRoomChain(`seed${s}`, path, (id) =>
-        id === 'n3' ? ['shopRoom'] : pool,
+        id === 'n3' ? ['boss1'] : pool,
       );
       expect(new Set(rooms).size).toBe(rooms.length);
     }
@@ -53,9 +53,9 @@ describe('pickRoomChain', () => {
 
   it('pokój innego typu między walkami przerywa ciąg', () => {
     const rooms = pickRoomChain('s', ['a', 'b', 'c'], (id) =>
-      id === 'b' ? ['shop'] : ['run1', 'run2'],
+      id === 'b' ? ['boss1'] : ['run1', 'run2'],
     );
-    expect(rooms[1]).toBe('shop');
+    expect(rooms[1]).toBe('boss1');
   });
 
   it('pathToNode obcina visited do bieżącego węzła', () => {

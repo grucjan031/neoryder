@@ -6,7 +6,7 @@ import { roomDefinitions } from '../../src/world/rooms';
 
 it('siatka podłogi z indeksem bloków ma te same komórki co sprawdzanie wszystkich bloków', () => {
   const { navCellM: cell, navClearanceM: clearance } = tuning.allies;
-  for (const id of ['eliteFoundry', 'boss2', 'run18']) {
+  for (const id of ['run1', 'boss2', 'run18']) {
     const room = roomDefinitions.get(id)!;
     const navigation = buildFloorNavigation(room, tuning) as unknown as {
       cells: Map<string, { x: number; y: number; z: number }>;

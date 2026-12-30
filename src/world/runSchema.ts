@@ -22,7 +22,11 @@ export const mapNodeSchema: z.ZodType<MapNode> = z.object({
   id: z.string().min(1),
   layer: z.number().int().min(1),
   index: z.number().int().nonnegative(),
-  type: z.enum(NODE_TYPES),
+  // Runy zapisane przed usunięciem zagadek: węzeł staje się zwykłą walką.
+  type: z.preprocess(
+    (type) => (type === 'puzzle' ? 'combat' : type),
+    z.enum(NODE_TYPES),
+  ),
   next: z.array(z.string().min(1)),
   fixed: z
     .object({
@@ -65,6 +69,7 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
       .optional(),
     seed: z.string(),
     recentRooms: z.array(z.string().min(1)).optional().catch(undefined),
+    defeatedBosses: z.array(z.string().min(1)).optional().catch(undefined),
     sectorId: z.string().min(1).default('kurogane'),
     loadoutId: z.string().min(1),
     loadout: savedLoadoutSchema,

@@ -67,7 +67,7 @@ export type LevelAlly = z.infer<typeof levelAllySchema>;
 // Pola i geometria pochodzą z pokoju; poziom nie ma semantyki drzwi entry/exit.
 export const levelSchema = z
   .object(roomSchema.shape)
-  .omit({ doors: true, bossEnemy: true, puzzle: true })
+  .omit({ doors: true, bossEnemy: true })
   .extend({
     decor: z
       .array(

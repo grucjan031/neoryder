@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 import level from '../../src/data/levels/m18-strojenie.json' with { type: 'json' };
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  openMissionBriefing,
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+} from './helpers';
 
 test('Strojenie — rdzeń na wozie, ewakuacja Tymona i odprawa na Kamiennej', async ({
   page,
@@ -40,7 +45,7 @@ test('Strojenie — rdzeń na wozie, ewakuacja Tymona i odprawa na Kamiennej', a
   await command('hub open missions');
   const choice = page.locator('[data-mission="m18-strojenie"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

@@ -94,10 +94,6 @@
       "value": "Nieznany pokój w puli sektora: "
     },
     {
-      "file": "src/scenes/run.ts",
-      "value": "Brak układu zagadki dla węzła ."
-    },
-    {
       "file": "src/scenes/roomScene.ts",
       "value": "RoomScene wymaga bieżącego węzła w mapie runu."
     },

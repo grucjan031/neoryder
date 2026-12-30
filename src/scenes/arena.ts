@@ -545,7 +545,7 @@ export class Arena implements Scene {
     this.registerPlayer();
     this.props?.activate();
     if ((this.props?.bodyCount ?? 0) > 0)
-      this.player.enableDynamicPush(ctx.tuning.puzzle.pushMassKg);
+      this.player.enableDynamicPush(ctx.tuning.player.pushMassKg);
     this.hurtboxes.add(playerId, this.player.colliderHandle);
     this.entities.bindCollider(playerId, this.player.colliderHandle);
     this.previous = this.player.getState();

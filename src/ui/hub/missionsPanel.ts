@@ -8,10 +8,9 @@ import speedrunText from '../../data/ui/speedrun.pl.json';
 import { medalBadge } from '../speedrunSummary';
 import { loadoutDefinitions } from '../../progression/loadout';
 import { freeplayUnlocked } from '../../core/endlessSave';
+import { isModeLocked } from '../../world/lockedModes';
 import { freeplayText, endlessRecordLabel } from '../endlessScreens';
 import endlessText from '../../data/ui/endless.pl.json';
-import { loadSettings, saveSettings } from '../../core/save';
-import { bulwarUnlocked } from '../../world/sectors';
 import type { ModeId } from '../../world/modeSchema';
 import modeText from '../../data/ui/modes.pl.json';
 import { missionDefinitions } from '../../world/missions';
@@ -190,33 +189,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   markers.setAttribute('aria-label', text.groups.story);
   const sideTitle = el('span', 'missions-panel__contracts', text.groups.side);
   progress.append(count, markers);
-  const districtText = textData.missions.district;
-  const districtLabel = el('section', 'missions-panel__seed');
-  const districtGrid = el('div', 'missions-panel__districts');
-  districtGrid.setAttribute('role', 'group');
-  districtGrid.setAttribute('aria-label', districtText.label);
-  districtLabel.append(
-    el('h3', 'missions-panel__heading ui-heading', districtText.label),
-    districtGrid,
-  );
-  let selectedDistrict: 'kurogane' | 'bulwar' = 'kurogane';
-  const lock = el('small', 'missions-panel__lock-note', districtText.locked);
-  const districtButtons = (['kurogane', 'bulwar'] as const).map((id) => {
-    const button = el(
-      'button',
-      'missions-panel__level ui-interactive',
-      districtText[id],
-    );
-    button.type = 'button';
-    if (id === 'bulwar') button.append(lock);
-    button.addEventListener('click', () => {
-      saveSettings({ ...loadSettings(), lastDistrict: id });
-      refresh();
-    });
-    bindUiFeedback(button, false);
-    districtGrid.append(button);
-    return { id, button };
-  });
   const heading = el(
     'h3',
     'missions-panel__heading ui-heading',
@@ -533,8 +505,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       // Seed z losu: run może pominąć ostatnio grane mapy.
       if (!seed && !selectedMission && !selectedMode)
         params.set('randomSeed', '1');
-      if (!selectedMission && !selectedMode && selectedDistrict === 'bulwar')
-        params.set('district', 'bulwar');
       const squad = squadPicker.selected();
       if (!selectedMission?.level && squad.length > 0)
         params.set('squad', squadParam(squad));
@@ -546,13 +516,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   start.dataset.padAdjust = '';
   const footer = el('div', 'missions-panel__footer');
   footer.append(seedLabel, race, start);
-  content.append(
-    sector,
-    districtLabel,
-    threatOptions,
-    status,
-    squadPicker.root,
-  );
+  content.append(sector, threatOptions, status, squadPicker.root);
   side.append(content, footer);
   tile.append(cover, briefing, side);
 
@@ -593,13 +557,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   root.append(progress, stage, shortcuts, announcement);
 
   function showArt(image: HTMLImageElement, entry: Entry): void {
-    const url = missionArt(
-      entry.key === 'regular'
-        ? selectedDistrict === 'bulwar'
-          ? 'bulwar'
-          : 'regular'
-        : entry.key,
-    );
+    const url = missionArt(entry.key);
     image.hidden = !url;
     if (url && image.getAttribute('src') !== url) image.src = url;
   }
@@ -732,13 +690,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     const { mission, key, shortcut } = current;
     const briefingOpen = !!dialogue;
     const weekly = key === 'weekly';
-    const onBulwar = key === 'regular' && selectedDistrict === 'bulwar';
-    const title =
-      key === 'regular'
-        ? onBulwar
-          ? districtText.title
-          : text.sector.name
-        : current.title;
+    const title = key === 'regular' ? text.sector.name : current.title;
     tile.dataset.selection = key;
     tile.dataset.state = shortcut.dataset.state;
     const unavailable = locked(current);
@@ -772,9 +724,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     sectorDescription.textContent =
       mission && !briefingOpen
         ? current.description.split(/(?<=[.!?])\s+/, 1)[0]!
-        : onBulwar
-          ? districtText.description
-          : current.description;
+        : current.description;
     const objective = mission?.objectives.find((o) => !isOptional(o));
     goal.hidden = !objective;
     goal.replaceChildren(
@@ -794,7 +744,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         : fill(text.firstClear.reward, {
             data: mission.rewards.firstClear.data,
           });
-    districtLabel.hidden = key !== 'regular';
     squadPicker.root.hidden = !!mission || weekly;
     threatToggle.hidden =
       threatOptions.hidden =
@@ -808,9 +757,9 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     const label = briefingOpen
       ? missionText.start
       : unavailable
-        ? current.state.textContent === missionText.soon
-          ? missionText.soon
-          : missionText.locked
+        ? mission && shortcut.dataset.state !== 'soon'
+          ? missionText.locked
+          : current.state.textContent!
         : current.launch;
     start.querySelector('.ui-button__label')!.textContent = label;
     start.setAttribute('aria-label', label);
@@ -844,21 +793,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
 
   function refresh(): void {
     const state = manager.state;
-    const unlocked = bulwarUnlocked(state.campaign.completed);
-    selectedDistrict = unlocked
-      ? (loadSettings().lastDistrict ?? 'kurogane')
-      : 'kurogane';
-    lock.hidden = unlocked;
-    for (const { id, button } of districtButtons) {
-      button.disabled = id === 'bulwar' && !unlocked;
-      const selected = id === selectedDistrict;
-      button.setAttribute('aria-pressed', String(selected));
-      button.dataset.state = button.disabled
-        ? 'locked'
-        : selected
-          ? 'selected'
-          : 'available';
-    }
     squadPicker.refresh();
     const completed = state.campaign.completed;
     const available = freeplayUnlocked(completed);
@@ -894,6 +828,12 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           status = 'completed';
           label = missionText.completed;
         }
+      } else if (
+        (entry.mode && isModeLocked(entry.mode)) ||
+        ((key === 'weekly' || key === 'freeplay') && isModeLocked(key))
+      ) {
+        status = 'locked';
+        label = modeText.locked;
       } else if (key === 'weekly' || key === 'freeplay') {
         if (!available) {
           status = 'locked';

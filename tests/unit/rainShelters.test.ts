@@ -6,8 +6,7 @@ import { roomSchema } from '../../src/world/roomSchema';
 import { themeSchema } from '../../src/render/themeSchema';
 import { CityDressing } from '../../src/render/city/dressing';
 import { tuning } from '../../src/core/tuning';
-import tunnel from '../../src/data/rooms/combatFloodedTunnel.json';
-import underpass from '../../src/data/rooms/alleyUnderpass.json';
+import yard from './fixtures/legacyYard.json';
 import neon from '../../src/data/themes/neonStreet.json';
 
 const active: { dispose(): void }[] = [];
@@ -47,9 +46,10 @@ describe('strefy bez deszczu', () => {
         position: { ...shelter.position, x: Infinity },
       }).success,
     ).toBe(false);
-    const withoutShelters = { ...tunnel, rainShelters: undefined };
-    expect(roomSchema.parse(withoutShelters).rainShelters).toBeUndefined();
-    expect(roomSchema.parse(tunnel).rainShelters).toHaveLength(1);
+    expect(roomSchema.parse(yard).rainShelters).toBeUndefined();
+    expect(
+      roomSchema.parse({ ...yard, rainShelters: [shelter] }).rainShelters,
+    ).toEqual([shelter]);
   });
 
   it('obejmuje wnętrze i granice 3D, zostawia deszcz poza strefą i nad dachem', () => {
@@ -89,39 +89,6 @@ describe('strefy bez deszczu', () => {
       }),
     ).toBe(false);
   });
-
-  it.each([tunnel, underpass])(
-    'strefa $id kończy się na spodzie rzeczywistego stropu',
-    (data) => {
-      const room = roomSchema.parse(data);
-      const zone = room.rainShelters![0]!;
-      const roof = room.blocks.find(
-        ({ position, size }) =>
-          position.y - size.y / 2 > 0 &&
-          size.x === zone.size.x &&
-          size.z === zone.size.z,
-      )!;
-      expect(roof).toBeDefined();
-      expect(zone.position.x).toBe(roof.position.x);
-      expect(zone.position.z).toBe(roof.position.z);
-      expect(zone.position.y - zone.size.y / 2).toBe(0);
-      expect(zone.position.y + zone.size.y / 2).toBe(
-        roof.position.y - roof.size.y / 2,
-      );
-      expect(
-        isRainSheltered(
-          { x: zone.position.x, y: 1, z: zone.position.z },
-          room.rainShelters!,
-        ),
-      ).toBe(true);
-      expect(
-        isRainSheltered(
-          { x: 0, y: 1, z: room.playerSpawn.z },
-          room.rainShelters!,
-        ),
-      ).toBe(false);
-    },
-  );
 
   it('Weather zeruje skalę kropli pod dachem, pozostałe macierze zachowuje i nie zmienia seeda', () => {
     const cam = new PerspectiveCamera();

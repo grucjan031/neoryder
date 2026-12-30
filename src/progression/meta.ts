@@ -1138,6 +1138,12 @@ export class MetaManager {
     this.current.recentRooms = [...rooms];
   }
 
+  /** Zapamiętuje mapę bossa pokonanego w runie; powtórka niczego nie zmienia. */
+  addDefeatedBoss(roomId: string): void {
+    const bosses = (this.current.defeatedBosses ??= []);
+    if (!bosses.includes(roomId)) bosses.push(roomId);
+  }
+
   /** Kupuje następny stopień placówki kryjówki. */
   buyHideoutUpgrade(id: string): void {
     const facility = hideoutUpgrades.facilities.find((f) => f.id === id);

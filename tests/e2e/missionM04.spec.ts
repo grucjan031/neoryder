@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT, waitSimSteps } from './helpers';
+import {
+  openMissionBriefing,
+  LOAD_TIMEOUT,
+  SIM_TIMEOUT,
+  waitSimSteps,
+} from './helpers';
 
 const ID = 'm04-ladunek-klasy-k';
 async function assertPayloadLayout(page: Page) {
@@ -139,7 +144,7 @@ test('Ładunek klasy K: tablica, Szron, blokady, Egzekutor, wagon, debrief i odb
   await openMissions(page);
   await expect(choice).toBeEnabled();
   await expect(page.locator('[data-mission="m06-odlewnia"]')).toBeDisabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Ładunek klasy K',
   );

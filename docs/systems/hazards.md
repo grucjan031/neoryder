@@ -1,5 +1,8 @@
 # Zagrożenia w pokojach (Z2)
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 Kod: `src/world/hazards.ts`, `src/render/hazardView.ts`. Kontrakt: `docs/api.md`.
 Włączanie, wyłączanie i detonowanie zagrożeń przełącznikiem: [mechanisms.md](mechanisms.md).
 Zagrożenia wspierają pozycjonowanie w walce: pole jako cel Pchnięcia wroga,
@@ -50,9 +53,6 @@ Laser mierzy odległość 3D od odcinka do pionowej osi kapsuły. Trafia, gdy
 odległość jest mniejsza od `laserRadiusM + radius` (równość nie trafia).
 Okno `laserInvulnS` jest osobne dla każdej encji i każdej bramki (wpisy znikają, gdy encji nie ma
 już wśród celów). Obrażenia `laserDamage`, bez odrzutu i statusu. Tagi: `#hazard`, `#laser`; `source: null`.
-W pokoju `puzzleLaser` callback `laserBlocked(id)` przełącza wskazaną bramkę
-w fazę `off` dla obrażeń i renderu, gdy osłona przecina wiązkę. Po zaliczeniu
-celu przekaźnik utrzymuje stan `off` do wyjścia z pokoju.
 
 Wszystkie obrażenia przechodzą przez `DamageSystem`: obowiązują modyfikatory,
 blok i nietykalność celu. Statusy przekazuje zdarzenie `damage_dealt`.
@@ -116,17 +116,17 @@ zdrowia, encje i kolejki; kolejne wywołanie jest bezpieczne.
 
 ## Debug i testy
 
-`?scene=room-test&room=combatWarehouse&loadout=gunner&seed=hazard-e2e&debug=1`.
+`?scene=room-test&room=combatYard&loadout=gunner&seed=hazard-e2e&debug=1`.
 `query('hazards')` zwraca kopię serializowalnych stanów (`id`, `kind`, `phase`,
 `alive`, `phaseT`). `hazard list` wypisuje te same dane;
-`hazard detonate warehouse-north` detonuje wskazaną żywą beczkę.
+`hazard detonate yard-barrel` detonuje wskazaną żywą beczkę.
 `targetIds()` zwraca id encji żywych beczek, a nie tekstowe id definicji.
 
 Testy: `hazards.test.ts` (walidacja, pole, laser, wybuchy, neutralni, determinizm,
 sprzątanie), `roomHazards.test.ts` (prawdziwy Rapier i pokój bez modeli),
 `hazards.spec.ts` (detonacja przez publiczne debug API w przeglądarce).
 Ręcznie w 30 s: uruchom pokój, wpisz `hazard list`, detonuj beczkę przy wrogu;
-sprawdź zniknięcie i odrzut. W `eliteFoundry` porównaj przesunięte cykle laserów.
+sprawdź zniknięcie i odrzut.
 Ocena czytelności, bloomu i „feel” pozostaje po stronie architekta.
 
 ## Dodanie zagrożenia
@@ -134,35 +134,17 @@ Ocena czytelności, bloomu i „feel” pozostaje po stronie architekta.
 Dopisz obiekt do `hazards` w JSON pokoju, nadaj unikalne id, zachowaj wolne
 spawny i obejście. Istniejące warianty nie wymagają zmian kodu. Nowy rodzaj
 wymaga rozszerzenia unii zod, kontraktu API, symulacji, widoku i testów.
-Obecne pokoje: `combatWarehouse` — 4 beczki; `alleyUnderpass` i `alleyUnderpassMission` — pole 2 × 2 m
-`onS: 2`, `offS: 3`; `eliteFoundry` — 3 przesunięte bramki (`onS: 2`, `offS: 3`, offsety 0, 1 i 2,5 s) i 2 beczki;
-`combatYard` — pole cykliczne przy prasie i 3 beczki; `arenaPowerPlant` — 2 pola cykliczne (`westBus` 6 × 1 × 9 m `onS: 3`, `offS: 2`;
-`eastBus` 7 × 1 × 9 m `onS: 4`, `offS: 2`, offset 1 s).
 
-### Z11: nowe pokoje z zagrożeniami
+### Pokoje do kontroli zagrożeń
 
-Wszystkie cztery pokoje mają motyw `neonStreet`, wejście od południa, wyjście
-na północ i trafiają do jawnych pul `roomPools` sektora Kurogane. Podane wymiary
-obejmują podłogę wraz ze ścianami obwodowymi grubości 1 m.
+`contentZ11.test.ts` sprawdza trzy układy dostępne w `?scene=room-test&room=<id>&debug=1`.
+Komenda `hazard list` pokazuje aktualny stan każdego zagrożenia.
 
-| id                    | Typ i podłoga     | Zagrożenia                                                                                         | Wybór taktyczny                                                                                                                                  |
-| --------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `combatSubstation`    | combat, 80 × 88 m | 4 pola łuków (6 × 3 i 5 × 3 m) między transformatorami, `onS: 2–2.5`, `offS: 3.5–4`, różne offsety; 3 beczki | środkowa bryła rozdziela przejścia; wybierz cykl po lewej lub prawej albo suche obejście 2 m przy ścianie; beczki zatrzymują grupę od północy    |
-| `combatLaserYard`     | combat, 24 × 28 m | 3 lasery na wysokości 0,7 m, długości 21,6 m; cykle on/off/offset: 1,5/2,5/0 s, 2/3/1 s, 1/2/0,5 s | cztery strefy rozdzielone bramkami; czekaj za niską osłoną na przerwę albo przeskocz laser                                                       |
-| `eliteChemPlant`      | elite, 80 × 110 m | 6 beczek w dwóch trójkach; 4 toksyczne kałuże (pola cykliczne 4–5 × 3 m) i pole 2 × 6 m przy zachodniej ścianie | detonuj wybraną grupę z dystansu albo zepchnij wroga Pchnięciem w stałe pole; wewnątrz grup beczki dzieli 2–2,24 m, poniżej `barrelRadiusM: 4.5` |
-| `combatFloodedTunnel` | combat, 12 × 32 m | centralne pole-kałuża 6 × 20 m, `onS: 2`, `offS: 5`                                                | szybka szeroka trasa przez wyłączoną kałużę albo dwa stale suche obejścia po 2 m; pod dachem tunelu spawny pozostają na suchych końcach          |
-
-Wysokość wszystkich pól: 1,4 m, środek y = 0,7 m. Spawny gracza i wrogów
-przechodzą `validateLayout`, w tym margines 1 m od pola i lasera oraz
-osiągalność. Beczki są poza spawnami i blokami, co dodatkowo kontroluje
-`contentZ11.test.ts`. Combat ma po 5 spawnów, elite ma 7.
-Oprawa jest skromna: po jednym istniejącym napisie, dwa światła, naklejki
-podłogowe i dwie dekoracje; kolory wyłącznie z palety ADR 0006.
-
-Kontrola ręczna dla architekta: `?scene=room-test&room=<id>&debug=1`, następnie
-`hazard list`. W podstacji porównaj oba cykle, na placu przejdź trzy bramki,
-w zakładzie detonuj `chem-west-a`, a w tunelu porównaj środek i suche obejścia.
-Ocena wyglądu, czytelności i „feel” należy do architekta.
+| id           | Zagrożenia                               |
+| ------------ | ---------------------------------------- |
+| `combatYard` | pole cykliczne przy prasie i trzy beczki |
+| `run1`       | pole cykliczne, laser i trzy beczki      |
+| `run33`      | trzy bramki laserowe i trzy beczki       |
 
 ## Ograniczenia
 
@@ -211,8 +193,8 @@ Parametry: `tuning.props` (`crateHealth` 35, `smallCrateHealth` 15, `smallCrateM
 `propFriction` 0,8, `propRestitution` 0,05, `crateDebrisCount` 20, `smallCrateDebrisCount` 12, `debrisStrength` 5,
 `debrisSize` 0,14, `hitImpulseScale` 12, `hitMinKnockback` 4, `hitLift` 0,3, `doorClearM` 4, `maxDriftM` 2,5)
 oraz `tuning.physics` (`maxPropBodies` 24, `propSleepLinvel` 0,15, `propSleepDelayS` 0,6).
-Sprawdzenie w 30 s: `?scene=room-test&room=combatWarehouse&debug=1` — przed spawnem stoją trzy małe skrzynie
-(popchnij je, przestrzel, `hazard detonate warehouse-south`), cztery duże służą za osłonę do rozbicia;
+W `?scene=room-test&room=run1&debug=1` podejdź do skrzyń przy x = −11, z = 10.
+Popchnij małą skrzynię, przestrzel ją i rozbij dużą osłonę obok.
 `query('props')` zwraca `{ alive, bodies, awake }`. Testy: `tests/unit/propPhysics.test.ts`, `tests/unit/propRoom.test.ts`.
 
 ## Wywracalne dekoracje (fizyka B-P3)
@@ -232,8 +214,8 @@ Sprawdzenie w 30 s: `?scene=room-test&room=combatWarehouse&debug=1` — przed sp
   pochodzi z pozycji i zdarzeń, nie z kolizji). Dlatego zależność od jakości grafiki jest dopuszczalna. Kształt i masa: `props.scatter` (`radiusM`, `heightM`, `massKg` per model).
 - Pchnięcie Rezonansu nie przewraca dekoracji (moce celują tylko w wrogów, jak przy beczkach i skrzyniach).
 
-Sprawdzenie: `?scene=room-test&room=combatWarehouse&debug=1` — pachołki przy rogach pokoju; sprint/dash obok
-nich albo `hazard detonate warehouse-west`. Testy: `tests/unit/scatterProps.test.ts`.
+W `?scene=room-test&room=run1&debug=1` wykonaj sprint lub dash obok pachołka
+przy x = 7,6, z = −35,6. Testy: `tests/unit/scatterProps.test.ts`.
 
 Kroki `PropPhysicsSystem.step` i `ScatterProps.step` w `RoomScene` wołane są po `world.step()`. Encja rozbitej skrzyni jest usuwana z
 `EntityRegistry` w następnym kroku (nie w obsłudze `damage_dealt`, żeby `DamageSystem` nie wyemitował `enemy_killed`).

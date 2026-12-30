@@ -33,7 +33,7 @@ Każda decyzja musi wspierać co najmniej jeden filar.
 
 ### Run (15–25 min)
 1. Start z kryjówki z wybranym buildem i bazowym zestawem.
-2. Sektor złożony z pokojów: walka, elita, sklep, odpoczynek, zagadka; mapa wyboru ścieżki.
+2. Sektor złożony z pokojów: walka, elita, sklep, odpoczynek; mapa wyboru ścieżki.
 3. Po pokoju wybór 1 z 3 implantów (rzadkości, synergie na tagach).
 4. Boss korporacji; śmierć lub zwycięstwo → ekran podsumowania → powrót do kryjówki.
 

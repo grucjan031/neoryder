@@ -9,11 +9,11 @@ import {
   modeForArena,
   validateMode,
 } from '../../src/world/modeSchema';
-import { roomDefinitions } from '../../src/world/rooms';
 import { RunManager } from '../../src/world/run';
 import { largeArena } from './largeArenaFixture';
+import { combatRing } from './fixtures/modeRooms';
 
-const room = roomDefinitions.get('combatRing')!;
+const room = combatRing;
 const definition = modeForArena(conquestMode, room);
 // Wolne miejsce poza wszystkimi strefami (C stoi na środku pierścienia).
 const away = { x: 0, y: 0, z: 10 };

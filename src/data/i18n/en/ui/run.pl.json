@@ -12,12 +12,11 @@
     "elite": "Elite",
     "shop": "Shop",
     "rest": "Rest",
-    "puzzle": "Puzzle",
     "boss": "Boss"
   },
   "kickers": {
-    "map": "Sector {sector} · map",
-    "room": "Sector {sector} · node",
+    "map": "Run · map",
+    "room": "Run · node",
     "reward": "System · modification",
     "shop": "Black market · contract",
     "rest": "Buffer zone · calibration",
@@ -69,7 +68,6 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
-      "puzzle": "?",
       "boss": "⬟"
     }
   },

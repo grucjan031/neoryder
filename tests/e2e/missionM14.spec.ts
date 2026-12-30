@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
 
 const query = (page: Page, key: string) =>
@@ -32,7 +32,7 @@ async function launch(page: Page) {
   await command(page, 'hub open missions');
   const choice = page.locator('[data-mission="m14-palacz"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

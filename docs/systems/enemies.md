@@ -38,7 +38,7 @@ Wejście w chód z aktywnego klipu spoczynkowego nie wygasza go (bez T-pozy).
 Boss hamuje do zasięgu ataku, nie do pozycji gracza. Limity przechyłu i skrętu tułowia są
 w `tuning.enemies.turnLeanRad` i `torsoAimLimitRad`, dostępne w panelu debug.
 
-Sprawdzenie w 30 sekund: `?scene=conquest&arena=arenaPowerPlant&seed=bench-ai&debug=1`.
+Sprawdzenie w 30 sekund: `?scene=room-test&room=run6&seed=bench-ai&debug=1`.
 Włącz `god` i użyj `tp 25 -25 180`. Obserwuj grupę między turbinami
 i pomostami, zwłaszcza mijanie się, obrót na narożniku i hamowanie przy celu.
 

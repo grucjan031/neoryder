@@ -13,7 +13,7 @@
     {
       "layer": 7,
       "type": "combat",
-      "roomId": "alleyMarket",
+      "roomId": "combatYard",
       "objectives": [
         "targ",
         "wezel",

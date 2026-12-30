@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 import rewards from '../../src/data/meta/progression.json' with { type: 'json' };
 test('trzy podstacje, zaciemnienie i powrót szybem do kryjówki', async ({
   page,
@@ -36,7 +36,7 @@ test('trzy podstacje, zaciemnienie i powrót szybem do kryjówki', async ({
   await command('hub open missions');
   const choice = page.locator('[data-mission="m17-przerwa-w-dostawie"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

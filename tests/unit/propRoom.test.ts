@@ -13,8 +13,28 @@ import { loadWaves } from '../../src/world/waves';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import wavesData from '../../src/data/waves/roomTest.json';
 
-it('combatWarehouse: skrzynie są zniszczalne, mała ma ciało w limicie, beczka je rozbija, stan Rng runu nietknięty', async () => {
-  const room = roomDefinitions.get('combatWarehouse')!;
+it('combatYard: skrzynie są zniszczalne, mała ma ciało w limicie, beczka je rozbija, stan Rng runu nietknięty', async () => {
+  const yard = roomDefinitions.get('combatYard')!;
+  const barrel = yard.hazards!.find((h) => h.id === 'yard-barrel')!;
+  if (barrel.kind !== 'explosive_barrel') throw new Error('oczekiwano beczki');
+  const crate = (model: 'crate' | 'crate_small', dx: number, size: number) => ({
+    size: { x: size, y: size, z: size },
+    position: {
+      x: barrel.position.x + dx,
+      y: size / 2,
+      z: barrel.position.z + 1,
+    },
+    model,
+  });
+  const room = {
+    ...yard,
+    blocks: [
+      ...yard.blocks,
+      crate('crate', -2.5, 1.2),
+      crate('crate_small', 1.8, 0.6),
+      crate('crate_small', 9, 0.6),
+    ],
+  };
   const run = {
     seed: 'props-unit',
     sectorId: 'test',
@@ -61,11 +81,11 @@ it('combatWarehouse: skrzynie są zniszczalne, mała ma ciało w limicie, beczka
     );
     const stateBefore = rng.getState();
     const first = scene.query('props') as { alive: number; bodies: number };
-    expect(first.alive).toBe(7);
-    expect(first.bodies).toBe(3);
+    expect(first.alive).toBe(3);
+    expect(first.bodies).toBe(2);
     expect(first.bodies).toBeLessThanOrEqual(t.physics.maxPropBodies);
-    // Beczka south (-3.5, 6) leży ~2.5 m od małej skrzyni (-1.2, 5).
-    commands.execute('hazard detonate warehouse-south');
+    // Beczka stoi ok. 2 m od pierwszej małej skrzyni.
+    commands.execute('hazard detonate yard-barrel');
     for (let i = 0; i < 30; i++)
       scene.step(SIM_DT, {
         held: new Set(),

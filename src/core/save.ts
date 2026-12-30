@@ -926,7 +926,6 @@ export const defaultMinimap = (): MinimapSettings => ({
 
 export interface Settings {
   accessibility: z.infer<typeof accessibilitySchema>;
-  lastDistrict?: 'kurogane' | 'bulwar';
   /** Brak w starym zapisie = normal. */
   difficulty?: DifficultyId;
   mouseSensitivity: number;
@@ -1008,7 +1007,6 @@ const gamepadSettingsSchema = z
 export const settingsSchema = z.object({
   accessibility: accessibilitySchema.catch(defaultAccessibility),
   autoReplay: z.boolean().catch(true),
-  lastDistrict: z.enum(['kurogane', 'bulwar']).optional().catch(undefined),
   difficulty: difficultyIdSchema.optional().catch(undefined),
   mouseSensitivity: clampedSetting(SETTINGS_RANGES.mouseSensitivity, 1),
   fov: clampedSetting(SETTINGS_RANGES.fov, 90),

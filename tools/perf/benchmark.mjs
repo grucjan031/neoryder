@@ -801,7 +801,7 @@ async function runMemory(browser, base) {
 }
 
 // ---------- główny przebieg ----------
-function buildCases(roomIds, conquestArenas) {
+function buildCases(roomIds, conquestArenas, locked) {
   return {
     hub: [
       {
@@ -819,7 +819,7 @@ function buildCases(roomIds, conquestArenas) {
       }),
     ],
     boss: [
-      roomCase('boss', 'bossRoom', 'bossRoom', {
+      roomCase('boss', 'boss1', 'boss1', {
         ready: 'boss',
       }),
     ],
@@ -830,7 +830,7 @@ function buildCases(roomIds, conquestArenas) {
       }),
     ],
     arenas: [
-      ...conquestArenas.map((arena) => ({
+      ...(locked.includes('conquest') ? [] : conquestArenas).map((arena) => ({
         scenario: 'arenas',
         name: `conquest:${arena}`,
         query: `scene=conquest&arena=${arena}&loadout=classic&seed=bench`,
@@ -838,13 +838,15 @@ function buildCases(roomIds, conquestArenas) {
         expectScene: 'run',
         commands: ['god'],
       })),
-      ...['assault', 'heist'].map((mode) => ({
-        scenario: 'arenas',
-        name: `${mode}`,
-        query: `scene=run&mode=${mode}&loadout=classic&seed=bench`,
-        ready: 'run',
-        commands: ['god'],
-      })),
+      ...['assault', 'heist']
+        .filter((mode) => !locked.includes(mode))
+        .map((mode) => ({
+          scenario: 'arenas',
+          name: `${mode}`,
+          query: `scene=run&mode=${mode}&loadout=classic&seed=bench`,
+          ready: 'run',
+          commands: ['god'],
+        })),
       {
         scenario: 'arenas',
         name: 'mission:m01-maszty',
@@ -880,7 +882,7 @@ const f1 = (v) => (v === null || v === undefined ? '-' : Number(v).toFixed(1));
 let report_skipped = [];
 async function main() {
   const allRooms = await listJson('src/data/rooms');
-  // Pokoje bez punktów spawnu (sklep, odpoczynek) nie wczytują się w room-test: pomijamy je w przeglądzie.
+  // room-test wymaga punktów spawnu.
   const roomIds = [];
   const skippedRooms = [];
   for (const id of allRooms) {
@@ -892,8 +894,11 @@ async function main() {
   const conquest = JSON.parse(
     await readFile(join(ROOT, 'src/data/modes/conquest.json'), 'utf8'),
   );
+  const { locked } = JSON.parse(
+    await readFile(join(ROOT, 'src/data/modes/locked.json'), 'utf8'),
+  );
   report_skipped = skippedRooms;
-  const cases = buildCases(roomIds, conquest.arenas);
+  const cases = buildCases(roomIds, conquest.arenas ?? [], locked);
   if (wanted.includes('missions'))
     cases.missions = await missionRoutes(values.mission);
   const { child, base } = await startPreview();

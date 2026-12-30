@@ -206,7 +206,7 @@ test('hub: tablica misji → wybór Poziomu zagrożenia → Rozpocznij run start
   await command(page, 'hub open missions');
   await page.locator('[data-mission=regular]').click();
   await expect(
-    page.getByRole('heading', { name: 'Kurogane Arms' }),
+    page.getByRole('heading', { name: 'Run po mieście' }),
   ).toBeVisible();
   await expect(page.locator('[data-level="3"]')).toHaveAttribute(
     'aria-disabled',
@@ -535,9 +535,24 @@ test('karuzela misji mieści kartę i pasek, pokazuje blokadę i wraca z odprawy
   await page.mouse.wheel(0, 120);
   await expect(card).toHaveAttribute('data-selection', 'm02-punkt-kontrolny');
   await panel.getByRole('button', { name: /Poprzednia karta/ }).click();
+  await expect(start).toHaveAccessibleName('Rozpocznij od odprawy');
   await start.click();
   await expect(panel.locator('[data-mission-briefing]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(start).toBeFocused();
   await expect(card).toHaveAttribute('data-selection', 'm01-maszty');
+  await panel.locator('[data-mission=regular]').click();
+  await expect(
+    card.getByRole('heading', { name: 'Run po mieście' }),
+  ).toBeVisible();
+  await expect(panel).not.toContainText('Dzielnica');
+  for (const mode of ['conquest', 'assault', 'heist', 'freeplay', 'weekly']) {
+    await page.keyboard.press('ArrowRight');
+    await expect(card).toHaveAttribute('data-selection', mode);
+    const state = card.locator('.mission-card__state');
+    await expect(state).toBeVisible();
+    await expect(state).toHaveText('Dostępne wkrótce');
+    await expect(start).toHaveAccessibleName('Dostępne wkrótce');
+    await expect(start).toBeDisabled();
+  }
 });

@@ -15,8 +15,8 @@ import { CommandRegistry } from '../../src/ui/debugCommands';
 import wavesData from '../../src/data/waves/roomTest.json';
 import { HitSparks } from '../../src/vfx/hitSparks';
 
-it('combatWarehouse: ładuje beczki, detonuje obok wroga, nie liczy beczki jako zabójstwa i sprząta', async () => {
-  const room = roomDefinitions.get('combatWarehouse')!;
+it('combatYard: ładuje beczki, detonuje obok wroga, nie liczy beczki jako zabójstwa i sprząta', async () => {
+  const room = roomDefinitions.get('combatYard')!;
   const run: RunState = {
     seed: 'hazard-unit',
     sectorId: 'test',
@@ -38,10 +38,10 @@ it('combatWarehouse: ładuje beczki, detonuje obok wroga, nie liczy beczki jako 
     implants: [],
     stats: { kills: 0, damage: { melee: 0, power: 0, gun: 0, other: 0 } },
   };
-  // Istniejący wolny punkt (0,-4) leży obok beczki warehouse-north (1.5,-6).
+  // Wolny punkt (3.5,-4) leży obok beczki yard-barrel (5,-6).
   const waves = loadWaves({
     ...wavesData,
-    spawnPoints: [{ x: 0, z: -4 }],
+    spawnPoints: [{ x: 3.5, z: -4 }],
     waves: [{ spawnIntervalS: 1, groups: [{ enemy: 'assaulter', count: 1 }] }],
   });
   const bus = new EventBus();
@@ -69,9 +69,9 @@ it('combatWarehouse: ładuje beczki, detonuje obok wroga, nie liczy beczki jako 
     commands.execute('tp 0 -12');
     const hazards = scene.query('hazards') as HazardState[];
     expect(hazards).toHaveLength(4);
-    expect(hazards.every((h) => h.kind === 'explosive_barrel' && h.alive)).toBe(
-      true,
-    );
+    expect(
+      hazards.filter((h) => h.kind === 'explosive_barrel' && h.alive),
+    ).toHaveLength(3);
     expect(JSON.parse(commands.execute('hazard list'))).toEqual(hazards);
     for (let i = 0; i < 180 && scene.query('enemies') === 0; i++)
       scene.step(SIM_DT, {
@@ -83,7 +83,7 @@ it('combatWarehouse: ładuje beczki, detonuje obok wroga, nie liczy beczki jako 
     expect(scene.query('enemies')).toBe(1);
     const enemy = spawned.find((e) => e.kind === 'assaulter');
     expect(enemy).toBeDefined();
-    expect(commands.execute('hazard detonate warehouse-north')).toBe(
+    expect(commands.execute('hazard detonate yard-barrel')).toBe(
       'Beczka zdetonowana.',
     );
     expect(sparks).toHaveBeenCalledWith(
@@ -102,7 +102,7 @@ it('combatWarehouse: ładuje beczki, detonuje obok wroga, nie liczy beczki jako 
     ).toBe(true);
     expect(
       (scene.query('hazards') as HazardState[]).find(
-        (h) => h.id === 'warehouse-north',
+        (h) => h.id === 'yard-barrel',
       )?.alive,
     ).toBe(false);
     expect(scene.query('kills')).toBe(

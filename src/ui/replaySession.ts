@@ -38,7 +38,6 @@ export async function openReplay(params: URLSearchParams, archive: Archive) {
   usePlaybackStore(memory, {
     ...loadSettings(),
     ...header.settings,
-    lastDistrict: header.settings.lastDistrict,
   });
   const query = new URLSearchParams(header.params);
   query.set('scene', header.scene);

@@ -12,12 +12,11 @@
     "elite": "Elita",
     "shop": "Sklep",
     "rest": "Odpoczynek",
-    "puzzle": "Zagadka",
     "boss": "Boss"
   },
   "kickers": {
-    "map": "Sektor {sector} · mapa",
-    "room": "Sektor {sector} · węzeł",
+    "map": "Run · mapa",
+    "room": "Run · węzeł",
     "reward": "System · modyfikacja",
     "shop": "Czarny rynek · kontrakt",
     "rest": "Strefa buforowa · kalibracja",
@@ -69,7 +68,6 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
-      "puzzle": "?",
       "boss": "⬟"
     }
   },

@@ -268,7 +268,7 @@ describe('popychanie przez gracza', () => {
       y: t.player.capsuleHeight / 2 + t.player.controllerOffset,
       z: 2,
     });
-    player.enableDynamicPush(t.puzzle.pushMassKg);
+    player.enableDynamicPush(t.player.pushMassKg);
     const forward = {
       held: new Set(['moveForward', 'sprint'] as const),
       pressed: new Set<never>(),

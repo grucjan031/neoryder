@@ -30,6 +30,7 @@ import type {
   RunSceneOptions,
 } from '../../src/scenes/run';
 import { RoomScene } from '../../src/scenes/roomScene';
+import { combatRing } from './fixtures/modeRooms';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import type {
   RunScreenActions,
@@ -56,6 +57,7 @@ const active = new Set<RunScene>();
 it('arena otwiera jeden pokój bez wywołania resume podczas init', async () => {
   const { scene, rooms, resume, screens } = await setup({
     params: new URLSearchParams('mode=conquest&loadout=classic&seed=arena'),
+    rooms: new Map([[combatRing.id, combatRing]]),
   });
   expect(resume).not.toHaveBeenCalled();
   expect(scene.query('screen')).toBe('room');
@@ -238,7 +240,6 @@ async function setup(
 
 it.each([
   ['sector=bulwar', false, 'kurogane'],
-  ['district=bulwar', false, 'kurogane'],
   ['sector=bulwar', true, 'bulwar'],
   ['sector=bulwar&mode=conquest', true, 'kurogane'],
 ] as const)(
@@ -250,73 +251,6 @@ it.each([
       debug,
     );
     expect(scene.query('runState')).toMatchObject({ sectorId });
-  },
-);
-
-it.each(['solved', 'skipped'] as const)(
-  'węzeł zagadki pozostaje aktywny do decyzji gracza (%s)',
-  async (outcome) => {
-    const { scene, screens, rooms, bus, save } = await setup({
-      sector: {
-        ...kuroganeSector,
-        nodesPerLayer: { min: 1, max: 1 },
-        typeWeights: [{ fromLayer: 2, toLayer: 6, weights: { puzzle: 1 } }],
-        guarantees: [],
-      },
-      implantDefinitions,
-    });
-    screens.actions.selectNode('L1N1');
-    await scene.whenReady();
-    rooms[0]!.clear();
-    advanceRewardDelay(scene);
-    await scene.whenReady();
-    screens.actions.chooseReward!(screens.view.offers![0]!.id);
-    await scene.whenReady();
-
-    screens.actions.selectNode('L2N1');
-    await scene.whenReady();
-    expect(scene.query('screen')).toBe('room');
-    expect(scene.query('room')).toMatch(/^puzzle(Plate|Laser)$/);
-    expect(screens.hidden).toBe(true);
-    const room = rooms[1]!;
-    room.hp = 71;
-    room.energy = 38;
-    const priorImplants = [...room.run.implants];
-    if (outcome === 'skipped') {
-      bus.emit('puzzle_skipped', { nodeId: 'L1N1' });
-      await scene.whenReady();
-      expect(scene.query('screen')).toBe('room');
-      bus.emit('puzzle_skipped', { nodeId: 'L2N1' });
-    } else {
-      room.clear();
-    }
-    await scene.whenReady();
-    expect(room.disposed).toBe(false);
-    expect(scene.query('screen')).toBe('room');
-    for (let i = 0; i < Math.ceil(tuning.puzzle.resultHoldS / SIM_DT) + 1; i++)
-      scene.step(SIM_DT, idle);
-    if (outcome === 'solved') {
-      expect(scene.query('continueReady')).toBe(true);
-      confirmExit(scene);
-    }
-    await scene.whenReady();
-    expect(room.disposed).toBe(true);
-    if (outcome === 'solved') {
-      expect(scene.query('screen')).toBe('reward');
-      const reward = screens.view.offers![0]!.id;
-      screens.actions.chooseReward!(reward);
-      priorImplants.push(reward);
-      await scene.whenReady();
-    }
-    expect(scene.query('screen')).toBe('map');
-    expect(screens.view.nodes.map((node) => node.id)).toEqual(['L3N1']);
-    expect(save.state).toMatchObject({
-      currentNodeId: 'L2N1',
-      hp: 71,
-      energy: 38,
-      credits: 0,
-      implants: priorImplants,
-    });
   },
 );
 
@@ -628,8 +562,8 @@ it('trzy prawdziwe pokoje nie zostawiają subskrypcji, zwalniają światy i nali
   expect(commands.execute('hurt 1')).toContain('Nieznana komenda');
 });
 
-it('sklep i odpoczynek otwierają się automatycznie, boss z falami kończy run zwycięstwem', async () => {
-  const { scene, screens, save, commands } = await setup();
+it('sklep i odpoczynek otwierają się bez wczytywania mapy, boss z falami kończy run zwycięstwem', async () => {
+  const { scene, screens, save, commands, rooms, resume } = await setup();
   const state = scene.query('runState') as RunState;
   const path = new Set<string>();
   for (let layer = 0; layer < state.map.layers.length; layer++) {
@@ -637,12 +571,16 @@ it('sklep i odpoczynek otwierają się automatycznie, boss z falami kończy run 
     const node =
       candidates.find((node) => node.type === 'shop') ?? candidates[0]!;
     path.add(node.type);
+    const loaded = rooms.length;
     screens.actions.selectNode(node.id);
     await scene.whenReady();
     if (node.type === 'shop' || node.type === 'rest') {
       expect(scene.query('screen')).toBe(node.type);
       expect(screens.hidden).toBe(false);
-      expect(scene.query('room')).not.toBeNull();
+      expect(scene.query('room')).toBeNull();
+      expect(scene.query('playerHp') ?? null).toBeNull();
+      expect(rooms).toHaveLength(loaded);
+      expect(resume).toHaveBeenCalledTimes(loaded);
       screens.actions.next();
     } else {
       commands.execute('run clear');
@@ -868,6 +806,37 @@ function bossRunState(): RunState {
     stats: { kills: 0, damage: { melee: 0, power: 0, gun: 0, other: 0 } },
   };
 }
+
+it.each(['shop', 'rest'] as const)(
+  'wznowienie po %s nie szuka starej mapy tego węzła przy wyborze bossa',
+  async (type) => {
+    const save = new MemorySave();
+    const state = bossRunState();
+    state.map.layers.unshift([
+      {
+        id: 'A',
+        layer: 7,
+        index: 0,
+        type,
+        next: ['B'],
+        fixed: { roomId: 'removed', objectives: [] },
+      },
+    ]);
+    await save.saveRun({ ...state, currentNodeId: 'A', visited: ['A'] });
+    const { scene, screens } = await setup({
+      save,
+      params: new URLSearchParams('continue=1'),
+    });
+    screens.actions.selectNode('B');
+    await scene.whenReady();
+    expect(scene.query('runError')).toBeNull();
+    expect(scene.query('room')).toBe('boss1');
+    expect(scene.query('runState')).toMatchObject({
+      hp: state.hp,
+      energy: state.energy,
+    });
+  },
+);
 
 async function bossRun() {
   const save = new MemorySave();
@@ -1243,5 +1212,68 @@ describe('kolejka ostatnio granych map', () => {
       expect(scene.query('runState')).not.toHaveProperty('recentRooms');
     }
     expect(rooms[0]).toBe(rooms[1]);
+  });
+});
+
+describe('boss runu spośród niepokonanych', () => {
+  const bosses = kuroganeSector.roomPools!.boss!;
+
+  /** Run stojący przed węzłem bossa, wczytany z zapisu; wygrywa i rozlicza nagrody. */
+  async function winBoss(seed: string, defeatedBosses: string[]) {
+    const save = new MemorySave();
+    const metaStore = createMemorySaveStore();
+    const meta = new MetaManager(createStarterMetaState());
+    for (const id of defeatedBosses) meta.addDefeatedBoss(id);
+    await saveMetaManager(metaStore, meta);
+    const state = bossRunState();
+    delete state.map.layers[0]![0]!.fixed;
+    await save.saveRun({ ...state, seed, defeatedBosses });
+    const { scene, screens, rooms } = await setup({
+      save,
+      metaStore,
+      params: new URLSearchParams('scene=run&continue=1'),
+    });
+    screens.actions.selectNode('B');
+    await scene.whenReady();
+    const room = scene.query('room') as string;
+    rooms[0]!.clear();
+    advanceRewardDelay(scene);
+    advanceVictoryHold(scene);
+    await scene.whenReady();
+    await vi.waitFor(async () => expect(await save.loadRun()).toBeNull());
+    return { room, saved: (await metaStore.loadMeta())!.meta.defeatedBosses };
+  }
+
+  it('bierze jedynego niepokonanego i dopisuje go po wygranej', async () => {
+    const left = 'boss4';
+    const beaten = bosses.filter((id) => id !== left);
+    for (const seed of ['a', 'b', 'c']) {
+      const { room, saved } = await winBoss(seed, beaten);
+      expect(room).toBe(left);
+      expect(saved).toEqual([...beaten, left]);
+    }
+  });
+
+  it('po pokonaniu wszystkich losuje z całej puli', async () => {
+    const { room, saved } = await winBoss('d', [...bosses]);
+    expect(bosses).toContain(room);
+    expect(saved).toEqual(bosses);
+  });
+
+  it('nowy run zamraża listę pokonanych, a wpisany seed ją pomija', async () => {
+    const metaStore = createMemorySaveStore();
+    const meta = new MetaManager(createStarterMetaState());
+    meta.addDefeatedBoss('boss1');
+    await saveMetaManager(metaStore, meta);
+    const start = async (query: string) =>
+      (
+        await setup({ metaStore, params: new URLSearchParams(query) })
+      ).scene.query('runState');
+    expect(await start('seed=q&randomSeed=1&loadout=classic')).toMatchObject({
+      defeatedBosses: ['boss1'],
+    });
+    expect(await start('seed=q&loadout=classic')).not.toHaveProperty(
+      'defeatedBosses',
+    );
   });
 });

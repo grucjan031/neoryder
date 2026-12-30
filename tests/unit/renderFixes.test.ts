@@ -188,7 +188,7 @@ it('CityTextures zwalnia zastępczą teksturę po załadowaniu i cache-uje po (f
 });
 
 it('RoomScene woła CityDressing.render po ustawieniu kamery i ma strażnik disposed w init', async () => {
-  const room = roomDefinitions.get('alleyMarket')!;
+  const room = roomDefinitions.get('combatYard')!;
   const waves = loadWaves({ ...wavesData, spawnPoints: room.spawnPoints });
   const run = {
     seed: 's',

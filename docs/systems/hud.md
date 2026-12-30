@@ -130,7 +130,7 @@ walki, masek skanowania i filtrów na elementach zmienianych co klatkę.
   i nazwa. Odnowienie: zegarowe zaciemnienie, duża liczba sekund, przygaszona krawędź; koniec odnowienia błyska krawędzią. Brak energii: obrazek
   szary i znak energii w środku. Zagłuszenie: tabliczka „ZAGŁUSZONE”. Działający efekt (`power_active`): krawędź ubywa razem z czasem.
   Wstrzymane odnowienie Leczenia: kreskowane zaciemnienie. Pusty slot to sam obrys.
-- **Fala** (`.hud__wave`, góra, środek): dzielnica, „Fala n / N”, czerwony pasek pozostałych wrogów (`--p` = zostało / cała fala) i licznik
+- **Fala** (`.hud__wave`, góra, środek): „Fala n / N”, czerwony pasek pozostałych wrogów (`--p` = zostało / cała fala) i licznik
   z piktogramem. Baner fali: ciepła biel na ściętej płytce, „Fala czysta” cyan, 1,9 s. Toast synergii niżej, 1,8 s.
 - **Prawa góra:** ikona i liczba Kredytów, zmiana obok liczby; pod nimi implanty: płytki 2,1 rem z inicjałami i ramką rzadkości
   (`--c-rarity-*`), z podpowiedzią.
@@ -482,7 +482,7 @@ Kontynuacja przechodzi do `?scene=run&continue=1`.
 warstwa 1 na dole, boss u góry, połączenia SVG za przyciskami. Węzły wyglądają
 jak stacje na planie metra: typ rozpoznajesz po kształcie znacznika i kolorze
 (walka — koło, elita — czerwony romb, sklep — bursztynowy kwadrat, odpoczynek —
-zielone koło z plusem, zagadka — fioletowe koło przerywane, boss — czerwony
+zielone koło z plusem, boss — czerwony
 sześciokąt) oraz po podpisie, a legenda używa tych samych znaczników. Bieżący
 węzeł ma wypełniony cyanowy znacznik, dostępne pulsują cyanowym pierścieniem
 z płynącą przerywaną krawędzią, droga z bieżącej pozycji do bossa jest

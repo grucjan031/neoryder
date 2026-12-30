@@ -1,5 +1,8 @@
 # Odłamki wrogów — F1 #12
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Wybuch ognia (Z21)
 
 `ExplosionRenderer(bus, options?)` (`src/render/explosionRenderer.ts`, zdarzenie
@@ -65,8 +68,8 @@ Testy: `explosionVfx.test.ts`, rozszerzenia `roomHazards.test.ts` i
 `arenaLoadout.test.ts`. `roomStaticBatch.test.ts` jawnie sprawdza 16 nowych
 rdzeni i 16 pierścieni, po czym odejmuje je od historycznego pomiaru Z19;
 próg redukcji statycznej geometrii pozostaje bez zmian.
-Kontrola dla architekta: pokój `combatWarehouse`,
-`hazard detonate warehouse-north`; porównaj bliski i daleki wybuch oraz
+W pokoju `combatYard` użyj `hazard detonate yard-barrel`.
+Porównaj bliski i daleki wybuch oraz
 `flashes=false` i `screenShake=0`. Z21 nie uruchamia przeglądarki ani zrzutów;
 czytelność, bloom i siła odczucia wymagają oceny wizualnej.
 
@@ -223,7 +226,7 @@ RNG puli (nie z `ctx.rng`).
 | `worldChipLifetimeS`    | 0.9     | Czas życia okruchów, s                |
 
 Komenda `shatterProp <crate|barrel|wall>` w `debris-test` pokazuje paletę;
-w `?scene=room-test&room=combatWarehouse` strzał w ścianę i `hazard detonate` dają ten sam efekt w grze.
+w `?scene=room-test&room=combatYard&debug=1` strzał w ścianę i `hazard detonate yard-barrel` dają ten sam efekt w grze.
 
 ## Pokaz i weryfikacja
 

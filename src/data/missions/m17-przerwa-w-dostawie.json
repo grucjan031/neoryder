@@ -26,7 +26,7 @@
     {
       "layer": 4,
       "type": "combat",
-      "roomId": "combatCorridor",
+      "roomId": "combatYard",
       "objectives": ["huty", "bulwar", "tama", "kondensatory", "szyb"],
       "final": true
     }

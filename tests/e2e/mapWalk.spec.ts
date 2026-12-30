@@ -51,13 +51,13 @@ test('menu → Testy map → mapa: gracz na ziemi, bez wrogów', async ({
   await page.getByRole('button', { name: 'Testy map' }).click();
   await expect(page.getByRole('heading', { name: 'Testy map' })).toBeVisible();
   await expect(page.locator('[data-map-id="m01-maszty"]')).toBeVisible();
-  await expect(page.locator('[data-map-id="bossRoom"]')).toBeVisible();
-  await page.locator('[data-map-id="bossRoom"]').click();
+  await expect(page.locator('[data-map-id="boss1"]')).toBeVisible();
+  await page.locator('[data-map-id="boss1"]').click();
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.query('walkMap')), {
       timeout: LOAD_TIMEOUT,
     })
-    .toBe('bossRoom');
+    .toBe('boss1');
   await waitSimSteps(page, 90);
   expect(await page.evaluate(() => window.__neoryder!.query('enemies'))).toBe(
     0,
@@ -66,7 +66,7 @@ test('menu → Testy map → mapa: gracz na ziemi, bez wrogów', async ({
     window.__neoryder!.query('playerPos'),
   )) as { y: number };
   expect(pos.y).toBeLessThan(2);
-  await page.screenshot({ path: 'test-results/map-walk-bossRoom.png' });
+  await page.screenshot({ path: 'test-results/map-walk-boss1.png' });
 });
 
 test('misja m01-maszty ładuje się bez wrogów', async ({ page }) => {

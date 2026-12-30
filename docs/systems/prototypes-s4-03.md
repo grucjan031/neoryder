@@ -15,7 +15,7 @@ i fizyka nie zostały zmienione. Prototyp **nie jest** typem celu misji.
 | Eskorta wagonu  | `?scene=payload-test&debug=1` | Podejdź do wagonu na torze (bursztynowy pierścień zasięgu pchania). Skład jedzie, dopóki jesteś przy nim, a wrogowie nie stoją w pobliżu. Postoje: Brama, Rozjazd, Wiadukt. |
 
 Parametr `room=<id>` podmienia pokój (wymaga `arena` w danych; pozycje w JSON są pod pokój domyślny):
-domyślnie `arenaContainerPort` (eskorta) i `arenaRailYard` (wagon). `seed`, `loadout`, `threat`
+domyślnie prosty plac `src/data/scenes/prototypeYard.json` (eskorta i wagon). `seed`, `loadout`, `threat`
 działają jak w `room-test`. Plik szybkiej weryfikacji: `god` na początku, potem `kill all` zamiast
 walki.
 

@@ -1,12 +1,15 @@
 # Tryby areny
 
-Przejęcie (S2b-01) uruchamia się z tablicy misji, sekcja „Tryby areny”, albo
-`?scene=run&mode=conquest&loadout=classic&debug=1`. Szturm jest drugim aktywnym
-trybem; Kradzież rdzenia jest dostępna z tablicy oraz przez URL. Tryb wyklucza parametr misji
-i nie zmienia kampanii.
-Szturm i Kradzież mają też duże areny (sekcja niżej); `?arena=<id>` w debug wybiera arenę.
-Skrót uruchomienia Przejęcia: `?scene=conquest&arena=arenaContainerPort&debug=1`.
-Skrót korzysta z tego samego hosta RunScene (debug `sceneId()` zwraca `run`).
+> **Stan od 28.12.2026:** Freeplay, Wyzwanie tygodnia, Przejęcie, Kradzież rdzenia i Szturm są zablokowane
+> w menu z napisem „Dostępne wkrótce”. Lista jest w `src/data/modes/locked.json`. Mapy Przejęcia, Kradzieży
+> i Szturmu (`arena*`, `combatRing`, `combatCorridor`) zostały usunięte, a reguły trybów zostają w kodzie.
+> Żeby tryb wrócił: dodaj mapę do `src/data/rooms/`, wpisz ją w `arenas` trybu i usuń tryb z listy blokad.
+> Freeplay i Wyzwanie tygodnia korzystają z areny treningowej, więc z `debug=1` nadal się uruchamiają.
+
+Karuzela pozwala obejrzeć każdą kartę. Blokada z `isModeLocked` ma pierwszeństwo przed postępem
+kampanii i rekordami. Skrót i przycisk startu mają `aria-disabled="true"`.
+Adresy sprawdza `isLockedModeRequest`. Poniższe opisy dawnych map, skrótów i testów ręcznych
+trzech trybów areny są historyczne. Małe układy istnieją tylko w `tests/unit/fixtures`.
 
 ## Dane i reguły
 

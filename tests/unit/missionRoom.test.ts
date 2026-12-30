@@ -23,7 +23,7 @@ it('M03: żywi wrogowie nie blokują transferu, próg tworzy falę raz, brama ko
   const state = run.newRun('dock', 'classic', { mission });
   state.currentNodeId = state.map.layers[6]![0]!.id;
   state.objectiveProgress = { 'terminal:connection': 1, terminal: 0.2499 };
-  const layout = roomDefinitions.get('combatWarehouse')!;
+  const layout = roomDefinitions.get('combatYard')!;
   const scene = new RoomScene(
     layout,
     state,
@@ -112,7 +112,7 @@ it('wybuch masztu rani gracza i osłonę ze źródłem null, po ukończeniu celu
   });
   const state = run.newRun('blast', 'classic', { mission });
   state.currentNodeId = state.map.layers[2]![0]!.id;
-  const layout = roomDefinitions.get('alleyCrossing')!;
+  const layout = roomDefinitions.get('combatYard')!;
   const scene = new RoomScene(
     layout,
     state,

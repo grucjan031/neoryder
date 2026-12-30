@@ -3,7 +3,6 @@ import { Scene } from 'three';
 import { Heist } from '../../src/world/heist';
 import { heistDefinition as definition } from '../../src/world/modes';
 import { heistSchema, validateMode } from '../../src/world/modeSchema';
-import { roomDefinitions } from '../../src/world/rooms';
 import { EventBus } from '../../src/core/events';
 import { Rng } from '../../src/core/rng';
 import { tuning } from '../../src/core/tuning';
@@ -14,8 +13,9 @@ import { CommandRegistry } from '../../src/ui/debugCommands';
 import { loadWaves } from '../../src/world/waves';
 import wavesData from '../../src/data/waves/roomTest.json';
 import type { InputSnapshot } from '../../src/core/input';
+import { combatRing } from './fixtures/modeRooms';
 
-const room = roomDefinitions.get(definition.roomId)!;
+const room = combatRing;
 const far = definition.extraction;
 const drop = { x: 8, y: 1, z: 8 };
 const create = () => new Heist(definition);

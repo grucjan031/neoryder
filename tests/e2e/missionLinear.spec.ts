@@ -3,7 +3,7 @@ import type { MetaState } from '../../src/core/metaTypes';
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
 import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 import mission from '../../src/data/missions/m01-maszty.json' with { type: 'json' };
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy górny róg; karty tablicy misji bywają pod nim.
 test.beforeEach(async ({ page }) => {
@@ -207,7 +207,7 @@ test('tablica: odprawa M01 otwiera scenę mission, kolejne misje czekają na pop
   const foundry = page.locator('[data-mission="m06-odlewnia"]');
   await expect(foundry).toBeDisabled();
   await expect(foundry).not.toContainText('Wkrótce');
-  await page.locator('[data-mission="m01-maszty"]').click();
+  await openMissionBriefing(page, page.locator('[data-mission="m01-maszty"]'));
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Trzy maszty w Niecce.',
   );

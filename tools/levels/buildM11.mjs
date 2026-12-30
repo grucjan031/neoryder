@@ -950,7 +950,7 @@ write('src/data/missions/' + id + '.json', {
     {
       layer: 7,
       type: 'combat',
-      roomId: 'combatSubstation',
+      roomId: 'combatYard',
       objectives: level.objectiveOrder,
       final: true,
     },

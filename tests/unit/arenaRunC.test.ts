@@ -16,15 +16,8 @@ import { roomSchema } from '../../src/world/roomSchema';
 import type { RoomDefinition } from '../../src/world/roomSchema';
 import type { ArenaBuilder } from '../../tools/arenas/lib/arena.mjs';
 import { checkArena } from '../../tools/arenas/lib/check.mjs';
-import combatSubstation from '../../tools/arenas/run/combatSubstation.mjs';
-import combatWarehouse from '../../tools/arenas/run/combatWarehouse.mjs';
 import combatYard from '../../tools/arenas/run/combatYard.mjs';
 
-import eliteChemPlant from '../../tools/arenas/run/eliteChemPlant.mjs';
-import eliteFoundry from '../../tools/arenas/run/eliteFoundry.mjs';
-import eliteCourtyard from '../../tools/arenas/run/eliteCourtyard.mjs';
-import eliteHall from '../../tools/arenas/run/eliteHall.mjs';
-import plazaHolo from '../../tools/arenas/run/plazaHolo.mjs';
 // Pokoje partii C (brief aren runu); profil i pomocnicze testy: arenaRun.test.ts.
 type Generated = {
   id: string;
@@ -37,25 +30,6 @@ type Generated = {
 };
 const rooms: Generated[] = [
   {
-    id: 'combatSubstation',
-    generate: combatSubstation,
-    type: 'combat',
-    maxAlive: 9,
-    goals: [
-      { x: 0, y: 4, z: -21.5 },
-      { x: -20, y: 4, z: -34 },
-    ],
-    lowest: -0.1,
-  },
-  {
-    id: 'combatWarehouse',
-    generate: combatWarehouse,
-    type: 'combat',
-    maxAlive: 10,
-    goals: [{ x: -30, y: 4, z: -38 }],
-    lowest: -0.1,
-  },
-  {
     id: 'combatYard',
     generate: combatYard,
     type: 'combat',
@@ -63,63 +37,6 @@ const rooms: Generated[] = [
     goals: [
       { x: -34, y: 3.2, z: -20 },
       { x: 35, y: 4.8, z: -5 },
-    ],
-    lowest: -0.1,
-  },
-  {
-    id: 'eliteChemPlant',
-    generate: eliteChemPlant,
-    type: 'elite',
-    maxAlive: 11,
-    goals: [
-      { x: 0, y: 3.6, z: -6.5 },
-      { x: 0, y: 7.2, z: -23.5 },
-    ],
-    lowest: -0.1,
-  },
-  {
-    id: 'eliteFoundry',
-    generate: eliteFoundry,
-    type: 'elite',
-    maxAlive: 12,
-    goals: [
-      { x: 0, y: 4.2, z: -10.5 },
-      { x: 0, y: 8.4, z: -28.5 },
-    ],
-    lowest: -0.1,
-  },
-  {
-    id: 'eliteCourtyard',
-    generate: eliteCourtyard,
-    type: 'elite',
-    maxAlive: 11,
-    goals: [
-      { x: -30, y: 3.6, z: -30 },
-      { x: -36, y: 7.2, z: -44 },
-    ],
-    lowest: -0.1,
-  },
-  {
-    id: 'eliteHall',
-    generate: eliteHall,
-    type: 'elite',
-    maxAlive: 11,
-    goals: [
-      { x: -30, y: 4.8, z: 20 },
-      { x: -11, y: -1.2, z: -20 },
-      { x: 12, y: -1.2, z: -20 },
-    ],
-    lowest: -1.3,
-  },
-  {
-    id: 'plazaHolo',
-    generate: plazaHolo,
-    type: 'elite',
-    maxAlive: 12,
-    goals: [
-      { x: -38, y: 4.8, z: -10 },
-      { x: 38, y: 4.8, z: -10 },
-      { x: -30, y: 2.4, z: 0 },
     ],
     lowest: -0.1,
   },

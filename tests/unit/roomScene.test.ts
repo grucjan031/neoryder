@@ -290,7 +290,7 @@ it('przenosi HP 37, odejmuje obrażenia, eksportuje energię i nie leczy między
   expect(resources).toEqual({ hp: 25, energy: 13 });
   expect(run).toEqual(original);
   dispose(scene);
-  const next = await setup({ ...run, ...resources }, bus, 'combatPillars');
+  const next = await setup({ ...run, ...resources }, bus, 'mechanismYard');
   expect(next.scene.exportState()).toEqual(resources);
   for (let i = 0; i < 30; i++) next.scene.step(SIM_DT, idle);
   expect(next.scene.query('playerHp')).toBe(25);
@@ -392,7 +392,7 @@ it('sześć pokoi na wspólnym busie usuwa wszystkie handlery i zwalnia osobne �
   bus.on('health_changed', external);
   const baseline = handlerCount(bus);
   for (const room of Array.from({ length: 6 }, (_, i) =>
-    i % 2 === 0 ? 'combatYard' : 'combatPillars',
+    i % 2 === 0 ? 'combatYard' : 'mechanismYard',
   )) {
     const { scene, commands, three } = await setup(
       runState({ loadoutId: 'resonance' }),

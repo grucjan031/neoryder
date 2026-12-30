@@ -17,7 +17,6 @@ import {
 } from './threatIndicator';
 import text from '../data/ui/hud.pl.json';
 import mechanismText from '../data/ui/mechanisms.pl.json';
-import { districtName } from './districtName';
 import { powerDefinitions } from '../combat/powers/registry';
 import {
   weaponCategoryOf,
@@ -40,7 +39,6 @@ export type HudLoadout = Pick<Loadout, 'weapons' | 'powers' | 'cores'> & {
 };
 
 interface HudOptions {
-  sectorId?: string;
   threats?: () => readonly ThreatSource[];
   threatOrigin?: () => Vec3;
   deathScreen?: boolean;
@@ -486,12 +484,7 @@ export class Hud {
     this.waveFill.style.setProperty('--p', '1');
     const waveBar = element('span', 'hud__wave-bar');
     waveBar.append(this.waveFill);
-    this.wave.append(
-      element('span', 'hud__wave-place', districtName(opts.sectorId)),
-      this.waveLabel,
-      waveBar,
-      this.waveLeft,
-    );
+    this.wave.append(this.waveLabel, waveBar, this.waveLeft);
     this.death.hidden = true;
     this.death.setAttribute('role', 'dialog');
     this.death.setAttribute('aria-label', text.died);

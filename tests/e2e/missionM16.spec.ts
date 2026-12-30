@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import rewards from '../../src/data/meta/progression.json' with { type: 'json' };
 import level from '../../src/data/levels/m16-sala-monitorow.json' with { type: 'json' };
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 test('Sala monitorów — eskorta, transfer planów i powrót na Kamienną', async ({
   page,
@@ -38,7 +38,7 @@ test('Sala monitorów — eskorta, transfer planów i powrót na Kamienną', asy
   await command('hub open missions');
   const choice = page.locator('[data-mission="m16-sala-monitorow"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

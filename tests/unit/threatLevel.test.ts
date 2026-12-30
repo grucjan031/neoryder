@@ -8,7 +8,7 @@ import { GameLoop, SIM_DT } from '../../src/core/loop';
 import type { InputSnapshot } from '../../src/core/input';
 import { Scene as ThreeScene } from 'three';
 import { RoomScene } from '../../src/scenes/roomScene';
-import { roomDefinitions } from '../../src/world/rooms';
+import bossRoomData from './fixtures/bossRoom.json';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { Rng } from '../../src/core/rng';
@@ -284,7 +284,7 @@ describe('Poziom zagrożenia: pokój (RoomScene)', () => {
       stats: { kills: 0, damage: { melee: 0, power: 0, gun: 0, other: 0 } },
     };
     const scene = new RoomScene(
-      roomDefinitions.get('bossRoom')!,
+      loadRoom(bossRoomData),
       run,
       {
         id: 'room:boss',

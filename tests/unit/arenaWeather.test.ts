@@ -25,12 +25,14 @@ import {
   validateMode,
 } from '../../src/world/modeSchema';
 import { conquestMode } from '../../src/world/modes';
-import { roomDefinitions, loadRoomDefinitions } from '../../src/world/rooms';
+import { loadRoomDefinitions } from '../../src/world/rooms';
+import { largeArena } from './largeArenaFixture';
+import { combatRing } from './fixtures/modeRooms';
 import { RunManager } from '../../src/world/run';
 import { EventBus } from '../../src/core/events';
 
-const port = roomDefinitions.get('arenaContainerPort')!;
-const ring = roomDefinitions.get('combatRing')!;
+const port = largeArena();
+const ring = combatRing;
 const rain = weatherDefinitions.get('rain')!;
 afterEach(() => vi.restoreAllMocks());
 
@@ -478,25 +480,6 @@ describe('pogoda z danych', () => {
 });
 
 describe('areny Przejęcia', () => {
-  it('wybiera domyślny port, deterministyczny seed i wyłącznie debugowy override', () => {
-    expect(selectArena(conquestMode)).toBe(port.id);
-    const selected = new Set<string>();
-    for (let i = 0; i < 40; i++) {
-      const seed = `arena-${i}`;
-      expect(selectArena(conquestMode, seed)).toBe(
-        selectArena(conquestMode, seed),
-      );
-      expect(selectArena(conquestMode, seed, 'combatRing', false)).toBe(
-        selectArena(conquestMode, seed),
-      );
-      selected.add(selectArena(conquestMode, seed));
-    }
-    expect([...selected].sort()).toEqual([...conquestMode.arenas!].sort());
-    expect(() =>
-      selectArena(conquestMode, 'any', 'combatRing', true),
-    ).toThrow();
-    expect(() => selectArena(conquestMode, 'any', 'unknown', true)).toThrow();
-  });
   it('czyta stary roomId i punkty, zachowuje wybraną arenę w istniejącym zapisie', () => {
     const legacy = conquestModeSchema.parse({
       ...conquestMode,
@@ -512,21 +495,14 @@ describe('areny Przejęcia', () => {
     const manager = new RunManager(new EventBus(), {
       generateMap: () => ({ sectorId: 'unused', layers: [] }),
     });
-    manager.newRun('port', 'classic', { modeId: 'conquest', arenaId: port.id });
-    expect(manager.serialize().map.layers[0]![0]!.fixed?.roomId).toBe(port.id);
+    manager.newRun('port', 'classic', { modeId: 'conquest', arenaId: ring.id });
+    expect(manager.serialize().map.layers[0]![0]!.fixed?.roomId).toBe(ring.id);
   });
   it('waliduje granice punktów, osiągalność i spawny poza strefami', () => {
     expect(() => loadRoomDefinitions([port])).not.toThrow();
-    for (const room of conquestMode.arenas!.map((id) =>
-      roomDefinitions.get(id)!,
-    ))
-      validateMode(
-        modeForArena(conquestMode, room),
-        room,
-        conquestMode.enemies,
-      );
+    validateMode(modeForArena(conquestMode, port), port, conquestMode.enemies);
     const invalid = structuredClone(port);
-    invalid.arena!.points[0]!.position.x = 100;
+    invalid.arena!.points[0]!.position.x = 1000;
     expect(() =>
       validateMode(
         modeForArena(conquestMode, invalid),
@@ -546,36 +522,32 @@ describe('areny Przejęcia', () => {
       ),
     ).toThrow('Spawn');
   });
-  it.each(['arenaOverpass', 'arenaRooftops'])(
-    '%s: wysokie punkty wymagają ramp i schodów, fałszywa wysokość jest odrzucana',
-    (id) => {
-      const room = structuredClone(roomDefinitions.get(id)!);
-      const mode = modeForArena(conquestMode, room);
-      validateMode(mode, room, mode.enemies);
-      const navigation = new ArenaNavigation(room);
-      for (const point of mode.points) {
-        const path = navigation.path(room.playerSpawn, point.position);
-        expect(path.length).toBeGreaterThan(0);
-        for (let i = 1; i < path.length; i++)
-          expect(Math.abs(path[i]!.y - path[i - 1]!.y)).toBeLessThanOrEqual(
-            room.arena!.navigationMaxRiseM!,
-          );
-      }
-      const wrongHeight = structuredClone(mode);
-      wrongHeight.points[1]!.position.y += 1;
-      expect(() => validateMode(wrongHeight, room, mode.enemies)).toThrow(
-        'podłogą',
-      );
-      // Bez ramp i stopni (bloki chodzone o głębokości ≤ 1 m) wyższe poziomy są odcięte.
-      room.blocks = room.blocks.filter(
-        (b) =>
-          !(b.walkable && (b.rotation || Math.min(b.size.x, b.size.z) <= 1)),
-      );
-      expect(() => validateMode(mode, room, mode.enemies)).toThrow(
-        'Nieosiągalna',
-      );
-    },
-  );
+  it('wysokie punkty wymagają ramp i schodów, fałszywa wysokość jest odrzucana', () => {
+    const room = largeArena();
+    const mode = modeForArena(conquestMode, room);
+    validateMode(mode, room, mode.enemies);
+    const navigation = new ArenaNavigation(room);
+    for (const point of mode.points) {
+      const path = navigation.path(room.playerSpawn, point.position);
+      expect(path.length).toBeGreaterThan(0);
+      for (let i = 1; i < path.length; i++)
+        expect(Math.abs(path[i]!.y - path[i - 1]!.y)).toBeLessThanOrEqual(
+          room.arena!.navigationMaxRiseM!,
+        );
+    }
+    const wrongHeight = structuredClone(mode);
+    wrongHeight.points[1]!.position.y += 1;
+    expect(() => validateMode(wrongHeight, room, mode.enemies)).toThrow(
+      'podłogą',
+    );
+    // Bez ramp i stopni (bloki chodzone o głębokości ≤ 1 m) wyższe poziomy są odcięte.
+    room.blocks = room.blocks.filter(
+      (b) => !(b.walkable && (b.rotation || Math.min(b.size.x, b.size.z) <= 1)),
+    );
+    expect(() => validateMode(mode, room, mode.enemies)).toThrow(
+      'Nieosiągalna',
+    );
+  });
   it('powierzchnie aren używają własnych tekstur i parametrów mokrości', () => {
     for (const kind of arenaKinds) {
       expect(urbanLooks[kind].texture).toBe(kind);

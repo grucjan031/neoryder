@@ -146,12 +146,18 @@ it('ukończona misja pokazuje odebraną nagrodę', () => {
   );
 });
 
-it('pokazuje kartę sektora Kurogane Arms i poziomy 0..ostatni z nazwami', () => {
+it('pokazuje kartę runu bez wyboru dzielnicy i poziomy 0..ostatni z nazwami', () => {
   const { panel, level } = setup();
   panel.root
     .querySelector<HTMLButtonElement>('[data-mission=regular]')!
     .click();
-  expect(panel.root.querySelector('h2')!.textContent).toBe('Kurogane Arms');
+  expect(panel.root.querySelector('h2')!.textContent).toBe(
+    text.missions.sector.name,
+  );
+  expect(
+    panel.root.querySelector('.missions-panel__sector-text')?.textContent,
+  ).toBe(text.missions.sector.description);
+  expect(panel.root.textContent).not.toContain('Dzielnica');
   expect(panel.root.querySelectorAll('[data-level]')).toHaveLength(
     threatLevels.length,
   );
@@ -233,27 +239,30 @@ it('Rozpocznij run nawiguje na run z ekwipunkiem meta i seedem z pola lub losowy
   expect(second.get('randomSeed')).toBe('1');
 });
 
-it.each(['conquest', 'assault', 'heist'])(
-  'tryb %s przekazuje seed losowy lub wpisany',
+it.each(['freeplay', 'weekly', 'conquest', 'assault', 'heist'])(
+  'tryb %s jest zablokowany z napisem „Dostępne wkrótce”',
   (mode) => {
     const { panel, navigate } = setup();
-    panel.root.querySelector<HTMLButtonElement>(`[data-mode=${mode}]`)!.click();
+    const shortcut = panel.root.querySelector<HTMLButtonElement>(
+      `[data-mode=${mode}]`,
+    )!;
     const start = panel.root.querySelector<HTMLButtonElement>(
       '[data-action=start-run]',
     )!;
-    start.click();
-    const first = new URLSearchParams(
-      (navigate.mock.calls[0]![0] as string).slice(1),
+    expect(shortcut.hidden).toBe(false);
+    expect(shortcut.getAttribute('aria-disabled')).toBe('true');
+    shortcut.click();
+    panel.refresh();
+    const card = panel.root.querySelector<HTMLElement>('.mission-card')!;
+    expect(card.dataset.selection).toBe(mode);
+    expect(card.dataset.state).toBe('locked');
+    expect(card.querySelector('.mission-card__state')?.textContent).toBe(
+      'Dostępne wkrótce',
     );
-    expect(first.get('mode')).toBe(mode);
-    expect(first.get('seed')).toMatch(/^[0-9a-f]+(-[0-9a-f]+){3}$/);
-    panel.root.querySelector<HTMLInputElement>('input')!.value = 'port-review';
+    expect(start.getAttribute('aria-disabled')).toBe('true');
+    expect(start.textContent).toBe('Dostępne wkrótce');
     start.click();
-    expect(
-      new URLSearchParams((navigate.mock.calls[1]![0] as string).slice(1)).get(
-        'seed',
-      ),
-    ).toBe('port-review');
+    expect(navigate).not.toHaveBeenCalled();
   },
 );
 
@@ -556,7 +565,7 @@ it('dodaje przyjęte zlecenie bez zmiany wyboru ani licznika fabuły', () => {
   );
 });
 
-it('Freeplay przenosi seed, a tydzień używa swojego zestawu i celu', () => {
+it('po finale kampanii Freeplay i tydzień pozostają zablokowane', () => {
   const { panel, navigate } = setup(0, 0, ['m20-cisza']);
   const { root } = panel;
   const start = root.querySelector<HTMLButtonElement>(
@@ -566,11 +575,11 @@ it('Freeplay przenosi seed, a tydzień używa swojego zestawu i celu', () => {
   root.querySelector<HTMLButtonElement>('[data-mode=freeplay]')!.click();
   expect(navigate).not.toHaveBeenCalled();
   start.click();
-  expect(navigate).toHaveBeenLastCalledWith('?scene=freeplay&seed=test');
+  expect(navigate).not.toHaveBeenCalled();
   root.querySelector<HTMLButtonElement>('[data-mode=weekly]')!.click();
   expect(root.querySelector('.mission-card')?.textContent).toContain(
     'Przetrwaj',
   );
   start.click();
-  expect(navigate).toHaveBeenLastCalledWith('?scene=weekly');
+  expect(navigate).not.toHaveBeenCalled();
 });

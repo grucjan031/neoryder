@@ -8,14 +8,7 @@ import type { RoomDefinition } from '../world/roomSchema';
 import type { SectorDefinition } from '../world/sectorSchema';
 import type { WavesDefinition } from '../world/waves';
 
-export const NODE_TYPES = [
-  'combat',
-  'elite',
-  'shop',
-  'rest',
-  'puzzle',
-  'boss',
-] as const;
+export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'boss'] as const;
 export type NodeType = (typeof NODE_TYPES)[number];
 
 export interface MapNode {
@@ -63,6 +56,8 @@ export interface RunState {
   threatLevel: number;
   /** Kolejka map z poprzednich runów zamrożona na start (losowanie ma dać to samo po wczytaniu); brak = bez kolejki. */
   recentRooms?: string[];
+  /** Mapy bossów pokonanych przed tym runem, zamrożone na start; finał losuje spoza nich. */
+  defeatedBosses?: string[];
   startedAtMs: number;
   /** Czas symulacji w sekundach (nie zegar ściany). */
   elapsedS: number;

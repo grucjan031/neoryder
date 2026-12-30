@@ -9,6 +9,8 @@ import runText from '../data/ui/run.pl.json';
 import endlessText from '../data/ui/endless.pl.json';
 import rangeText from '../data/ui/range.pl.json';
 import { freeplayText } from './endlessScreens';
+import modeText from '../data/ui/modes.pl.json';
+import { isModeLocked } from '../world/lockedModes';
 import { challengeText } from './challengeText';
 import type { HubPanel, HubPanelFactory } from './hub/hubPanel';
 import './hubScreens.css';
@@ -204,14 +206,18 @@ export class HtmlHubScreens implements HubScreens {
       id: string,
       desc: string,
       primary = false,
+      locked = false,
     ): void => {
-      if (!action) return;
+      if (!action && !locked) return;
       const button = uiButton({
         label,
-        description: desc,
+        description: locked ? modeText.locked : desc,
         variant: primary ? 'primary' : 'secondary',
-        onClick: action,
+        onClick: () => {
+          if (!locked) action?.();
+        },
       });
+      if (locked) button.setAttribute('aria-disabled', 'true');
       button.dataset.action = id;
       button.classList.add('hub-mode');
       button.prepend(missionArtImage(id, 'hub-mode__art'));
@@ -238,6 +244,8 @@ export class HtmlHubScreens implements HubScreens {
         actions.openFreeplay,
         'freeplay',
         freeplayText.description,
+        false,
+        isModeLocked('freeplay'),
       );
     }
     inner.append(list);

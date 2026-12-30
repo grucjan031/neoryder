@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { Assault } from '../../src/world/assault';
 import { assaultDefinition as definition } from '../../src/world/modes';
 import { assaultSchema, validateMode } from '../../src/world/modeSchema';
-import { roomDefinitions } from '../../src/world/rooms';
+import { combatCorridor as room } from './fixtures/modeRooms';
 import { Rng } from '../../src/core/rng';
 import { EventBus } from '../../src/core/events';
 import { RunManager } from '../../src/world/run';
@@ -15,7 +15,6 @@ import { loadWaves } from '../../src/world/waves';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import wavesData from '../../src/data/waves/roomTest.json';
 
-const room = roomDefinitions.get(definition.roomId)!;
 const create = () =>
   new Assault(definition, { signal: vi.fn(), explode: vi.fn() });
 const advance = (model: Assault) => {

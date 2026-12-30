@@ -1,5 +1,8 @@
 # Render — styl F1 #05
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Reaktor fuzyjny — kosmetyczny tokamak
 
 Opcjonalne `room.setPieces` obsługuje `fusionReactor` z pozycją podstawy,
@@ -153,8 +156,7 @@ Scalone geometrie mają większe AABB, więc culling jest mniej dokładny; kopie
 wierzchołków zużywają dodatkową pamięć względem współdzielonych szablonów.
 Scalanie po materiale daje w tych pokojach mniej partii niż instancje według
 każdej odrębnej geometrii GLB. Istniejące instancje panoramy i VFX pozostają.
-Kontrola integratora: `?scene=room-test&room=alleyMarket` oraz dwa pozostałe
-pokoje, jakość high; sprawdzić kontury, UV nadruków, okna, odbicia i zasłanianie
+W `?scene=room-test&room=run6` na jakości high sprawdź kontury, UV nadruków, okna, odbicia i zasłanianie
 neonów po obu stronach ścian. W Z19 nie uruchamiano przeglądarki, buildu ani
 profilera; identyczność obrazu i zysk GPU wymagają tej kontroli.
 
@@ -475,7 +477,7 @@ Pomiar architekta na działającym serwerze (osobny skrypt Node + Playwright,
 bez uruchamiania testów ani budowania aplikacji):
 
 ```powershell
-node tools/perf/profile.mjs --url http://127.0.0.1:5173 --scene room-test --room alleyMarket --quality medium --seconds 10
+node tools/perf/profile.mjs --url http://127.0.0.1:5173 --scene room-test --room run6 --quality medium --seconds 10
 ```
 
 Wszystkie argumenty są opcjonalne; powyżej pokazano domyślne wartości.
@@ -750,7 +752,7 @@ Testy atrap: `bloomDepth.test.ts`, `renderPostFx.test.ts`; regresje dotychczasow
 masek i jakości: `cityGlowOcclusion.test.ts`, `renderFixes.test.ts`, `quality.test.ts`.
 Nie zastępują kompilacji shaderów ani porównania obrazu na GPU.
 
-Do porównania przez architekta w `room-test` / `alleyMarket` (high i medium):
+Do porównania przez architekta w `room-test` / `run6` (high i medium):
 
 - neony za ścianą i przy jej krawędzi, cienkie przewody oraz ukośne powierzchnie:
   rozdzielczość próbkowania głębi jest teraz większa od rozdzielczości maski;
@@ -1574,7 +1576,7 @@ Sprawdzenie w 30 s (domyślny b):
 1. `?scene=hub&debug=1`: podejdź do NPC, po czym odejdź około 10–15 m. Z bliska kreska
    ma być delikatnie cieńsza; z daleka twarz, ręce i nogi mają zachować kolor oraz kształt.
    Patrz także na dłonie i broń FPP: kontur powinien wyglądać jak przed zmianą.
-2. `?scene=conquest&arena=arenaRooftops&debug=1`: porównaj bliskich i dalekich wrogów,
+2. `?scene=room-test&room=combatYard&debug=1`: porównaj bliskich i dalekich wrogów,
    szczególnie cienkie kończyny na tle nieba; odległe detale nie powinny tworzyć czarnych plam.
    Dla kontroli dawnego renderu dopisz `&look=off`.
 
@@ -1650,10 +1652,10 @@ jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
 | `hub`        | kryjówka `?scene=hub` w miejscu startu                                                                                                                                                                                                          |
 | `combat`     | `room-test`, pokój `combatYard`, 6 wrogów (`spawn`) plus fale                                                                                                                                                                                   |
 | `heaviest`   | przegląd pokoi z `src/data/rooms` (`room-test`, 1 s rozgrzewki + 2 s), wybór pokoju o największej sumie kosztów etapów (GPU, a bez zapytań CPU), potem pełny pomiar; ranking w `surveyRanking` (tylko 1. przebieg, 2. używa tego samego pokoju) |
-| `boss`       | `bossRoom`, czeka na pojawienie się bossa                                                                                                                                                                                                       |
+| `boss`       | `boss1`, czeka na pojawienie się bossa                                                                                                                                                                                                          |
 | `shatter`    | `combatYard`, 20 wrogów i `kill all` po 2 s pomiaru; osobne statystyki `afterKill`                                                                                                                                                              |
 | `transition` | kryjówka → `mission start m01-maszty` (przeładowanie strony): czas do pierwszej klatki i do stanu `playing` zegarem ściennym, najdłuższe klatki podczas wczytywania, statystyki 5 s po starcie                                                  |
-| `arenas`     | 7 aren Przejęcia (`?scene=conquest&arena=`), Szturm, Kradzież rdzenia i poziom misji M01                                                                                                                                                        |
+| `arenas`     | Poziom misji M01 i odblokowane tryby areny. Lista blokad pochodzi z `modes/locked.json`                                                                                                                                                        |
 
 `npm run perf:missions` buduje grę i uruchamia `missions,memory --md`. Opcja `--md` dodaje
 `perf-report/missions-<konfiguracja>-<data>.md` z wartościami kolejnych przebiegów oddzielonymi ukośnikiem.
@@ -1678,8 +1680,7 @@ jest włączony w oknie pomiaru, więc wartości mają jego niewielki narzut.
   wywołuje GC i zapisuje stertę JS, geometrie
   i tekstury kryjówki. Różnica cykli 1→4 opisuje zmianę pamięci po kolejnych startach kryjówki.
 
-Pokoje bez punktów spawnu (`noodleShop`, `restRoom`, `rooftopRest`, `shopRoom`) nie wczytują się w
-`room-test` (walidacja fal), więc przegląd je pomija (`skippedRooms` w JSON). Pomiary z 20 XI
+Przegląd pomija układy bez punktów spawnu (`skippedRooms` w JSON). Pomiary z 20 XI
 powstały przed dodaniem tego pominięcia i zawierają 4 wpisy `survey` z błędem wczytania.
 
 ### Metryki
@@ -1905,4 +1906,4 @@ Rozwinięcie kompozycji, atmosfery ulic/panoramy oraz czytelności walki przy za
 
 **Koszt** (1080p, jakość wysoka, przed → po): RTX 4070 bez różnicy (run29 4,9 → 4,8 ms, kryjówka 10,1 → 10,0 ms); zintegrowany Radeon ok. +10–12% (run29 92 → 102 ms, `alleyMarket` 45 → 50 ms), rozłożone na wszystkie efekty, bez jednego winnego.
 
-Sprawdzenie w 30 s: `?scene=neon-test&debug=1`, `?scene=room-test&room=alleyMarket&debug=1` (oraz `?fxaa=1`), `?scene=horizonTest&profile=kuroganeOfficeTower&debug=1`. Testy jednostkowe: `tests/unit/comicNoirUpgrade.test.ts`.
+Sprawdzenie w 30 s: `?scene=neon-test&debug=1`, `?scene=room-test&room=run6&debug=1` (oraz `&fxaa=1`), `?scene=horizonTest&profile=kuroganeOfficeTower&debug=1`. Testy jednostkowe: `tests/unit/comicNoirUpgrade.test.ts`.

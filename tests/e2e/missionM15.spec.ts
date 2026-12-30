@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 import rewards from '../../src/data/meta/progression.json' with { type: 'json' };
 test('obrona Kamiennej, ewakuacja i powrót na zalaną stację', async ({
   page,
@@ -36,7 +36,7 @@ test('obrona Kamiennej, ewakuacja i powrót na zalaną stację', async ({
   await command('hub open missions');
   const choice = page.locator('[data-mission="m15-kamienna"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

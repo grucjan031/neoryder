@@ -15,11 +15,11 @@ const START = { x: -4, y: 0, z: -4 };
 function navigate(blocks: Block[], settings = tuning) {
   return new ArenaSurfaceNavigation(
     {
-      ...roomDefinitions.get('arenaOverpass')!,
+      ...roomDefinitions.get('combatYard')!,
       playerSpawn: START,
       blocks: [FLOOR, ...blocks],
       arena: {
-        ...roomDefinitions.get('arenaOverpass')!.arena!,
+        ...roomDefinitions.get('combatYard')!.arena!,
         navigationCellM: 0.5,
         navigationClearanceM: 0.4,
         navigationMaxRiseM: 0.35,

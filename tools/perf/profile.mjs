@@ -8,7 +8,7 @@ const { values } = parseArgs({
   options: {
     url: { type: 'string', default: 'http://127.0.0.1:5173' },
     scene: { type: 'string', default: 'room-test' },
-    room: { type: 'string', default: 'alleyMarket' },
+    room: { type: 'string', default: 'run6' },
     quality: { type: 'string', default: 'medium' },
     seconds: { type: 'string', default: '10' },
   },

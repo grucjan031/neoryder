@@ -22,8 +22,8 @@
   "fixedNodes": [
     {
       "layer": 6,
-      "type": "elite",
-      "roomId": "plazaHolo",
+      "type": "combat",
+      "roomId": "combatYard",
       "objectives": ["tymon", "opaska"]
     },
     {

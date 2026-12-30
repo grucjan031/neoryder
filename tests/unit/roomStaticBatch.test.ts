@@ -55,22 +55,7 @@ const staticSources = ['static-world'];
 
 // Pokoje runu (partie A–C) są areną z instancjami i komórkami batchowania: mierzymy je jak dawne pokoje,
 // ale statyka to jeden korzeń `static-world`, a budżet siatek sceny jest większy (RUN_SCENE_MESH_BUDGET).
-it.each([
-  'alleyMarket',
-  'combatCorridor',
-  'combatFloodedTunnel',
-  'combatLaserYard',
-  'combatPillars',
-  'combatPlatforms',
-  'combatSubstation',
-  'combatWarehouse',
-  'combatYard',
-  'eliteChemPlant',
-  'eliteCourtyard',
-  'eliteFoundry',
-  'eliteHall',
-  'plazaHolo',
-] as const)(
+it.each(['combatYard'] as const)(
   '%s: scalona geometria statyczna i budżet siatek po init z prawdziwymi GLB',
   async (id) => {
     vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(

@@ -22,7 +22,7 @@ const baseSector = {
     {
       fromLayer: 2,
       toLayer: 6,
-      weights: { combat: 50, elite: 20, shop: 15, rest: 15, puzzle: 0 },
+      weights: { combat: 50, elite: 20, shop: 15, rest: 15 },
     },
   ],
   guarantees: [
@@ -30,7 +30,7 @@ const baseSector = {
     { type: 'elite' as const, min: 2, fromLayer: 3, toLayer: 6 },
   ],
   limits: {
-    maxPerLayer: { elite: 1, puzzle: 1 },
+    maxPerLayer: { elite: 1 },
     maxElitesPerPath: 3,
   },
   expectedDurationS: {
@@ -38,7 +38,6 @@ const baseSector = {
     elite: 210,
     shop: 60,
     rest: 45,
-    puzzle: 90,
     boss: 300,
   },
 };
@@ -128,15 +127,13 @@ describe('SectorDefinition (sectorSchema)', () => {
         shopPrices: { common: 50, rare: 90, epic: 140 },
         shopHealPrice: 40,
         shopHealFraction: 0.35,
-        puzzleCredits: 60,
+        emptyRewardCredits: 60,
         restHealFraction: 0.4,
       },
       roomPools: {
-        combat: ['combatYard', 'combatPillars'],
-        elite: ['eliteHall'],
-        shop: ['shopRoom'],
-        rest: ['restRoom'],
-        boss: ['bossRoom'],
+        combat: ['run1', 'run2'],
+        elite: ['run1'],
+        boss: ['boss1'],
       },
     });
     expect(full.economy?.creditsPerThreat).toBe(5);

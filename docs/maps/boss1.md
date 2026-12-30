@@ -1,7 +1,7 @@
 # boss1 — Wnętrze symulacji
 
 Pierwsza mapa z puli bossów runu (`roomPools.boss` w sektorach: `boss1`…`bossX`, losowane jak
-zwykłe pokoje). `bossRoom` („Sala zarządu Kurogane”) zostaje wyłącznie dla misji m06.
+zwykłe pokoje).
 Test: `?scene=room-test&room=boss1&debug=1` (`god`, `boss phase 2|3`, `boss pattern <rodzaj>`).
 Zrzuty do oceny: `node tools/screens/boss1Shots.mjs` → `artifacts/maps/boss1/`.
 

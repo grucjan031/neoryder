@@ -1250,7 +1250,7 @@ if (!LEVEL_ONLY) {
       {
         layer: 7,
         type: 'combat',
-        roomId: 'combatSubstation',
+        roomId: 'combatYard',
         objectives: level.objectiveOrder,
         final: true,
       },

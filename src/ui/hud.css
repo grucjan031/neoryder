@@ -977,10 +977,6 @@
   gap: 0.3rem;
   min-width: 15rem;
 }
-.hud__wave-place {
-  color: var(--c-text-muted);
-  font-size: 0.85rem;
-}
 .hud__wave-label {
   font-size: 1.75rem;
   font-weight: 700;

@@ -51,7 +51,10 @@ test('Klawiatura od menu do misji i ustawień pauzy', async ({ page }) => {
   );
   await expect(page.locator('.hub-screen')).toBeVisible();
 
-  await activate(page, page.locator('[data-mission="m01-maszty"]'));
+  await activate(
+    page,
+    page.getByRole('button', { name: 'Rozpocznij od odprawy', exact: true }),
+  );
   await activate(
     page,
     page.getByRole('button', { name: 'Rozpocznij misję', exact: true }),

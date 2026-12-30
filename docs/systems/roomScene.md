@@ -132,7 +132,7 @@ bossa celu `killBoss`.
 
 `?scene=room-test&room=combatYard&loadout=gunner&seed=room-check` tworzy syntetyczny
 run oraz stałe dwie fale z `src/data/waves/roomTest.json`. Punkty spawnu i limity
-bierze z wybranego pokoju. Drugi układ: `room=combatPillars`. Tylko scena testowa
+bierze z wybranego pokoju. Drugi układ: `room=mechanismYard`. Tylko scena testowa
 rejestruje `run clear` i usuwa tę komendę przy zwalnianiu sceny.
 
 W 30 sekund: poczekaj na falę 1, sprawdź ogień LPM i przełączanie R/PPM,

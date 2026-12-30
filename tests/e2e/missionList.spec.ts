@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 // Panel debug lil-gui (dev) zasłania prawy dolny róg; ekrany stacji mają tam przyciski.
 test.beforeEach(async ({ page }) => {
@@ -75,7 +75,7 @@ test('List przewozowy: wymaga M02, poziom liniowy z tablicy, bramy, debrief i ka
   await openMissions(page);
   await expect(choice).toBeEnabled();
   await expect(choice).not.toContainText('Wkrótce');
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await expect(page.locator('[data-mission-briefing]')).toBeVisible();
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })

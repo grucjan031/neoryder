@@ -5,7 +5,7 @@ import { roomDefinitions } from '../../src/world/rooms';
 import type { RoomDefinition } from '../../src/world/roomSchema';
 
 function room(walkable: boolean): RoomDefinition {
-  const base = roomDefinitions.get('arenaOverpass')!;
+  const base = roomDefinitions.get('combatYard')!;
   return {
     ...base,
     playerSpawn: { x: -15, y: 0, z: -15 },

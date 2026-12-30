@@ -53,7 +53,7 @@ function runState(seed: string): RunState {
 
 beforeAll(() => initPhysics());
 
-it.each(['arenaRailYard', 'run29'])(
+it.each(['run29', 'run30'])(
   '%s: wieżyczki i drony dochodzą do stojącego gracza razem z piechotą',
   async (id) => {
     const room = roomDefinitions.get(id)!;

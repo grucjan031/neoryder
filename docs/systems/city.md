@@ -1,5 +1,8 @@
 # Oprawa miasta — Neon Noir
 
+> Pokoje `alley*`, `elite*`, `plazaHolo`, `bossRoom`, `combat*` (poza `combatYard`) i `arena*` usunięto 28.12.2026;
+> wzmianki o nich niżej to historyczne pomiary i przykłady.
+
 ## Tło leśne rezydencji (run7, etap A)
 
 `lighting.panoramaKind: "forest"` w profilu pogody wybiera `ForestPanorama`.
@@ -125,17 +128,17 @@ Wszystkie pola są czysto kosmetyczne (brak colliderów, brak wpływu na symulac
 i walidację osiągalności). Kolory to `#rrggbb`, id tekstur to `[a-z0-9_]+`
 (nazwa pliku `.webp` bez rozszerzenia).
 
-| Pole układu     | Struktura                                                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `signs[]`       | `kind` (`neon` / `holo`), `texture`, `position`, `size {w, h}` (m), `yaw` (rad; płaszczyzna patrzy w +Z przy 0), opcjonalnie `tint`, `flicker` (liczba 0..1 albo obiekt wzoru) |
-| `lights[]`      | `position`, `color`, `intensity` > 0, `range` > 0, opcjonalnie `groundGlow` (false = bez plamy), `flicker` (obiekt), `floorY` (podłoga plamy)                                  |
+| Pole układu     | Struktura                                                                                                                                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `signs[]`       | `kind` (`neon` / `holo`), `texture`, `position`, `size {w, h}` (m), `yaw` (rad; płaszczyzna patrzy w +Z przy 0), opcjonalnie `tint`, `flicker` (liczba 0..1 albo obiekt wzoru)                                                    |
+| `lights[]`      | `position`, `color`, `intensity` > 0, `range` > 0, opcjonalnie `groundGlow` (false = bez plamy), `flicker` (obiekt), `floorY` (podłoga plamy)                                                                                     |
 | `decals[]`      | `texture`, `position`, `size {w, h}`, `yaw`, `surface` (`wall` / `floor`), opcjonalnie `opacity` 0..1, `tint`, `lit` (true = materiał oświetlany: reaguje na światła punktowe, hemisferę i mgłę; brak = nieoświetlony, jak dotąd) |
-| `ambientFx[]`   | `kind` (`steam` / `sparks` / `drip` / `fire` / `smoke`), `position`, opcjonalnie `rate` ≥ 0 (emisje na sekundę, dla iskier serię liczy się jako jedną emisję), opcjonalnie `scale` > 0 dla ognia i dymu |
-| `rainShelters`  | lista AABB `{ position (środek), size (pełne wymiary XYZ) }`                                                                                                                   |
-| `decor[]`       | `model` (plik `/assets/models/city/<model>.glb`), `position`, opcjonalnie `yaw`, `scale`; bez kolizji                                                                          |
-| `weather`       | id profilu pogody ([weather.md](weather.md))                                                                                                                                   |
-| `weatherFloorY` | najniższa podłoga opadu i efektów otoczenia (brak = `playerSpawn.y`)                                                                                                           |
-| `theme`         | id motywu (`white` domyślnie, `neonStreet`, `hideout`)                                                                                                                         |
+| `ambientFx[]`   | `kind` (`steam` / `sparks` / `drip` / `fire` / `smoke`), `position`, opcjonalnie `rate` ≥ 0 (emisje na sekundę, dla iskier serię liczy się jako jedną emisję), opcjonalnie `scale` > 0 dla ognia i dymu                           |
+| `rainShelters`  | lista AABB `{ position (środek), size (pełne wymiary XYZ) }`                                                                                                                                                                      |
+| `decor[]`       | `model` (plik `/assets/models/city/<model>.glb`), `position`, opcjonalnie `yaw`, `scale`; bez kolizji                                                                                                                             |
+| `weather`       | id profilu pogody ([weather.md](weather.md))                                                                                                                                                                                      |
+| `weatherFloorY` | najniższa podłoga opadu i efektów otoczenia (brak = `playerSpawn.y`)                                                                                                                                                              |
+| `theme`         | id motywu (`white` domyślnie, `neonStreet`, `hideout`)                                                                                                                                                                            |
 
 Plamy świateł: pozycja Y plamy to `def.floorY` albo `floorY` sceny; dla światła
 położonego poniżej podłogi startu i bez własnego `floorY` plama leży na
@@ -494,18 +497,7 @@ Przecięcie podłogi w strefie nie emituje rozbryzgów; jawne emitery kapania
 (`ambientFx: drip`) nadal działają. Deszcz nad stropem i poza obrysem dachu
 pozostaje widoczny. Pauza (dt = 0) zatrzymuje ruch: nie zmienia się żaden uniform ruchu.
 
-Strefy od podłogi do spodu stropu. Pierwotne dwa pokoje:
-
-| Pokój                 | Środek       | Pełne wymiary   |
-| --------------------- | ------------ | --------------- |
-| `combatFloodedTunnel` | (0; 2; 0)    | 12 × 4 × 24 m   |
-| `alleyUnderpass`      | (0; 3,25; 0) | 16 × 6,5 × 22 m |
-
-Dane stref mają obecnie także `alleyUnderpassMission` (jak `alleyUnderpass`), `restRoom`
-((0; 1,7; −0,5), 10 × 3,4 × 8 m) oraz areny (liczba stref): `arenaConstructionSite` 2,
-`arenaContainerPort` 6, `arenaFloodedDocks` 39, `arenaOverpass` 27, `arenaPowerPlant` 8,
-`arenaRailYard` 17, `arenaRooftops` 61 (bryły kamienic; razem z `weatherFloorY` −14).
-Pełne listy: pole `rainShelters` w `src/data/rooms/<id>.json`.
+Strefy od podłogi do spodu stropu opisuje pole `rainShelters` w `src/data/rooms/<id>.json`.
 
 Testy `rainShelters.test.ts`: schemat, granice, dane stropów, referencyjne
 macierze kropli (`dropMatrix`), rozbryzgi, pauza i przekazanie przez
@@ -728,12 +720,11 @@ Szkło (`glass`) dodaje emisję `skyHorizon` × `citySurfaceDetail` × `0,3 + 0,
 Wspólny shader miejski zachowuje rzut trójplanarny, brud, relief, sterowanie
 detalem oraz `weatherGloss` profilu pogody; `syncMaterials` zachowuje ten wygląd.
 
-Ręczny przegląd: `?scene=city-props-test&view=3` oraz
-`?scene=conquest&arena=arenaContainerPort&debug=1`. Porównaj barwy i detale
-kontenerów, mokre linie placu, beton kei, kratę pomostów i odbojnice. Integracja
-areny zachowuje komórki 20 m jako dolny próg podziału (dalej: podział budżetem trójkątów,
+W `?scene=city-props-test&view=3` porównaj barwy i detale
+kontenerów, mokre linie placu, beton kei, kratę pomostów i odbojnice. Dawna arena portu
+zachowywała komórki 20 m jako dolny próg podziału (dalej: podział budżetem trójkątów,
 [render.md](render.md#wywołania-rysowania-dużych-aren-budżet-adr-0011-d8)),
-instancjonowane kontenery i jedną fazę scalania statyki; aktualny pomiar 776 → 326 siatek (53 partie instancji) opisuje
+instancjonowane kontenery i jedną fazę scalania statyki. Pomiar 776 → 326 siatek (53 partie instancji) opisuje
 [arenas.md](arenas.md). Test materiałów sprawdza mapowanie nazw GLB, wybór
 tekstury, wspólny uniform pogody i trwałość materiału po synchronizacji.
 
@@ -764,13 +755,31 @@ Przykładowe fragmenty danych pokoju:
 {
   "weather": "indoorIndustrial",
   "blocks": [
-    {"position":{"x":0,"y":5.2,"z":0},"size":{"x":20,"y":0.4,"z":20},"material":"metal","ceiling":true}
+    {
+      "position": { "x": 0, "y": 5.2, "z": 0 },
+      "size": { "x": 20, "y": 0.4, "z": 20 },
+      "material": "metal",
+      "ceiling": true
+    }
   ],
   "lights": [
-    {"position":{"x":-7,"y":4.9,"z":-5},"color":"#ffcf91","intensity":20,"range":10,"cone":true}
+    {
+      "position": { "x": -7, "y": 4.9, "z": -5 },
+      "color": "#ffcf91",
+      "intensity": 20,
+      "range": 10,
+      "cone": true
+    }
   ],
   "decals": [
-    {"texture":"floor_sector_k09","position":{"x":0,"y":0,"z":-3},"size":{"w":3,"h":1},"surface":"floor","yaw":0,"tint":"#ffdbab"}
+    {
+      "texture": "floor_sector_k09",
+      "position": { "x": 0, "y": 0, "z": -3 },
+      "size": { "w": 3, "h": 1 },
+      "surface": "floor",
+      "yaw": 0,
+      "tint": "#ffdbab"
+    }
   ]
 }
 ```

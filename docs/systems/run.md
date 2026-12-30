@@ -2,11 +2,11 @@
 
 Moduł `src/world/run.ts` odpowiada za czystą logikę stanu pętli runu (ADR 0005 pkt 4, 7, 9, 10) bez zależności od Three.js ani DOM.
 
-Na tablicy misji w kryjówce zwykły run ma wybór dzielnicy. Domyślnie gracz wyrusza do Kurogane. Ukończenie `m07-nocny-dyzur` w kampanii odblokowuje Bulwar Helixy Dynamics. Obie trasy mają osiem warstw. Ustawienie `lastDistrict` zapamiętuje wybór, a przy kontynuacji źródłem dzielnicy jest `sectorId` checkpointu. Starszy zapis bez identyfikatora wskazuje Kurogane. Misje, areny i wyzwanie dnia zachowują własne reguły startu.
+Run nie ma wyboru dzielnicy (usunięty 28.12.2026). Mapa sektora i ekonomia pochodzą z `kurogane.json`, a każda mapa walki i elity losuje jeden z dwóch zestawów wrogów: Kurogane albo Bulwar (`pickEnemySector(seed, nodeId)` w `src/world/sectors.ts`: pule, budżet fal, gwarancja elity). Zestaw zależy tylko od seeda i węzła, więc wczytanie runu daje tych samych wrogów. Misje, tryby i wyzwanie dnia mają stały zestaw. Stary zapis z `sectorId: bulwar` gra do końca z samym zestawem Bulwaru. Zapis bez identyfikatora wskazuje Kurogane.
 
-Na Bulwarze ochroniarze i sanitariusze Helixy wchodzą do fal przez jawne pule sektora. Wspólny planer dodaje do ostatniej fali każdej elity jednego Egzekutora. Boss `securityChief` i jego przywołania pochodzą z pokoju i faz bossa.
+W zestawie Bulwaru ochroniarze i sanitariusze Helixy wchodzą do fal przez jawne pule sektora. Wspólny planer dodaje do ostatniej fali każdej elity jednego Egzekutora. Boss `securityChief` i jego przywołania pochodzą z pokoju i faz bossa.
 
-Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=room-test&debug=1&room=` z identyfikatorem `combatClinic`, `combatMarketDeck` lub `eliteTerrace`. Podgląd tablicy: `?scene=hub&debug=1` i komenda `hub open missions`.
+Podgląd samego zestawu Bulwaru na wszystkich mapach runu: `?scene=run&sector=bulwar&debug=1`. Podgląd tablicy: `?scene=hub&debug=1` i komenda `hub open missions`.
 
 ## Odpowiedzialności
 
@@ -16,12 +16,11 @@ Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=roo
 - **Maszyna ekranów (`RunScreen`):** `map | room | reward | shop | rest | summary`:
   - `restore(state)` waliduje stan, ustawia ekran `map`, uznaje wszystkie `visited` za wyczyszczone i emituje `run_started`. `restoreEnded(state, summary)` odtwarza zakończony run od razu na `summary`, bez ponownego `run_ended`.
   - `selectNode(id)` (tylko ekran `map`) dopuszcza węzeł warstwy 1 (gdy `currentNodeId === null`) albo węzeł z `next` bieżącego; w trybie (`modeId`) dopuszczony jest wyłącznie bieżący, jedyny węzeł (można go wybrać ponownie). Zapamiętuje migawkę stanu sprzed wejścia, zeruje licznik zarobku pokoju, dopisuje węzeł do `visited`, przechodzi do `room`, cele misji tego węzła zmieniają `pending` → `active`, emituje `node_selected { nodeId, type }`.
-  - `completeRoom(roomState?, puzzleOutcome?)` (tylko ekran `room`) zwraca `false`, gdy w misji któryś cel węzła nie jest `done`. Zapisuje opcjonalne `{ hp, energy }` z `RoomScene.exportState()` (obcięte do >= 0), zalicza przejście przez węzeł (pominięta zagadka nie liczy się do `roomsCleared`; pominięcie jest odrzucane w węźle z celami misji, w finale i w trybach) i wybiera ekran według poniższych reguł.
+  - `completeRoom(roomState?)` (tylko ekran `room`) zwraca `false`, gdy w misji któryś cel węzła nie jest `done`. Zapisuje opcjonalne `{ hp, energy }` z `RoomScene.exportState()` (obcięte do >= 0), zalicza przejście przez węzeł i wybiera ekran według poniższych reguł.
     - tryb (`modeId`) → `finish('victory')`;
     - misja i węzeł `fixed.final` → `finish('victory')`;
     - `combat` i `elite` przechodzą do `reward`. Elita przyznaje także `eliteBonusCredits`.
     - `shop` przechodzi do `shop`, a `rest` do `rest`.
-    - `puzzle` przechodzi do `reward` po rozwiązaniu i do `map` po pominięciu. Nagroda zagadki korzysta z `rewardWeights.puzzle` i ogólnych reguł wyboru implantu.
     - `boss` przechodzi do `reward` w misji bez finału. Poza misją wywołuje `finish('victory')`.
   - `returnToMap()` (aliasy `completeReward()`, `leaveShop()`, `leaveRest()` sprawdzają właściwy ekran) zamyka `reward | shop | rest` i wraca na `map`.
   - `updateObjectives(objectives, progress)` kopiuje stan celów z pokoju do `RunState` (tylko w misji i aktywnym runie).
@@ -81,7 +80,7 @@ i wagę > 0 w `rewardWeights[typ węzła]`, losowana jest rzadkość (`rng.next(
 odejmowanie kolejnych wag w tej kolejności), następnie `rng.pick` z implantów tej
 rzadkości (w kolejności id), a wylosowany wypada z puli. Gdy żadna rzadkość nie jest
 dostępna, losowanie się kończy (mniej niż trzy oferty). Całkowicie pusta oferta daje
-Kredyty w wysokości `economy.puzzleCredits` zamiast implantu. Strumień:
+Kredyty w wysokości `economy.emptyRewardCredits` zamiast implantu. Strumień:
 `new Rng(seed).fork('reward:<nodeId>')`. Oferta jest losowana raz na węzeł i
 pamiętana w pamięci (po wczytaniu zapisu losowana ponownie z tym samym strumieniem, ale
 już względem aktualnie posiadanych implantów). Zdarzenie `reward_offered` jest emitowane
@@ -105,11 +104,11 @@ pasywnego; zwiększenie maksimum przez implant zachowuje regułę dodania różn
 
 RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 4, Bulwar 4; liczą się zabójstwa gracza, sojuszników drużyny i drona sojuszniczego)
 oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30). `RunEconomy.maxHealth()` uwzględnia talenty, sprzęt EQ2 i implanty (spójnie z `RunManager.newRun`).
-Pusta pula implantów daje `puzzleCredits` = 60. Wszystkie wartości są w sekcji `economy`
+Pusta pula implantów daje `emptyRewardCredits` = 60. Wszystkie wartości są w sekcji `economy`
 sektora. Ekran nagrody obsługuje mysz, dotyk i pad. Klawisze 1/2/3 wybierają
 karty, Tab przełącza między kartami i przyciskami wymiany, a Enter zatwierdza.
 
-Sprawdzenie ręczne: `?scene=run&debug=1&seed=economy`, `run clear`, wybór nagrody,
+Sprawdzenie ręczne: `?scene=run&debug=1&seed=economy`, `run clear`, E po sekundzie, wybór nagrody,
 `credits 500`, wejście do sklepu, zakup i leczenie, następnie odpoczynek i ulepszenie.
 `implant <id>` działa na mapie oraz w aktywnym pokoju; `credits <n>` działa w runie.
 

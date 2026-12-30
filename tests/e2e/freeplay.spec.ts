@@ -1,9 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
 import { continueRoom, LOAD_TIMEOUT } from './helpers';
-import darkness from '../../src/data/mutators/darkness.json' with { type: 'json' };
-import fast from '../../src/data/mutators/fast-enemies.json' with { type: 'json' };
-import ammo from '../../src/data/mutators/limited-ammo.json' with { type: 'json' };
-import gravity from '../../src/data/mutators/low-gravity.json' with { type: 'json' };
 
 const command = (page: Page, line: string) =>
   page.evaluate((s) => window.__neoryder?.command(s), line);
@@ -18,15 +14,7 @@ async function board(page: Page) {
   return page.locator('[data-mode=freeplay]');
 }
 
-test('tablica blokuje freeplay przed ukończeniem kampanii', async ({
-  page,
-}) => {
-  const card = await board(page);
-  await expect(card).toBeDisabled();
-  await expect(card).toContainText('Po ukończeniu kampanii');
-});
-
-test('po finale tablica otwiera freeplay z drużyną, zagrożeniem i dwoma mutatorami', async ({
+test('tablica pokazuje freeplay jako dostępny wkrótce, także po finale', async ({
   page,
 }) => {
   await page.goto('/?scene=run&debug=1&fx=lite');
@@ -36,29 +24,8 @@ test('po finale tablica otwiera freeplay z drużyną, zagrożeniem i dwoma mutat
   );
   await ready(page, 'savePending').toBe(false);
   const card = await board(page);
-  await expect(card).toBeEnabled();
-  await card.click();
-  await expect(page.locator('.mission-card')).toHaveAttribute(
-    'data-selection',
-    'freeplay',
-  );
-  await page.locator('[data-action=start-run]').click();
-  await expect(page).toHaveURL(/scene=freeplay/);
-  await expect(page.locator('.build-select .squad-picker')).toBeVisible({
-    timeout: LOAD_TIMEOUT,
-  });
-  await page.locator('[data-loadout=blade]').click();
-  await command(page, 'god');
-  expect(await command(page, 'endless wave 15')).toBe('Fala 15.');
-  const hud = page.locator('.hud__arena-mutator');
-  await expect(page.locator('.hud__wave')).toContainText(
-    'Zagrożenie III · Rój',
-  );
-  await expect(hud).toBeVisible();
-  const caption = (await hud.textContent()) ?? '';
-  expect(
-    [darkness, fast, ammo, gravity].filter((m) => caption.includes(m.name)),
-  ).toHaveLength(2);
+  await expect(card).toHaveAttribute('aria-disabled', 'true');
+  await expect(card).toContainText('Dostępne wkrótce');
 });
 
 for (const [profile, title] of [

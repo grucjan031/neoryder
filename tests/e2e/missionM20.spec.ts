@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
+import { openMissionBriefing, LOAD_TIMEOUT, SIM_TIMEOUT } from './helpers';
 
 const query = (page: Page, key: string) =>
   page.evaluate((k) => window.__neoryder?.query(k), key).catch(() => undefined);
@@ -27,7 +27,7 @@ async function launch(page: Page) {
   await command(page, 'hub open missions');
   const choice = page.locator('[data-mission="m20-cisza"]');
   await expect(choice).toBeEnabled();
-  await choice.click();
+  await openMissionBriefing(page, choice);
   await page
     .getByRole('button', { name: 'Rozpocznij misję', exact: true })
     .click();

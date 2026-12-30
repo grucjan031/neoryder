@@ -2,7 +2,7 @@ import { LOAD_TIMEOUT } from './helpers';
 import { expect, test } from '@playwright/test';
 import type { HazardState } from '../../src/world/hazards';
 
-test('combatWarehouse: debug detonuje beczkę bez błędów konsoli', async ({
+test('combatYard: debug detonuje beczkę bez błędów konsoli', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -11,7 +11,7 @@ test('combatWarehouse: debug detonuje beczkę bez błędów konsoli', async ({
     if (message.type() === 'error') errors.push(message.text());
   });
   await page.goto(
-    '/?scene=room-test&room=combatWarehouse&loadout=gunner&seed=hazard-e2e&debug=1&fx=lite',
+    '/?scene=room-test&room=combatYard&loadout=gunner&seed=hazard-e2e&debug=1&fx=lite',
   );
   await expect
     .poll(() => page.evaluate(() => window.__neoryder?.sceneId()), {

@@ -20,7 +20,7 @@
     {
       "layer": 6,
       "type": "combat",
-      "roomId": "combatCorridor",
+      "roomId": "combatYard",
       "objectives": [
         "filtr-lewy",
         "filtr-drugi",
