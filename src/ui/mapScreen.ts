@@ -53,6 +53,8 @@ export class MapScreen {
           : undefined;
     if (!button) return;
     event.preventDefault();
+    // Klik może od razu otworzyć sklep albo odpoczynek; ten sam klawisz nie wybiera tam opcji.
+    event.stopImmediatePropagation();
     button.click();
   };
 

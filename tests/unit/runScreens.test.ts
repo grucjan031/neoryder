@@ -69,6 +69,34 @@ it('obsługuje mysz, 1/2/3 i Enter, także dla czwartego węzła', () => {
   expect(selectNode).toHaveBeenCalledTimes(5);
 });
 
+it.each(['Digit1', 'Enter'])(
+  'klawisz %s otwierający odpoczynek z mapy nie wybiera w nim opcji',
+  (code) => {
+    const screens = new HtmlRunScreens();
+    active.add(screens);
+    const rest = vi.fn();
+    const actions = {
+      selectNode: () => screens.show({ ...view, screen: 'rest' }, actions),
+      next() {},
+      menu() {},
+      rest,
+    };
+    const press = () =>
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { code, cancelable: true }),
+      );
+    screens.show(view, actions);
+    press();
+    expect(rest).not.toHaveBeenCalled();
+    // Sterowanie gry oznacza klawisze jako obsłużone; ekran i tak ma na nie reagować.
+    const claim = (event: Event) => event.preventDefault();
+    window.addEventListener('keydown', claim, true);
+    press();
+    window.removeEventListener('keydown', claim, true);
+    expect(rest).toHaveBeenCalledOnce();
+  },
+);
+
 it('placeholder nagrody ma Dalej; pisanie w konsoli nie uruchamia ekranu', () => {
   const screens = new HtmlRunScreens();
   active.add(screens);
