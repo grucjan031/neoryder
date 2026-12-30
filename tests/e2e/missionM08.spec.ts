@@ -68,7 +68,11 @@ test('M08: blokada po M06, odblokowanie po M07, trzy grupy, obrona windy, debrie
   expect(await query(page, 'saveError')).toBeNull();
   await openBoard(page);
   await expect(choice).toBeEnabled();
+  // Tablica otwiera się na najnowszej misji (M09), więc klik w znacznik tylko wybiera M08.
   await choice.click();
+  await page
+    .getByRole('button', { name: 'Rozpocznij od odprawy', exact: true })
+    .click();
   await expect(page.locator('[data-mission-briefing]')).toContainText(
     'Kwarantanna',
   );

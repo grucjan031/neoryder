@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import splashes from '../../src/data/ui/splash.json';
+import splashes from '../../src/data/ui/splash.json' with { type: 'json' };
 
 test('Chromium dekoduje wszystkie plansze ładowania w formacie 1600 × 900', async ({
   page,
