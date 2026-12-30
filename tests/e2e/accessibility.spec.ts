@@ -103,6 +103,11 @@ test('Na czas i powrót z podsumowania przez Escape', async ({ page }) => {
     .poll(() => query(page, 'meta'), { timeout: LOAD_TIMEOUT })
     .toBeTruthy();
   await command(page, 'hub open missions');
+  await expect(
+    page.locator('[data-mission="m02-punkt-kontrolny"]'),
+  ).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('[data-mission="m01-maszty"]')).toBeFocused();
   await activate(page, page.getByRole('button', { name: 'Na czas · Maszty' }));
   await expect(page.locator('[data-speedrun-clock]')).toBeVisible({
     timeout: LOAD_TIMEOUT,

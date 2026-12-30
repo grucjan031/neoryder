@@ -106,7 +106,16 @@ async function startMission(
   statuses: Record<string, string>,
 ) {
   await board(page, statuses);
-  await page.locator(`[data-mission="${id}"]`).click();
+  const marker = page.locator(`[data-mission="${id}"]`);
+  if ((await marker.getAttribute('aria-pressed')) !== 'true')
+    await marker.click();
+  await expect(page.locator('.mission-card')).toHaveAttribute(
+    'data-selection',
+    id,
+  );
+  await page
+    .getByRole('button', { name: 'Rozpocznij od odprawy', exact: true })
+    .click();
   await expect(page.locator('[data-mission-briefing]')).toBeVisible();
   await page.locator('.missions-panel__seed input').fill('demo-rc');
   await page

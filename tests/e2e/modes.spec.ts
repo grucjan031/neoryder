@@ -58,12 +58,16 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
     }, button);
   await complete(page, 'm01-maszty');
   const mission = page.locator('[data-mission="m01-maszty"]');
-  const tile = page.locator('.missions-panel__grid > .mission-tile').filter({
-    has: mission,
-  });
+  const tile = page.locator('.mission-card[data-selection="m01-maszty"]');
+  await expect(page.locator('.mission-card')).toHaveAttribute(
+    'data-selection',
+    'm02-punkt-kontrolny',
+  );
+  await pad(4);
+  await expect(mission).toHaveAttribute('aria-pressed', 'true');
   const race = tile.getByRole('button', { name: 'Na czas · Maszty' });
   await expect(race).toBeVisible();
-  await mission.focus();
+  await tile.locator('input[type=text]').focus();
   await pad(15);
   await expect(race).toBeFocused();
   await pad(0);
@@ -105,6 +109,7 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   await summary.getByRole('button', { name: 'Wróć do kryjówki' }).click();
   await page.waitForURL(/scene=hub/);
   await openBoard(page);
+  await mission.click();
   await expect(race).toHaveAccessibleDescription(
     /Najlepszy czas \d+:\d\d\.\d · Złoto/,
   );
@@ -120,9 +125,9 @@ test('Na czas prowadzi z ukończonej M01 do wyniku i rekordu na tablicy', async 
   );
   await page.setViewportSize({ width: 390, height: 844 });
   const details = (await page.locator('.missions-panel__side').boundingBox())!;
-  const lastTile = page.locator('.missions-panel__main button:visible').last();
-  const lastBox = (await lastTile.boundingBox())!;
-  expect(details.y).toBeGreaterThanOrEqual(lastBox.y + lastBox.height);
+  const cover = (await tile.locator('.mission-card__cover').boundingBox())!;
+  expect(details.y).toBeGreaterThanOrEqual(cover.y + cover.height);
+  await expect(race).toBeInViewport({ ratio: 1 });
 });
 test('po finale kafelek tygodnia pokazuje oba mutatory i cel', async ({
   page,
@@ -135,6 +140,9 @@ test('po finale kafelek tygodnia pokazuje oba mutatory i cel', async ({
     mutators: { name: string }[];
   };
   expect(weekly.mutators).toHaveLength(2);
-  for (const m of weekly.mutators) await expect(card).toContainText(m.name);
-  await expect(card).toContainText('Przetrwaj ' + weekly.goal + ' fal');
+  await card.click();
+  const selection = page.locator('.mission-card[data-selection=weekly]');
+  for (const m of weekly.mutators)
+    await expect(selection).toContainText(m.name);
+  await expect(selection).toContainText('Przetrwaj ' + weekly.goal + ' fal');
 });

@@ -1,4 +1,5 @@
 import copy from '../../data/ui/gameplay.pl.json';
+import { tuning } from '../../core/tuning';
 import { format } from '../../core/i18n';
 import { z } from 'zod';
 import { weeklyChallenge, currentWeek, weeklyRules } from '../../world/weekly';
@@ -14,7 +15,7 @@ import { bulwarUnlocked } from '../../world/sectors';
 import type { ModeId } from '../../world/modeSchema';
 import modeText from '../../data/ui/modes.pl.json';
 import { missionDefinitions } from '../../world/missions';
-import type { MissionDefinition } from '../../world/missionSchema';
+import { isOptional, type MissionDefinition } from '../../world/missionSchema';
 import { MissionDialogue } from '../missionDialogue';
 import '../missionUi.css';
 import missionText from '../../data/ui/missionDialogue.pl.json';
@@ -24,8 +25,7 @@ import type { ThreatLevel } from '../../progression/threatSchema';
 import { playUiSound } from '../../audio/uiSounds';
 import uiText from '../../data/ui/ui.pl.json';
 import { uiButton } from '../components/button';
-import { uiBadge } from '../components/controls';
-import { el } from '../components/dom';
+import { el, uniqueId } from '../components/dom';
 import { bindUiFeedback } from '../components/feedback';
 import type { HubPanel, HubPanelFactory } from './hubPanel';
 import { createSquadPicker } from '../squadPicker';
@@ -53,6 +53,16 @@ const text = z
       side: z.string(),
       mode: z.string(),
       run: z.string(),
+    }),
+    carousel: z.object({
+      previous: z.string(),
+      next: z.string(),
+      goal: z.string(),
+      change: z.string(),
+      progress: z.string(),
+      start: z.string(),
+      role: z.string(),
+      briefing: z.string(),
     }),
     cardReward: z.string(),
     threatBadge: z.string(),
@@ -111,45 +121,75 @@ function detailLines(level: ThreatLevel): string[] {
   return lines;
 }
 
-interface CardParts {
-  button: HTMLButtonElement;
+interface Entry {
+  key: string;
+  title: string;
+  type: string;
+  icon: MissionIconKind;
+  description: string;
+  mission?: MissionDefinition;
+  mode?: ModeId;
+  launch: string;
+  shortcut: HTMLButtonElement;
   state: HTMLElement;
-  threat: HTMLElement;
-  meta: HTMLElement;
 }
 
-/** Tablica misji: karty pogrupowane (Fabuła / Tryby / Run), z prawej szczegóły wyboru, Poziom zagrożenia i start. */
 export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   const { manager } = ctx;
   const root = el('div', 'missions-panel');
   root.dataset.panel = 'missions';
-
+  root.setAttribute('role', 'region');
+  root.setAttribute('aria-label', text.boardLabel);
+  root.setAttribute('aria-roledescription', text.carousel.role);
+  let disposed = false;
+  let busy = false;
+  let dialogue: MissionDialogue | undefined;
   const squadPicker = createSquadPicker({
     completed: () => manager.state.campaign.completed,
   });
 
-  const mainCol = el('div', 'missions-panel__main ui-scroll');
-  mainCol.setAttribute('aria-label', text.boardLabel);
-  const side = el('aside', 'missions-panel__side ui-scroll');
-  side.setAttribute('aria-label', text.detailsLabel);
+  const shortcuts = el('nav', 'missions-panel__shortcuts');
+  shortcuts.setAttribute('aria-label', text.groups.modes);
+  const stage = el('div', 'missions-panel__stage');
+  stage.tabIndex = -1;
+  const tile = el('article', 'mission-card');
+  const cover = el('div', 'mission-card__cover');
+  const art = missionArtImage('regular', 'mission-card__art');
+  art.loading = 'eager';
+  const type = el('span', 'mission-card__type');
+  const threat = el('span', 'mission-card__difficulty');
+  const sectorName = el('h2', 'missions-panel__sector-name');
+  sectorName.id = uniqueId('mission-name');
+  tile.setAttribute('aria-labelledby', sectorName.id);
+  const stateLabel = el('p', 'mission-card__state');
+  const legend = el('div', 'mission-card__legend');
+  legend.append(type, threat, sectorName, stateLabel);
+  cover.append(art, legend);
+  const briefing = el('section', 'missions-panel__briefing ui-scroll');
+  briefing.dataset.missionBriefing = '';
+  briefing.hidden = true;
 
+  const side = el('div', 'missions-panel__side');
+  const content = el('div', 'missions-panel__content ui-scroll');
+  content.setAttribute('role', 'region');
+  content.setAttribute('aria-label', text.detailsLabel);
   const sector = el('section', 'missions-panel__sector');
+  const sectorDescription = el('p', 'missions-panel__sector-text');
+  const goal = el('p', 'missions-panel__goal');
   const firstClear = el('p', 'missions-panel__reward');
   firstClear.dataset.firstClear = '';
-  firstClear.hidden = true;
-  const sectorName = el('h2', 'missions-panel__sector-name', text.sector.name);
-  const sectorDescription = el(
-    'p',
-    'missions-panel__sector-text',
-    text.sector.description,
-  );
-  const sectorArt = missionArtImage('regular', 'missions-panel__art');
-  sectorArt.loading = 'eager';
-  const showArt = (id: string): void => {
-    const url = missionArt(id);
-    if (url && sectorArt.getAttribute('src') !== url) sectorArt.src = url;
-  };
-  sector.append(sectorArt, sectorName, sectorDescription, firstClear);
+  sector.append(sectorDescription, goal, firstClear);
+  const announcement = el('span', 'ui-sr');
+  announcement.setAttribute('aria-live', 'polite');
+  announcement.setAttribute('aria-atomic', 'true');
+  const progress = el('section', 'missions-panel__progress');
+  progress.dataset.missionList = '';
+  const count = el('span', 'missions-panel__count');
+  const markers = el('div', 'missions-panel__markers');
+  markers.setAttribute('role', 'group');
+  markers.setAttribute('aria-label', text.groups.story);
+  const sideTitle = el('span', 'missions-panel__contracts', text.groups.side);
+  progress.append(count, markers);
   const districtText = textData.missions.district;
   const districtLabel = el('section', 'missions-panel__seed');
   const districtGrid = el('div', 'missions-panel__districts');
@@ -177,29 +217,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     districtGrid.append(button);
     return { id, button };
   });
-  const describe = (mission?: MissionDefinition) => {
-    // Misje liniowe mają własnych towarzyszy z danych poziomu.
-    squadPicker.root.hidden = !!mission?.level;
-    districtLabel.hidden = !!mission;
-    const onBulwar = selectedDistrict === 'bulwar';
-    showArt(mission?.id ?? (onBulwar ? 'bulwar' : 'regular'));
-    sectorName.textContent =
-      mission?.title ?? (onBulwar ? districtText.title : text.sector.name);
-    sectorDescription.textContent =
-      mission?.summary ??
-      (onBulwar ? districtText.description : text.sector.description);
-    firstClear.hidden = !mission?.level;
-    firstClear.textContent = !mission?.level
-      ? ''
-      : completedFor(mission).includes(mission.id)
-        ? fill(text.firstClear.claimed, {
-            percent: Math.round(runRewardsConfig.missionRepeatMult * 100),
-          })
-        : fill(text.firstClear.reward, {
-            data: mission.rewards.firstClear.data,
-          });
-  };
-
   const heading = el(
     'h3',
     'missions-panel__heading ui-heading',
@@ -211,197 +228,27 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   const caption = el('p', 'missions-panel__caption');
   const details = el('ul', 'missions-panel__details');
   details.setAttribute('aria-live', 'polite');
+  const threatOptions = el('div', 'missions-panel__threat-options');
+  threatOptions.id = uniqueId('mission-threat');
+  threatOptions.append(heading, list, caption, details);
+  const threatToggle = el('button', 'missions-panel__threat-toggle');
+  threatToggle.type = 'button';
+  threatToggle.setAttribute('aria-controls', threatOptions.id);
+  threatToggle.setAttribute('aria-expanded', 'false');
+  threatToggle.addEventListener('click', () => {
+    const expanded = threatToggle.getAttribute('aria-expanded') === 'true';
+    threatToggle.setAttribute('aria-expanded', String(!expanded));
+    if (!expanded) content.scrollTop = 0;
+  });
+  bindUiFeedback(threatToggle, 'tab');
+  cover.append(threatToggle);
   const status = el('p', 'missions-panel__status');
   status.setAttribute('role', 'status');
 
-  let selectedMission: MissionDefinition | undefined;
-  let selectedMode: ModeId | undefined;
-  let dialogue: MissionDialogue | undefined;
-  const disposeDialogue = () => {
-    dialogue?.dispose();
-    dialogue = undefined;
-  };
-  const choices = el('section', 'missions-panel__board');
-  choices.dataset.missionList = '';
-  const briefing = el('section', 'missions-panel__briefing');
-  briefing.dataset.missionBriefing = '';
-  briefing.hidden = true;
-
-  const cards = new Map<string, CardParts>();
-  const markSelected = (key: string): void => {
-    for (const [id, parts] of cards)
-      parts.button.setAttribute('aria-pressed', String(id === key));
-  };
-
-  /** Karta: ikona typu, tytuł, stan, plakietki (typ, zagrożenie) i nagroda. */
-  const card = (
-    key: string,
-    title: string,
-    icon: MissionIconKind,
-    type: string,
-    onClick: () => void,
-    reward?: string,
-    art = key,
-  ): CardParts => {
-    const button = el('button', 'mission-card ui-interactive');
-    button.type = 'button';
-    button.setAttribute('aria-pressed', 'false');
-    const iconBox = el('span', 'mission-card__icon');
-    iconBox.append(missionIcon(icon));
-    const body = el('span', 'mission-card__body');
-    const state = el('span', 'mission-card__state');
-    const meta = el('span', 'mission-card__meta');
-    const threat = el('span', 'mission-card__threat');
-    meta.append(uiBadge(type, 'neutral'), threat);
-    if (reward) meta.append(el('span', 'mission-card__reward', reward));
-    body.append(el('span', 'mission-card__title', title), state, meta);
-    button.append(missionArtImage(art, 'mission-card__art'), iconBox, body);
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-disabled') === 'true') {
-        playUiSound('error');
-        return;
-      }
-      markSelected(key);
-      onClick();
-    });
-    bindUiFeedback(button, false);
-    const parts = { button, state, threat, meta };
-    cards.set(key, parts);
-    return parts;
-  };
-
-  const group = (title: string): HTMLElement => {
-    const section = el('section', 'missions-panel__group');
-    section.append(el('h3', 'missions-panel__group-title ui-heading', title));
-    const grid = el('div', 'missions-panel__grid');
-    section.append(grid);
-    choices.append(section);
-    return grid;
-  };
-
-  const storyGrid = group(text.groups.story);
-  const sideGrid = group(text.groups.side);
-  const completedFor = (mission: MissionDefinition) =>
-    mission.kind === 'side'
-      ? (manager.state.sideMissions?.completed ?? [])
-      : manager.state.campaign.completed;
-  const missionCards = [...missionDefinitions.values()]
-    .sort((a, b) => a.number - b.number)
-    .map((mission) => {
-      const reward = mission.level
-        ? fill(text.cardReward, { data: mission.rewards.firstClear.data })
-        : undefined;
-      const parts = card(
-        mission.id,
-        mission.title,
-        'story',
-        mission.kind === 'side' ? text.types.side : text.types.story,
-        () => {
-          selectedMission = mission;
-          selectedMode = undefined;
-          describe(mission);
-          const back = uiButton({
-            label: missionText.back,
-            variant: 'secondary',
-            sound: 'back',
-            onClick: () => {
-              disposeDialogue();
-              selectedMission = undefined;
-              describe();
-              briefing.hidden = true;
-              choices.hidden = false;
-              heading.hidden = false;
-              list.hidden = false;
-              caption.hidden = false;
-              details.hidden = false;
-              setStartLabel(text.start);
-              markSelected('regular');
-              parts.button.focus();
-            },
-          });
-          back.dataset.padBack = '';
-          disposeDialogue();
-          const title = `${missionText.briefing} · ${mission.title}`;
-          dialogue = new MissionDialogue([
-            ...(mission.interlude
-              ? [{ ...mission.interlude, interlude: true }]
-              : []),
-            { title, lines: mission.briefing },
-          ]);
-          const briefingHeading = el('h3', 'ui-heading', title);
-          briefingHeading.hidden = !dialogue.root.hidden;
-          briefing.replaceChildren(
-            missionArtImage(mission.id, 'missions-panel__briefing-art'),
-            briefingHeading,
-            dialogue.root,
-            back,
-          );
-          briefing.hidden = false;
-          choices.hidden = true;
-          heading.hidden = true;
-          list.hidden = true;
-          caption.hidden = true;
-          details.hidden = true;
-          setStartLabel(missionText.start);
-          (dialogue.root.hidden ? back : dialogue.root).focus({
-            preventScroll: true,
-          });
-          sector.scrollIntoView?.({ block: 'start' });
-        },
-      );
-      parts.button.dataset.mission = mission.id;
-      const race = uiButton({
-        label: speedrunText.title,
-        variant: 'secondary',
-        onClick: () =>
-          ctx.navigate(
-            '?' +
-              new URLSearchParams({
-                scene: 'mission',
-                mission: mission.id,
-                speedrun: '1',
-              }),
-          ),
-      });
-      race.dataset.speedrun = mission.id;
-      race.setAttribute(
-        'aria-label',
-        `${speedrunText.title} · ${mission.title}`,
-      );
-      const best = el('span', 'mission-tile__record');
-      const raceBody = race.querySelector('.ui-button__body')!;
-      raceBody.append(best);
-      const footer = el('div', 'mission-tile__footer');
-      footer.append(race);
-      const rewardLine = reward
-        ? el('span', 'mission-card__reward', reward)
-        : undefined;
-      const tile = el('div', 'mission-tile');
-      tile.append(parts.button, footer);
-      (mission.kind === 'side' ? sideGrid : storyGrid).append(tile);
-      return { mission, parts, race, best, footer, tile, rewardLine };
-    });
-
-  const modeGrid = group(text.groups.modes);
-  const freeplay = card(
-    'freeplay',
-    freeplayText.title,
-    'run',
-    text.types.mode,
-    () => {
-      const params = new URLSearchParams({ scene: 'freeplay' });
-      const picks = squadPicker.selected();
-      if (picks.length) params.set('squad', squadParam(picks));
-      if (seedInput.value.trim()) params.set('seed', seedInput.value.trim());
-      ctx.navigate(`?${params}`);
-    },
-    freeplayText.description,
-  );
-  freeplay.button.dataset.mode = 'freeplay';
-  freeplay.threat.hidden = true;
-  modeGrid.append(freeplay.button);
+  const challenge = weeklyChallenge(currentWeek(ctx.debug ?? false));
   let record = endlessRecordLabel(null);
-  if (freeplayUnlocked(manager.state.campaign.completed))
+  let weeklyRecord = endlessRecordLabel(null);
+  if (freeplayUnlocked(manager.state.campaign.completed)) {
     void ctx.freeplayBest?.().then(
       (best) => {
         record = endlessRecordLabel(best);
@@ -412,25 +259,6 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         if (!disposed) refresh();
       },
     );
-  const challenge = weeklyChallenge(currentWeek(ctx.debug ?? false));
-  const weekly = card(
-    'weekly',
-    copy.weekly,
-    'run',
-    text.types.mode,
-    () => ctx.navigate('?scene=weekly'),
-    format(copy.weeklyGoal, {
-      mutators: challenge.mutators.map((m) => m.name).join(' · '),
-      loadout: loadoutDefinitions.get(challenge.loadout)?.name ?? copy.any,
-      n: challenge.goal,
-      data: weeklyRules.reward.data,
-    }),
-  );
-  weekly.button.dataset.mode = 'weekly';
-  weekly.threat.hidden = true;
-  modeGrid.append(weekly.button);
-  let weeklyRecord = endlessRecordLabel(null);
-  if (freeplayUnlocked(manager.state.campaign.completed))
     void ctx.weeklyBest?.(challenge.key).then(
       (best) => {
         weeklyRecord = endlessRecordLabel(best);
@@ -441,114 +269,169 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         if (!disposed) refresh();
       },
     );
-  const runGrid = group(text.groups.run);
-  const selectDefault = (): void => {
-    disposeDialogue();
-    selectedMode = undefined;
-    selectedMission = undefined;
-    describe();
-    briefing.hidden = true;
-    setStartLabel(text.start);
-  };
-  const regular = card(
-    'regular',
-    missionText.regular,
-    'run',
-    text.types.run,
-    () => {
-      selectDefault();
-      start.focus();
-    },
-  );
-  regular.button.dataset.mission = 'regular';
-  regular.state.textContent = missionText.available;
-  runGrid.append(regular.button);
-  markSelected('regular');
-  if (ctx.missionSave) {
-    const saved = ctx.missionSave;
-    const resume = card(
-      'continue-mission',
-      `${missionText.continueMission} · ${missionDefinitions.get(saved.missionId)?.title ?? saved.missionId}`,
-      'continue',
-      text.types.story,
-      () =>
-        ctx.navigate(
-          `?scene=mission&mission=${encodeURIComponent(saved.missionId)}&continue=1`,
-        ),
-      undefined,
-      saved.missionId,
-    );
-    resume.button.dataset.action = 'continue-mission';
-    resume.state.textContent = missionText.available;
-    resume.threat.hidden = true;
-    runGrid.prepend(resume.button);
   }
 
-  const modeDefs: {
-    id: ModeId;
-    title: string;
-    description: string;
-    start: string;
-    icon: MissionIconKind;
-  }[] = [
-    {
-      id: 'conquest',
-      title: modeText.conquest,
-      description: modeText.description,
-      start: modeText.start,
-      icon: 'conquest',
-    },
-    {
-      id: 'assault',
-      title: modeText.assault.title,
-      description: modeText.assault.description,
-      start: modeText.assault.start,
-      icon: 'assault',
-    },
-    {
-      id: 'heist',
-      title: modeText.heist.title,
-      description: modeText.heist.description,
-      start: modeText.heist.start,
-      icon: 'heist',
-    },
-  ];
-  for (const mode of modeDefs) {
-    const parts = card(mode.id, mode.title, mode.icon, text.types.mode, () => {
-      disposeDialogue();
-      briefing.hidden = true;
-      selectedMode = mode.id;
-      showArt(mode.id);
-      districtLabel.hidden = true;
-      selectedMission = undefined;
-      sectorName.textContent = mode.title;
-      sectorDescription.textContent = mode.description;
-      firstClear.hidden = true;
-      setStartLabel(mode.start);
-      start.focus();
+  const entries: Entry[] = [];
+  let current: Entry;
+  let visible: Entry[] = [];
+  function add(data: Omit<Entry, 'shortcut' | 'state'>): Entry {
+    const { mission, key, title } = data;
+    const shortcut = el('button', mission ? 'mission-marker' : 'mission-link');
+    shortcut.type = 'button';
+    const state = el('span', 'ui-sr');
+    const entry = { ...data, shortcut, state };
+    if (mission) {
+      shortcut.dataset.mission = key;
+      shortcut.dataset.padAdjust = '';
+      shortcut.append(
+        el('span', 'ui-num', String(mission.number).padStart(2, '0')),
+        el('span', 'ui-sr', title),
+        state,
+      );
+      markers.append(shortcut);
+    } else {
+      if (key === 'regular') shortcut.dataset.mission = key;
+      else shortcut.dataset.mode = key;
+      shortcut.append(title, state);
+      shortcuts.append(shortcut);
+    }
+    shortcut.addEventListener('click', () => {
+      const active = current === entry;
+      choose(entry);
+      if (locked(entry)) {
+        next.button.focus({ preventScroll: true });
+        playUiSound('error');
+      } else if (mission && active) openBriefing(mission);
+      else start.focus({ preventScroll: true });
     });
-    parts.button.dataset.mode = mode.id;
-    parts.state.textContent = missionText.available;
-    modeGrid.append(parts.button);
+    bindUiFeedback(shortcut, false);
+    entries.push(entry);
+    return entry;
   }
-  for (const title of modeText.soon) {
-    const parts = card(
-      `soon:${title}`,
-      title,
-      'assault',
-      text.types.mode,
-      () => {},
-      undefined,
-      'soon',
-    );
-    parts.button.setAttribute('aria-disabled', 'true');
-    parts.state.textContent = missionText.soon;
-    modeGrid.append(parts.button);
-  }
-  mainCol.append(choices, briefing);
 
-  let disposed = false;
-  let busy = false;
+  const sorted = [...missionDefinitions.values()].sort(
+    (a, b) => a.number - b.number,
+  );
+  for (const mission of sorted) {
+    if (mission.kind === 'side' && !sideTitle.parentElement)
+      markers.append(sideTitle);
+    add({
+      key: mission.id,
+      title: mission.title,
+      icon: 'story',
+      type: mission.kind === 'side' ? text.types.side : text.types.story,
+      mission,
+      description: mission.summary,
+      launch: text.carousel.briefing,
+    });
+  }
+  const story = el('button', 'mission-link', text.groups.story);
+  story.type = 'button';
+  story.addEventListener('click', () => choose(latest()));
+  bindUiFeedback(story, 'tab');
+  shortcuts.append(story);
+  add({
+    key: 'regular',
+    title: missionText.regular,
+    type: text.types.run,
+    icon: 'run',
+    description: text.sector.description,
+    launch: text.start,
+  });
+  for (const mode of ['conquest', 'assault', 'heist'] as const) {
+    const definition =
+      mode === 'conquest'
+        ? { ...modeText, title: modeText.conquest }
+        : modeText[mode];
+    add({
+      key: mode,
+      mode,
+      icon: mode,
+      title: definition.title,
+      type: text.types.mode,
+      description: definition.description,
+      launch: definition.start,
+    });
+  }
+  add({
+    key: 'freeplay',
+    title: freeplayText.title,
+    icon: 'run',
+    type: text.groups.modes,
+    description: freeplayText.description,
+    launch: text.carousel.start,
+  });
+  add({
+    key: 'weekly',
+    title: copy.weekly,
+    icon: 'run',
+    type: text.groups.modes,
+    description: format(copy.weeklyGoal, {
+      mutators: challenge.mutators.map((m) => m.name).join(' · '),
+      loadout: loadoutDefinitions.get(challenge.loadout)?.name ?? copy.any,
+      n: challenge.goal,
+      data: weeklyRules.reward.data,
+    }),
+    launch: text.carousel.start,
+  });
+  for (const title of modeText.soon) {
+    add({
+      key: 'soon',
+      title,
+      icon: 'assault',
+      type: text.types.mode,
+      description: missionText.soon,
+      launch: missionText.soon,
+    });
+  }
+  if (ctx.missionSave) {
+    const { missionId } = ctx.missionSave;
+    const resume = uiButton({
+      label: `${missionText.continueMission} · ${missionDefinitions.get(missionId)?.title ?? missionId}`,
+      onClick: () =>
+        ctx.navigate(
+          `?scene=mission&mission=${encodeURIComponent(missionId)}&continue=1`,
+        ),
+    });
+    resume.dataset.action = 'continue-mission';
+    resume.prepend(missionIcon('continue'));
+    shortcuts.prepend(resume);
+  }
+
+  function openBriefing(mission: MissionDefinition): void {
+    threatToggle.setAttribute('aria-expanded', 'false');
+    content.scrollTop = 0;
+    const back = uiButton({
+      label: missionText.back,
+      variant: 'secondary',
+      sound: 'back',
+      onClick: () => {
+        dialogue?.dispose();
+        dialogue = undefined;
+        briefing.replaceChildren();
+        briefing.hidden = true;
+        render();
+        start.focus({ preventScroll: true });
+      },
+    });
+    back.dataset.padBack = '';
+    const title = `${missionText.briefing} · ${mission.title}`;
+    dialogue = new MissionDialogue([
+      ...(mission.interlude ? [{ ...mission.interlude, interlude: true }] : []),
+      { title, lines: mission.briefing },
+    ]);
+    const briefingHeading = el('h3', 'ui-heading', title);
+    briefingHeading.hidden = !dialogue.root.hidden;
+    briefing.replaceChildren(
+      missionArtImage(mission.id, 'missions-panel__briefing-art'),
+      briefingHeading,
+      dialogue.root,
+      back,
+    );
+    briefing.hidden = false;
+    render();
+    (dialogue.root.hidden ? back : dialogue.root).focus();
+  }
 
   async function select(level: number): Promise<void> {
     const { max, selected } = manager.state.threat;
@@ -599,10 +482,46 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   seedInput.autocomplete = 'off';
   seedLabel.append(seedInput);
 
+  const race = uiButton({
+    label: speedrunText.title,
+    variant: 'secondary',
+    onClick: () => {
+      if (!race.hidden)
+        ctx.navigate(
+          '?' +
+            new URLSearchParams({
+              scene: 'mission',
+              mission: current.key,
+              speedrun: '1',
+            }),
+        );
+    },
+  });
+  const best = el('span', 'mission-tile__record');
+  race.querySelector('.ui-button__body')!.append(best);
+
   const start = uiButton({
     label: text.start,
     variant: 'primary',
     onClick: () => {
+      if (locked(current)) return;
+      const { mission: selectedMission, mode: selectedMode, key } = current;
+      if (selectedMission && !dialogue) {
+        openBriefing(selectedMission);
+        return;
+      }
+      if (key === 'weekly') {
+        ctx.navigate('?scene=weekly');
+        return;
+      }
+      if (key === 'freeplay') {
+        const params = new URLSearchParams({ scene: 'freeplay' });
+        const picks = squadPicker.selected();
+        if (picks.length) params.set('squad', squadParam(picks));
+        if (seedInput.value.trim()) params.set('seed', seedInput.value.trim());
+        ctx.navigate(`?${params}`);
+        return;
+      }
       const params = new URLSearchParams({
         scene: selectedMission?.level ? 'mission' : 'run',
         loadout: 'meta',
@@ -624,27 +543,304 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   });
   start.classList.add('missions-panel__start');
   start.dataset.action = 'start-run';
+  start.dataset.padAdjust = '';
   const footer = el('div', 'missions-panel__footer');
-  footer.append(start);
-  const setStartLabel = (label: string): void => {
-    const node = start.querySelector('.ui-button__label');
-    if (node) node.textContent = label;
-    start.setAttribute('aria-label', label);
-  };
-
-  side.append(
+  footer.append(seedLabel, race, start);
+  content.append(
     sector,
     districtLabel,
-    heading,
-    list,
-    caption,
-    details,
-    squadPicker.root,
+    threatOptions,
     status,
-    seedLabel,
-    footer,
+    squadPicker.root,
   );
-  root.append(mainCol, side);
+  side.append(content, footer);
+  tile.append(cover, briefing, side);
+
+  function neighbour(direction: 1 | -1): Entry {
+    return visible[
+      (visible.indexOf(current) + direction + visible.length) % visible.length
+    ]!;
+  }
+  function peek(direction: 1 | -1) {
+    const button = el('button', 'missions-panel__peek');
+    button.type = 'button';
+    button.dataset.padAdjust = '';
+    const label = direction < 0 ? text.carousel.previous : text.carousel.next;
+    const arrow = el(
+      'span',
+      'missions-panel__arrow',
+      direction < 0 ? '‹' : '›',
+    );
+    const title = el('span', 'missions-panel__peek-title');
+    const image = missionArtImage('regular', 'mission-card__art');
+    button.append(image, arrow, title);
+    button.addEventListener('click', () => choose(neighbour(direction)));
+    bindUiFeedback(button, 'tab');
+    return {
+      button,
+      update() {
+        const entry = neighbour(direction);
+        showArt(image, entry);
+        button.dataset.state = entry.shortcut.dataset.state;
+        title.textContent = entry.title;
+        button.setAttribute('aria-label', `${label} · ${entry.title}`);
+      },
+    };
+  }
+  const prev = peek(-1);
+  const next = peek(1);
+  stage.append(prev.button, tile, next.button);
+  root.append(progress, stage, shortcuts, announcement);
+
+  function showArt(image: HTMLImageElement, entry: Entry): void {
+    const url = missionArt(
+      entry.key === 'regular'
+        ? selectedDistrict === 'bulwar'
+          ? 'bulwar'
+          : 'regular'
+        : entry.key,
+    );
+    image.hidden = !url;
+    if (url && image.getAttribute('src') !== url) image.src = url;
+  }
+  function locked(entry: Entry): boolean {
+    return entry.shortcut.getAttribute('aria-disabled') === 'true';
+  }
+  function latest(): Entry {
+    return (
+      [...visible]
+        .reverse()
+        .find(
+          (entry) =>
+            entry.mission && entry.mission.kind !== 'side' && !locked(entry),
+        ) ?? visible[0]!
+    );
+  }
+
+  function choose(entry: Entry): void {
+    if (dialogue || entry === current || !visible.includes(entry)) return;
+    const direction = entry === neighbour(-1) ? 'prev' : 'next';
+    const focused = document.activeElement;
+    current = entry;
+    threatToggle.setAttribute('aria-expanded', 'false');
+    content.scrollTop = 0;
+    render();
+    cover.dataset.direction = direction;
+    cover.getAnimations?.().forEach((animation) => {
+      animation.currentTime = 0;
+    });
+    if (markers.contains(focused) && entry.mission) {
+      (locked(entry) ? next.button : entry.shortcut).focus({
+        preventScroll: true,
+      });
+    } else if (
+      focused instanceof HTMLElement &&
+      root.contains(focused) &&
+      (markers.contains(focused) ||
+        focused.closest('[hidden], [aria-disabled="true"]'))
+    ) {
+      (locked(entry) ? next.button : start).focus({ preventScroll: true });
+    }
+  }
+  function cycleTab(direction: 1 | -1): void {
+    if (disposed || dialogue || document.activeElement === seedInput) return;
+    const focused = document.activeElement;
+    choose(neighbour(direction));
+    // Po obejrzeniu blokady A/Enter znów zatwierdza wybór, zamiast przewijać dalej.
+    if (
+      (focused === prev.button || focused === next.button) &&
+      !locked(current)
+    )
+      start.focus({ preventScroll: true });
+  }
+  root.addEventListener('keydown', (event) => {
+    if (
+      dialogue ||
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.target instanceof HTMLInputElement
+    )
+      return;
+    const left =
+      event.key === 'ArrowLeft' ||
+      event.code === 'KeyA' ||
+      event.key.toLowerCase() === 'a';
+    const right =
+      event.key === 'ArrowRight' ||
+      event.code === 'KeyD' ||
+      event.key.toLowerCase() === 'd';
+    if (!left && !right) return;
+    event.preventDefault();
+    cycleTab(left ? -1 : 1);
+  });
+
+  let lastWheel = -Infinity;
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      if (dialogue || event.ctrlKey || event.target instanceof HTMLInputElement)
+        return;
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (
+        !horizontal &&
+        event.target instanceof Node &&
+        content.contains(event.target) &&
+        content.scrollHeight > content.clientHeight
+      )
+        return;
+      const delta = horizontal ? event.deltaX : event.deltaY;
+      if (!delta) return;
+      event.preventDefault();
+      const elapsed = event.timeStamp - lastWheel;
+      lastWheel = event.timeStamp;
+      if (elapsed >= tuning.ui.missionBoard.wheelPauseMs)
+        choose(neighbour(delta > 0 ? 1 : -1));
+    },
+    { passive: false },
+  );
+
+  let drag: { id: number; x: number; y: number } | undefined;
+  stage.addEventListener('pointerdown', (event) => {
+    if (
+      dialogue ||
+      !event.isPrimary ||
+      event.pointerType !== 'touch' ||
+      (event.target instanceof Element && event.target.closest('input,button'))
+    )
+      return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    stage.setPointerCapture?.(event.pointerId);
+  });
+  stage.addEventListener('pointercancel', () => {
+    drag = undefined;
+  });
+  stage.addEventListener('pointerup', (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x,
+      dy = event.clientY - drag.y;
+    drag = undefined;
+    if (
+      Math.abs(dx) >= tuning.ui.missionBoard.swipePx &&
+      Math.abs(dx) > Math.abs(dy)
+    )
+      choose(neighbour(dx < 0 ? 1 : -1));
+  });
+
+  function render(): void {
+    const { mission, key, shortcut } = current;
+    const briefingOpen = !!dialogue;
+    const weekly = key === 'weekly';
+    const onBulwar = key === 'regular' && selectedDistrict === 'bulwar';
+    const title =
+      key === 'regular'
+        ? onBulwar
+          ? districtText.title
+          : text.sector.name
+        : current.title;
+    tile.dataset.selection = key;
+    tile.dataset.state = shortcut.dataset.state;
+    const unavailable = locked(current);
+    const completed = shortcut.dataset.state === 'completed';
+    shortcuts.hidden =
+      progress.hidden =
+      cover.hidden =
+      prev.button.hidden =
+      next.button.hidden =
+        briefingOpen;
+    root.classList.toggle('missions-panel--briefing', briefingOpen);
+    showArt(art, current);
+    prev.update();
+    next.update();
+    type.replaceChildren(
+      missionIcon(current.icon),
+      mission
+        ? `${current.type} ${String(mission.number).padStart(2, '0')}`
+        : current.type,
+    );
+    threat.hidden = weekly || key === 'freeplay' || key === 'soon';
+    threat.textContent = fill(text.threatBadge, {
+      level: manager.state.threat.selected,
+    });
+    sectorName.textContent = title;
+    stateLabel.textContent = current.state.textContent;
+    const message = `${title} · ${stateLabel.textContent}`;
+    if (announcement.textContent !== message)
+      announcement.textContent = message;
+    // Krótkie wprowadzenie na karcie, pełny opis pozostaje w odprawie.
+    sectorDescription.textContent =
+      mission && !briefingOpen
+        ? current.description.split(/(?<=[.!?])\s+/, 1)[0]!
+        : onBulwar
+          ? districtText.description
+          : current.description;
+    const objective = mission?.objectives.find((o) => !isOptional(o));
+    goal.hidden = !objective;
+    goal.replaceChildren(
+      el('strong', undefined, text.carousel.goal),
+      objective?.label ?? '',
+    );
+    firstClear.hidden = !mission?.level;
+    firstClear.title = mission?.level
+      ? fill(text.cardReward, { data: mission.rewards.firstClear.data })
+      : '';
+    firstClear.textContent = !mission?.level
+      ? ''
+      : completed
+        ? fill(text.firstClear.claimed, {
+            percent: Math.round(runRewardsConfig.missionRepeatMult * 100),
+          })
+        : fill(text.firstClear.reward, {
+            data: mission.rewards.firstClear.data,
+          });
+    districtLabel.hidden = key !== 'regular';
+    squadPicker.root.hidden = !!mission || weekly;
+    threatToggle.hidden =
+      threatOptions.hidden =
+      heading.hidden =
+      list.hidden =
+      caption.hidden =
+      details.hidden =
+        briefingOpen || weekly || key === 'freeplay';
+    seedLabel.hidden = weekly;
+    start.setAttribute('aria-disabled', String(unavailable));
+    const label = briefingOpen
+      ? missionText.start
+      : unavailable
+        ? current.state.textContent === missionText.soon
+          ? missionText.soon
+          : missionText.locked
+        : current.launch;
+    start.querySelector('.ui-button__label')!.textContent = label;
+    start.setAttribute('aria-label', label);
+    race.hidden =
+      briefingOpen || !mission || mission.kind === 'side' || !completed;
+    if (!race.hidden) {
+      race.dataset.speedrun = key;
+      race.setAttribute('aria-label', `${speedrunText.title} · ${title}`);
+      const record = manager.state.speedrun[key];
+      best.hidden = !record;
+      best.replaceChildren();
+      race.removeAttribute('aria-description');
+      if (record) {
+        const time = raceTime(record.bestS);
+        const badge = medalBadge(record.medal);
+        best.append(el('span', 'mission-tile__time', time), badge);
+        race.setAttribute(
+          'aria-description',
+          `${speedrunText.bestTime} ${time} · ${badge.textContent}`,
+        );
+      }
+    } else delete race.dataset.speedrun;
+    story.setAttribute('aria-pressed', String(!!mission));
+    for (const entry of visible) {
+      entry.shortcut.setAttribute('aria-pressed', String(current === entry));
+      if (entry.mission) entry.shortcut.tabIndex = entry === current ? 0 : -1;
+    }
+    if (!briefingOpen && root.isConnected)
+      shortcut.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
 
   function refresh(): void {
     const state = manager.state;
@@ -663,90 +859,79 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           ? 'selected'
           : 'available';
     }
-    if (!selectedMode) describe(selectedMission);
     squadPicker.refresh();
     const completed = state.campaign.completed;
     const available = freeplayUnlocked(completed);
-    weekly.button.setAttribute('aria-disabled', String(!available));
-    weekly.button.dataset.state = available ? 'available' : 'locked';
-    weekly.state.textContent = available
-      ? [
-          challenge.week,
-          weeklyRecord,
-          state.weekly.lastClaimedWeek === challenge.week ? copy.claimed : '',
-        ]
-          .filter(Boolean)
-          .join(' · ')
-      : freeplayText.locked;
-    freeplay.button.setAttribute('aria-disabled', String(!available));
-    freeplay.button.dataset.state = available ? 'available' : 'locked';
-    freeplay.state.textContent = available ? record : freeplayText.locked;
+    let total = 0,
+      done = 0;
+    for (const entry of entries) {
+      const { key, shortcut, mission } = entry;
+      const sideMission = mission?.kind === 'side';
+      shortcut.hidden =
+        sideMission && !state.sideMissions?.accepted.includes(key);
+      if (shortcut.hidden) continue;
+      let status = 'available';
+      let label = missionText.available;
+      if (mission) {
+        const missing = mission.requires.filter(
+          (id) => !completed.includes(id),
+        );
+        if (!sideMission) {
+          total++;
+          if (completed.includes(key)) done++;
+        }
+        if (!mission.level) {
+          status = 'soon';
+          label = missionText.soon;
+        } else if (missing.length) {
+          status = 'locked';
+          label = `${missionText.locked} · ${missionText.requires}${missing.map((id) => missionDefinitions.get(id)?.title ?? id).join(', ')}`;
+        } else if (
+          sideMission
+            ? state.sideMissions?.completed.includes(key)
+            : completed.includes(key)
+        ) {
+          status = 'completed';
+          label = missionText.completed;
+        }
+      } else if (key === 'weekly' || key === 'freeplay') {
+        if (!available) {
+          status = 'locked';
+          label = freeplayText.locked;
+        } else
+          label =
+            key === 'freeplay'
+              ? record
+              : [
+                  challenge.week,
+                  weeklyRecord,
+                  state.weekly.lastClaimedWeek === challenge.week
+                    ? copy.claimed
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ');
+      } else if (key === 'soon') {
+        status = 'soon';
+        label = missionText.soon;
+      }
+      shortcut.dataset.state = status;
+      shortcut.setAttribute(
+        'aria-disabled',
+        String(status === 'locked' || status === 'soon'),
+      );
+      entry.state.textContent = label;
+      shortcut.title = `${entry.title} · ${label}`;
+    }
+    visible = entries.filter((entry) => !entry.shortcut.hidden);
+    sideTitle.hidden = !visible.some((entry) => entry.mission?.kind === 'side');
+    count.textContent = `${text.groups.story}  ${done} / ${total}`;
+    progress.setAttribute(
+      'aria-label',
+      fill(text.carousel.progress, { done, total }),
+    );
+    if (!visible.includes(current)) current = latest();
     const { max, selected } = manager.state.threat;
-    const threatName = threatLevels[selected];
-    const badge = fill(text.threatBadge, { level: selected });
-    for (const parts of cards.values()) {
-      parts.threat.textContent = badge;
-      if (threatName) parts.threat.title = threatName.name;
-    }
-    sideGrid.parentElement!.hidden =
-      !manager.state.sideMissions?.accepted.length;
-    for (const {
-      mission,
-      parts,
-      race,
-      best,
-      footer,
-      tile,
-      rewardLine,
-    } of missionCards) {
-      if (mission.kind === 'side')
-        tile.hidden = !manager.state.sideMissions?.accepted.includes(
-          mission.id,
-        );
-      const missing = mission.requires.filter((id) => !completed.includes(id));
-      const locked = !mission.level || missing.length > 0;
-      parts.button.setAttribute('aria-disabled', String(locked));
-      parts.button.dataset.state = !mission.level
-        ? 'soon'
-        : missing.length
-          ? 'locked'
-          : completedFor(mission).includes(mission.id)
-            ? 'completed'
-            : 'available';
-      parts.state.textContent = !mission.level
-        ? missionText.soon
-        : missing.length
-          ? `${missionText.locked} · ${missionText.requires}${missing
-              .map((id) => missionDefinitions.get(id)?.title ?? id)
-              .join(', ')}`
-          : completedFor(mission).includes(mission.id)
-            ? missionText.completed
-            : missionText.available;
-      const canRace = !locked && completed.includes(mission.id);
-      footer.hidden = !canRace;
-      tile.classList.toggle('mission-tile--timed', canRace);
-      if (rewardLine) {
-        if (canRace && rewardLine.parentElement !== footer)
-          footer.prepend(rewardLine);
-        else if (!canRace && rewardLine.parentElement !== parts.meta)
-          parts.meta.append(rewardLine);
-      }
-      const record = state.speedrun[mission.id];
-      best.hidden = !record;
-      if (record) {
-        const time = raceTime(record.bestS);
-        const badge = medalBadge(record.medal);
-        best.replaceChildren(el('span', 'mission-tile__time', time), badge);
-        race.setAttribute(
-          'aria-description',
-          `${speedrunText.bestTime} ${time} · ${badge.textContent}`,
-        );
-      } else {
-        best.replaceChildren();
-        race.removeAttribute('aria-description');
-      }
-      parts.threat.hidden = locked;
-    }
     for (const { level, button, note } of buttons) {
       const locked = level.level > max;
       button.setAttribute('aria-disabled', String(locked));
@@ -765,28 +950,44 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         button.title = `${level.name} · ${note.textContent}`;
       else button.title = level.name;
     }
-    const current = threatLevels[selected];
-    caption.textContent = current
-      ? fill(text.levelCaption, { level: selected, name: current.name })
+    const level = threatLevels[selected];
+    threatToggle.textContent = `${text.threat.heading} ${selected} · ${level?.name ?? ''}`;
+    caption.textContent = level
+      ? fill(text.levelCaption, { level: selected, name: level.name })
       : '';
     details.replaceChildren(
-      ...(current ? detailLines(current) : []).map((line) =>
+      ...(level ? detailLines(level) : []).map((line) =>
         el('li', undefined, line),
       ),
     );
+    render();
   }
 
   refresh();
+  queueMicrotask(() => {
+    if (!disposed && root.isConnected)
+      current.shortcut.scrollIntoView?.({
+        block: 'nearest',
+        inline: 'nearest',
+      });
+  });
   return {
     root,
     refresh,
+    cycleTab,
     dispose(): void {
       disposed = true;
-      disposeDialogue();
+      dialogue?.dispose();
       squadPicker.dispose();
       root.remove();
     },
     actions: [
+      {
+        keys: 'A / D',
+        padKeys: '{tabs}',
+        label: text.carousel.change,
+        decorative: true,
+      },
       { keys: '{navigate}', label: uiText.navigate, decorative: true },
       { keys: '{confirm}', label: uiText.select, decorative: true },
     ],

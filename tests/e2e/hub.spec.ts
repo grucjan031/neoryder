@@ -162,6 +162,7 @@ test('hub: hub open missions pokazuje nakładkę, Zamknij ją chowa, a Rozpoczni
   await expect(page.locator('.hub-screen')).toBeHidden();
   expect(await query(page, 'hubStation')).toBeNull();
   await command(page, 'hub open missions');
+  await page.locator('[data-mission=regular]').click();
   // RunScene po zapisie na mapie podmienia URL na `continue=1`, więc adres startu sprawdzamy w chwili nawigacji.
   const started = page.waitForURL(
     (url) =>
@@ -202,7 +203,10 @@ test('hub: tablica misji → wybór Poziomu zagrożenia → Rozpocznij run start
   await openHub(page);
   await command(page, 'meta threat 2');
   await command(page, 'hub open missions');
-  await expect(page.getByText('Kurogane Arms')).toBeVisible();
+  await page.locator('[data-mission=regular]').click();
+  await expect(
+    page.getByRole('heading', { name: 'Kurogane Arms' }),
+  ).toBeVisible();
   await expect(page.locator('[data-level="3"]')).toHaveAttribute(
     'aria-disabled',
     'true',
@@ -431,4 +435,83 @@ test('hub: ?campaign= zmienia pozycję Szrona i komenda arrive mission działa',
     'Użycie',
   );
   expect(errors).toEqual([]);
+});
+
+test('karuzela misji mieści kartę i pasek, pokazuje blokadę i wraca z odprawy', async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openHub(page);
+  await command(page, 'hub open missions');
+  const panel = page.locator('.missions-panel');
+  const card = panel.locator('.mission-card');
+  const start = panel.locator('[data-action=start-run]');
+  const art = panel.locator('.mission-card__cover img');
+  await expect(card).toHaveAttribute('data-selection', 'm01-maszty');
+  await expect(panel.locator('.missions-panel__peek')).toHaveCount(2);
+  await art.evaluate(async (image) => {
+    await (image as HTMLImageElement).decode();
+  });
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [
+    [1920, 1080],
+    [1366, 768],
+    [2520, 1080],
+    [844, 390],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await expect(start).toBeInViewport({ ratio: 1 });
+    await expect(card).toBeInViewport({ ratio: 1 });
+    await expect(panel.locator('[data-first-clear]')).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(panel.locator('[data-mission-list]')).toBeInViewport({
+      ratio: 1,
+    });
+    const overflow = await panel.evaluate((root) =>
+      [
+        ...root.querySelectorAll<HTMLElement>(
+          '.mission-card,.mission-card__cover,.missions-panel__side,.missions-panel__footer,.missions-panel__content',
+        ),
+      ]
+        .filter(
+          (el) =>
+            el.scrollWidth > el.clientWidth + 1 ||
+            (!el.classList.contains('missions-panel__content') &&
+              el.scrollHeight > el.clientHeight + 1),
+        )
+        .map((el) => el.className),
+    );
+    expect(overflow).toEqual([]);
+    await page.screenshot({
+      path: info.outputPath(`tablica-${width}x${height}.png`),
+    });
+  }
+  const threat = panel.getByRole('button', { name: /Poziom zagrożenia 0/ });
+  await expect(threat).toBeInViewport({ ratio: 1 });
+  await threat.click();
+  await expect(panel.locator('.missions-panel__levels')).toBeInViewport({
+    ratio: 1,
+  });
+  await threat.click();
+  await expect(panel.locator('.missions-panel__levels')).toBeHidden();
+  await page.keyboard.press('ArrowRight');
+  await expect(card).toHaveAttribute('data-selection', 'm02-punkt-kontrolny');
+  await expect(card).toContainText('Wymagane misje: Maszty');
+  await expect(start).toBeDisabled();
+  await expect(panel.locator('.mission-card__cover')).toHaveCSS(
+    'animation-name',
+    'none',
+  );
+  await page.keyboard.press('a');
+  await expect(card).toHaveAttribute('data-selection', 'm01-maszty');
+  await panel.locator('.mission-card__cover').hover();
+  await page.mouse.wheel(0, 120);
+  await expect(card).toHaveAttribute('data-selection', 'm02-punkt-kontrolny');
+  await panel.getByRole('button', { name: /Poprzednia karta/ }).click();
+  await start.click();
+  await expect(panel.locator('[data-mission-briefing]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(start).toBeFocused();
+  await expect(card).toHaveAttribute('data-selection', 'm01-maszty');
 });

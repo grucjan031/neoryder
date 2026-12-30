@@ -1,5 +1,9 @@
 # Misje fabularne
 
+## Wybór w kryjówce
+
+Karta na [tablicy misji](hub.md#tablica-misji) pokazuje ilustrację, tytuł, pierwsze zdanie `summary`, etykietę pierwszego obowiązkowego celu z `objectives`, wybrany poziom zagrożenia i nagrodę `rewards.firstClear.data`. Po ukończeniu podaje też procent zwykłej nagrody za powtórkę. Pełny opis jest w odprawie. Brak `level` oznacza „Wkrótce”, a niespełnione `requires` blokują odprawę i start, pozostawiając podgląd z nazwami wymaganych misji. Zlecenia pojawiają się po przyjęciu i korzystają z osobnej listy ukończeń.
+
 ## Bramka krzywej R28-M
 
 `npm run balance:missions` wylicza [werdykt dla 20 misji](../balance-misje.md#bramka-krzywej-r28)

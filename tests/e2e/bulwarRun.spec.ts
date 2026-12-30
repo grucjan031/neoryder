@@ -24,6 +24,7 @@ test('tablica blokuje Bulwar do M07, a wznowienie zachowuje dzielnicę i jej fal
     await page.addStyleTag({
       content: '.lil-gui { display: none !important }',
     });
+    await page.locator('[data-mission=regular]').click();
   };
   await board();
   const district = page.getByRole('group', { name: 'Dzielnica' });

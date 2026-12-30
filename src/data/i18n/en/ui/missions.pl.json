@@ -49,7 +49,17 @@
       "label": "Seed (optional)",
       "placeholder": "random"
     },
-    "start": "Start run"
+    "start": "Start run",
+    "carousel": {
+      "previous": "Previous card",
+      "next": "Next card",
+      "goal": "First objective",
+      "change": "Change card",
+      "progress": "Missions completed: {done} of {total}",
+      "start": "Start",
+      "briefing": "Start with briefing",
+      "role": "carousel"
+    }
   },
   "bar": {
     "dataHelp": "NOX is an underground cryptocurrency the corporations can't trace. Earn it from rooms, enemies, elites and victories (more at higher threat levels). Spend it in the workshop, on spells from Seweryn and on hideout upgrades.",

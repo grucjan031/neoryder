@@ -38,6 +38,11 @@ test('po finale tablica otwiera freeplay z drużyną, zagrożeniem i dwoma mutat
   const card = await board(page);
   await expect(card).toBeEnabled();
   await card.click();
+  await expect(page.locator('.mission-card')).toHaveAttribute(
+    'data-selection',
+    'freeplay',
+  );
+  await page.locator('[data-action=start-run]').click();
   await expect(page).toHaveURL(/scene=freeplay/);
   await expect(page.locator('.build-select .squad-picker')).toBeVisible({
     timeout: LOAD_TIMEOUT,

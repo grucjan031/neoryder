@@ -124,6 +124,9 @@ it('po M01–M05 misje liniowe M03 i M06 są dostępne z przerywnikiem, M01 ma o
     )!;
     expect(m01.disabled).toBe(false);
     m01.click();
+    panel.root
+      .querySelector<HTMLButtonElement>('[data-action=start-run]')!
+      .click();
     expect(
       panel.root.querySelector<HTMLElement>('[data-mission-briefing]')!.hidden,
     ).toBe(false);

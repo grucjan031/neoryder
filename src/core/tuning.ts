@@ -418,6 +418,7 @@ export const tuning = {
   },
   ui: {
     loadingTipS: 7,
+    missionBoard: { swipePx: 36, wheelPauseMs: 180 },
     /** Splasharty bez spoilerów: zwycięstwa (meta) potrzebne do aktu 1..4 (`unlockedSplashAct`). */
     splashActVictories: [0, 1, 3, 5],
     /** Nakładka startowa czeka na odczyt meta-zapisu najwyżej tyle (ms), potem zostaje przy akcie 1. */

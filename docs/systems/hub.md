@@ -847,14 +847,9 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
 `src/ui/hub/missionsPanel.ts` (+ `missionsPanel.css`), `createMissionsPanel`; teksty `src/data/ui/missions.pl.json`
 (sekcja `missions`), `missionDialogue.pl.json` i `modes.pl.json`. Kampania i tryby: [missions.md](missions.md), [modes.md](modes.md).
 
-- Karta sektora u góry: domyślnie „Kurogane Arms” (nazwa i krótki opis); po wyborze misji lub trybu pokazuje jego tytuł i opis.
-- Lista wyboru: opcjonalne „Kontynuuj misję · <tytuł>” (gdy istnieje zapis misji; → `?scene=mission&mission=<id>&continue=1`), przyciski misji kampanii
-  posortowane po `number`: „NN · Tytuł — stan” (obecnie 01 Maszty, 03 List przewozowy, 06 Odlewnia), gdzie stan to „Wkrótce” (misja bez `level`),
-  „Zablokowane · Wymagane misje: <id, …>” (nieukończone `requires`), „Ukończona” albo „Dostępna” (przyciski niedostępne są `disabled`),
-  „Zwykły run”, nagłówek „Tryby areny” i przyciski „Przejęcie”, „Szturm”, „Kradzież rdzenia” (lista „wkrótce” jest pusta).
-- Wybór misji pokazuje odprawę zamiast listy i poziomów: nagłówek „Odprawa · <tytuł>”, kwestie dialogu (`dialogueLines`), opcjonalna wstawka (`interlude`:
-  tytuł i kwestie), „Wróć do tablicy”; przycisk startu zmienia podpis na „Rozpocznij misję”. „Zwykły run” przywraca „Rozpocznij run”; tryby zmieniają podpis na
-  „Rozpocznij Przejęcie” / „Rozpocznij Szturm” / „Rozpocznij Kradzież rdzenia”.
+- Tablica zaczyna od dostępnej misji fabularnej o najwyższym `number` (wlicza ukończone). „Fabuła” wraca do tej pozycji. Odświeżenie stanu, w tym odczyt rekordów, zachowuje wybraną kartę. W karuzeli po fabule są przyjęte zlecenia, zwykły run i tryby. Pasek nad kartą daje też skróty do runu i trybów. Zapis misji dodaje „Kontynuuj misję · <tytuł>” → `?scene=mission&mission=<id>&continue=1`.
+- Znacznik wybiera kartę, ponowne użycie dostępnego znacznika lub „Rozpocznij od odprawy” otwiera `MissionDialogue` z opcjonalnym przerywnikiem. Odprawa ukrywa poziomy, pokazuje pełny opis oraz „Rozpocznij misję”. „Wróć do tablicy” i Esc/B przywracają kartę, seed i fokus przycisku. Ukończoną misję fabularną można też uruchomić „Na czas”. Przycisk mieści rekord i medal.
+- Zwykły run pozwala wybrać dzielnicę, w tym Bulwar po odblokowaniu. Run, tryby areny oraz Freeplay udostępniają skład drużyny. Freeplay i wyzwanie tygodnia pokazują warunek ukończenia kampanii albo rekord, a wyzwanie również mutatory, wyposażenie, cel i stan nagrody. Start Freeplay przekazuje skład oraz opcjonalny seed, start tygodnia prowadzi do `?scene=weekly`.
 - Poziomy zagrożenia 0..ostatni z `threat.json` (0 Rutyna, 1 Podwyższona czujność, 2 Alarm, 3 Wzmocniony patrol, 4 Obława, 5 Stan wyjątkowy, 6 Blokada
   dzielnicy, 7 Pełna mobilizacja, 8 Nocna czystka, 9 Zero tolerancji, 10 Totalna blokada) jako przyciski „Poziom N · nazwa” pod nagłówkiem „Poziom zagrożenia”.
   Poziomy `<= threat.max` są aktywne, wyższe
@@ -865,7 +860,7 @@ powrotna (`showDebrief`, `src/ui/missionUi.ts`; teksty `missionDialogue.pl.json`
   `budgetMult − 1`; poziom bez modyfikatorów: „Bez modyfikatorów wrogów”), „Nagrody +N%” (`rewardMult − 1`; przy 1: „Nagrody bez premii”) i „+K NOX za
   zwycięstwo” (`victoryData`, tylko gdy `> 0`).
 - Pole opcjonalnego seeda („Seed (opcjonalnie)”, placeholder „losowy”) i przycisk startu → `navigate('?' + params)`, gdzie `loadout=meta`,
-  `scene` = `mission` (wybrana misja ma `level`) albo `run`, `seed` = wpisany albo losowy (jeśli wybrano tryb areny i seed pusty — brak `seed`),
+  `scene` = `mission` (wybrana misja ma `level`) albo `run`, `seed` = wpisany albo losowy (zwykły run z pustym polem dostaje też `randomSeed=1`),
   `mission=<id>` dla misji, `mode=<id>` dla trybu; host dokleja `debug=1`. Losowy seed to 4 liczby hex z `crypto.getRandomValues` połączone `-`
   (to UI, nie symulacja). Run czyta wybrany poziom z meta (`RunScene`, `loadout=meta`).
 - Testy: `tests/unit/missionsPanel.test.ts`; e2e: `hub.spec.ts` (`meta threat 2` → wybór → run z `threatLevel` 2).
@@ -890,10 +885,6 @@ i tekst w ciepłej bieli. Przy pierwszym wejściu po runie z Danymi lub Rdzeniam
 w `lastRuns[].rewards` pasek pokazuje oba objaśnienia przez 6000 ms (stała UI).
 Flaga `neoryder.ui.currencyHint` w localStorage zapobiega powtórzeniu;
 przy niedostępnym storage działa flaga sesji. `dispose()` usuwa timer.
-
-Tablica misji ukrywa nagłówek „Poziom zagrożenia” po wyborze misji i przywraca
-go po „Wróć”. Nagłówek odprawy (`briefingHeading`) jest osobnym elementem.
-Regresję sprawdza `tests/unit/missionsPanel.test.ts`.
 
 ## Reakcje na powrót
 

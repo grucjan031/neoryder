@@ -49,7 +49,17 @@
       "label": "Seed (opcjonalnie)",
       "placeholder": "losowy"
     },
-    "start": "Rozpocznij run"
+    "start": "Rozpocznij run",
+    "carousel": {
+      "previous": "Poprzednia karta",
+      "next": "Następna karta",
+      "goal": "Pierwszy cel",
+      "change": "Zmień kartę",
+      "progress": "Ukończone misje: {done} z {total}",
+      "start": "Rozpocznij",
+      "briefing": "Rozpocznij od odprawy",
+      "role": "karuzela"
+    }
   },
   "bar": {
     "dataHelp": "NOX to podziemna kryptowaluta, której korporacje nie potrafią namierzyć. Zarabiasz ją za pokoje, wrogów, elity i zwycięstwo (więcej na wyższym Poziomie zagrożenia). Wydajesz ją w Warsztacie, u Seweryna na spelle i na rozbudowę kryjówki.",
