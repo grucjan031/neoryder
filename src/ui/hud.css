@@ -1082,6 +1082,17 @@
 .hud__toast.hud__flash--alternate {
   animation-name: hud-toast-b;
 }
+/* Całe zdania do przeczytania w przerwie przed falą, nie hasło. */
+.hud__toast.hud__toast--notice {
+  max-width: min(620px, 70vw);
+  color: var(--hud-text);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-transform: none;
+  white-space: pre-line;
+  animation-duration: 3s;
+}
 @keyframes hud-toast-a {
   0%,
   75% {

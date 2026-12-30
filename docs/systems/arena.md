@@ -88,13 +88,53 @@ Algorytm i determinizm (`src/world/waves.ts`):
 Scena `?scene=arena-mutators` (przycisk „Arena wyzwań” w menu) to zwykła arena
 z jednym mutatorem losowanym z seeda (`?seed=`; bez parametru seed to bieżąca
 data, więc mutator zmienia się codziennie). Definicje: `src/data/mutators/*.json`
-(schemat `arenaMutatorSchema`): `low-gravity` (`gravityScale` 0.5),
-`fast-enemies` (`moveSpeed` ×1.5), `limited-ammo` (`ammoCapacity` 60, wspólna
-pula na wszystkie bronie, odnawiana przy restarcie) i `darkness`
-(`arenaLightScale` 0.2, skaluje tylko światła globalne; kolory otoczenia
-bez zmian, neony pozostają). Efekt to `StatModifier` ze źródłem `arena:mutator`.
-Opis mutatora widać na ekranie wyboru zestawu i w HUD. Debug: `mutator [id|seed]`,
-`query('mutator')`. Zwykła arena (`?scene=arena`) działa bez mutatorów.
+(schemat `arenaMutatorSchema`), angielskie teksty w `src/data/i18n/en/mutators/`.
+Debug: `mutator [id|seed]`, `query('mutator')`. Zwykła arena (`?scene=arena`)
+działa bez mutatorów.
+
+### Definicja
+
+- `effect` to główna zmiana, `also` to kolejne. Efekt z polem `target`
+  (`player` albo `enemies`) dopuszcza tylko statystyki czytane po tej stronie,
+  z mnożnikiem 0,25–3. Gracz: `damage`, `damageTaken`, `maxHealth`, `moveSpeed`,
+  `dashCooldown`, `energyRegen`, `coolingRate`. Wrogowie: `maxHealth`, `damage`,
+  `moveSpeed`, `attackSpeed`. Starsze efekty bez `target` działają jak dotąd.
+- `triggers` mają ten sam kształt i reguły co w implantach. Działają obok
+  wyzwalaczy implantów (`SynergySystem.setMutatorTriggers`), bez komunikatu
+  synergii i bez licznika osiągnięć.
+- `excludes` to id, z którymi mutator nie tworzy pary. Wystarczy wpis po jednej
+  stronie; nieznane id zatrzymuje ładowanie.
+
+| id                | Działanie                                                                 |
+| ----------------- | ------------------------------------------------------------------------- |
+| `low-gravity`     | grawitacja gracza i ciał ×0,5                                             |
+| `fast-enemies`    | ruch wrogów ×1,5                                                          |
+| `limited-ammo`    | wspólna pula 60 na wszystkie bronie                                       |
+| `darkness`        | światła globalne ×0,2; neony zostają                                      |
+| `glass`           | gracz: obrażenia zadane i otrzymane ×1,6                                  |
+| `adrenaline`      | gracz: odnowienie uniku ×0,45, ruch ×1,15; wrogowie: tempo ataków ×1,25   |
+| `resonance-storm` | gracz: regeneracja energii ×2,5, chłodzenie ×0,6                          |
+| `blood-price`     | gracz: maks. zdrowie ×0,6; pokonanie wroga leczy 5                        |
+| `chain-reaction`  | pokonany wybucha (16, 3,5 m, odrzut 2, odnowienie 0,05 s); wrogowie biją ×1,2 |
+| `colossi`         | wrogowie: zdrowie ×1,5, obrażenia ×1,2, ruch ×0,8                         |
+| `overheat`        | chłodzenie ×0,7; przegrzanie razi wrogów (21, 5 m, odrzut 14, odnowienie 3 s) |
+| `mirror`          | wrogowie: tempo ataków ×1,2; odbicie daje 8 energii i obrażenia ×1,25 na 3 s |
+
+Pary wykluczone: `glass`+`blood-price`, `colossi`+`fast-enemies`,
+`resonance-storm`+`overheat`, `limited-ammo`+`overheat`.
+
+### Zasady
+
+- Zmiana maksymalnego zdrowia zachowuje procent zdrowia gracza.
+- Zabójstwo wybuchem z wyzwalacza nie uruchamia kolejnego wybuchu (znacznik
+  `#synergy`). Leczenie `blood-price` liczy każdego pokonanego, także wybuchem.
+  Zabójstwa sojuszników i zagrożeń otoczenia się nie liczą.
+- Tempo ataków wrogów skraca przerwy Szturmowców, Strzelców, Dronów i wież.
+  Haker, Sanitariusz, wsparcie, bossowie i ruchy specjalne mają własne
+  odnowienia. Gdy nakładają się ataki wielu wrogów, limit reżysera może
+  zmniejszyć różnicę.
+- Gdy w przerwie zaczyna działać inny zestaw, `Hud.notice` pokazuje nazwy
+  i opisy przez 3 s. Start walki je chowa. W rogu HUD zostają same nazwy.
 
 ## Konsola debug
 

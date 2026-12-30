@@ -1,0 +1,24 @@
+{
+  "id": "blood-price",
+  "name": "Cena krwi",
+  "description": "Masz mniej zdrowia, ale każdy pokonany przez ciebie wróg cię leczy.",
+  "effect": {
+    "target": "player",
+    "stat": "maxHealth",
+    "value": 0.6
+  },
+  "triggers": [
+    {
+      "when": {
+        "event": "enemy_killed"
+      },
+      "effects": [
+        {
+          "kind": "heal",
+          "amount": 5
+        }
+      ],
+      "cooldownS": 0.01
+    }
+  ]
+}

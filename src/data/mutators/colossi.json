@@ -1,0 +1,23 @@
+{
+  "id": "colossi",
+  "name": "Kolosy",
+  "description": "Wrogowie są wolniejsi, ale wytrzymalsi i biją mocniej.",
+  "effect": {
+    "target": "enemies",
+    "stat": "maxHealth",
+    "value": 1.5
+  },
+  "also": [
+    {
+      "target": "enemies",
+      "stat": "damage",
+      "value": 1.2
+    },
+    {
+      "target": "enemies",
+      "stat": "moveSpeed",
+      "value": 0.8
+    }
+  ],
+  "excludes": ["fast-enemies"]
+}

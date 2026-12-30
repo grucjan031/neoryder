@@ -1,9 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LOAD_TIMEOUT } from './helpers';
-import darkness from '../../src/data/mutators/darkness.json' with { type: 'json' };
-import fast from '../../src/data/mutators/fast-enemies.json' with { type: 'json' };
-import ammo from '../../src/data/mutators/limited-ammo.json' with { type: 'json' };
-import gravity from '../../src/data/mutators/low-gravity.json' with { type: 'json' };
+import { readdirSync, readFileSync } from 'node:fs';
+
+const mutatorDir = new URL('../../src/data/mutators/', import.meta.url);
+const mutators = readdirSync(mutatorDir).map(
+  (file) =>
+    JSON.parse(readFileSync(new URL(file, mutatorDir), 'utf8')) as {
+      name: string;
+    },
+);
 
 const command = (page: Page, line: string) =>
   page.evaluate((s) => window.__neoryder?.command(s), line);
@@ -51,9 +56,7 @@ test('po finale tablica otwiera freeplay z drużyną, zagrożeniem i dwoma mutat
   );
   await expect(hud).toBeVisible();
   const caption = (await hud.textContent()) ?? '';
-  expect(
-    [darkness, fast, ammo, gravity].filter((m) => caption.includes(m.name)),
-  ).toHaveLength(2);
+  expect(mutators.filter((m) => caption.includes(m.name))).toHaveLength(2);
 });
 
 for (const [profile, title] of [

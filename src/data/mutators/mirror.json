@@ -1,0 +1,31 @@
+{
+  "id": "mirror",
+  "name": "Lustro",
+  "description": "Wrogowie atakują częściej, ale odbity pocisk daje energię i na chwilę wzmacnia twoje ataki.",
+  "effect": {
+    "target": "enemies",
+    "stat": "attackSpeed",
+    "value": 1.2
+  },
+  "triggers": [
+    {
+      "when": {
+        "event": "projectile_reflected"
+      },
+      "effects": [
+        {
+          "kind": "add_energy",
+          "amount": 8
+        },
+        {
+          "kind": "stat_modifier_timed",
+          "stat": "damage",
+          "type": "mult",
+          "value": 1.25,
+          "durationS": 3
+        }
+      ],
+      "cooldownS": 0.8
+    }
+  ]
+}

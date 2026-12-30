@@ -209,6 +209,12 @@ interface EventFacts {
   blast?: { point: Vec3; radiusM: number };
 }
 
+interface TriggerData {
+  when: SynergyWhen;
+  effects: SynergyEffect[];
+  cooldownS?: number;
+}
+
 type TimedEffect = Extract<SynergyEffect, { kind: 'stat_modifier_timed' }>;
 interface TimedEntry {
   effect: TimedEffect;
@@ -227,6 +233,7 @@ export class SynergySystem {
   private overheated = false;
   private tags = new Map<string, number>();
   private implantTriggers: SynergyDefinition[] = [];
+  private mutatorTriggers: SynergyDefinition[] = [];
   private readonly cooldowns = new Map<string, number>();
   private readonly timed = new Map<string, TimedEntry[]>();
   private readonly off: (() => void)[];
@@ -249,17 +256,17 @@ export class SynergySystem {
       }),
       bus.on('ally_spawned', (e) => {
         this.allies.add(e.id);
-        for (const def of this.implantTriggers)
+        for (const def of this.sourceTriggers())
           this.applyAllyModifiers(e.id, def);
       }),
       bus.on('ally_evacuated', (e) => {
         this.allies.delete(e.id);
-        for (const def of this.implantTriggers)
+        for (const def of this.sourceTriggers())
           this.ctx.damage.stats?.(e.id)?.removeBySource(def.id);
       }),
       bus.on('ally_revived', (e) => {
         this.allies.add(e.id);
-        for (const def of this.implantTriggers)
+        for (const def of this.sourceTriggers())
           this.applyAllyModifiers(e.id, def);
       }),
       bus.on('entity_despawned', (e) => {
@@ -313,7 +320,7 @@ export class SynergySystem {
         for (const { effect } of entries)
           if (effect.hitTags?.some((tag) => hit.tags.includes(tag)))
             mods.push({ ...effect, source });
-      for (const def of [...this.defs, ...this.implantTriggers]) {
+      for (const def of [...this.defs, ...this.sourceTriggers()]) {
         if (
           def.when.event !== 'before_hit' ||
           !this.isActive(def) ||
@@ -352,28 +359,44 @@ export class SynergySystem {
   }
 
   setImplantTriggers(
-    entries: readonly {
-      implantId: string;
-      trigger: {
-        when: SynergyWhen;
-        effects: SynergyEffect[];
-        cooldownS?: number;
-      };
-    }[],
+    entries: readonly { implantId: string; trigger: TriggerData }[],
   ): void {
+    this.implantTriggers = this.replaceTriggers(
+      this.implantTriggers,
+      'implant',
+      entries.map(({ implantId, trigger }) => ({ owner: implantId, trigger })),
+    );
+  }
+
+  /** Drugie, niezależne od implantów źródło wyzwalaczy: aktywne mutatory areny. */
+  setMutatorTriggers(
+    entries: readonly { mutatorId: string; trigger: TriggerData }[],
+  ): void {
+    this.mutatorTriggers = this.replaceTriggers(
+      this.mutatorTriggers,
+      'mutator',
+      entries.map(({ mutatorId, trigger }) => ({ owner: mutatorId, trigger })),
+    );
+  }
+
+  private replaceTriggers(
+    previous: readonly SynergyDefinition[],
+    source: 'implant' | 'mutator',
+    entries: readonly { owner: string; trigger: TriggerData }[],
+  ): SynergyDefinition[] {
     const counts = new Map<string, number>();
-    const next = entries.map(({ implantId, trigger }) => {
-      const index = counts.get(implantId) ?? 0;
-      counts.set(implantId, index + 1);
+    const next = entries.map(({ owner, trigger }) => {
+      const index = counts.get(owner) ?? 0;
+      counts.set(owner, index + 1);
       return {
         ...trigger,
-        id: `implant:${implantId}:${index}`,
-        name: implantId,
+        id: `${source}:${owner}:${index}`,
+        name: owner,
         requires: [],
       };
     });
     const ids = new Set(next.map((def) => def.id));
-    for (const def of this.implantTriggers) {
+    for (const def of previous) {
       if (ids.has(def.id)) continue;
       for (const ally of this.allies)
         this.ctx.damage.stats?.(ally)?.removeBySource(def.id);
@@ -382,9 +405,13 @@ export class SynergySystem {
       this.timed.delete(def.id);
       this.rebuildModifiers(def.id);
     }
-    this.implantTriggers = next;
     for (const ally of this.allies)
       for (const def of next) this.applyAllyModifiers(ally, def);
+    return next;
+  }
+
+  private sourceTriggers(): SynergyDefinition[] {
+    return [...this.implantTriggers, ...this.mutatorTriggers];
   }
 
   private applyAllyModifiers(ally: EntityId, def: SynergyDefinition): void {
@@ -430,6 +457,7 @@ export class SynergySystem {
 
   dispose(): void {
     this.setImplantTriggers([]);
+    this.setMutatorTriggers([]);
     for (const off of this.off) off();
     this.off.length = 0;
     this.reset();
@@ -448,10 +476,18 @@ export class SynergySystem {
   }
 
   private fire(event: SynergyEvent, facts: EventFacts): void {
-    if (facts.tags?.includes(SYNERGY_TAG)) return;
-    for (const def of [...this.defs, ...this.implantTriggers]) {
+    const derived = facts.tags?.includes(SYNERGY_TAG) ?? false;
+    for (const def of [...this.defs, ...this.sourceTriggers()]) {
       if (def.when.event !== event || !this.isActive(def)) continue;
-      if (this.cooldowns.has(def.id)) continue;
+      const fromMutator = this.mutatorTriggers.includes(def);
+      // Samo leczenie z mutatora liczy każdego pokonanego, także wybuchem: nie może się zapętlić.
+      const perKill =
+        fromMutator &&
+        event === 'enemy_killed' &&
+        def.effects.every((effect) => effect.kind === 'heal');
+      if (derived && !perKill) continue;
+      const cooldown = perKill ? `${def.id}:${facts.target}` : def.id;
+      if (this.cooldowns.has(cooldown)) continue;
       if (!this.matches(def, facts)) continue;
       // Wyzwolenie liczy się tylko, gdy choć jeden efekt zadziałał (np. łańcuch bez celu — nie).
       let applied = false;
@@ -459,11 +495,13 @@ export class SynergySystem {
         applied = this.apply(def, effect, facts) || applied;
       if (!applied) continue;
       if (def.cooldownS !== undefined)
-        this.cooldowns.set(def.id, def.cooldownS);
-      this.bus.emit('synergy_triggered', {
-        synergy: def.id,
-        user: this.ctx.user,
-      });
+        this.cooldowns.set(cooldown, def.cooldownS);
+      // Mutator nie jest synergią: bez komunikatu z nazwą i bez licznika osiągnięć.
+      if (!fromMutator)
+        this.bus.emit('synergy_triggered', {
+          synergy: def.id,
+          user: this.ctx.user,
+        });
     }
   }
 

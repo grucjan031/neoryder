@@ -209,6 +209,7 @@ import {
 } from '../world/endless';
 import {
   arenaMutators,
+  mutatorEffects,
   rollArenaMutator,
   type ArenaMutator,
 } from '../world/arenaMutators';
@@ -399,6 +400,9 @@ export class Arena implements Scene {
   private offers: ImplantDefinition[] = [];
   private preparedWave = 0;
   private secondMutator?: ArenaMutator;
+  /** Zestaw mutatorów, o którym gracz już wie; zmiana w przerwie pokazuje komunikat. */
+  private announced = '';
+  private noticeShown = false;
   private seed: string | null = null;
   private weekly?: ReturnType<typeof weeklyChallenge>;
   private get canChooseBuild() {
@@ -1679,6 +1683,7 @@ export class Arena implements Scene {
     this.shatter.step(dt);
     this.executeTarget = this.execute.targetId();
     if (this.attempt && this.offers.length > 0) this.openEndlessIntermission();
+    this.syncMutatorNotice();
   }
 
   render(alpha: number, frameDt = 1 / 60, cameraOverride?: CameraPose): void {
@@ -2092,6 +2097,7 @@ export class Arena implements Scene {
     this.state = 'playing';
     this.kills = 0;
     this.director.start(1, this.ctx.rng.fork('waves'));
+    this.announced = '';
     this.emitHealth();
     this.heldItem.reset(this.loadout.startHeld);
     this.joinSquad();
@@ -2224,23 +2230,44 @@ export class Arena implements Scene {
   private applyMutator(spawnModifiers: StatModifier[] = []): void {
     const mutator = this.mutator;
     if (!mutator && !this.infinite) return;
+    const previousMax = this.health.max;
+    const healthFraction = this.health.current / previousMax;
     for (const id of arenaMutators.keys()) {
       this.player.stats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
       this.playerStats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
     }
     const active = this.activeMutators;
-    for (const { id, effect } of active) {
-      const { stat, value } = effect;
-      const modifier: StatModifier = {
-        stat,
-        value,
-        type: stat === 'ammoCapacity' ? 'flat' : 'mult',
-        source: `${MUTATOR_SOURCE}:${id}`,
-      };
-      if (stat === 'moveSpeed') spawnModifiers.push(modifier);
-      else if (stat === 'gravityScale') this.player.stats.add(modifier);
-      else this.playerStats.add(modifier);
+    for (const definition of active)
+      for (const effect of mutatorEffects(definition)) {
+        const { stat, value } = effect;
+        const modifier: StatModifier = {
+          stat,
+          value,
+          type: stat === 'ammoCapacity' ? 'flat' : 'mult',
+          source: `${MUTATOR_SOURCE}:${definition.id}`,
+        };
+        // Bez jawnego celu: moveSpeed dotyczy wrogów, grawitacja ruchu gracza.
+        const target = 'target' in effect ? effect.target : undefined;
+        if (target === 'enemies' || (!target && stat === 'moveSpeed'))
+          spawnModifiers.push(modifier);
+        else if (
+          stat === 'gravityScale' ||
+          stat === 'moveSpeed' ||
+          stat === 'dashCooldown'
+        )
+          this.player.stats.add(modifier);
+        else this.playerStats.add(modifier);
+      }
+    // Zmiana maksimum zachowuje procent zdrowia, więc nigdy nie zabija.
+    if (this.health.max !== previousMax) {
+      this.health.set(this.health.max * healthFraction);
+      this.emitHealth();
     }
+    this.synergies.setMutatorTriggers(
+      active.flatMap(({ id, triggers }) =>
+        (triggers ?? []).map((trigger) => ({ mutatorId: id, trigger })),
+      ),
+    );
     this.manager.setSpawnModifiers(spawnModifiers);
     this.world.gravity.y = this.player.gravity;
     this.ammoRemaining = active.some(
@@ -2251,6 +2278,25 @@ export class Arena implements Scene {
     if (this.id === ARENA_MUTATORS_SCENE && mutator)
       this.buildSelect?.setBriefing(`${mutator.name}. ${mutator.description}`);
     this.updateMutatorHud();
+  }
+
+  /** Opis nowych warunków walki: tylko w przerwie przed falą, start walki go chowa. */
+  private syncMutatorNotice(): void {
+    if (this.state !== 'playing' || this.director.currentPhase !== 'break') {
+      if (this.noticeShown) this.hud?.notice('');
+      this.noticeShown = false;
+      return;
+    }
+    const active = this.activeMutators;
+    const key = active.map(({ id }) => id).join();
+    if (key === this.announced) return;
+    this.announced = key;
+    this.noticeShown = key !== '';
+    this.hud?.notice(
+      active
+        .map(({ name, description }) => `${name}: ${description}`)
+        .join('\n'),
+    );
   }
 
   private updateMutatorHud(): void {

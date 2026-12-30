@@ -331,7 +331,7 @@ Mnożnik liczebności poziomu trudności skaluje wrogów zwykłych, ale łączna
 liczba nie przekracza limitu, a Egzekutor jest zawsze jeden. Zdrowie i
 obrażenia rosną także po osiągnięciu limitu liczebności. Co piąta fala
 zawiera Egzekutora. Od trzeciej fali i co trzy fale losuje się mutator
-z katalogu Areny wyzwań. Działa do kolejnego losowania. Mutator, mnożniki
+z katalogu Areny wyzwań ([arena.md](arena.md)). Działa do kolejnego losowania. Mutator, mnożniki
 wrogów i odnowienie limitowanej amunicji nakładają się w chwili startu
 przerwy przed daną falą, więc gracz widzi zmianę, zanim pojawią się wrogowie.
 Uszkodzony rekord lub rekord z nowszej wersji gry daje pusty rekord i
@@ -362,7 +362,7 @@ ataków innych wrogów.
 
 ### Freeplay po kampanii
 
-Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Dodatkowo każda ukończona fala powyżej piątej płaci NOX równe jednej trzeciej swojego numeru (`waveData`), np. 13 NOX do fali 10 i 150 do fali 30. W modelu daje to ok. 700–870 NOX/h przy każdej długości próby, czyli tyle co wygrany run bez zagrożenia (ok. 770). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
+Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory, bez par wykluczonych polem `excludes`. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Dodatkowo każda ukończona fala powyżej piątej płaci NOX równe jednej trzeciej swojego numeru (`waveData`), np. 13 NOX do fali 10 i 150 do fali 30. W modelu daje to ok. 700–870 NOX/h przy każdej długości próby, czyli tyle co wygrany run bez zagrożenia (ok. 770). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
 
 # Tryby R19
 
@@ -413,7 +413,7 @@ Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 n
 
 ## Wyzwanie tygodnia
 
-Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 80 NOX. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
+Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne, niewykluczające się mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 80 NOX. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
 
 ## Debug
 

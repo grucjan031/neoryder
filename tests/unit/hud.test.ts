@@ -684,6 +684,29 @@ describe('Hud', () => {
     expect(items()[1]).toContain('hud__slot--active');
   });
 
+  it('wyzwalacz implantu pokazuje nazwę implantu, nie identyfikator', () => {
+    bus.emit('synergy_triggered', {
+      synergy: 'implant:thermalFuse:0',
+      user: 1,
+    });
+    expect(query('.hud__toast').textContent).toBe('Bezpiecznik termiczny');
+  });
+
+  it('opis warunków walki chowa się na żądanie, ale nie zabiera cudzego komunikatu', () => {
+    const toast = query('.hud__toast');
+    hud.notice('Szkło: pierwszy\nLustro: drugi');
+    expect(toast.hidden).toBe(false);
+    expect(toast.classList.contains('hud__toast--notice')).toBe(true);
+    hud.notice('');
+    expect(toast.hidden).toBe(true);
+    hud.notice('Szkło: pierwszy');
+    bus.emit('synergy_triggered', { synergy: 'nieistniejaca', user: 1 });
+    expect(toast.classList.contains('hud__toast--notice')).toBe(false);
+    hud.notice('');
+    expect(toast.hidden).toBe(false);
+    expect(toast.textContent).toBe('nieistniejaca');
+  });
+
   it('toast synergii i wskaźnik ostrza w locie', () => {
     const toast = query('.hud__toast');
     bus.emit('synergy_triggered', { synergy: 'nieistniejaca', user: 2 });

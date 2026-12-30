@@ -3658,6 +3658,12 @@ Broń pociskowa: opcjonalne `sprintSpreadScale` (liczba >= 1) zastępuje `tuning
 
 `Scene.photo?(): PhotoHost | null` (`src/scenes/index.ts`), tylko odczyt świata; `null` = teraz niedostępny. `PhotoHost { origin: { position, yaw, pitch }; sweep(from, to): Vec3 }` (`src/core/photo.ts`). Scena z `photo()` musi w `render` przyjmować obcą kamerę i chować wtedy ręce gracza. `PauseMenu.show(canReturnToHub, canPhoto)`. Znaczniki w świecie chowa się po nazwie obiektu (`WORLD_MARKERS` w `src/ui/photoMode.ts`).
 
+## Mutatory areny: efekty, wyzwalacze, pary
+
+- `arenaMutatorSchema`: `effect` i opcjonalne `also` (efekt z `target: 'player' | 'enemies'` albo starszy bez celu), `triggers` w kształcie `implantTriggerSchema`, `excludes`. `mutatorEffects(m)` zwraca wszystkie efekty, `mutatorsCompatible(a, b)` mówi, czy para jest dozwolona, `loadArenaMutators(raws)` waliduje katalog.
+- `SynergySystem.setMutatorTriggers([{ mutatorId, trigger }])`: drugie źródło wyzwalaczy obok `setImplantTriggers`. Nie emituje `synergy_triggered`. Wyzwalacz `enemy_killed` złożony tylko z `heal` liczy odnowienie osobno dla każdego pokonanego i łapie też zabójstwa z tagiem `#synergy`.
+- `Hud.notice(text)`: opis nowych warunków walki (3 s, wiersze po znaku nowej linii); pusty tekst chowa tylko ten opis.
+
 ## Wyjście ze sceny i zaległe zapisy
 
 - `Scene.beforeLeave?(): Promise<unknown>`: menu pauzy („Menu główne”, „Kryjówka”) woła je przed zmianą strony i czeka najwyżej `tuning.run.rewardSaveTimeoutS`. Kryjówka ponawia nieudany zapis, rewanż dopisuje zaległe wyniki, a arena, rewanż i misja pokonanych wrogów.

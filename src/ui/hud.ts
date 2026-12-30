@@ -36,6 +36,7 @@ import {
 } from '../combat/damage/damageLog';
 import { createDeathReport } from './deathReport';
 import type { Loadout } from '../progression/loadout';
+import { implantDefinitions } from '../progression/implants';
 import { synergyDefinitions } from '../progression/synergies';
 import { echo } from '../progression/coreDefinitions';
 
@@ -272,6 +273,16 @@ function createFlash(className: string) {
   };
 }
 
+/** Nazwa wyzwalacza dla gracza: synergia po id, implant po `implant:<id>:<numer>`. */
+function triggerName(id: string): string {
+  const [kind, owner = ''] = id.split(':');
+  return (
+    (kind === 'implant'
+      ? implantDefinitions.get(owner)?.name
+      : synergyDefinitions.find((def) => def.id === id)?.name) ?? id
+  );
+}
+
 /** Widok stanu gracza; wszystkie dane rozgrywki pochodzą z EventBus. */
 export class Hud {
   private readonly arenaMutator = element(
@@ -285,6 +296,20 @@ export class Hud {
       `${text.arenaMutator} · ${name}${ammo === null ? '' : ` · ${text.arenaAmmo} ${ammo}`}`,
     );
     this.arenaMutator.hidden = !name;
+  }
+
+  /** Dłuższy opis nowych warunków walki, wiersze po znaku nowej linii. Pusty tekst chowa tylko ten opis. */
+  notice(message: string): void {
+    if (message) this.showToast(message, true);
+    else if (this.toast.node.classList.contains('hud__toast--notice'))
+      this.toast.node.hidden = true;
+  }
+
+  private showToast(message: string, notice = false): void {
+    this.toast.node.style.color = '';
+    this.toast.node.classList.toggle('hud__toast--notice', notice);
+    setText(this.toast.node, message);
+    this.toast.show();
   }
   private readonly unsubscribe: (() => void)[];
   private readonly root = element('div', 'hud');
@@ -749,30 +774,20 @@ export class Hud {
       bus.on('perk_triggered', () => this.refreshDim()),
       bus.on('synergy_triggered', ({ synergy, user }) => {
         if (user !== opts.playerId) return;
-        this.toast.node.style.color = '';
-        setText(
-          this.toast.node,
-          synergyDefinitions.find((def) => def.id === synergy)?.name ?? synergy,
-        );
-        this.toast.show();
+        this.showToast(triggerName(synergy));
       }),
       bus.on('metroEjected', () => {
-        this.toast.node.style.color = '';
-        setText(this.toast.node, text.metroEjected);
-        this.toast.show();
+        this.showToast(text.metroEjected);
       }),
       bus.on('trait_message', ({ text }) => {
         this.traitMessages.push(text);
       }),
       bus.on('mechanism_message', (event) => {
-        this.toast.node.style.color = '';
-        setText(
-          this.toast.node,
+        this.showToast(
           mechanismText.messages[
             event.text as keyof typeof mechanismText.messages
           ],
         );
-        this.toast.show();
       }),
       bus.on('blade_thrown', ({ owner }) => {
         if (owner === opts.playerId) this.blade.hidden = false;
@@ -960,9 +975,8 @@ export class Hud {
       if (this.respawnPanelS <= 0) this.respawnPanel.hidden = true;
     }
     if (this.traitMessages.length && this.toast.node.hidden) {
+      this.showToast(this.traitMessages.shift()!);
       this.toast.node.style.color = '#fff1e4';
-      setText(this.toast.node, this.traitMessages.shift()!);
-      this.toast.show();
     }
     this.perkHud.step(dt);
     for (const slot of this.powerSlots) {
