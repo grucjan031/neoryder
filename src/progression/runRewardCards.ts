@@ -63,6 +63,7 @@ export const runRewardsConfigSchema = z
     /** Część zwykłej nagrody (XP i NOX) za powtórkę ukończonej misji fabularnej. */
     missionRepeatMult: z.number().finite().min(0).max(1),
     /** Szansa, że jedna z kart wyboru zamieni się w fragment legendy (Klaser). */
+    legendExchangeCost: z.number().int().positive(),
     legendChance: z.number().finite().min(0).max(1),
     /** Litość: po tylu odebranych wyborach bez fragmentu następny go zawiera na pewno. */
     legendPityRuns: z.number().int().min(1),

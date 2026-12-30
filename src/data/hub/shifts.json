@@ -111,19 +111,19 @@
           "asleep": true
         },
         "hela": {
-          "position": { "x": 19, "y": 6.075, "z": -11.86 },
+          "position": { "x": 18.75, "y": 6.075, "z": -11.86 },
           "rotationDeg": 0,
           "lying": true,
           "asleep": true
         },
         "witek": {
-          "position": { "x": 19, "y": 7.105, "z": -11.86 },
+          "position": { "x": 18.75, "y": 7.105, "z": -11.86 },
           "rotationDeg": 0,
           "lying": true,
           "asleep": true
         },
         "olek": {
-          "position": { "x": 20.9, "y": 7.105, "z": -11.86 },
+          "position": { "x": 20.4, "y": 7.105, "z": -11.86 },
           "rotationDeg": 0,
           "lying": true,
           "asleep": true
@@ -400,7 +400,7 @@
           "animation": "Idle_Loop"
         },
         "ewa": {
-          "position": { "x": 19, "y": 7.105, "z": -11.86 },
+          "position": { "x": 18.75, "y": 7.105, "z": -11.86 },
           "rotationDeg": 0,
           "lying": true,
           "asleep": true

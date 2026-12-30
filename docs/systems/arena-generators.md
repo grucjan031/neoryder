@@ -218,6 +218,57 @@ są większe niż stare pokoje 16–40 m i mają odrębne motywy. Powstają z ge
 `docs/arenas/run/<id>.svg`. Ręcznie pisanego JSON-u pokoju runu się nie zostawia.
 Projekt i motywy 17 pokoi: `briefs/areny.md` (partie A, B, C).
 
+### Kolizje i wyposażenie run1–run11
+
+W tych generatorach `_fitBodies.mjs` stosuje lokalne bryły z `_bodyShapes.json`.
+Kształty odtwarza `python tools/arenas/run/bakeBodyShapes.py <model> …`.
+Środek i obrót bryły wynikają z pozycji, skali i kąta modelu. Po osadzeniu
+rekwizytów przy ścianach wywołaj `fitBodies(k, opcje)`. Opcja `only` ogranicza
+listę bloków, a `include` włącza wybrane modele współdzielone z innymi mapami.
+Dekoracje wybiera lista `decor` lub funkcja `includeDecor`, np. tylko we wnętrzu
+otwieranego sklepu S-05 na run2. Nie dodawaj ponownie brył tego samego mebla.
+Ukryte bryły zatrzymują ciało. Trafienia pocisków sprawdza siatka modelu.
+Widoczny blok może mieć rozmiar samego rdzenia, dlatego w testach mocowania
+i pokrycia osłonami używaj wymiarów modelu.
+
+Na run1 automat uzupełnia światło, na run10 koryguje blask ognisk.
+Regały, balustrady, witryny i szafki dworca run9 nie są nośnikami dodatkowego
+wyposażenia. Po zmianie geometrii sprawdź dojścia do mechanizmów oraz trasy
+z punktu startu na obie strony przeszkód. [Audyt run1–run11](../maps/audyt-2026-12-29.md#run1run11)
+opisuje przypadki do odtworzenia w grze.
+
+### Kolizje i wyposażenie run12–run22
+
+Studio run12 korzysta z `_fitBodies.mjs`. Przy stole prezenterskim kolizje
+pochodzą z modelu dekoracji. Trybuna i rusztowanie mają osobne podpory.
+Na run14–run22 `_bodyFit.mjs` po `bodyBlocks` rozpoznaje także obrócone
+obwiednie. Trzeci argument `fitBodies` włącza dodatkowe modele tylko w danej
+lokacji. Przy otwartych wnękach sprawdź wynik w przekroju. Regał run22 ma
+na dole puste lewe pole i paletę z prawej. Bryły słupów, półek i ładunku
+powstają w generatorze terminala, bo automatyczny podział wypełniał wnękę.
+
+W klubie, metrze, krypcie i pustostanie wyposażenie rozmieszczają funkcje
+poszczególnych map. Dodatkowy przebieg `finishRun` zastawiał m.in. drzwi wagonów
+i tor regału archiwistki. Przy zmianach sprawdź również dojście wrogów
+do kanap w lożach i po podnóżkach na stoły więzienne. W oceanarium dolny
+pas za meduzami zasłania punkt posiłków. Przenosząc szafę filtra, przesuń
+też zawór i źródło światła.
+
+Testy regresji są w `tests/unit/mapAuditA3.test.ts`, a punkty kontrolne
+do obejrzenia w `tests/e2e/mapWalk.spec.ts`. W trybie debug otwórz np.
+`?scene=map-walk&map=run18&debug=1` i wpisz `tp 3.5 -10.3 0 -5 3.6`,
+żeby obejrzeć dźwignię suwnicy na pomoście.
+[Audyt run12–run22](../maps/audyt-2026-12-29.md#run12run22) zawiera
+werdykty i wyniki sondy.
+
+Na mapach `run23`–`run27` rozstaw mebli i źródeł światła pozostaje w generatorze
+danej areny. Nie dodawaj tam kolejnego przebiegu `finishRun`. Może zastawić
+przyciski, ekrany i dojścia. Własne przekroje stoisk, krzeseł i kasy
+zostawiają przestrzeń nad ladami i siedziskami. Na run25 bryły paneli
+powstają dopiero po wyborze ostatecznej okładziny, a na run27 obie warstwy
+sterty gruzu są dostępne dla nawigacji. Zmiany sprawdzają
+`mapAuditA4.test.ts` i [kadry kontrolne audytu](../maps/audyt-2026-12-29.md#run23run27-i-kamienna).
+
 `checkArena(arena, metadata, { profile: 'run' })` (CLI wybiera go sam dla generatorów z
 `run/`) zastępuje progi dużych aren (240–450 m, 40 000 m², ≥16 spawnów). Profil dużych
 aren jest bez zmian. Progi (`RUN_PROFILE` w `lib/check.mjs`):

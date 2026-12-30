@@ -209,14 +209,14 @@ function hall(L) {
   // Tor i skład.
   for (let z = TRACK.z0 + 2; z < z1 - 1; z += 4)
     decor(L, 'kz_track', TRACK.x, PIT, z, Q);
-  decor(L, 'kz_track_buffer', TRACK.x, PIT + 0.1, TRACK.z0 + 1.2, 0);
+  furn(L, 'kz_track_buffer', TRACK.x, PIT + 0.1, TRACK.z0 + 1.2, 0, { fit: true });
   const rail = PIT + 0.3;
   for (const z of [32.2, 45.75]) {
     decor(L, 'kz_wagon', TRACK.x, rail, z, Q);
     collider(
       L,
       TRACK.x - 1.75,
-      TRACK.x + 1.62,
+      TRACK.x + (z === 32.2 ? 1.82 : 1.4),
       rail,
       rail + 4.2,
       z - 6.75,
@@ -224,10 +224,13 @@ function hall(L) {
     );
   }
   decor(L, 'dol_armor', TRACK.x, rail, 32.2, Q);
+  collider(L, TRACK.x - 1.3, TRACK.x + 1.3, rail + 4.2, rail + 5.2, 26, 38.4);
   decor(L, 'kz_wagon_cab', TRACK.x, rail, 53.3, 0);
   // Do samej ściany: w szczelinie za kabiną dałoby się utknąć.
-  collider(L, x0 + 0.05, TRACK.x + 1.45, rail, rail + 3.6, 52.5, 54.5);
+  collider(L, x0 + 0.05, TRACK.x + 1.39, rail, rail + 3.6, 52.5, 54.28);
   decor(L, 'dol_ram', TRACK.x, rail, 54.1, 0);
+  collider(L, TRACK.x - 1.5, TRACK.x + 1.5, rail + 0.12, rail + 1.3, 54.28, 55.25);
+  collider(L, TRACK.x - 1.4, TRACK.x + 1.4, rail + 1.3, rail + 2.3, 54.28, 54.7);
   // Czoło tunelu w południowej ścianie.
   box(L, x0 + 0.3, TRACK.edge - 0.5, PIT, -1.6, z1 - 0.06, z1 - 0.02, 'rubber');
   for (const x of [x0 + 0.2, TRACK.edge - 0.4])
@@ -374,6 +377,8 @@ function terrace(L) {
   railBars(L, 'x', x0, STAIRS.x0, 0, TERRACE_Z - 0.1);
   railBars(L, 'x', STAIRS.x1, x1, 0, TERRACE_Z - 0.1);
   decor(L, 'dol_gate', AXIS, 0, z0, 0);
+  for (const x of [AXIS - 2.2, AXIS + 2.2])
+    collider(L, x - 0.21, x + 0.21, 0, 4.2, z0, z0 + 0.6);
   // Odsunięte skrzydła zajmują pas przy ścianie na zachód od bramy.
   collider(L, AXIS - 5.05, AXIS - 2.45, 0, 4, z0 + 0.6, z0 + 1.2);
   for (const x of DOLNA_WINDOWS.x) {
@@ -418,12 +423,12 @@ function stairs(L) {
   );
   // Pod biegiem jest skład; niski koniec zamyka blacha, cofnięta za policzki schodów.
   for (const [x, inner] of [
-    [x0 + 0.09, x0 + 0.13],
-    [x1 - 0.09, x1 - 0.13],
+    [x0 + 0.15, x0 + 0.1],
+    [x1 - 0.15, x1 - 0.1],
   ]) {
     // Skośny pas pod policzkiem domyka trójkąty między stopniami blachy a biegiem.
     const y = (z) => ((z1 - z) / (z1 - z0)) * -FLOOR + FLOOR - 0.55;
-    const [za, zb] = [z0 + 3.1, z1 - 0.5];
+    const [za, zb] = [z0 + 3.5, z1 - 0.82];
     slopeBox(
       L,
       inner - 0.02,
@@ -435,9 +440,9 @@ function stairs(L) {
       0.95,
       'kz_patch_plate',
     );
-    for (let i = 0; i < 4; i++) {
-      const a = z0 + 3.8 + i * 1.15;
-      const h = ((z1 - a) / (z1 - z0)) * -FLOOR - 0.45;
+    for (let i = 0; i < 8; i++) {
+      const a = z0 + 3.8 + i * 0.575;
+      const h = y(a) - FLOOR - 0.06;
       if (h > 0.25)
         box(
           L,
@@ -446,7 +451,7 @@ function stairs(L) {
           FLOOR,
           FLOOR + h,
           a,
-          a + 1.15,
+          a + 0.575,
           'kz_patch_plate',
         );
     }
@@ -480,7 +485,6 @@ function shaft(L) {
   slab(L, R(west, x1, bottom, end), FLOOR - 0.4, FLOOR, 'kz_floor_mesh', {
     walkable: true,
   });
-  box(L, x1, x1 + 0.2, FLOOR - 0.4, 2.8, top, end, W);
   box(L, x0 - 0.2, x0, FLOOR - 0.4, 2.8, top, bottom, W);
   box(L, west, x0 - 0.2, FLOOR - 0.4, FLOOR + 2.9, bottom - 0.2, bottom, W);
   box(L, west, x1 + 0.2, FLOOR - 0.4, FLOOR + 2.9, end, end + 0.2, W);
@@ -490,7 +494,10 @@ function shaft(L) {
     [9, 12.2, 0.3],
     [12.2, end, FLOOR + 2.7],
   ];
-  for (const [a, b, y] of steps) slab(L, R(x0, x1, a, b), y, y + 0.2, W, up);
+  for (const [a, b, y] of steps) {
+    slab(L, R(x0, x1, a, b), y, y + 0.2, W, up);
+    box(L, x1, x1 + 0.2, FLOOR - 0.4, y + 0.2, a, b, W);
+  }
   slab(L, R(west, x0, bottom, end), FLOOR + 2.7, FLOOR + 2.9, W, up);
   for (const [i, z] of [
     [0, 9],
@@ -879,10 +886,10 @@ export function dolnaSigns(L) {
 }
 
 function kitchen(L) {
-  furn(L, 'brk_field_kitchen', -57.6, 0, 11, 0);
+  furn(L, 'brk_field_kitchen', -57.6, 0, 11, 0, { fit: true });
   furn(L, 'kz_canteen_range', -53.4, 0, 10.3, 0, { scale: 0.9 });
   furn(L, 'kz_canteen_counter', -54, 0, 13, PI, { scale: 0.92 });
-  furn(L, 'brk_prep_table', -51.2, 0, 10.6, 0, { scale: 0.85 });
+  furn(L, 'brk_prep_table', -50.2, 0, 10.6, 0, { scale: 0.72 });
   panel(L, 'poster', 'dol_menu', -51, 2.1, DOL.z0 + 0.03, 1, 1.5, 0, {
     glow: 0.3,
   });
@@ -930,14 +937,15 @@ function fallen(L) {
 
 function tent(L, model, x, y, z, yaw) {
   decor(L, model, x, y, z, yaw);
-  const [hx, hz] = Math.abs(Math.sin(yaw)) > 0.7 ? [1.55, 1.9] : [1.9, 1.55];
-  collider(L, x - hx, x + hx, y, y + 2.2, z - hz, z + hz);
+  // Wszystkie namioty stoją kalenicą wzdłuż X. Przekroje płótna zwężają się ku górze.
+  for (const [bottom, top, half] of [[0, 0.72, 1.97], [0.72, 1.22, 1.58], [1.22, 1.74, 1.06], [1.74, 2.38, 0.52]])
+    collider(L, x - 1.94, x + 1.94, y + bottom, y + top, z - half, z + half);
 }
 
 function camp(L) {
   // Dwa rzędy namiotów, wejściami do siebie; między nimi pralka sznurów i dzieci.
   for (const [x, z, yaw, model] of [
-    [-37.05, 27, -Q, 'dol_tent_a'],
+    [-36.8, 27, -Q, 'dol_tent_a'],
     [-42.6, 27, Q, 'dol_tent_b'],
   ])
     tent(L, model, x, 0, z, yaw);
@@ -1017,7 +1025,9 @@ function headquarters(L) {
   box(L, d.x1, d.x1 + 0.02, d.h - 0.06, d.h, d.z0, d.z1 - 0.7, 'neon_amber');
   const y = d.h;
   const put = (model, x, z, yaw, opts) => furn(L, model, x, y, z, yaw, opts);
-  put('dol_relief', AXIS, 57.2, PI, { fit: true });
+  put('dol_relief', AXIS, 57.2, PI, { h: 1.32 });
+  // Tablica wzdłuż południowej krawędzi makiety.
+  collider(L, AXIS - 2.2, AXIS + 2.2, y + 1.32, y + 2.16, 58.19, 58.49);
   put('met_dispatch_desk', -53.6, 58.4, Q, { scale: 0.86, fit: true });
   put('kz_radio_rack', -40.2, 61.2, -Q + Q, {});
   put('kz_radio_rack', -42.4, 61.6, PI);
@@ -1385,7 +1395,7 @@ export const DOLNA_STAGES = {
   },
   100: (L) => {
     bulbs(L, 5, 8);
-    tent(L, 'dol_tent_b', -37.05, FLOOR, 31, -Q);
+    tent(L, 'dol_tent_b', -36.8, FLOOR, 31, -Q);
     tent(L, 'dol_tent_a', -42.6, FLOOR, 31, Q);
     hungDrone(L, AXIS - 4.2, 3.1, 22, 0.5);
     hungDrone(L, AXIS + 4.4, 2.7, 34, -0.7);

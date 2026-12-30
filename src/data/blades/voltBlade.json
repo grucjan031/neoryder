@@ -1,6 +1,6 @@
 {
   "id": "voltBlade",
-  "model": "plasma_blade",
+  "model": "volt",
   "combo": [
     {
       "damage": 18,

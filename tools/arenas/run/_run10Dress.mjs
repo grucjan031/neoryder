@@ -65,8 +65,8 @@ export function fires(c) {
     k.ambientFx.push({
       kind: 'fire',
       position: vec(x, y + (kind === 'barrel' ? 0.71 : 0.27), z),
-      scale: kind === 'barrel' ? 1.7 : 2.5,
-      rate: kind === 'barrel' ? 30 : 42,
+      scale: y > 0 ? 0.65 : kind === 'barrel' ? 1.7 : 2.5,
+      rate: y > 0 ? 14 : kind === 'barrel' ? 30 : 42,
     });
     k.arena.light(
       vec(x, y + height, z),
@@ -690,6 +690,7 @@ function moth(c) {
     box(k, x, 10.545, 24.5, 0.04, 0.79, 0.04, 'metal', { walkable: false });
   box(k, 5, 11, 24.36, 7.6, 0.12, 0.42, 'metal', { ceiling: true });
   wallArt(k, 'run10_mural', 5, 7.6, 24.54, 7.35, 4.9, 0);
+  wallArt(k, 'run10_mural', 5, 7.6, 24.46, 7.35, 4.9, PI);
   k.deco('run10_trolley', CRANE.x, 9.755, CRANE.z, PI / 2);
 }
 

@@ -20,7 +20,7 @@ export default function generate() {
   build(k);
   for (const [x, z] of [
     [-7.2, -1.2], [8.25, 1.5], [-5, 6.8], [2, -3.4], [-12, 4], [11.4, 2.6],
-    [-20, -8], [-20, 2.4], [-18, -16], [-6, -18], [9, -11], [20, -15],
+    [-20, -8], [-18, 2.4], [-18, -16], [-6, -18], [9, -11], [20, -15],
     [20, -9], [20, 1.85], [21, 16], [9, 16], [-4, 16], [-17.8, 5.4],
   ])
     k.arena.floorSpawn(vec(x, 0, z));
@@ -51,7 +51,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  fitBodies(k.arena, undefined, (model) => model === 'mall_electronics_shelf');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

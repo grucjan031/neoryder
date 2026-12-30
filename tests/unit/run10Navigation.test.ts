@@ -19,6 +19,7 @@ import { SIM_DT } from '../../src/core/loop';
 import { initPhysics } from '../../src/physics';
 import { PlayerController } from '../../src/player/playerController';
 import { blockCollider, blockQuaternion } from '../../src/scenes/staticBlocks';
+import { coverBounds } from './runCoverBounds';
 const room = roomDefinitions.get('run10')!;
 const nav = new ArenaNavigation(room);
 const point = (x: number, z: number, y = 0) => ({ x, y, z });
@@ -178,7 +179,7 @@ it('wchodzi na antresolę obojgiem schodów i dochodzi do obu końców pomostu',
   reach(point(-16, -27.6, 4.2), point(-29, -17, 4.2));
   reach(point(-29, -12), point(-29, -17, 4.2));
   // Południowy odcinek jest ślepy: wejście tylko schodami od południa.
-  reach(point(-29, 3), point(-29, -1.4, 4.2));
+  reach(point(-29, 8.3), point(-29, -1.4, 4.2));
   // Zawalenie: pomiędzy odcinkami nie ma przejścia na wysokości pomostu.
   const direct = nav.path(point(-29, -17, 4.2), point(-29, -1.4, 4.2));
   expect(direct.every((p) => Math.abs(p.y - 4.2) > 0.001 || p.z < -10 || p.z > -4) ).toBe(true);
@@ -189,6 +190,13 @@ it('prowadzi tunelem pod opartym regałem i na leżący regał', () => {
   expect(tunnel.some((p) => Math.abs(p.z + 9) < 1 && p.x > -7 && p.x < -3.6)).toBe(true);
   const top = reach(room.playerSpawn, point(-15, -15, 1.62));
   expect(top.some((p) => p.y > 0.5 && p.y < 1.6)).toBe(true);
+  reach(room.playerSpawn, point(-17, -15, 1.62));
+  reach(room.playerSpawn, point(-28, -6, 1.885));
+});
+
+it('wróg dochodzi do szczeliny przy wschodnim doku i pod regał przy słupie B2', () => {
+  reach(room.playerSpawn, point(26.1, 34.4));
+  reach(room.playerSpawn, point(-17.1, -11.8));
 });
 
 it('prowadzi kapsułę gracza przez progi, rampy, schody i tunel', async () => {
@@ -238,7 +246,8 @@ it('prowadzi kapsułę gracza przez progi, rampy, schody i tunel', async () => {
       [point(-16, -19.2), point(-16, -27.6, 4.2)],
       [point(-4.5, -33), point(-13, -33, 4.2)],
       [point(-29, -9.1), point(-29, -17, 4.2)],
-      [point(-29, 6.7), point(-29, -1.4, 4.2)],
+      [point(-29, 8.3), point(-29, -1.4, 4.2)],
+      [point(-28.2, 0.9), point(-28.2, -4.1, 1.885)],
       [point(-5.2, -14), point(-5.2, -4)],
       [point(-15, -6.6), point(-15, -15, 1.62)],
     ] as const) {
@@ -309,6 +318,7 @@ it('kapsuły spawnów mieszczą się między przeszkodami', () => {
 });
 it('żaden kwadrat większy niż osiem metrów nie jest pusty', () => {
   const covers = room.blocks
+    .map(coverBounds)
     .filter(
       (b) =>
         !b.walkable &&

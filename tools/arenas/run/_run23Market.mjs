@@ -163,6 +163,15 @@ function wall(k, [axis, at, a, b, h, material]) {
     0.4,
   );
 }
+// Korpus, zaplecze i dach mają inne głębokości. Pociski sprawdza siatka GLB.
+const fixtures = {
+  // środek lokalny x,y,z i rozmiar x,y,z
+  bw_targ_parts_stall: [[0, 0.51, 0, 2.86, 1.02, 1.26], [0, 1.75, -0.43, 2.74, 1.46, 0.38], [0, 2.54, 0, 3, 0.12, 1.4]],
+  city_stall: [[0, 0.54, 0, 2.8, 1.08, 1.67], [0, 1.72, -0.8, 2.8, 1.28, 0.12], [0, 2.39, 0, 3, 0.26, 2]],
+  bw_targ_noodle_cart: [[0, 0.56, 0, 2.38, 1.12, 1.22], [0, 1.78, -0.43, 2.1, 1.32, 0.16], [0, 2.46, 0, 2.6, 0.08, 1.5]],
+  bw_surgical_robot: [[0, 0.68, 0, 0.88, 1.36, 1.06], [0, 1.99, -0.38, 0.54, 1.26, 0.54], ...[-1, 1].map(s => [s * 0.86, 1.91, 0.1, 0.58, 1.21, 0.63])],
+};
+
 function put(k, model, x, y, z, yaw = 0) {
   const { min, max } = bounds(model);
   const cx = (min[0] + max[0]) / 2,
@@ -172,6 +181,13 @@ function put(k, model, x, y, z, yaw = 0) {
     d = max[2] - min[2];
   const odd = Math.abs(Math.sin(yaw)) > 0.5;
   k.deco(model, x, y, z, yaw);
+  if (fixtures[model]) {
+    const s = Math.sin(yaw), c = Math.cos(yaw);
+    for (const [u, v, t, width, height, depth] of fixtures[model])
+      box(k, x + u * c + t * s, y + v, z - u * s + t * c, width, height, depth,
+        'metal', { ...hidden, bullets: false, rotation: vec(0, yaw, 0) });
+    return;
+  }
   box(
     k,
     x + cx * Math.cos(yaw) + cz * Math.sin(yaw),
@@ -367,7 +383,6 @@ function market(k) {
   for (const [m, x] of south) put(k, m, x, 0, x > 11 ? 8.6 : 8.3, PI);
   put(k, 'blm_counter', 0, 0, 1, 0);
   put(k, 'blm_counter_b', 0, 0, 2.2, PI);
-  put(k, 'bw_targ_tarp_canopy', -10.8, 0, 0.8, 0);
   put(k, 'bw_targ_tarp_canopy', 11.4, 0, -1.9, 0);
   put(k, 'bw_targ_crate_stack', 9.9, 0, 1.4, -0.3);
   put(k, 'bw_targ_stool_set', -6.6, 0, 5.4, 0.2);
@@ -378,11 +393,9 @@ function market(k) {
   put(k, 'bw_targ_fish_table', 7.8, 0, 3.0, 0.1);
   put(k, 'mall_clothes_rack_amber', 6.2, 0, 0.6, 0);
   put(k, 'mall_clothes_rack', -5.4, 0, 3.1, 0);
-  put(k, 'blm_crt_stack', -13.0, 0, -0.9, Q);
   put(k, 'city_vending', -13.3, 0, 3.3, Q);
   put(k, 'bw_stn_vending', 13.3, 0, 3.3, -Q);
   put(k, 'trm_crate_secure', 13.1, 0, -4.6, -Q);
-  put(k, 'trm_pallet_wrapped', -13.0, 0, 9.1, 0.2);
   put(k, 'ab_shopping_cart', 8.6, 0, -0.8, 0.5);
   put(k, 'mall_promo_stand', -8.2, 0, -3.6, 0.3);
   k.deco('ab_cardboard_scatter', 5.8, 0, 6.4, 0.6);
@@ -528,7 +541,7 @@ function electronics(k) {
   put(k, 'blm_counter', -16.4, 0, -4, Q);
   put(k, 'blm_counter_b', -19.5, 0, -1.2, PI);
   against(k, 'electronics', 's', -26.4, 'mall_electronics_shelf');
-  k.deco('pr_drone', -19.6, 1.26, -1.2, 0.4);
+  k.deco('pr_drone', -19.62, 1.344, -1.2, 0, 0.55);
   put(k, 'city_crates', -26.6, 0, -8.2, 0.2);
   put(k, 'bw_targ_crate_stack', -16, 0, -10.8, -0.3);
   k.deco('blm_cable_drape_b', -21, LOW_H, -6, Q);
@@ -538,7 +551,7 @@ function electronics(k) {
   put(k, 'mall_display_table', -22.4, 0, -9.4, 0);
   put(k, 'ab_shopping_cart', -24.6, 0, -4.4, 0.3);
   put(k, 'trm_tool_cart', -21.8, 0, -0.8, 0.2);
-  k.deco('pst_bottles', -16.4, 1.27, -5.0, 0.5);
+  k.deco('pst_bottles', -16.4, 1.06, -3.2, Q);
   wallDecal(k, 'electronics', 'e', -9.5, 3.07, 'blm_tag_a', 2.4, 1.2);
   wallNeon(
     k,
@@ -598,23 +611,24 @@ function implants(k) {
     pattern: 'buzz',
     strength: 0.4,
   });
-  npc(k, 'blmMechanic', -22.8, 5.6, -Q);
+  npc(k, 'blmMechanic', -22.9, 6.1, -Q);
   npc(k, 'blmClient', -18.8, 9.4, 2.4, 'cowering');
 }
 
 function entry(k) {
-  // Dawne zejście z ulicy: stopa od strony wejścia, klapa w stropie zamknięta.
-  // (Wcześniej stopa schodów wchodziła w ścianę do sąsiedniego pokoju.)
-  k.deco('pst_flight', -24.4, 0, 12.25, -Q);
-  // Pół stopnia modelu na bryłę: nawigacja wrogów nie wchodzi na uskok ponad 0,35 m w promieniu ciała.
-  for (let i = 1; i <= 40; i++) {
-    const top = 0.09 * i;
-    const low = Math.max(top - 0.4, 0);
-    box(k, -24.4, (top + low) / 2, 19.37 - 0.18 * i, 2.4, top - low, 0.18, 'metal', {
-      visible: false,
-      walkable: true,
-      bullets: false,
+  // Zamknięte zejście z ulicy. Skala obejmuje także poręcz i kolizję stopni.
+  const scale = 0.75;
+  k.deco('pst_flight', -24.4, 0, 12.25, -Q, scale);
+  for (let i = 0; i < 20; i++) {
+    const top = 0.18 * (20 - i) * scale;
+    const z = 12.25 + 0.36 * (i + 0.5) * scale;
+    const h = Math.min(top, 0.4 * scale);
+    box(k, -24.4, top - h / 2, z, 2.4 * scale, h, 0.36 * scale, 'metal', {
+      visible: false, walkable: true, bullets: false,
     });
+    for (const side of [-1, 1])
+      box(k, -24.4 + side * 1.13 * scale, top + 0.4, z, 0.08, 0.88, 0.36 * scale,
+        'metal', { ...hidden, bullets: false });
   }
   box(k, -24.4, LOW_H - 0.04, 13.2, 2.5, 0.08, 1.9, 'metal', still);
   for (const s of [-1, 1]) box(k, -24.4 + s * 1.2, LOW_H - 0.1, 13.2, 0.12, 0.12, 1.9, 'neon_amber', still);
@@ -628,13 +642,11 @@ function entry(k) {
   against(k, 'entry', 'n', -16.5, 'city_vending');
   against(k, 'entry', 'n', -15.3, 'bw_stn_vending');
   against(k, 'entry', 'n', -18.6, 'trm_parcel_shelf');
-  put(k, 'city_crates', -15.2, 0, 20.9, 0.15);
-  put(k, 'trm_crate_secure', -26.9, 0, 13.6, 0);
   against(k, 'entry', 'e', 19.6, 'mall_bench');
   against(k, 'entry', 's', -18.4, 'bw_targ_shrine');
   k.deco('city_trash_bags', -15.6, 0, 21.2, 0.8);
   k.deco('ab_cardboard_scatter', -22.4, 0, 21.0, 0.2);
-  wallDecal(k, 'entry', 'n', -23.4, 2.2, 'blm_tag_a', 2.6, 1.7);
+  wallDecal(k, 'entry', 'w', 16.4, 2.2, 'blm_tag_a', 2.6, 1.7);
   wallDecal(k, 'entry', 'e', 19.6, 1.8, 'blm_iskra_lives', 1.2, 0.6);
   wallNeon(k, 'entry', 'n', -18.6, 3.0, 'open', 1.6, 0.6, COLOR.amber, 0.25);
   ceilingRow(k, 'entry', [
@@ -707,7 +719,7 @@ function storage(k) {
     [-11.6, -9.6, 'trm_pallet_wrapped', 0.2],
     [-6.6, -13.2, 'bw_targ_crate_stack', 0.4],
     [-0.4, -17.6, 'junk_bale_a', 0.2],
-    [-2.6, -9.8, 'trm_crate_bio', 0.1],
+    [-1.6, -9.8, 'trm_crate_bio', 0.1],
     [-13.0, -18.6, 'trm_crate_bio', 0],
   ])
     put(k, m, x, 0, z, yaw);
@@ -736,7 +748,7 @@ function storage(k) {
   ]);
   bulb(k, -8, LOW_H, -15, COLOR.warm, 4, 7);
   bulb(k, 0, LOW_H, -12, COLOR.warm, 3, 6, { pattern: 'buzz', strength: 0.3 });
-  npc(k, 'blmSmuggler', -6, -14, 2.8);
+  npc(k, 'blmSmuggler', -5.7, -14.9, 2.8);
 }
 
 function backroom(k) {
@@ -749,11 +761,11 @@ function backroom(k) {
   // Tajne przejście: regał odsunięty od szpary w ścianie (zielona listwa).
   k.deco('blm_secret_shelf', 13.0, 0, -17.2, -Q - 0.35);
   box(k, 13.15, 1.1, -17.2, 0.5, 2.2, 1.2, 'metal', hidden);
-  wallDecal(k, 'backroom', 'w', -12, 1.8, 'blm_price_board', 1, 1);
-  put(k, 'trm_crate_secure', 11, 0, -20.6, 0.1);
+  wallDecal(k, 'backroom', 'n', 8.8, 2.5, 'blm_price_board', 1, 1);
+  put(k, 'trm_crate_secure', 10.7, 0, -20.1, 0);
   against(k, 'backroom', 'w', -19.2, 'off_filing_cabinet');
   k.deco('pst_bottles', 8.4, 0.81, -15, 0.2);
-  put(k, 'res_tv_acoustic_wall', 9, 0, -21.6, 0);
+  against(k, 'backroom', 'n', 8.8, 'off_filing_cabinet');
   // Zaplecze handlarzy: stolik do kart, lodówka, regał z butelkami, stołki.
   put(k, 'blm_bar_table_b', 11.6, 0, -11.8, 0);
   for (const [x, z] of [
@@ -766,7 +778,6 @@ function backroom(k) {
   against(k, 'backroom', 'w', -9.6, 'dc_bottle_shelf');
   put(k, 'brk_footlocker', 5.6, 0, -12.4, 0.2);
   k.deco('blk_table_lamp', 9.2, 0.81, -15.8, 0);
-  wallNeon(k, 'backroom', 'w', -17.4, 2.8, 'sake', 1.4, 0.5, COLOR.amber, 0.25);
   ceilingRow(k, 'backroom', [
     [8.6, -18.4, 'amber', 3],
     [9.4, -11.6, 'warm', 2.6],
@@ -779,10 +790,10 @@ function backroom(k) {
 }
 
 function hiddenRoom(k) {
-  put(k, 'blk_bunk', 26.6, 0, -20.4, -Q);
+  put(k, 'blk_bunk', 27.3, 0, -19.9, 0);
   put(k, 'blm_plan_table', 20, 0, -17, 0);
   put(k, 'ab_candle_shrine', 26.8, 0, -13.6, -Q);
-  against(k, 'hidden', 'n', 22, 'bw_targ_drawer_wall');
+  against(k, 'hidden', 'n', 22.8, 'bw_targ_drawer_wall');
   against(k, 'hidden', 's', 22, 'res_investigation_board_iskra', {
     collide: false,
   });
@@ -791,7 +802,7 @@ function hiddenRoom(k) {
   against(k, 'hidden', 'n', 25.6, 'blm_tech_shelf');
   put(k, 'city_generator', 26.8, 0, -16.8, -Q);
   // Kryjówka Iskry: szafa z aktami, zapasy, kufer, lampa, mapa na stole.
-  against(k, 'hidden', 'n', 19.6, 'lab_classified_cabinet');
+  against(k, 'hidden', 'n', 19.0, 'lab_classified_cabinet');
   put(k, 'trm_crate_secure', 16.6, 0, -17.9, 0.1);
   put(k, 'blm_cot', 22.6, 0, -19.6, Q);
   against(k, 'hidden', 's', 17.9, 'blm_tech_shelf_b');
@@ -824,7 +835,7 @@ function arms(k) {
   });
   box(k, wallRack.x, 1.2, -8, 0.5, 2.4, 3, 'metal', hidden);
   against(k, 'arms', 'n', 20.6, 'brk_rifle_rack');
-  against(k, 'arms', 'n', 18.4, 'lab_prototype_weapon_rack');
+  against(k, 'arms', 'n', 17.9, 'lab_prototype_weapon_rack');
   put(k, 'blm_counter_b', 16.4, 0, -4, -Q);
   for (const x of [20, 22]) put(k, 'met_sandbag_wall', x, 0, -1.2, 0);
   // Przedmiot z oznaczeniem Kurogane Arms u handlarza.
@@ -834,7 +845,6 @@ function arms(k) {
   wallNeon(k, 'arms', 'w', -9.5, 2.9, 'warsztat', 1.8, 0.5, COLOR.amber, 0.2);
   against(k, 'arms', 'n', 26.6, 'res_tactical_gun_cabinet');
   put(k, 'city_crates', 26.6, 0, -4.6, 0);
-  put(k, 'trm_crate_long', 17.4, 0, -10.8, 0);
   against(k, 'arms', 'e', -3.6, 'blm_neon_tube_amber', { collide: false });
   against(k, 'arms', 'e', -11.8, 'blm_neon_tube_amber', { collide: false });
   // Wystawa towaru: stojak z pancerzem, piedestał, stół warsztatowy, skrzynie amunicji.
@@ -865,8 +875,8 @@ function repair(k) {
   against(k, 'repair', 's', 24.4, 'bw_targ_parts_stall');
   put(k, 'trm_tool_cart', 22, 0, 4, 0.4);
   put(k, 'city_generator', 17.4, 0, 11.25, 0);
-  put(k, 'blm_crt_stack', 26.4, 0, 3.4, -Q);
-  put(k, 'junk_tire_pile', 17.2, 0, 1.75, 0.3);
+  put(k, 'blm_crt_stack', 27.5, 0, 3.4, -Q);
+  put(k, 'junk_tire_pile', 16.7, 0, 2.05, 0);
   k.deco('blk_robot', 20, 0, 7.4, 0.6);
   against(k, 'repair', 'n', 19.4, 'blm_tech_shelf_b');
   against(k, 'repair', 'w', 10.4, 'blm_implant_bench');
@@ -899,8 +909,6 @@ function beds(k) {
     [26.4, 16.8, 'blm_cot_b', Q],
   ])
     put(k, m, x, 0, z, yaw);
-  put(k, 'ab_tarp_shelter', 21.6, 0, 20.35, 0);
-  put(k, 'trm_pallet_wrapped', 26.6, 0, 20.95, 0);
   put(k, 'pst_can_fire', 22.8, 0, 14.8, 0);
   k.fx('fire', 22.8, 1.05, 14.8, 0.5);
   light(k, 22.8, 1.6, 14.8, '#ffae1a', 5, 6, {
@@ -949,7 +957,6 @@ function tunnel(k) {
   put(k, 'ab_burn_barrel', 11, 0, 19.4, 0);
   k.fx('fire', 11, 1, 19.4, 0.5);
   light(k, 11, 1.4, 19.4, '#ffae1a', 4, 5, { pattern: 'fire', strength: 0.35 });
-  put(k, 'ab_tarp_shelter', 8, 0, 20.4, PI);
   // Serwisowy zakątek: generator, skrzynie, wózek, opony.
   against(k, 'tunnel', 's', 12.6, 'city_generator');
   put(k, 'city_crates', 12.8, 0, 13.6, 0.2);
@@ -985,7 +992,7 @@ function tunnel(k) {
 }
 
 function bar(k) {
-  against(k, 'bar', 's', -6, 'blm_bar', { gap: 1.0 });
+  against(k, 'bar', 's', -6, 'blm_bar', { gap: 1.3 });
   against(k, 'bar', 's', -6, 'dc_bottle_shelf', { collide: false, gap: 0 });
   for (const x of [-8.4, -6.8, -5.2, -3.6])
     put(k, 'dc_bar_stool', x, 0, 19.2, 0);
@@ -1028,12 +1035,12 @@ function bar(k) {
     pattern: 'buzz',
     strength: 0.2,
   });
-  npc(k, 'blmTrader', -6, 21.36, PI);
+  npc(k, 'blmTrader', -6, 21.14, PI);
   npc(k, 'blmSmuggler', -6.8, 18.4, 0, undefined);
   npc(k, 'blmClient', -10.6, 13.0, 0.2);
   npc(k, 'blmClient', -10.6, 15.0, PI);
   npc(k, 'blmSmuggler', 1.6, 14.6, -Q);
-  npc(k, 'blmHacker', -0.4, 19, Q);
+  npc(k, 'blmHacker', -0.72, 19, Q);
 }
 
 export function build(k) {
@@ -1067,12 +1074,12 @@ export function build(k) {
     ['implants', 'ab_graffiti_eyes', 'e', 2.6, 2.3],
     ['hacker', 'ab_graffiti_spiral', 'w', -19.6, 1.2],
     ['storage', 'ab_graffiti_tally', 'e', -12, 1.2],
-    ['backroom', 'ab_soot_scorch', 'e', -11.6, 1.0],
+    ['backroom', 'ab_soot_scorch', 'e', -13, 2.96],
     ['hidden', 'ab_graffiti_hands', 'e', -18.7, 1.4],
     ['arms', 'ab_graffiti_eyes', 'e', -2.4, 1.2],
     ['repair', 'ab_soot_scorch', 'w', 2, 1.1],
     ['beds', 'ab_graffiti_hands', 'e', 14.6, 1.4],
-    ['tunnel', 'ab_graffiti_spiral', 'e', 13.6, 1.95],
+    ['tunnel', 'ab_graffiti_spiral', 'e', 13.6, 2.65],
     ['bar', 'ab_graffiti_tally', 's', 2.2, 1.1],
   ];
   for (const [id, t, side, along, y] of grime) {
@@ -1159,16 +1166,14 @@ export function cladding(k) {
     ['market', [CLOTH, JARS, RADIO, SHRINE], 6],
     ['electronics', [RADIO], 3],
     ['implants', [JARS], 3],
-    ['entry', [SHRINE, CLOTH], 2],
     ['hacker', [RADIO], 3],
     ['storage', [CLOTH, RADIO, JARS], 5],
     ['backroom', [JARS, CLOTH], 3],
     ['hidden', [RADIO, JARS], 3],
     ['arms', [CLOTH, RADIO], 3],
     ['repair', [RADIO, JARS], 3],
-    ['beds', [CLOTH, SHRINE], 4],
+    ['beds', [CLOTH], 1],
     ['tunnel', [SHRINE, CLOTH], 2],
-    ['bar', [JARS, CLOTH], 4],
   ])
     dressWalls(
       k,

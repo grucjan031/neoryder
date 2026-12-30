@@ -39,7 +39,7 @@ function cove(k, r, color, sides) {
 }
 
 /** Wielki mural w stalowej ramie z listwą światła. */
-function mural(k, x, y, z, w, yaw, texture = 'run18_mural_garrison') {
+function mural(k, x, y, z, w, yaw, texture = 'run18_mural_garrison', gap = 0.065) {
   const h = (w * 9) / 16;
   const turned = Math.abs(Math.sin(yaw)) > 0.5;
   const n = [Math.sin(yaw), Math.cos(yaw)];
@@ -64,7 +64,7 @@ function mural(k, x, y, z, w, yaw, texture = 'run18_mural_garrison') {
     texture,
     textureFolder: 'posters',
     surface: 'wall',
-    position: vec(x + n[0] * 0.03, y, z + n[1] * 0.03),
+    position: vec(x + n[0] * gap, y, z + n[1] * gap),
     yaw,
     size: { w, h },
     opacity: 1,
@@ -78,7 +78,7 @@ export function life(k, { ROOMS, against, onWall }) {
   // Hala: mural nad wejściem, dwa neony garnizonu nad pomostem.
   // Podkład zakrywa słupki ościeżnicy, które przecinały obraz.
   box(k, 0, 6.35, 11.71, 6.64, 3.84, 0.18, 'brk_dark', { walkable: false });
-  mural(k, 0, 6.35, 11.62, 6.4, PI);
+  mural(k, 0, 6.35, 11.62, 6.4, PI, 'run18_mural_garrison', 0.008);
   for (const s of [-1, 1]) {
     k.deco('brk_neon_crest', s * 5.4, 5.35, -11.78, 0);
     k.light(s * 5.4, 6.6, -10.6, COLOR.green, 12, 9, {
@@ -105,7 +105,7 @@ export function life(k, { ROOMS, against, onWall }) {
   // Sale: murale i dosunięte zakamarki.
   mural(k, -36, 2.55, 6, 3.6, Q);
   mural(k, 36, 2.68, 8.05, 4.8, -Q, 'run18_mural_feast');
-  mural(k, -23.6, 3, 16.2, 3, 0);
+  mural(k, -24.65, 3.05, 16.2, 2.45, 0);
   against(k, 'brk_ammo_3', 'mess', 'e', 11.1);
   against(k, 'brk_lockers', 'mess', 'e', 2.4);
   against(k, 'brk_footlocker', 'laundry', 'w', 28.6, 27.4);
@@ -127,8 +127,7 @@ export function life(k, { ROOMS, against, onWall }) {
           {
             kind: 'switch',
             look: 'lever',
-            position: vec(3.5, 4.95, -11.8),
-            yaw: 0,
+            ...wall('hall', 'n', 3.5, 4.95),
           },
         ],
         effects: [

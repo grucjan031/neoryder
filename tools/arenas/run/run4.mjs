@@ -95,9 +95,10 @@ function structure(k, placer) {
 
   // 4. Stropy ukrywane w ujęciach audytu z góry (`ceiling: true`) + szczelne `rainShelters` nad całym wnętrzem.
   // Taras południowy Piętra 60 (Z ∈ [8, 30], z wycięciem X ∈ [10, 14], Z ∈ [8, 20.4] nad Klatką Schodową #2).
-  ceilingSlab(k, R(-30, 10, 8, 30), Y_L0_CEIL, MAT_CEIL);
-  ceilingSlab(k, R(14, 30, 8, 30), Y_L0_CEIL, MAT_CEIL);
-  ceilingSlab(k, R(10, 14, 20.4, 30), Y_L0_CEIL, MAT_CEIL);
+  for (const rect of [R(-30, 10, 8, 30), R(14, 30, 8, 30), R(10, 14, 20.4, 30)]) {
+    ceilingSlab(k, rect, Y_L0_CEIL, MAT_CEIL, 0.2);
+    k.solid(rect, Y_L0_CEIL + 0.2, Y_L0_CEIL + 0.4, 'metal', { ceiling: true, walkable: false });
+  }
   ceilingSlab(k, R(10, 14, 8, 20.4), Y_L1_CEIL, MAT_CEIL);
   ceilingSlab(k, R(-2.4, 2.4, 30, 31.2), 3.6, MAT_CLEAN);
 
@@ -109,6 +110,15 @@ function structure(k, placer) {
 
   // Podsufitka pod płytami wyższych pięter: spód wykładziny nie udaje stropu.
   for (const [rect, y] of [
+    [R(-10, 10, 5, 8), 4.4],
+    [R(-10, -6.4, -3, 5), 4.4],
+    [R(5.6, 10, -3, 5), 4.4],
+    [R(2.4, 5.6, -8, 5), 4.4],
+    [R(-5.62, 5.6, -12.4, -8), 4.4],
+    [R(-5.6, -1.6, -16, -12.4), 4.4],
+    [R(1.6, 5.6, -16, -12.4), 4.4],
+    [R(-10, 10, -24, -16), 4.4],
+    [ROOMS.R9_FOYER, 9.2],
     [R(-29.9, -10.2, -1.9, 7.9), 4.4],
     [R(14, 29.9, -1.9, 7.9), 4.4],
     [R(10.2, 14, -1.9, 6.9), 4.4],
@@ -378,9 +388,9 @@ function rails(k) {
   atriumGlassRail(k, 'z', -6.47, -2.8, 5.0, Y_L1);
   atriumGlassRail(k, 'z', 2.47, -7.9, 5.0, Y_L1);
   atriumGlassRail(k, 'z', 5.53, -7.9, -3.0, Y_L1);
-  atriumGlassRail(k, 'x', -2.93, -10, -9.6, Y_L1);
+  atriumGlassRail(k, 'x', -2.93, -9.98, -9.6, Y_L1);
   atriumGlassRail(k, 'x', -2.93, 5.6, 6.4, Y_L1);
-  atriumGlassRail(k, 'x', -2.93, 9.6, 10, Y_L1);
+  atriumGlassRail(k, 'x', -2.93, 9.6, 9.98, Y_L1);
 
   // Boki wycięcia nad Klatką #2 w sali R5. Próg w osi biegu pozostaje otwarty.
   atriumGlassRail(k, 'z', 14.07, 7, 8, Y_L1);
@@ -528,7 +538,7 @@ export default function generate() {
   mechanisms(k);
   panelling(k);
   snapToWalls(k);
-  fitBodies(k, { decor: ['off_conf_screen_wall', 'mall_security_fixture'] });
+  fitBodies(k, { include: ['off_office_chair', 'off_office_planter'], decor: ['off_conf_screen_wall', 'mall_security_fixture'] });
   k.finish({
     points: [
       ['A', 0, Y_L0, 2],

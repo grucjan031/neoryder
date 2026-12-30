@@ -1372,6 +1372,10 @@ Główny motyw: **każde trafienie podpala** (status `burning`).
 Ogień na podłodze (`pool`) liczy boss (`stepPools`): podpala co `bossPoolTickS`, gdy stopy gracza są niżej niż
 `bossPoolClearM` nad kałużą, więc skok go omija. Liczby w `tuning.enemies.bossPool*` i `bossJetHeightM`.
 
+## Klingi Kręgu Echa
+
+Kane, Twin i jego echo mają wspólny profil plazmy w `src/render/echoBlade.ts`. Czerwone ostrze tworzą dwa łuki połączone pod ostrym szpicem i pierścień nad rękojeścią. Kane zachowuje jedną klingę długości 1,15 m, Twin dwie po 0,75 m. Świetlny rdzeń, czerwona poświata i zewnętrzna otoczka podążają za gniazdami dłoni. Rzut Twin zachowuje czytelny obrys obracającego się krzyża. Weryfikacja w `?scene=room-test&room=boss5&debug=1` i `?scene=room-test&room=boss6&debug=1` z komendami `god`, `viewmodel off` oraz `boss pattern combo`.
+
 ## Wzorzec — Kane, zbuntowany Rezonant (boss5)
 
 Boss mapy `boss5` (szczyt w Tatrach we mgle). Dane: `src/data/enemies/kane.json`, kwestie:

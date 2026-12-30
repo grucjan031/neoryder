@@ -471,7 +471,7 @@ function shell(k, m) {
     box(k, -s, UP - 0.44, s * 7.65, 14.3, 0.07, 0.12, GOLD, still);
   }
   // Sklepienie i dachy niższych brył.
-  k.deco('run30_dome', 0, 7.6, 0, 0);
+  k.deco('run30_dome', 0, 7.6, 0, 0, 0.999);
   for (const r of [
     R(-21.15, -11.15, -10.65, 10.65),
     R(-7.15, 7.15, 10.65, 18.15),
@@ -519,6 +519,9 @@ function shell(k, m) {
   m.outer('x', 18, -7, 7, UP, 4, ['run30_ext_panel'], 1);
   m.outer('z', -7, 10.65, 17.85, UP, 4, face, -1);
   m.outer('z', 7, 10.65, 17.85, UP, 4, face, 1);
+  // Na odcinku za drzwiami mieści się węższy moduł.
+  for (const s of [-1, 1])
+    k.deco('run30_ext_panel', s * 7.24, UP, 16.6, s * Q, 0.83);
   m.outer('x', 10.5, -21, -7.15, UP, 4, face, 1);
   m.outer('x', 10.5, 7.15, 11, UP, 4, face, 1);
   m.outer('x', -10.5, -21, 11, UP, 4, face, -1);
@@ -869,7 +872,7 @@ function cold(k, m) {
   k.fx('drip', -12.3, 1.9, 9.1, 0.6);
   pendant(k, 'cold', -14.4, 3.6, COOL, 25, 11);
   for (const z of [0.9, 6.4]) {
-    k.deco('blm_neon_tube_violet', -20.75, 2.95, z, Q);
+    k.deco('blm_neon_tube_violet', -20.75, 0.88, z, Q);
     lit(k, 'cold', -18.4, 1.9, z, COLOR.blue, 15, 7);
   }
   m.npc('luxResident', -20.2, 8.4, 1.4, 'cowering');
@@ -1139,7 +1142,6 @@ function roofs(k, m) {
     put(UP + 0.4, 0.8, 0.3, CREAM);
     put(UP + 0.84, 0.08, 0.38, TILE);
     put(UP + 0.92, 0.08, 0.32, 'nat_snow');
-    m.edge(axis, at, a, b, UP + 0.96, SKY);
   };
   parapet('z', 21, -10.65, -4.2);
   parapet('z', 21, -2.4, 18.15);
@@ -1195,8 +1197,8 @@ function roofs(k, m) {
   out(k, 'roofE', 16.6, UP + 1.3, 3.6, COLOR.green, 15, 6.5, UP);
   // Część nad golibrodą.
   at('run30_exchanger', 12.4, 16.6, PI);
-  at('city_crates', 18.6, 13.2, 0.3);
-  at('trm_pallet_wrapped', 19.8, 16.6, 0.1);
+  at('run30_urn', 18.6, 13, 0.3);
+  at('run30_bench', 19.8, 16.6, PI);
   k.deco('run28_deck_lamp', 7.7, UP, 17.3, 0);
   out(k, 'roofE', 9.4, UP + 2.2, 17, WARM, 20, 10.5, UP);
   k.deco('run28_deck_lamp', 16.4, UP, 12.4, 0);
@@ -1211,7 +1213,14 @@ function roofs(k, m) {
   ])
     k.deco(model, x, UP + 0.004, z, yaw, s);
   // Dach nad szatnią: zbiornik, wentylacja, pranie na mrozie.
-  at('city_roof_water_tank', -18.6, 15.8);
+  k.deco('city_roof_water_tank', -18.6, UP, 15.8, 0);
+  box(k, -18.6, UP + 0.96, 15.8, 2.3, 1.92, 2.3, 'metal', hidden);
+  for (const [w, d] of [
+    [2.94, 1.4],
+    [2.4, 2.4],
+    [1.4, 2.94],
+  ])
+    box(k, -18.6, UP + 3.15, 15.8, w, 2.5, d, 'metal', hidden);
   at('run30_exchanger', -12, 16.6, PI);
   at('run30_sheets', -12.4, 12.2, 0.05);
   at('trm_crate_secure', -8.6, 11.8, 0.1);
@@ -1257,7 +1266,7 @@ function laundry(k, m) {
   k.deco('blk_laundry', -15.4, LOW, -3.4, 0.4);
   k.deco('blk_laundry', -12, LOW, 3.4, 1.9);
   k.deco('run30_towels', -8.2, LOW, 5.3, PI);
-  m.art('laundry', 'e', 3.4, 1.8, 'run30_laundry', 0.9, 1.2);
+  m.art('laundry', 'e', 3.4, 2.12, 'run30_laundry', 0.9, 1.2);
   for (const x of [-18, -12]) k.deco('trm_duct', x, LOW + 3.58, -5.4, 0);
   for (const z of [-0.4, 1.8]) k.deco('kz_pipe_run', -16, LOW + 2.92, z, 0);
   tube(k, 'laundry', -17.4, -1.4, COLOR.warm, 20, 10.5);
@@ -1300,9 +1309,8 @@ function under(k, m) {
     lit(k, 'under', x, 2.2, z, COLOR.blue, 11, 5.5);
   }
   at('kz_barrels', -4.7, 4.9, 1);
-  at('kz_barrels', 5, -2.2, 2);
   at('kz_generator', 0, 5.2, 0);
-  at('run28_boiler', 4.6, -4.2, -2.3);
+  at('run28_boiler', 4.36, -3.4, 0);
   at('trm_crate_long', -3.6, 0.6, Q);
   m.against('under', 's', 3.2, 'run30_manifold', { gap: 0.03, scale: 0.94 });
   m.against('under', 's', -2.6, 'kz_parts_shelf', { gap: 0.03 });
@@ -1330,7 +1338,7 @@ function boiler(k, m) {
   });
   // Palacz „Zenek”: to on dorzuca do Bożeny.
   at('run30_stoker', 13.4, -1.9, 0);
-  at('run28_boiler', 19.4, 4.7, PI);
+  at('run28_boiler', 19.3, 3.48, PI);
   m.against('boiler', 'e', -4.4, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'e', -1, 'run30_manifold', { gap: 0.03 });
   m.against('boiler', 'w', -7.8, 'run30_manifold', { gap: 0.03 });
@@ -1354,7 +1362,6 @@ function boiler(k, m) {
   for (const z of [-6, -1.6])
     k.deco('met_pipe_run_ceiling', 11, LOW + 3.32, z, 0);
   k.deco('met_pipe_run_ceiling', 17, LOW + 3.32, -6, 0);
-  m.art('boiler', 's', 14.4, 1.9, 'run30_laundry', 0.8, 1.07);
   tube(k, 'boiler', 10, -4.8, COLOR.warm, 13, 9);
   tube(k, 'boiler', 17.6, -4, COLOR.warm, 12, 8.5);
   tube(k, 'boiler', 9.4, 2, COLOR.warm, 11, 8, Q, {
@@ -1464,6 +1471,7 @@ function street(k, m) {
     k.holo('run30_holo_zuraw', x, UP + 5.8, z, 7.2, 5.4, yaw, '#ffffff');
   }
   k.neon('run30_sign_para', 0, TOP + 2.1, 17.4, 7, 3.5, 0, '#ffffff', 0.05);
+  box(k, 0, TOP + 2.1, 17.27, 7.04, 3.54, 0.22, WALNUT, still);
   for (const x of [-2.4, 2.4]) {
     box(k, x, TOP + 1.2, 17.1, 0.16, 2.4, 0.16, WALNUT, still);
     k.arena.block({
@@ -1494,8 +1502,8 @@ function street(k, m) {
   ])
     k.deco('city_ac_unit', x, y, 26.98, PI);
   m.put('city_vending', -7.4, 26.4, PI);
-  m.put('kz_cargo_bike', -5.8, 19.3, 0.05);
-  m.put('kz_bike', 5, 19.2, 0);
+  m.put('kz_cargo_bike', -5.25, 18.88, 0);
+  m.put('kz_bike', 4.96, 18.86, 0);
   for (const x of [-7.35, 6.75]) m.put('run30_bike_charger', x, 18.72, 0);
   // Dron dostawczy schodzi z towarem nad ulicę.
   k.setPieces.push({
@@ -1519,11 +1527,11 @@ function street(k, m) {
   m.put('city_crates', -19.4, 20.4, 0.2);
   for (const [x, z, c] of [
     [-4.6, 20.8, WARM],
-    [4.6, 20.8, WARM],
+    [7.7, 20.8, WARM],
     [-15.4, 23.6, COLOR.violet],
     [16.6, 20.8, COLOR.amber],
   ])
-    lamp(k, 'street', x, z, c, 26, x);
+    lamp(k, 'street', x, z, c, 26, PI);
   for (const [x, z, yaw, s, model] of [
     [-12, 25.8, 0.05, 1, 'rail_snow_drift_long'],
     [18.6, 19.4, 0.04, 0.8, 'rail_snow_drift_long'],
@@ -1646,12 +1654,12 @@ function alleys(k, m) {
   m.put('kz_barrels', -24.2, -4.2, 0.3);
   m.put('city_crates', -22, -9.4, 0.1);
   for (const z of [-2, 10]) {
-    k.deco('kz_lamp_white', -21.22, 3, z, -Q);
+    k.deco('kz_lamp_white', -21.95, 2.38, z, -Q);
     out(k, 'west', -22.4, 2.6, z, WARM, 16, 9);
   }
   k.fx('steam', -21.8, 2.4, 4.6, 0.8);
   // Wschód: bieg z podwórka na taras.
-  m.flight(vec(22.05, 0, 4.4), vec(22.05, UP, -2.4), 1.6, {
+  m.flight(vec(22.16, 0, 4.4), vec(22.16, UP, -2.4), 1.32, {
     material: 'steel_grating',
     side: 'metal',
     nose: GOLD,
@@ -1671,7 +1679,7 @@ function alleys(k, m) {
   m.put('kz_barrels', 22, -8.4, 0.6);
   m.put('city_trash_bags', 24.2, -8, 0.4);
   for (const z of [6.4, -7]) {
-    k.deco('kz_lamp_amber', 21.22, 3, z, Q);
+    k.deco('kz_lamp_amber', 21.95, 2.38, z, Q);
     out(k, 'east', 22.4, 2.6, z, COLOR.amber, 16, 9);
   }
   k.fx('steam', 21.9, 0.4, 12.4, 0.8);

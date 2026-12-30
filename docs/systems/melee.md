@@ -335,6 +335,10 @@ barwę żywiołu. Ograniczony ruch i tryb lite wyłączają cząsteczki przy kli
 
 ### Sprawdzenie w 30 s
 
+Volt ma dwie asymetryczne elektrody z trzema parami miedzianych styków. Między nimi biegnie biały rdzeń, a po obu stronach rozgałęziają się niebieskofioletowe wyładowania. Redukcja ruchu i tryb `fx=lite` zatrzymują ich animację. Podgląd w `?scene=arena&loadout=classic&blade=voltBlade&debug=1`. Zasoby odtwarzają `node tools/volt.mjs` i `node tools/ui/weaponThumbs.mjs voltBlade`.
+
+Inferno ma własną klingę z sześcioma płytami, miedzianymi wstawkami i pęknięciami na rozżarzonej krawędzi. Płomienie przesuwają się ku czubkowi i przyspieszają w trakcie cięcia. Redukcja ruchu i tryb `fx=lite` zatrzymują płomienie i wyłączają iskry. Model i miniaturę generują `node tools/inferno.mjs` i `node tools/ui/weaponThumbs.mjs infernoBlade`.
+
 Otwórz `?scene=melee-test&blade=infernoBlade&debug=1`. Traf manekina,
 przytrzymaj LPM i puść po naładowaniu. Sprawdź jeden wybuch, zanik ognia
 na celu i stan sąsiednich manekinów. Wpisz `blade voltBlade` i kliknij
@@ -350,3 +354,17 @@ obrażenia oraz czas walk ze wszystkimi typami wrogów poza bossami.
 Każdy typ występuje osobno i w grupie czterech w zasięgu cięcia.
 `tests/unit/bladeElementBalance.test.ts` powtarza to przez 60 s na 1–4 celach
 o 100 000 HP. Jeden cel mieści się w ±12% ostrza plazmowego, grupa w +35%.
+
+## Akcenty rąk
+
+Podświetlenie obu rąk gracza odpowiada wyposażonemu ostrzu także przy wyjętej broni palnej. Cisza używa lawendy, Inferno pomarańczu, Volt niebieskiego fioletu, a pozostałe ostrza koloru skórki lub domyślnego cyjanu. Rdzeń dłoni podczas rzucania mocy przyjmuje kolor Rezonansu.
+
+## Cisza
+
+Legendarny cybermiecz z Klasera wymaga 16 fragmentów. Podstawowe combo 30 + 30 + 50 daje 110 obrażeń wobec 90 ostrza plazmowego. Ciężki cios zadaje 92. Pierwsze zwykłe cięcie z ukrycia ma mnożnik losowany równomiernie od ×3 do ×5 z osobnego strumienia RNG. Dla pierwszego uderzenia to 90–150 obrażeń przed innymi modyfikatorami, średnio 120. Premia obejmuje tylko pierwszy zraniony cel w zamachu. Pudło, egzekucja, rzut i cięcie w biegu zużywają ukrycie bez dodatkowej premii.
+
+Przez 5 s trzymaj Ciszę poza wzrokiem wszystkich żywych wrogów. Strażnicy korzystają z percepcji misji, pozostali ze stożka 110° do 24 m. Ściany zasłaniają gracza. HUD pokazuje „CISZA · UKRYCIE”. Ręce i miecz mają wtedy 35% krycia. Ujawnienie przywraca pełne krycie w tej samej klatce. Wrogowie nie obierają gracza za cel, ale nadal mogą atakować sojuszników. Efekt nie chroni przed obrażeniami obszarowymi ani pociskami już w locie. Oprócz ataku ujawnia cię zadanie obrażeń mocą, schowanie broni lub wejście w środek pola widzenia (44° w odległości do 2,5 m). Dane są w `src/data/blades/cisza.json`.
+
+Cisza ma perłową krawędź i lawendowe zdobienia. Mgła płynie od rękojeści do szpica, a podczas ukrycia staje się gęstsza i szersza. Redukcja ruchu i `fx=lite` zatrzymują jej animację. Kolory klingi, smugi cięcia i poświaty pochodzą z pola `mist` w danych broni.
+
+Test bez wrogów w `?scene=room-test&debug=1&viewmodel=wall&blade=cisza`. Po pojawieniu się napisu wykonaj cięcie. Do walki użyj `?scene=arena&loadout=classic&blade=cisza&debug=1`. Zapytanie debug `concealed` pokazuje stan. Model i miniaturę odtwarzają `node tools/cisza.mjs` oraz `node tools/ui/weaponThumbs.mjs cisza`.

@@ -1,3 +1,4 @@
+import { Rng } from '../../src/core/rng';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type * as RAPIER from '@dimforge/rapier3d-compat';
 import { EventBus } from '../../src/core/events';
@@ -102,6 +103,7 @@ function world(def: BladeDefinition) {
   const blade = new PlasmaBlade(
     def,
     {
+      ambushRng: new Rng('ambush'),
       owner: player.id,
       team: 'player',
       damage,
@@ -178,6 +180,7 @@ const stagesOf = (c: World) =>
 describe('dane wariantów ostrza', () => {
   it('ładuje warianty z src/data/blades po id', () => {
     expect([...bladeDefinitions.keys()].sort()).toEqual([
+      'cisza',
       'infernoBlade',
       'plasmaBlade',
       'staffBlade',
@@ -464,4 +467,40 @@ describe('zmiana wariantu w locie', () => {
     expect(c.blade.definition.id).toBe('twinBlades');
     expect(c.blade.view().state).toBe('idle');
   });
+});
+
+it('Cisza wymaga pięciu sekund, przerywa ukrycie wprost przed wrogiem i po schowaniu', () => {
+  const { blade } = world(bladeDefinitions.get('cisza')!);
+  const step = (s: number, seen = false) =>
+    blade.stepConcealment(s, true, () => seen);
+  step(4);
+  step(1, true);
+  step(4);
+  expect(blade.concealed).toBe(false);
+  step(1);
+  expect(blade.concealed).toBe(true);
+  expect(blade.view().concealed).toBe(true);
+  blade.stepConcealment(SIM_DT, true, (r, a) => r === 2.5 && a === 22);
+  expect(blade.concealed).toBe(false);
+  step(5);
+  blade.stepConcealment(0, false, () => false);
+  expect(blade.view().concealed).toBe(false);
+  expect(blade.concealed).toBe(false);
+});
+it('Cisza wzmacnia tylko jedno trafienie pierwszego zamachu', () => {
+  const c = world(bladeDefinitions.get('cisza')!);
+  const targets = [-0.4, 0.4].map((x) =>
+    c.add('dummy', 'enemy', { x, y: 1, z: -1 }, ENEMY),
+  );
+  c.physics.step();
+  c.blade.stepConcealment(5, true, () => false);
+  tap(c);
+  expect(c.blade.concealed).toBe(false);
+  c.run(0.6);
+  const hits = targets
+    .map((t) => 1000 - t.health.current)
+    .sort((a, b) => a - b);
+  expect(hits[0]).toBe(30);
+  expect(hits[1]).toBeGreaterThanOrEqual(90);
+  expect(hits[1]).toBeLessThanOrEqual(150);
 });

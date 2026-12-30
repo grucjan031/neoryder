@@ -41,6 +41,7 @@ import { Stats } from '../../core/stats';
 import { tuning } from '../../core/tuning';
 import { adsMagnification } from '../../player/fpsCamera';
 import type { MetaManager } from '../../progression/meta';
+import { availableLegends } from '../../progression/legendarySchema';
 import { achievementDefinitions } from '../../progression/achievementsSchema';
 import {
   isWorkshopOffer,
@@ -221,6 +222,11 @@ export const workshopText = z
     }),
     arsenal: z.object({
       drop: z.string(),
+      fragments: z.object({
+        one: z.string(),
+        few: z.string(),
+        many: z.string(),
+      }),
       ratings: z.object({
         damage: z.string(),
         rate: z.string(),
@@ -336,7 +342,7 @@ export type MetaView = Pick<
 >;
 
 export type RowStatus =
-  'owned' | 'buyable' | 'drop' | 'achievement' | 'level' | 'data';
+  'owned' | 'buyable' | 'legend' | 'drop' | 'achievement' | 'level' | 'data';
 
 export interface UnlockRow {
   gen?: 1 | 2;
@@ -348,6 +354,7 @@ export interface UnlockRow {
   minLevel: number | undefined;
   /** Id i tytuł naszywki, której brakuje do zakupu (status `achievement`). */
   requires?: { id: string; title: string };
+  fragmentsLeft?: number;
   status: RowStatus;
 }
 
@@ -1264,9 +1271,24 @@ export interface ShopRow extends UnlockRow {
 
 /** Wiersze arsenału: ostrza, bronie główne i podręczne, w sekcji kolejność kategorii z danych. */
 function arsenalRows(view: MetaView): ShopRow[] {
-  const { loadout } = view.state;
+  const { loadout, unlocks, legendFragments } = view.state;
   const guns = gunSlotsOf(loadout.weapons, weaponCategoryOf);
-  const rows = unlockRows(view)
+  const offers = unlockRows(view);
+  for (const legend of availableLegends()) {
+    if (unlocks.includes(legend.unlock)) continue;
+    const { kind } = splitId(legend.unlock);
+    offers.push({
+      id: legend.unlock,
+      kind,
+      name: legend.name,
+      status: 'legend',
+      fragmentsLeft:
+        legend.fragments - (legendFragments?.[legend.id]?.length ?? 0),
+      cost: { data: 0 },
+      minLevel: undefined,
+    });
+  }
+  const rows = offers
     .filter(
       (row) =>
         row.kind === 'blade' ||
@@ -1364,6 +1386,7 @@ export function shopRows(
 
 export type ShopAction = 'buy' | 'equip' | 'unequip';
 export type ShopBlock =
+  | 'legend'
   | 'drop'
   | 'achievement'
   | 'level'
@@ -1460,6 +1483,7 @@ export function shopCard(
   ).find((entry) => entry.id === itemId);
   if (!row) return null;
   const { loadout } = view.state;
+  const legend = availableLegends().find((entry) => entry.unlock === itemId);
   const purchase: ShopBlock | null =
     row.status === 'owned' || row.status === 'buyable' ? null : row.status;
   const action: ShopAction =
@@ -1467,7 +1491,7 @@ export function shopCard(
   if (kind === 'blade')
     return {
       row,
-      description: workshopText.bladeDescriptions[key] ?? '',
+      description: legend?.blurb ?? workshopText.bladeDescriptions[key] ?? '',
       weaponId: null,
       fits: [],
       action,
@@ -1502,7 +1526,7 @@ export function shopCard(
     }
     return {
       row,
-      description: workshopText.weaponDescriptions[key] ?? '',
+      description: legend?.blurb ?? workshopText.weaponDescriptions[key] ?? '',
       weaponId: key,
       fits: [],
       action,

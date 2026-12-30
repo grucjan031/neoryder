@@ -249,7 +249,7 @@ function buildRoomR4(k, p) {
   p.prop('res_kitchen_cabinet_bank', -16.7, -9.8, Y_L0, -1);
   p.prop('res_dining_credenza', -19.2, -6.8, Y_L0, 2);
   p.prop('res_ficus_planter', -26.8, -16.8, Y_L0, 0);
-  box(k, -26.8, Y_L0 + 2.4, -17.1, 2.6, 0.08, 0.16, 'neon_green', {
+  box(k, -26.8, Y_L0 + 4.76, -17.1, 2.6, 0.08, 0.16, 'neon_green', {
     walkable: false,
   });
   p.prop('res_ficus_planter', -28.4, -7.4, Y_L0, 1);
@@ -293,7 +293,7 @@ function buildRoomR5(k, p) {
   p.prop('res_ficus_planter', 23.0, -16.8, Y_L0, 0);
   p.prop('res_ficus_planter', 27.6, -16.8, Y_L0, 0);
   p.prop('res_ficus_planter', 18.4, -16.8, Y_L0, 0);
-  p.prop('res_ficus_planter', 28.4, 1.8, Y_L0, -1);
+  p.prop('res_ficus_planter', 28.6, 0.4, Y_L0, -1);
   p.prop('res_ficus_planter', 18.0, 2.8, Y_L0, 0);
 
   // Kaskadowa Ściana Wodna Zen przy ścianie zachodniej (X = +16.6, Z = -7.0, między bramami Z = -14 i Z = +1).

@@ -728,17 +728,6 @@ export function glassBalustrade(k, axis, at, a, b, y) {
         'wood',
         { walkable: false },
       );
-      box(
-        k,
-        x,
-        y + 0.06,
-        z,
-        axis === 'x' ? l : 0.12,
-        0.12,
-        axis === 'x' ? 0.12 : l,
-        'metal',
-        { walkable: false },
-      );
       return;
     }
     const sx = axis === 'x' ? l : 0.16,

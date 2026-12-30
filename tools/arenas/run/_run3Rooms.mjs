@@ -122,7 +122,7 @@ function buildRoomP1(k, p) {
   });
   coffers(k, -18, 21);
   wallPanel(k, 'mall_security_fixture', -10.2, 1.2, 24.5, -Q);
-  deco(k, 'wh_wall_terminal', -10.2, 1.2, 17.8, -Q);
+  deco(k, 'blk_control_panel', -10.2, 1.2, 17.8, -Q);
   deco(k, 'city_door', -25.8, 0, 22.8, Q);
   wallPanel(k, 'lab_x51_tech_wall', -21, 0.3, 27.8, PI);
   wallPanel(k, 'lab_x51_tech_wall', -23.2, 0.3, 14.2, 0);
@@ -146,7 +146,7 @@ function buildRoomP2(k, p) {
   // Ściana zachodnia: Tablica Korkowa Śledcza z bursztynowo-zielonymi nitkami (zero czerwieni!).
   deco(k, 'lab_corkboard_evidence', -25.8, 1.1, 7.0, Q);
   // Tablica suchościeralna przy X = -25.8, Z = 3.2 pod Easter Egg #5 (schemat Rezonans -> Zysk).
-  box(k, -25.76, 1.65, 3.2, 0.06, 1.3, 2.0, 'light_panel', { walkable: false });
+  box(k, -25.76, 1.65, 3.2, 0.06, 1.3, 2.0, 'machine', { walkable: false });
   box(k, -25.78, 1.65, 3.2, 0.04, 1.42, 2.12, 'trim', { walkable: false });
   // Pancerne okno obserwacyjne w ścianie północnej (Z = 0, X ∈ [-19.5, -11.5]) z widokiem na B1.
   observationWindow(k, -15.5, 1.0, 0, 0);
@@ -159,7 +159,7 @@ function buildRoomP2(k, p) {
   });
   coffers(k, -18, 7);
   wallPanel(k, 'lab_x51_tech_wall', -10.2, 0.3, 11.75, -Q);
-  deco(k, 'wh_wall_terminal', -10.2, 1.2, 3.6, -Q);
+  deco(k, 'blk_control_panel', -10.2, 1.2, 3.6, -Q);
   wallPanel(k, 'lab_x51_specimens', -23.1, 0.9, 13.8, PI);
   wallPipeRun(k, -23.0, Y_PARTER, 0.2, 0, 0.74);
 }
@@ -190,7 +190,7 @@ function buildRoomP3(k, p) {
   deco(k, 'lab_corkboard_evidence', 10.22, 1.1, 25.2, Q);
   wallPanel(k, 'lab_x51_specimens', 12.9, 0.9, 14.2, 0);
   wallPanel(k, 'lab_x51_specimens', 23.1, 0.9, 14.2, 0);
-  deco(k, 'wh_wall_terminal', 20.5, 1.2, 27.78, PI);
+  deco(k, 'blk_control_panel', 20.5, 1.2, 27.78, PI);
   deco(k, 'city_ac_unit', 15.5, 3.2, 27.78, PI);
   for (const [x, z] of [
     [14.8, 24.5],
@@ -228,7 +228,7 @@ function buildRoomP4(k, p) {
   box(k, 25.74, 3.6, 7.0, 0.08, 0.08, 12.8, 'neon_violet', { walkable: false });
   box(k, 10.24, 3.6, 7.0, 0.08, 0.08, 12.8, 'neon_amber', { walkable: false });
   coffers(k, 18, 7);
-  deco(k, 'wh_wall_terminal', 10.2, 1.2, 10.4, Q);
+  deco(k, 'blk_control_panel', 10.2, 1.2, 10.4, Q);
   wallPanel(k, 'lab_x51_tech_wall', 10.2, 0.3, 2.35, Q);
   wallPanel(k, 'lab_x51_tech_wall', 23, 0.3, 13.8, PI);
   // Cewka tłumiąca nad klatką anomalii.
@@ -351,7 +351,7 @@ function buildRoomP5(k, p) {
     wallPipeRun(k, sx * 9.8, 0, 14.0, yaw, 0.88);
     deco(k, 'city_ad_screen', sx * 9.78, 1.35, 11.0, yaw);
     deco(k, 'city_ad_screen', sx * 9.78, 1.35, 17.0, yaw);
-    deco(k, 'wh_wall_terminal', sx * 9.8, 1.2, 25.2, yaw);
+    deco(k, 'blk_control_panel', sx * 9.8, 1.2, 25.2, yaw);
   }
   // Ściana południowa Holu (Z = 27.78): tablice informacyjne i drzwi techniczne po bokach wejścia
   for (const sx of [-1, 1]) {
@@ -459,8 +459,9 @@ function buildRoomB1(k, p) {
     // Górne pilastry nad Rampami Pomostowymi Północnymi (y = -0.8..+4.4 m, pełny prześwit na rampie)
     // Płytkie podziały lica i światło cokołu rozbijają gładki mur widoczny z corner-nw.
     for (const z of [-35.2, -38.8, -42.4]) {
-      box(k, sx * 19.78, -0.4, z, 0.04, 6.4, 0.14, 'trim', { walkable: false });
-      box(k, sx * 19.75, -0.4, z, 0.02, 3.2, 0.04, 'light_panel', {
+      const bottom = Math.max(-3.6, -0.7 + (z + 35.2) * 0.4);
+      box(k, sx * 19.78, (2.8 + bottom) / 2, z, 0.04, 2.8 - bottom, 0.14, 'trim', { walkable: false });
+      box(k, sx * 19.75, (2 + bottom) / 2, z, 0.02, 1.6 - bottom, 0.04, 'light_panel', {
         walkable: false,
       });
     }
@@ -503,7 +504,7 @@ function buildRoomB1(k, p) {
   box(k, 0, 3.6, -43.68, 39.2, 0.3, 0.26, 'trim', { walkable: false });
   for (const sx of [-1, 1]) {
     deco(k, 'city_ad_screen', sx * 6.2, Y_BASEMENT + 1.35, -43.78, 0);
-    deco(k, 'wh_wall_terminal', sx * 3.2, Y_BASEMENT + 1.2, -43.78, 0);
+    deco(k, 'blk_control_panel', sx * 3.2, Y_BASEMENT + 1.2, -43.78, 0);
     wallPanel(k, 'mall_security_fixture', sx * 14.0, Y_BASEMENT + 1.25, -43.78, 0);
   }
   // Dźwigary podstropowe i wzdłużne koryta kablowe na stropie B1 (y = +4.40 m, ceiling: true)
@@ -601,7 +602,7 @@ function buildRoomB1(k, p) {
       'light_panel',
       { walkable: false },
     );
-  for (const z of [-23.42, -20.58])
+  for (const z of [-23.25, -20.75])
     solid(
       k,
       R(-17, 17, z - 0.05, z + 0.05),
@@ -642,22 +643,8 @@ function buildRoomB2(k, p) {
   for (const x of [-29, -23])
     for (const z of [-14, -22]) ceilingStrip(k, x, Y_B23_CEIL, z, 0);
   wallPanel(k, 'mall_security_fixture', -20.22, Y_BASEMENT + 1.2, -18.0, -Q);
-  deco(k, 'city_ad_screen', -31.78, Y_BASEMENT + 1.2, -12.4, Q);
-  deco(k, 'wh_wall_terminal', -26.0, Y_BASEMENT + 1.2, -10.22, PI);
-  wallPipeRun(k, -26.0, Y_BASEMENT, -25.8, 0, 0.72);
+  deco(k, 'blk_control_panel', -26.0, Y_BASEMENT + 1.2, -10.22, PI);
   deco(k, 'city_ac_unit', -31.78, Y_BASEMENT + 2.8, -18.0, Q);
-  // Narożnik przy drzwiach 07: jasne panele kafla, umywalki i prysznic oczu.
-  for (const [x, z, w, d] of [
-    [-31.78, -10.72, 0.04, 1],
-    [-26, -10.21, 11.5, 0.02],
-  ]) {
-    box(k, x, Y_BASEMENT + 1.1, z, w, 2.2, d, 'tv_backstage_wall', {
-      walkable: false,
-    });
-    box(k, x, Y_BASEMENT + 2.24, z, w + 0.03, 0.07, d + 0.03, 'hivis', {
-      walkable: false,
-    });
-  }
 }
 
 /** B3 — Podziemne Zaplecze Serwerowe „Krypta Danych” (X ∈ [20, 32], Z ∈ [-26, -10], y = -5.2 m). */
@@ -692,7 +679,7 @@ function buildRoomB3(k, p) {
   // Oprawy sufitowe pod stropem B3 (y = -0.80 m).
   for (const x of [23, 29])
     for (const z of [-14, -22]) ceilingStrip(k, x, Y_B23_CEIL, z, 0);
-  deco(k, 'wh_wall_terminal', 20.2, Y_BASEMENT + 1.2, -18.0, Q);
+  deco(k, 'blk_control_panel', 20.2, Y_BASEMENT + 1.2, -18.0, Q);
 }
 
 export function buildRooms(k, placer) {

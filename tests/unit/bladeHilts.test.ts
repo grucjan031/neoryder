@@ -83,3 +83,20 @@ describe('rękojeści ostrzy: szlif FPP', () => {
     },
   );
 });
+
+it.each([
+  ['inferno', 'flameEdge'],
+  ['volt', 'arcEdge'],
+])(
+  '%s zachowuje gniazda bazowego ostrza i oznacza własny efekt',
+  async (name, flag) => {
+    const model = await load(name);
+    const blade = model.getObjectByName('blade')!;
+    expect(blade.userData[flag]).toBe(true);
+    for (const [name, expected] of Object.entries(SOCKETS.plasma_blade!)) {
+      const at = model.getObjectByName(name)!.getWorldPosition(new Vector3());
+      expect(at.distanceTo(new Vector3(...expected))).toBeLessThan(1e-4);
+    }
+    expect(triangles(model)).toBeLessThan(3000);
+  },
+);

@@ -3,7 +3,6 @@
 // z Wielkim Dwukondygnacyjnym Salonem (H = 9.6 m), działającą windą piwniczną `elevators[0]`,
 // 4 dwubiegowymi klatkami schodowymi, Tablicą Śledczą „Iskra”, Salą Tortur i panoramą nocnego lasu.
 // Projekt: docs/maps/run7.md. Generator jest w pełni deterministyczny.
-import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { fitBodies } from './_fitBodies.mjs';
@@ -359,7 +358,7 @@ function structure(k, placer) {
     [12, 16, Y_L1, Y_SALON_CEIL],
   ]);
   for (const x of [0, 14])
-    box(k, x, Y_L1 + 4.2, -18, 4, 1.2, 0.28, MAT_CONCRETE);
+    box(k, x, Y_L1 + 4.2, -18, 4, 1.2, 0.26, MAT_CONCRETE);
   interiorDoorFrame(k, placer, -14, Y_L1, -18, 0);
   interiorDoorFrame(k, placer, 0, Y_L1, -18, 0);
   interiorDoorFrame(k, placer, 14, Y_L1, -18, 0);
@@ -457,8 +456,8 @@ function circulation(k, placer) {
 // --- Szklane balustrady `res_glass_balustrade` wokół Antresoli Salonu i spoczników schodów ---
 
 function rails(k) {
-  // Krawędź południowa Galerii Północnej Antresoli Salonu (Z = -14.88, między pomostami wewnętrznymi X ∈ [-9.8, 9.8]).
-  glassBalustrade(k, 'x', -14.88, -9.8, 9.8, Y_L1);
+  // Krawędź południowa Galerii Północnej Antresoli Salonu (Z = -15.08, między pomostami wewnętrznymi X ∈ [-9.8, 9.8]).
+  glassBalustrade(k, 'x', -15.08, -9.8, 9.8, Y_L1);
 
   // Wewnętrzne krawędzie Galerii Zachodniej (X = -9.88) i Wschodniej (X = +9.88) nad pustką Salonu R2.
   glassBalustrade(k, 'z', -9.88, -14.8, 3.8, Y_L1);
@@ -470,7 +469,7 @@ function rails(k) {
   for (const side of [-1, 1]) {
     // Odrębne barierki na piętrze, na obu bokach otworów nad wyższymi biegami.
     for (const x of [11.92, 15.28])
-      glassBalustrade(k, 'z', x * side, -14.8, -2.0, Y_L1);
+      glassBalustrade(k, 'z', x * side, -14.52, -2.0, Y_L1);
   }
 
   // Balustrady spoczników pośrednich M01 (y = +2.4 m) i MB0 (y = -2.4 m).
@@ -552,7 +551,7 @@ export default function generate() {
   mechanisms(k);
   panelling(k);
   snapToWalls(k);
-  fitBodies(k, { decor: ['res_cctv_monitor_wall', 'city_shutter'] });
+  fitBodies(k, { include: ['res_security_console'], decor: ['res_cctv_monitor_wall', 'city_shutter'] });
   k.finish({
     points: [
       ['A', 0, Y_L0, -6],
@@ -579,7 +578,6 @@ export default function generate() {
     navigationMaxRiseM: 0.55,
     navigationHeadroomM: 2.2,
   });
-  finishRun(k.arena, 'run7');
   return k.arena;
 }
 

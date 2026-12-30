@@ -74,8 +74,18 @@ export default function generate() {
     for (const d of decor) if (d.model === 'blk_pendant' && [3.009, 6.909].includes(+d.position.y.toFixed(3))) d.position.y += 0.591;
     return { blocks, decor };
   });
-  bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  bodyBlocks(k.arena, {
+    pst_rubble_heap: false,
+    // Blat wchodzi do środka kasy znacznie głębiej niż szyba i cokół.
+    met_ticket_booth: [
+      [-1.4, 1.4, 0, 2.5, 0.88, 1],
+      [-1.37, 1.37, 0.9, 0.99, 0.55, 1.03],
+      ...[-1.3, 1.3].map(x => [x - 0.08, x + 0.08, 0, 2.5, -0.96, 0.96]),
+      [-1.3, -0.5, 0, 2.5, -1, -0.88],
+      [-1.4, 1.4, 2.49, 2.62, -1.05, 1.05],
+    ],
+  });
+  fitBodies(k.arena, undefined, (model) => ['pst_debris_pile', 'blk_bunk', 'lux_scaffold'].includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

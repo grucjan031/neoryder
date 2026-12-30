@@ -196,6 +196,9 @@ export function rewardCardView(card: RewardCard): RewardCardView {
 }
 
 export interface RewardChoiceOptions {
+  exchange?: () => NonNullable<
+    import('./klaser/klaser').KlaserOptions['exchange']
+  >;
   cards: readonly RewardCard[];
   /** Stopień jakości 1–4 (nagłówek i liczba kresek). */
   stage?: number;
@@ -302,11 +305,17 @@ export function showRunRewardChoice(
     status.textContent = format(text.claimed, { name: view.name });
     handle.dispose();
     // Fragment legendy otwiera Klaser: stan z potwierdzonego zapisu, nowy fragment wlatuje na miejsce.
-    if (card.kind === 'legendFragment')
+    if (card.kind === 'legendFragment') {
+      const exchange = options.exchange?.();
       openKlaser({
-        state: () => loadKlaserStateFromSave(),
+        state: () =>
+          exchange
+            ? { fragments: exchange.manager.state.legendFragments ?? {} }
+            : loadKlaserStateFromSave(),
+        exchange,
         focus: { legendId: card.legendId, newIndex: card.index },
       });
+    }
   };
 
   options.cards.forEach((card, index) => {

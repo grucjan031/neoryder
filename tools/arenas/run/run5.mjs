@@ -111,7 +111,7 @@ export default function generate() {
   });
   cladding(k);
   snapToWalls(k);
-  fitBodies(k, { decor: ['run5_bench'] });
+  fitBodies(k, { decor: ['run5_bench', 'bw_surgical_robot', 'run5_island', 'run5_curtain'] });
   k.finish({
     points: [
       ['A', 0, 0, 12],

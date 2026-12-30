@@ -4,6 +4,7 @@ import { createRunRoom, R, vec } from './_runKit.mjs';
 import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { createCtx, furnish, reach, ZONES } from './_run10Zones.mjs';
+import { dims } from './_run10Kit.mjs';
 import { CRANE, dress, shots } from './_run10Dress.mjs';
 export { shots } from './_run10Dress.mjs';
 
@@ -43,9 +44,8 @@ export default function generate() {
   // Punkty kamer zrzutów i start gracza zostają wolne od rekwizytów (promień 3 m).
   c.avoid = [...shots.map((s) => [s.x, s.z]), [5, 39.5]];
   furnish(c);
-  // Skrzynia przy słupie domykała za przewróconym regałem kieszeń bez wyjścia; odsuwamy ją dopiero
-  // po rozstawieniu reszty, żeby nie przelosować całej hali.
   k.arena.mapGeometry((blocks, decor) => {
+    // Odsunięcie od końca leżącego regału po rozstawieniu pozostałych osłon.
     const crate = blocks.find(
       (b) =>
         b.model === 'city_crates' &&
@@ -53,7 +53,25 @@ export default function generate() {
         b.position.z === -11.7,
     );
     if (!crate) throw new Error('Brak skrzyni przy słupie B2.');
-    crate.position.z = -10.8;
+    // Wysoki stos tworzył pomost z rampy na kolejne cztery przewrócone regały.
+    crate.model = 'ab_crate_broken';
+    const { w, h, d } = dims(crate.model);
+    crate.size = vec(w, h, d);
+    crate.position = vec(-18.8, h / 2, -11.75);
+    // Otwórz drogę do obu końców szczeliny między kontenerem a wschodnią rampą.
+    for (const b of blocks)
+      if (
+        b.model === 'ab_crate_broken' &&
+        b.position.x === 25.5 &&
+        [31.5, 37.5].includes(b.position.z)
+      )
+        b.position.x = 24.75;
+    // Dojście wrogów do podestu na wraku od południa.
+    const approach = (b) =>
+      b.model === 'ab_shopping_cart' &&
+      b.position.x < -26 &&
+      b.position.z > 0 &&
+      b.position.z < 2;
     // Blacha i skrzynia zamykały studnię między leżącym regałem a słupem B3.
     const well = (b) =>
       /^(ab_roof_sheet_fallen|city_crates)$/.test(b.model ?? '') &&
@@ -72,7 +90,7 @@ export default function generate() {
         Math.hypot(b.position.x + 19.16, b.position.z - 9.65) < 0.5
       )
         b.position.z += 1.5;
-    return { blocks: blocks.filter((b) => !well(b)), decor };
+    return { blocks: blocks.filter((b) => !well(b) && !approach(b)), decor };
   });
   // Brama wyjścia: gruz nie zwęża przejścia.
   k.arena.mapGeometry((blocks, decor) => ({
@@ -205,7 +223,7 @@ export default function generate() {
     ],
   });
   snapToWalls(k);
-  fitBodies(k);
+  fitBodies(k, { include: ['off_office_chair'] });
   k.finish({
     points: [
       ['A', 0, 0, 3],

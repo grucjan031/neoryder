@@ -96,7 +96,7 @@ export function dress(k, p) {
   // Zapasy pozostawione na trasach dostaw oraz pod galeriami.
   for (const [x, z] of [
     [2.25, 3],
-    [-2.25, 7.8],
+    [-1.45, 8.3],
     [2.05, 10.8],
     [-24, -32],
     [-10, -32],
@@ -267,7 +267,7 @@ export function dress(k, p) {
         k,
         r.minX + 0.34,
         2.05,
-        r.minZ + (tight ? 0.9 : 2),
+        r.minZ + (tight ? 0.9 : r.minX === -30 && r.minZ === -38 ? 4 : 2),
         tight ? 1.3 : 2.5,
         tight ? 0.63 : 1.22,
         1,
@@ -275,16 +275,16 @@ export function dress(k, p) {
         { depth: 0.16 },
       );
   }
-  for (const [x, z] of [
-    [-26, 16.5],
-    [-14, 23.5],
+  for (const [x, z, turn = 0] of [
+    [-26, 16.5, 1],
+    [-14, 23.5, -1],
     [14, 18],
     [20, 22],
-    [-16, -3],
-    [-24, 3],
+    [-16, -3, -1],
+    [-24, 3, 1],
     [-17, -32],
   ])
-    panel(k, x, 1, z + 0.89, 1, 0.4, 0, 'targ_price_tags', { baseY: 0 });
+    panel(k, x + turn * 0.89, 1, turn ? z : z + 0.89, 1, 0.4, turn, 'targ_price_tags', { baseY: 0 });
   for (const z of [9.5, 16.5, 23.5, 30.5]) {
     box(k, -22.65, 3.47, z + 1.38, 3.8, 0.065, 0.06, 'trim');
     panel(k, -22.65, 3.28, z + 1.52, 1.55, 0.48, 0, 'targ_tarp_pattern');
@@ -480,7 +480,7 @@ const ACCENTS = [
   ],
 ];
 /** Skrzynia towaru: prawdziwy model zamiast gołego prostopadłościanu, wariant z pozycji. */
-const CHESTS = ['trm_crate_bio', 'city_crates', 'bw_targ_crate_stack'];
+const CHESTS = ['bw_targ_crate_stack', 'city_crates', 'bw_targ_crate_stack'];
 export function chest(k, x, z) {
   const i = Math.abs(Math.round(x * 7 + z * 13)) % CHESTS.length;
   prop(k, CHESTS[i], x, z, 0, Math.abs(Math.round(x * 3 + z)) % 2 ? 0 : 2);
@@ -513,7 +513,7 @@ export function city(k) {
       flicker: { pattern: i % 2 ? 'buzz' : 'pulse', periodS: 2 + i * 0.3 },
     });
   }
-  box(k, 42, -3.55, -27, 5.4, 1.1, 66, 'metal');
-  for (const z of [-50, -28, -5]) box(k, 42, -14, z, 2.4, 20, 2, 'metal');
+  box(k, 42, -3.55, -27, 5.4, 1.1, 165, 'metal');
+  for (const z of [-95, -73, -50, -28, -5, 18, 41]) box(k, 42, -14, z, 2.4, 20, 2, 'metal');
   k.deco('rail_maglev_car', 42, -3, -26, Q);
 }

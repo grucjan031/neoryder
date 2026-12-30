@@ -24,18 +24,21 @@ const BRIDGE_Y = floors[1];
 
 function tower(k) {
   k.deco('pr_tower', 0, 0.003, 0);
-  // Ośmiokąt przybliżony trzema prostopadłościanami.
-  const octagon = (span, y0, y1) => {
-    for (const [w, d] of [
-      [span, span * 0.42],
-      [span * 0.42, span],
-      [span * 0.71, span * 0.71],
-    ])
-      box(k, 0, (y0 + y1) / 2, 0, w, y1 - y0, d, 'metal', hidden);
+  // Dwie pary przeciwległych ścian i ścięte naroża, w osiach siatki wieży.
+  const octagon = (radius, corner, y0, y1) => {
+    const mid = (y0 + y1) / 2;
+    const edge = 2 * (corner - radius);
+    const diagonal = Math.SQRT2 * (2 * radius - corner);
+    for (const yaw of [0, Q]) {
+      box(k, 0, mid, 0, 2 * radius, y1 - y0, edge, 'metal',
+        { ...hidden, bullets: false, rotation: vec(0, yaw, 0) });
+      box(k, 0, mid, 0, Math.SQRT2 * corner, y1 - y0, diagonal, 'metal',
+        { ...hidden, bullets: false, rotation: vec(0, yaw + Q / 2, 0) });
+    }
   };
-  octagon(5.2, 0, 4.5);
-  octagon(4.6, 4.8, 7.6);
-  octagon(6.6, 7.6, 8.8);
+  octagon(2.6, 4.2, 0, 4.5);
+  octagon(2.3, 3.75, 4.8, 7.6);
+  octagon(3.3, 5.55, 7.6, 8.8);
   box(k, 0, 10.7, 0, 2.6, 2.8, 2.6, 'metal', hidden);
   for (const s of [-1, 1]) {
     panel(k, 'pr_control', 0, 1.8, s * 2.72, 2.9, 1.2, s > 0 ? 0 : 2);
@@ -154,9 +157,9 @@ function paint(k) {
   });
   const mural = (name, y, z, turn, w = 5.7) =>
     panel(k, `pr_mural_${name}`, 0, y, z, w, w / 1.5, turn);
-  mural('time', 7.05, -23.3, 0, 5.4);
-  mural('eye', 12.05, -23.3, 0, 6.3);
-  mural('time', 12.05, 23.3, 2, 6.3);
+  mural('time', 7.55, -23.3, 0, 4.2);
+  mural('eye', 12.5, -23.3, 0, 4.8);
+  mural('time', 12.5, 23.3, 2, 4.8);
 }
 
 const yawBack = (sz) => (sz > 0 ? PI : 0);
@@ -246,7 +249,7 @@ function corner(k, placer, number, level, sx, sz, dressRoom) {
   box(k, X(21), y + 4.3, Z(20.9), 2.6, 0.1, 0.5, 'light_panel', overhead);
   k.light(
     X(20.9),
-    y + 3,
+    y + 4,
     Z(20.9),
     level === 1 ? '#ffd397' : '#fff1d6',
     16,
@@ -334,7 +337,7 @@ function rooms(k) {
     r.side('met_washbasins', 22);
     r.inner('trm_control_cabinet', 19.4);
     k.decal('puddle2', r.X(22), 0.03, r.Z(19.6), 2.4, 2, 0.5, 'floor', 0.7);
-    r.poster('pr_mural_chalk', 'side', 20, 2.4, 2.6, 1.73);
+    r.poster('pr_mural_chalk', 'side', 19.7, 2.65, 2, 1.33);
   });
   make('03', 0, 1, -1, (r) => {
     for (const w of [19, 19.8, 20.6, 21.4, 22.2]) r.side('blk_washer', w);
@@ -369,7 +372,7 @@ function rooms(k) {
     r.lay('blk_dumbbell', 19.6, 0, 19, 0.7);
     r.poster('pr_rules', 'inner', 20.6, 2.5, 2.2, 1.4);
     r.hang('dc_mirror_row', 'back', 20.9, 1.6);
-    r.poster('pr_mural_eye', 'side', 20.7, 2.6, 2.4, 1.6);
+    r.poster('pr_mural_eye', 'side', 19.3, 2.65, 1.65, 1.1);
     r.lay('brk_punch_bag', 23.2, 4.38, 20.7);
     r.lay('brk_mat', 21, 0, 20.5, Q);
   });
@@ -412,27 +415,24 @@ function rooms(k) {
     r.side('trm_parcel_shelf', 20);
     r.inner('trm_pallet_wrapped_b', 19.6);
     r.inner('trm_pallet_wrapped_b', 21.2);
-    r.at('trm_tool_cart', 19.2, 21, 1);
-    r.poster('pr_mural_chalk', 'back', 21, 2.8, 2.4, 1.6);
+    r.at('trm_tool_cart', 22.65, 21.65, 1);
+    r.poster('pr_mural_chalk', 'back', 21, 2.86, 1.95, 1.3);
     r.hang('kz_tool_wall', 'inner', 20.8, 1.55, 0.85);
     r.hang('blk_wall_clock', 'side', 21.8, 2.5);
-    r.hang('brk_pipe_wall', 'side', 22, 0.4, 0.75);
   });
   make('21', 2, 1, 1, (r) => {
-    r.lay('met_memorial_altar', 21, 0, 23.3, r.yaw.back, 0.6);
     for (const w of [19.3, 20.4]) r.at('met_canteen_bench', 21.4, w, 0);
-    r.poster('pr_mural_eye', 'back', 21, 2.4, 3.6, 2.4);
+    r.poster('pr_mural_eye', 'back', 21, 2.5, 3, 2);
     r.poster('pr_mural_time', 'side', 20.6, 2.6, 2.7, 1.8);
     r.poster('pr_rules', 'inner', 20.8, 2.5, 2.2, 1.4);
-    r.at('brk_lectern', 19.1, 22.7, 2);
+    r.at('brk_lectern', 21, 22.7, 2);
   });
   make('22', 2, -1, -1, (r) => {
     r.side('blm_implant_bench', 21);
-    // Ściana ekranów przed fotelem: przymusowy seans programu poprawczego.
-    r.hang('res_cctv_monitor_wall', 'back', 20.5, 1.15);
-    r.poster('pr_rules', 'inner', 22.6, 2.75, 1.5, 0.95);
+    r.poster('pr_identity', 'back', 20.8, 2.3, 4, 1);
+    r.poster('pr_rules', 'inner', 22.6, 3.05, 1.4, 0.88);
     r.hang('trm_notice_board', 'inner', 19.7, 1.7);
-    r.at('blk_gaming_chair', 20.4, 20.6, 2);
+    r.at('res_interrogation_chair', 20.8, 20.6, 2);
     r.inner('trm_control_cabinet', 21.4);
     r.poster('pr_mural_time', 'side', 19.4, 2.6, 2, 1.33);
   });
@@ -440,10 +440,10 @@ function rooms(k) {
     r.side('lab_locker_bank', 20.6);
     r.back('trm_crate_long', 20.4);
     r.inner('trm_crate_secure', 19.8);
-    r.lay('blm_weapon_wall', 20.9, 1.2, 23.6, r.yaw.back);
+    r.lay('blm_weapon_wall', 20.4, 1.2, 23.6, r.yaw.back);
     r.poster('pr_rules', 'side', 20.6, 2.95, 1.9, 1.2);
     r.inner('blk_uniform_stand', 21.5);
-    r.back('blk_uniform_stand', 22.5);
+    r.back('blk_uniform_stand', 22.9);
     r.hang('off_whiteboard_wall', 'inner', 20.2, 1.6);
   });
 }

@@ -21,7 +21,7 @@ import {
 /** Sypialnia na antresoli: trzy piętrowe prycze prostopadle do ściany, wezgłowia przy murze. */
 /** Przerwa w barierce kładki przy podwieszonym wagonie. */
 export const TRAM_GAP = { z0: -3.3, z1: -2 };
-export const BUNKS = [17.1, 19, 20.9];
+export const BUNKS = [17.1, 18.75, 20.4];
 export const BUNK_Z = -11.86;
 /** Balkon pośrodku kładki, na zachód od niej. */
 export const BALCONY = { x0: 1.95, x1: 5, z0: -2.3, z1: 2.3 };
@@ -328,12 +328,14 @@ function footbridge(L) {
   railBars(L, 'z', g.z0 + 0.3, g.z1, y, g.x0 + 0.04);
   for (const x of [g.x0 + 0.15, g.x1 - 0.15]) column(L, x, 10.17, 5.25, PI);
   decor(L, 'kz_stairs', g.x1 + 4.22, 0, 11.5, -Q);
-  ramp(L, 'x', g.x1 + 8.7, 0, g.x1, y, 11.5, 1.8, { visible: false });
+  ramp(L, 'x', g.x1, y, g.x1 + 8.7, 0, 11.5, 1.8, { visible: false });
 }
 
 function portal(L) {
   for (const z of [-3.5, 3.5])
     decor(L, 'kz_tunnel_portal', 27.5, Y.pit, z, -Q, { scale: 0.75 });
+  for (const z of [-0.8, 0.8])
+    collider(L, 26.86, 28.14, Y.pit, 2.4, z - 0.32, z + 0.32);
   box(L, 29, 34, Y.pit, 2.8, -6.4, -6, DARK);
   box(L, 29, 34, Y.pit, 2.8, 6, 6.4, DARK);
   box(L, 29, 34, 2.4, 2.8, -6.4, 6.4, DARK);

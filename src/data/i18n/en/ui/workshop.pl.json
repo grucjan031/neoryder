@@ -112,6 +112,7 @@
     "slotLimitHint": "Limit: {n} attachments per weapon. Remove one to use this socket."
   },
   "bladeNames": {
+    "cisza": "Silence",
     "voltBlade": "Electric blade",
     "infernoBlade": "Inferno blade",
     "plasmaBlade": "Plasma blade",
@@ -251,6 +252,11 @@
     "empPistol": "EMP pulse in a cone: shoots down drones, jams turrets, harmless to infantry."
   },
   "arsenal": {
+    "fragments": {
+      "one": "Collect {n} more fragment for the Binder",
+      "few": "Collect {n} more fragments for the Binder",
+      "many": "Collect {n} more fragments for the Binder"
+    },
     "drop": "Run reward only",
     "ratings": {
       "damage": "Damage",

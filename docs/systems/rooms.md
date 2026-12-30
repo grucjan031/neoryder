@@ -312,6 +312,14 @@ Gdy bryły z różnych materiałów mają nakładające się lica w jednej płas
 
 ## Audyt danych i oględziny
 
+Na mapach `run28`–`run33` generator `fitBodies` dzieli również obrócone obwiednie z `put`. Dopasowuje ukrytą bryłę po kącie, środku i wymiarach modelu ze skalą. Podział wykonuje w osiach lokalnych modelu, po czym obraca i przesuwa środki części. Pozostawia ręczne bryły o innych wymiarach, powierzchnie do chodzenia i wyjątki wskazane przez generator. W łaźni każde skrzydło parawanu ma ciągłą kolizję ze względu na trasę do punktu odrodzenia. Przy ruchomych atrakcjach lunaparku trzeba zachować miejsce na cały zakres ruchu.
+
+Po przebudowie sprawdź `tests/unit/mapAuditA1.test.ts` i testy nawigacji danej mapy. Do `collisionAudit` podaj przez `--probe` katalog z aktualnym wynikiem `playerProbe`. [Weryfikacja zgłoszeń dla run28–33](../maps/audyt-2026-12-29.md) opisuje również ograniczenia pomiarów.
+
+W rezydencji (`run7`), metrze (`run16`), laboratorium (`run25`) i centrum dowodzenia (`run26`) wyposażenie rozmieszczają generatory pomieszczeń. Dodatkowe rozmieszczanie mebli pasami przez całą mapę (`finishRun`) kolidowało z bramkami, krawędzią peronu, kabinami i ekranami. W metrze trzeba zostawić wolną drogę od każdych drzwi do punktu powrotu pasażera na obu peronach.
+
+Po zmianach w układzie mebli uruchom generator danej mapy, np. `node tools/arenas/run/run16.mjs`, oraz `npm test -- tests/unit/mapCritical.test.ts`. Test sprawdza też narożnik serwerowni (`run12`), rampy w biosferze (`run19`) i przejście na nabrzeżu (`run28`). Pułapki sprawdza `node tools/maps/playerProbe.mjs run12 run28`. Punkty z raportu można obejrzeć w `?scene=map-walk&map=run16&debug=1` poleceniem `tp -2.2 7.6 -51 -16 -5`.
+
 `node tools/levels/mapAudit.mjs` podaje liczbę znalezisk dla każdej mapy. Po podaniu id wypisuje ścieżki JSON i współrzędne. Opcja `--json` zwraca pełne wyniki, a `--report` odświeża tabele i listy w raporcie. Test jednostkowy sprawdza osobny limit błędów dla każdej mapy w `tests/unit/mapAudit.baseline.json`. Po usunięciu błędów należy obniżyć odpowiedni limit.
 
 `node tools/screens/mapAudit.mjs bossRoom --tag before` uruchamia serwer i zapisuje dziesięć ujęć PNG. Użycie `--tag after` zapisuje drugą serię w sąsiednim katalogu. Scena audytu korzysta z renderu gry, zatrzymanej symulacji i osobnego zapisu w pamięci. Metodę pomiaru modeli, progi i ręcznie sprawdzone przykłady opisuje [raport audytu](../audits/mapAudit-report.md).

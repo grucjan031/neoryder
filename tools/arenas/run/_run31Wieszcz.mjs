@@ -555,19 +555,24 @@ function shell(k, m) {
   m.clad('hall', tech);
   m.clad('gallery', ['run31_wall_rib', 'run31_wall_duct', 'run31_wall_panel'], {
     h: 4,
+    depth: 0.29,
   });
-  m.clad('label', people);
-  m.clad('service', ['run31_wall_duct', 'run31_wall_panel'], { salt: 1 });
+  m.clad('label', people, { depth: 0.32 });
+  m.clad('service', ['run31_wall_duct', 'run31_wall_panel'], {
+    salt: 1,
+    depth: 0.29,
+  });
   m.clad('cool', ['run31_wall_panel', 'run31_wall_duct', 'run31_wall_rib'], {
     h: 4,
   });
   m.clad('coolTop', ['run31_wall_rib', 'run31_wall_panel']);
-  m.clad('power', ['run31_wall_duct', 'run31_wall_rib']);
+  m.clad('power', ['run31_wall_duct', 'run31_wall_rib'], { depth: 0.29 });
   m.clad('ops', ['run31_wall_office_cork', 'run31_wall_office_shelf'], {
     plain: 's',
+    depth: 0.32,
   });
-  m.clad('tapes', people, { salt: 1 });
-  m.clad('social', ['run31_wall_office_shelf', 'run31_wall_office_cork']);
+  m.clad('tapes', people, { salt: 1, depth: 0.32 });
+  m.clad('social', people, { depth: 0.32 });
   const BASE = 'run31_wall_base';
   for (const id of ['pit', 'cables', 'chill'])
     m.clad(id, [BASE, BASE, `${BASE}_sign`, BASE], { h: 4 });
@@ -598,7 +603,9 @@ function core(k) {
   for (const [r, y0, y1] of [
     [3.3, LOW, LOW + 0.5],
     [2.6, LOW + 0.5, -0.5],
-    [CORE.body, -0.5, 11],
+    [CORE.body, -0.5, 5.12],
+    [2.78, 5.12, 10],
+    [CORE.body, 10, 11],
   ])
     for (let i = 0; i < 4; i++)
       k.arena.block({
@@ -738,7 +745,7 @@ function hall(k, m) {
   for (const [x, z] of [
     [-7.25, 2.75],
     [7.25, 2.75],
-    [-7.25, -6.2],
+    [-7.25, -5],
     [7.25, -6.2],
   ]) {
     box(k, x, 1.88, z, 0.22, 3.76, 0.22, IVORY, still);
@@ -852,9 +859,13 @@ function hall(k, m) {
   m.against('hall', 'n', 12.6, 'run31_switchgear');
   m.against('hall', 'n', -12.8, 'run31_battery');
   m.against('hall', 'w', -11, 'run31_shelf');
-  // Koryta kablowe nad szafami.
-  for (const x of [5.6, 8.6, 11.4]) k.deco('run31_tray', x, 3.12, -9.3, 0);
-  for (const z of [7, 10, 12.4]) k.deco('run31_tray', 12.1, 3.12, z, Q);
+  // Koryta wzdłuż zewnętrznych boków rzędów, poza wysokimi szafami.
+  const tray = (x, z, yaw) =>
+    solidParts(k, 'run31_tray', x, 3.12, z, yaw, [
+      [-1.5, 1.5, 0, 0.16, -0.3, 0.3],
+    ]);
+  for (const x of [5.55, 8.56, 11.57]) tray(x, -10.3, 0);
+  for (const z of [6.25, 9.26, 12.27]) tray(13, z, Q);
   m.sign('hall', 'w', 9.5, 3.16, 'run31_sign_ocen', 1.6, 0.6, '#ffffff', 0.05);
   m.sign(
     'hall',
@@ -1277,7 +1288,7 @@ function social(k, m) {
   ])
     m.put('off_office_chair', x, z, a + 0.15, y);
   m.put('off_lounge_sofa', -26.9, -2, Q, y);
-  m.put('off_lounge_sofa', -25.4, 1.2, PI, y);
+  m.put('off_lounge_sofa', -25.4, 0.94, PI, y);
   m.put('kz_side_table', -25.2, -1.2, 0.2, y);
   m.against('social', 'e', -11.4, 'kz_vending');
   m.against('social', 'e', -9.9, 'kz_vending');
@@ -1327,11 +1338,22 @@ function pit(k, m) {
     [-6.6, -5.6, 0.7, 'run31_crate'],
   ])
     m.put(model, x, z, yaw, LOW);
-  trunk(k, m, 180, 6.85, LOW);
+  m.put('run31_trunk', 0, -5.85, 0, LOW);
   for (const s of [-1, 1]) k.fx('steam', s * 4.1, LOW + 0.4, 3.4, 0.7);
   k.fx('steam', 0, LOW + 0.4, 5.2, 0.6);
   voice(k, m, 'pit', 's', 0, 2, 1);
-  m.sign('pit', 'n', 0, 2.1, 'run31_sign_studnia', 2.4, 0.9, '#ffffff', 0.05);
+  m.sign(
+    'pit',
+    'n',
+    0,
+    2.1,
+    'run31_sign_studnia',
+    2.4,
+    0.9,
+    '#ffffff',
+    0.05,
+    0.39,
+  );
   for (const [x, z, c, p] of [
     [-6, 1, COLOR.violet, 20],
     [6, 1, COLOR.violet, 20],
@@ -1367,8 +1389,8 @@ function cables(k, m) {
   at('run31_battery', -18.8, 1.3, PI);
   at('run31_crate', -16.4, -12.6, 0.1);
   at('run31_crate', -14.8, -12.4, -0.2);
-  at('run31_ups', -22.6, -13.4, 0);
-  at('run31_ups', -21.3, -13.4, 0);
+  at('run31_ups', -22.6, -11.48, 0);
+  at('run31_ups', -21.3, -11.48, 0);
   at('run31_cart', -20.9, -9.4, 0.7);
   at('run31_crate', -24.4, -10.4, 0.5);
   at('run31_rack_dead', -15.6, -9.8, 0.35);
@@ -1508,10 +1530,11 @@ function terrace(k, m) {
   at('run31_pipes', 20, -7, 0);
   at('run31_crate', 18, -10.4, 0.2);
   at('run31_pump', 21, -12.4, 0);
-  for (const x of [17.4, 27])
-    box(k, x, UP + 1.7, -12.9, 0.12, 3.4, 0.12, GRAPH, still);
-  k.deco('run31_lamp', 17.4, UP + 3.5, -12.4, Q);
-  k.deco('run31_lamp', 27, UP + 3.5, -12.4, Q);
+  for (const x of [17.4, 27]) {
+    box(k, x, UP + 1.75, -13.5, 0.12, 3.5, 0.12, GRAPH, still);
+    box(k, x, UP + 3.56, -12.5, 0.16, 0.12, 2.16, GRAPH, still);
+    k.deco('run31_lamp', x, UP + 3.5, -12.4, Q);
+  }
   out(k, 'terrace', 18.6, UP + 2.8, -11, WARM, 28, 11, UP);
   out(k, 'terrace', 21.4, UP + 2.4, -4.6, COLOR.violet, 26, 11, UP);
   out(k, 'terrace', 26.6, UP + 2.4, -12, COLOR.amber, 22, 9, UP);
@@ -1611,7 +1634,7 @@ function yard(k, m) {
       0,
       z,
       z < -20 ? 0 : PI,
-      [[-0.18, 0.18, 0, 4.4, -0.18, 0.18]],
+      [[-0.12, 0.12, 0, 4, -0.54, -0.3]],
       0.85,
     );
     out(k, 'yard', x, 3.4, z, c, 28, 12);
@@ -1637,13 +1660,13 @@ function mechanisms(k) {
           {
             kind: 'switch',
             look: 'valve',
-            position: vec(15.76, 1.3, -5.4),
+            position: vec(15.53, 1.3, -5.4),
             yaw: -Q,
           },
           {
             kind: 'switch',
             look: 'valve',
-            position: vec(15.76, 1.3, 13.4),
+            position: vec(15.53, 1.3, 13.4),
             yaw: -Q,
           },
         ],
@@ -1682,7 +1705,7 @@ function mechanisms(k) {
           {
             kind: 'switch',
             look: 'breaker',
-            position: vec(7.76, LOW + 1.35, -1),
+            position: vec(7.45, LOW + 1.35, -1),
             yaw: -Q,
           },
         ],

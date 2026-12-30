@@ -1,4 +1,3 @@
-import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, metro, P } from './_run16Station.mjs';
@@ -62,8 +61,7 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
-  finishRun(k.arena, 'run16');
+  fitBodies(k.arena, undefined, (model) => ['off_kitchenette_counter', 'off_office_chair'].includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

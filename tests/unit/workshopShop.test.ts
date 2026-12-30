@@ -751,6 +751,46 @@ describe('panel sklepu', () => {
     return { panel, save, q };
   }
 
+  it.each([
+    ['halny', 0, '16 fragmentów'],
+    ['grawiton', 13, '3 fragmenty'],
+    ['halny', 15, '1 fragment'],
+  ] as const)(
+    'Klaser blokuje %s po zebraniu %i fragmentów',
+    (id, count, left) => {
+      const manager = rich();
+      manager.debugGiveLegendFragments(id, count);
+      const { q } = setup(manager);
+      const row = q('[data-unlock="weapon:' + id + '"]');
+      const message = 'Zbierz jeszcze ' + left + ' do Klasera';
+      expect(row.textContent).toContain(message);
+      expect(row.querySelector('.achv-lock')).not.toBeNull();
+      row.click();
+      expect(q('[data-card]').dataset.card).toBe('weapon:' + id);
+      expect(q('.workshop__card-state').textContent).toBe(message);
+      expect(q('[data-card] [data-action="card"]')).toBeNull();
+      expect(shopCard(manager, 'weapon:' + id)?.blocked).toBe('legend');
+      expect(q('[data-unlock="blade:cisza"]').dataset.status).toBe('legend');
+      q('[data-unlock="blade:cisza"]').click();
+      expect(q('[data-card]').textContent).toContain('Po 5 s');
+    },
+  );
+
+  it.each(['halny', 'grawiton'])(
+    'komplet odblokowuje jeden egzemplarz %s bez zakupu',
+    (id) => {
+      const manager = rich();
+      manager.debugGiveLegendFragments(id, 16);
+      const rows = shopRows(manager, 'weapon').filter((row) => row.key === id);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]?.status).toBe('owned');
+      expect(shopCard(manager, 'weapon:' + id)).toMatchObject({
+        action: 'equip',
+        blocked: null,
+      });
+    },
+  );
+
   it('zakładki Bronie i Dodatki przełączają listę, kartę i podgląd', () => {
     const { q } = setup(rich());
     expect(q('[data-tab="weapon"]').getAttribute('aria-selected')).toBe('true');

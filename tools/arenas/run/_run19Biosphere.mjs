@@ -72,7 +72,7 @@ function shell(k) {
   for (let i = 0; i < n; i++) {
     const a = ((i + 0.5) / n) * TAU;
     const [x, z] = [Math.sin(a) * (EDGE + 0.2), Math.cos(a) * (EDGE + 0.2)];
-    if (Math.abs(x) < GATE.halfWidth - 2) continue;
+    if (Math.abs(x) < GATE.halfWidth - 0.75) continue;
     box(k, x, top / 2, z, 1.5, top, 0.4, 'metal', {
       ...hidden,
       rotation: vec(0, a, 0),
@@ -90,6 +90,7 @@ function shell(k) {
         'metal',
         hidden,
       );
+      k.solid(R(...x(3.3, 7.5), ...z(GATE.z - 0.4, GATE.z)), 0.75, 0.9, 'metal', hidden);
       k.solid(R(...x(2, 2.2), ...z(35.4, 36)), 0, 3.4, 'metal', hidden);
     }
     k.solid(R(-2.2, 2.2, ...z(GATE.z, 36)), 3.4, GATE.height, 'metal', hidden);
@@ -144,9 +145,13 @@ function lake(k) {
     });
   box(k, TREE.x, 7, TREE.z, 3, 14, 3, 'metal', hidden);
   k.deco('bio_cliff', CLIFF.x, 0, CLIFF.z);
-  box(k, 0, 3.8, CLIFF.z - 0.7, 8.4, 7.6, 2.2, 'metal', hidden);
-  for (const s of [-1, 1])
-    box(k, s * 5.3, 1.4, CLIFF.z - 0.4, 2.8, 2.8, 2, 'metal', hidden);
+  box(k, 0, 3.8, CLIFF.z - 0.94, 3.5, 7.6, 2.5, 'metal', hidden);
+  for (const s of [-1, 1]) {
+    box(k, s * 2.7, 1.4, CLIFF.z, 3, 2.8, 3.25, 'metal', hidden);
+    box(k, s * 2.5, 5, CLIFF.z - 0.35, 2.7, 4.8, 2.55, 'metal', hidden);
+    box(k, s * 4.65, 1.8, CLIFF.z - 0.35, 2.5, 3.6, 2.55, 'metal', hidden);
+    box(k, s * 6.1, 0.72, CLIFF.z - 0.4, 1.75, 1.44, 1.82, 'metal', hidden);
+  }
   k.light(0, 2.4, CLIFF.z + 4, COLOR.blue, 26, 12);
   k.light(0, 9.5, CLIFF.z + 4, COLOR.warm, 30, 14);
   for (const s of [-1, 1]) {
@@ -197,6 +202,9 @@ function skywalk(k) {
         }
       }
     }
+    for (const e of [-1, 1])
+      for (const dz of [deck[0] + 0.2, deck[1] - 0.2])
+        box(k, s * X + e * (w - 0.2), (y - 0.3) / 2, dz, 0.24, y - 0.3, 0.24, 'metal', hidden);
     for (const sx of [6.5, 13.5])
       box(k, s * sx, y / 2 - 0.15, z, 0.45, y - 0.3, 0.45, 'metal', hidden);
     k.light(s * 12, 4.6, z, COLOR.warm, 14, 10);
@@ -273,21 +281,25 @@ function furniture(k) {
     });
   }
   for (const [deg, r] of [
-    [68, 23.6],
+    [38, 23.6],
     [-52, 23.6],
     [119, 23.6],
     [-128, 23.6],
     [172, 23.4],
     [-172, 23.4],
-  ])
-    put('bio_pod', ...polar(deg, r), 0, 1.3, [1.3, 2, 1.3]);
+  ]) {
+    const [x, z] = polar(deg, r);
+    if (skyGap(x, z) <= 1.5)
+      throw new Error(`Kapsuła przy ${deg}° wchodzi na kładkę lub rampę.`);
+    put('bio_pod', x, z, 0, 1.3, [1.3, 2, 1.3]);
+  }
   // Szafki techniczne z mechanizmami (_run19Life.mjs).
   for (const { x, z, yaw } of PUMPS)
     put('bio_pump', x, z, yaw, 1.5, [1.5, 1.56, 0.5]);
   // Wysokie lampy wzrostowe dają główne światło sali.
   for (let i = 0; i < 10; i++) {
     const [x, z] = polar(18 + i * 36, i % 2 ? 23.4 : 28.5);
-    if (skyGap(x, z) < 1) continue;
+    if (skyGap(x, z) < 2) continue;
     put('bio_grow_lamp', x, z, 0, 1.2, [0.4, 5, 0.4]);
     k.light(x, 4, z, i % 3 === 2 ? COLOR.amber : COLOR.warm, 26, 14);
   }
@@ -311,13 +323,14 @@ function furniture(k) {
 /** Drzewa z pniem kolizyjnym, potem podszyt coraz niższych roślin; układ z hashu, bez losowości. */
 function jungle(k, taken) {
   const grow = (salt, tries, models, opts) => {
-    const { space, path, sky = 0, trunk = 0, soft = false, scale = [0.85, 1.2], max } = opts;
+    const { space, path, edge = 0.5, sky = 0, trunk = 0, soft = false, scale = [0.85, 1.2], max } = opts;
     let count = 0;
     for (let i = 0; i < tries && count < max; i++) {
       const r = Math.sqrt(hash(i, salt)) * (EDGE - 0.5);
       const a = hash(i + 0.5, salt + 3) * TAU;
       const x = Math.sin(a) * r,
         z = Math.cos(a) * r;
+      if (r > EDGE - edge || (edge > 1 && Math.abs(x) < 7.5 && Math.abs(z) > 26)) continue;
       if (pathGap(x, z) < path || pondGap(x, z) < Math.min(path, 0.5)) continue;
       if (skyGap(x, z) < sky || gateGap(x, z) < path + 0.2) continue;
       if (rectGap(x, z, -7, 7, -15, -10) < 0.4) continue;
@@ -342,6 +355,7 @@ function jungle(k, taken) {
   };
   grow(1, 900, ['bio_palm_a', 'bio_palm_c', 'bio_palm_b', 'bio_palm_a'], {
     space: 1.7,
+    edge: 5.5,
     path: 0.8,
     sky: 4,
     trunk: 0.5,
@@ -351,7 +365,8 @@ function jungle(k, taken) {
     space: 1.1,
     path: 1,
     sky: 1.6,
-    trunk: 0.8,
+    edge: 1.6,
+    trunk: 0.36,
     soft: true,
     max: 9,
   });
@@ -359,12 +374,14 @@ function jungle(k, taken) {
     space: 1.1,
     path: 1.5,
     sky: 1.6,
+    edge: 2.6,
     scale: [0.6, 1],
     max: 14,
   });
   grow(4, 900, ['bio_banana', 'bio_palm_low', 'bio_banana_low'], {
     space: 0.9,
     path: 1.5,
+    edge: 2.9,
     sky: 1.8,
     max: 46,
   });
@@ -389,12 +406,12 @@ function jungle(k, taken) {
   });
   // Zieleń w rabacie cokołu i na wyspie.
   for (let i = 0; i < 64; i++) {
-    const [x, z] = polar(i * 5.625 + 2, 32.35);
+    const [x, z] = polar(i * 5.625 + 2, 32.32);
     if (gateGap(x, z) < 0.9) continue;
     const model = ['bio_fern', 'bio_bush_blue', 'bio_fern_lime', 'bio_bush'][
       i % 4
     ];
-    k.deco(model, x, 0.96, z, i * 2.4, 0.62);
+    k.deco(model, x, 0.96, z, i * 2.4, 0.44);
   }
   for (let i = 0; i < 9; i++) {
     const a = i * 0.698;
@@ -545,7 +562,7 @@ function visitors(k) {
   };
   pair(...polar(40, 17), 0.6);
   pair(...polar(-112, 26), 2);
-  pair(...polar(168, 26), 1.2);
+  pair(...polar(163, 26), 1.2);
   // Widzowie patrzą na wodospad i drzewo, czytają tablice.
   stand('bioVisitor', -3, SKY.z - 0.5, face(-3, SKY.z, 0, CLIFF.z), SKY.y);
   stand('bioVisitor', 3.4, SKY.z - 0.5, face(3.4, SKY.z, 0, CLIFF.z), SKY.y);

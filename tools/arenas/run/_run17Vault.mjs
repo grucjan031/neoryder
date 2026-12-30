@@ -334,7 +334,7 @@ function crypt(k) {
     parapet(
       k,
       'x',
-      -19.87,
+      -19.89,
       Math.min(s * 3, s * 16.26),
       Math.max(s * 3, s * 16.26),
       0,
@@ -558,14 +558,17 @@ function rooms(k, placer) {
   k.deco('vlt_rug', 25.6, 0, 11, Q);
   for (const z of [9.9, 12.1]) placer.prop('res_lounge_armchair', 24, z, 0, 1);
   placer.prop('res_holo_globe_stand', 29, 7.9, 0, 0);
-  placer.prop('res_arc_floor_lamp', 28.8, 6, 0, 0);
+  k.deco('res_arc_floor_lamp', 28.8, 0, 6);
+  hit(k, 28.22, 0, 6, 0.58, 0.1, 0.58);
+  hit(k, 28.22, 0.1, 6, 0.1, 1.72, 0.1);
+  hit(k, 29.4, 1.53, 6, 0.55, 0.36, 0.55);
   k.deco('vlt_ring_low', 25.4, LOW, 11);
   k.light(24.4, 2.4, 11, COLOR.warm, 13, 10, { floorY: 0 });
 
   // Sala skanów (zachód): dwa stanowiska i regał odrzutów.
   for (const z of [8, 14]) {
-    put(k, 'vlt_scanner', -28.6, 0, z, Q, 2.48, 2.1, 1.08);
-    k.light(-27.4, 2.6, z, COLOR.green, 4, 5, { floorY: 0 });
+    put(k, 'vlt_scanner', -29.35, 0, z, Q, 2.48, 2.1, 1.08);
+    k.light(-29.1, 2.27, z, COLOR.green, 4, 5, { floorY: 0 });
   }
   put(k, 'vlt_rack_b', -25, 0, 5.56, 0, 4.07, 3.6, 1.04);
   put(k, 'vlt_rack_a', -25, 0, 16.44, 0, 4.07, 3.6, 1.04);
@@ -600,7 +603,9 @@ function rooms(k, placer) {
 
   // Depozyt 0: okrągłe drzwi od strony krypty, skrytki i gablota.
   k.deco('vlt_round_door', 10.5, L, 2.2, PI);
-  hit(k, 10.5 - 2.72, L, 2.2 - 2.25, 0.95, 3.5, 3.5);
+  // Przekrój otwartego skrzydła w płaszczyźnie YZ.
+  for (const [height, depth] of [[3.44, 1.34], [2.78, 2.64], [1.46, 3.44]])
+    hit(k, 7.78, L + 1.75 - height / 2, -0.05, 0.95, height, depth);
   for (const s of [-1, 1]) hit(k, 10.5 + s * 1.95, L, 2.2, 1.1, 3.5, 0.7);
   for (const x of [3.4, 6.5, 12.7, 15.8])
     put(k, 'vlt_deposit', x, L, 15.72, PI, 3, 2.4, 0.54);
@@ -625,7 +630,7 @@ function rooms(k, placer) {
   k.light(10.5, CELLAR - 1.4, 7.4, COLOR.amber, 9, 9, { floorY: L });
   for (const x of [4.4, 16.4]) {
     box(k, x, CELLAR - 0.04, 9.2, 0.26, 0.06, 5, 'light_panel', overhead);
-    k.light(x, CELLAR - 1.4, 9.6, COLOR.warm, 7, 8, { floorY: L });
+    k.light(x, CELLAR - 0.24, 9.6, COLOR.warm, 7, 8, { floorY: L });
   }
 }
 

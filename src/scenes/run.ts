@@ -970,6 +970,10 @@ export class RunScene implements Scene {
         menu: () => {
           this.leave(() => this.navigate('/'));
         },
+        exchange: () => ({
+          manager: this.meta,
+          save: (draft) => saveMetaManager(this.getMetaStore(), draft),
+        }),
         claimRewardCard: (runId, cardId) => this.claimRewardCard(runId, cardId),
         ...(this.rewardError === 'save' && !this.settling
           ? { retrySave: () => this.settle() }

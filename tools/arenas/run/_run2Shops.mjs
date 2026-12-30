@@ -1,6 +1,6 @@
 ﻿// 15 sklepów galerii „Atrium Nova” (run2): wnęki 6,5 m za kratami, towar na trzech planach.
 // Układ lokalny sklepu: `u` = głębokość od linii pasażu, `v` = położenie wzdłuż fasady, `h` = wysokość nad posadzką.
-// Gracz i wrogowie nie wchodzą do sklepów (kraty mają kolizję), więc towar to głównie dekoracje i bryły.
+// Po podniesieniu kraty gracz i wrogowie mogą wejść do S-05. Pozostałe sklepy są zamknięte.
 import {
   COLOR,
   Q,
@@ -256,6 +256,7 @@ function shopKit(k, def) {
     const display = (u0, u1, ...rest) => S.B(u0 - 0.65, u1 - 0.65, ...rest);
     if (!fashion)
       for (const v of [-3, 3]) {
+        if (def.id === OPEN_SHOP.id && v === OPEN_SHOP.bay) continue;
         display(1.8, 2.3, v - 0.5, v + 0.5, 0, 0.72, 'trim');
         display(1.79, 1.84, v - 0.46, v + 0.46, 0.65, 0.72, 'light_panel');
         // Otwarta gablota: ciemny tył, szklane boki, pełne jasne bryły towaru.
@@ -612,8 +613,10 @@ export const SHOPS = [
       S.M('mall_kurogane_display', BACK - 0.55, -3.6, 0);
       S.M('mall_kurogane_display', BACK - 0.55, 3.6, 0);
       S.M('wh_workbench_weapons', 5.0, 0, 0);
-      S.M('wh_weapon_case_stack', 3.8, -3.6, 0);
-      S.M('wh_weapon_case_stack', 3.8, 3.6, 0);
+      for (const v of [-3.6, 3.6]) {
+        S.M('wh_weapon_case_stack', 3.8, v, 0);
+        S.B(3.2, 4.4, v - 0.8, v + 0.8, 0, 1.1, 'metal', { visible: false, bullets: false });
+      }
       for (const v of [-1.6, 1.6]) {
         S.B(2.3, 2.9, v - 0.3, v + 0.3, 0, 0.45, 'machine');
         S.B(2.4, 2.8, v - 0.25, v + 0.25, 0.45, 1.2, 'container_graphite');

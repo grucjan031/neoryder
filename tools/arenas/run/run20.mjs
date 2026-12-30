@@ -1,4 +1,3 @@
-import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { build, EXIT_X, START_X, Y } from './_run20Squat.mjs';
@@ -71,8 +70,8 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
-  finishRun(k.arena, 'run20');
+  const loose = ['blk_bunk', 'ab_candle_shrine', 'wh_workbench_weapons', 'pst_stove', 'pr_tipped_stool'];
+  fitBodies(k.arena, undefined, (model) => loose.includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

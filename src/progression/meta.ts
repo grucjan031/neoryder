@@ -699,6 +699,58 @@ export class MetaManager {
     );
   }
 
+  private trading = false;
+
+  async saveLegendExchange(
+    from: string,
+    to: string,
+    save: (draft: MetaManager) => Promise<void>,
+  ): Promise<number | null> {
+    if (this.trading) return null;
+    const draft = new MetaManager(this.current, undefined, this.rules);
+    const index = draft.exchangeLegendFragment(from, to);
+    if (index === null) return null;
+    this.trading = true;
+    try {
+      await save(draft);
+      return this.exchangeLegendFragment(from, to);
+    } finally {
+      this.trading = false;
+    }
+  }
+
+  exchangeLegendFragment(from: string, to: string): number | null {
+    const source = legendaryDefinitions.get(from);
+    const target = legendaryDefinitions.get(to);
+    const s = this.current;
+    const cost = runRewardsConfig.legendExchangeCost;
+    const pieces = s.legendFragments?.[from];
+    if (
+      from === to ||
+      !source?.available ||
+      !target?.available ||
+      !pieces?.length ||
+      pieces.length >= source.fragments ||
+      this.isUnlocked(source.unlock) ||
+      this.isUnlocked(target.unlock) ||
+      s.data < cost
+    )
+      return null;
+    const owned = new Set(s.legendFragments?.[to]);
+    // Nie wymieniaj na fragment już zaoferowany na nieodebranej karcie.
+    for (const card of s.pendingRewardChoice?.cards ?? [])
+      if (card.kind === 'legendFragment' && card.legendId === to)
+        owned.add(card.index);
+    let index = 0;
+    while (owned.has(index)) index++;
+    if (index >= target.fragments) return null;
+    pieces.pop();
+    s.data -= cost;
+    this.addLegendFragment(to, index);
+    this.events?.emit('legend_exchanged', { from, to, cost });
+    return index;
+  }
+
   /** Dopisuje fragment; komplet 16/16 odblokowuje broń legendy. Zwraca true, gdy fragment był nowy. */
   private addLegendFragment(legendId: string, index: number): boolean {
     const legend = legendaryDefinitions.get(legendId);
@@ -744,6 +796,8 @@ export class MetaManager {
     for (const legend of legendaryDefinitions.values()) {
       const ids = new Set([legend.unlock, ...legend.extraUnlocks]);
       s.unlocks = s.unlocks.filter((id) => !ids.has(id));
+      if (legend.unlock === 'blade:' + s.loadout.blade)
+        s.loadout.blade = 'plasmaBlade';
       const weapon = legend.unlock.startsWith('weapon:')
         ? legend.unlock.slice('weapon:'.length)
         : null;

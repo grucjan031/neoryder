@@ -50,7 +50,8 @@ export default function generate() {
     navigationHeadroomM: 2.2,
   });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  const loose = ['brk_sinks', 'ab_crate_broken', 'off_office_chair', 'bw_stn_waiting_seats'];
+  fitBodies(k.arena, undefined, (model) => loose.includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

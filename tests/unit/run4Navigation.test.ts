@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { tuning } from '../../src/core/tuning';
+import { coverBounds } from './runCoverBounds';
 import { ArenaNavigation } from '../../src/world/arenaNavigation';
 import { ArenaSurfaceNavigation } from '../../src/world/arenaSurfaceNavigation';
 import { facePoint } from '../../src/world/elevatorSchema';
@@ -332,7 +333,7 @@ it('run4: kapsuła gracza mieści się na starcie i przy każdym z 18 punktów s
 });
 
 it('run4: gęstość osłon na wszystkich 3 piętrach (L0, L1, L2) nie zostawia pustego kwadratu > 8 m', () => {
-  const covers = room.blocks.filter(
+  const covers = room.blocks.map(coverBounds).filter(
     (b) =>
       b.visible !== false &&
       !b.walkable &&

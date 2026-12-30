@@ -271,6 +271,7 @@ export function registerMetaCommands(
   register('klaser', 'klaser [id] — otwórz Klaser', (args) => {
     openKlaser({
       state: () => ({ fragments: manager.state.legendFragments ?? {} }),
+      exchange: { manager, save: (draft) => saveMetaManager(store, draft) },
       ...(args[0] ? { focus: { legendId: args[0] } } : {}),
     });
     return 'Klaser otwarty.';

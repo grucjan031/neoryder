@@ -230,11 +230,11 @@ function buildings(k, m) {
   for (const [axis, at, a, b, out, salt] of [
     ['x', -8, -31, -26.5, 1, 1],
     ['x', -8, -17.5, -10, 1, 0],
-    ['x', -23, -31, -10, -1, 0],
-    ['z', -10, -22.85, -8.15, 1, 1],
+    ['x', -23, -31, -21.8, -1, 0],
+    ['z', -10, -22.85, -15.3, 1, 1],
     ['x', -22, -5, 13, 1, 1],
     ['z', -5, -29.55, -22.15, -1, 2],
-    ['z', 13, -29.55, -22.15, 1, 2],
+    ['z', 13, -29.55, -24.9, 1, 2],
   ])
     m.outer(axis, at, a, b, 0, 4.2, face, out, { salt, filler: BOARDS });
   // Gzyms domyka dach nad modułami elewacji.
@@ -244,7 +244,8 @@ function buildings(k, m) {
     [-9.9, -9.6, -23.4, -7.6],
     [-5.4, 13.4, -21.9, -21.6],
     [-5.4, -5.1, -29.9, -21.6],
-    [13.1, 13.4, -29.9, -21.6],
+    [13.1, 13.4, -29.9, -24.7],
+    [13.1, 13.4, -23.1, -21.6],
   ])
     k.solid(R(x0, x1, z0, z1), 4.2, UP - 0.012, OCHRE, { walkable: true });
   // Listwy wnętrz: cokół i pas na wysokości oczu.
@@ -324,14 +325,14 @@ function fence(k, m, axis, at, a, b, yaw, { broken = [], sky = true } = {}) {
 }
 
 function border(k, m) {
-  fence(k, m, 'z', -31.3, -7.8, 28.2, Q, { broken: [4] });
+  fence(k, m, 'z', -31.3, -7.8, 29.8, Q, { broken: [4] });
   fence(k, m, 'z', -31.3, -30, -23.4, Q);
   fence(k, m, 'z', 31.3, -30, 30, -Q, { broken: [6, 13] });
   fence(k, m, 'x', 29.8, -31.4, -4.4, PI, { broken: [3] });
   fence(k, m, 'x', 29.8, 4.4, 31.4, PI, { broken: [5] });
   fence(k, m, 'x', -29.8, -31.4, -5.2, 0, { broken: [5] });
   fence(k, m, 'x', -29.8, 13.2, 19.2, 0);
-  m.edge('z', -31.35, 28, 30, 0, SKY);
+  box(k, 31.05, 1.8, -29.9, 0.54, 3.6, 0.35, WALNUT, still);
   m.edge('z', -31.3, -23.4, -7.8, UP, SKY);
   m.edge('x', -29.95, -5.2, 13.2, UP, SKY);
   // Domy z drzwiami: wejście z zaułka i wyjście na tory.
@@ -400,7 +401,7 @@ function border(k, m) {
   k.setPieces.push({
     kind: 'spinner',
     model: 'run29_coaster',
-    position: vec(0, 0, -36.5),
+    position: vec(6, 0, -36.5),
     axis: 'y',
     periodS: 90,
     swingRad: 0.0001,
@@ -408,7 +409,7 @@ function border(k, m) {
   k.setPieces.push({
     kind: 'spinner',
     model: 'run29_coaster',
-    position: vec(40, 0, -8),
+    position: vec(36, 0, -6.5),
     yaw: Q,
     axis: 'y',
     periodS: 90,
@@ -541,15 +542,16 @@ function alley(k, m) {
     for (const u of [-1.15, 1.15])
       k.holo('run29_holo_duck', x, 1.96, z + u, 0.95, 0.95, yaw);
   // Wóz Zenobii: wróżka od dawna wiedziała, że park zamkną.
-  m.put('run29_wagon', -19.4, 27.9, PI);
+  m.put('run29_wagon', -19.4, 28.27, PI);
+  box(k, -18.6, 0.77, 27.02, 1.5, 1.54, 0.54, 'metal', hidden);
   board(k, m, -23.2, 27.6, 'run29_fortune', 1.2, 1.6, PI - 0.3);
   // Namiot cyrkowy, siłomierz, tablica do zdjęć, wata cukrowa.
   k.deco('run29_tent', -24.8, 0, 7, Q + 0.35);
   for (const [w, d] of [
-    [9.1, 3.8],
-    [7.9, 6],
-    [6, 7.9],
-    [3.8, 9.1],
+    [9.3, 3.8],
+    [8.2, 6],
+    [6, 8.2],
+    [3.8, 9.3],
   ])
     box(k, -24.8, 2.2, 7, w, 4.4, d, 'metal', hidden);
   box(k, -24.8, 5.4, 7, 3, 2, 3, 'metal', hidden);
@@ -612,7 +614,7 @@ function alley(k, m) {
   k.deco('run24_debris', -22, 0.012, 18.2, 0.4);
   k.deco('run24_debris', -16.6, 0.012, 23.6, 1.4);
   k.deco('run24_debris', -20.6, 0.012, -0.8, 2.2);
-  k.deco('city_trash_bags', -30.4, 0, 21, 0.4);
+  m.put('city_trash_bags', -30.4, 21, 0.4);
 }
 /** Buda: ściany, lada i daszek jako osobne bryły, żeby dało się strzelać nad ladą. */
 function stall(k, m, model, x, z, yaw) {
@@ -705,7 +707,7 @@ function carousel(k, m) {
   m.put('kz_barrels', -8.6, 19.2, 0.4);
   m.put('run29_bin', 9.4, 9.6, -Q);
   m.put('trm_crate_secure', -8.6, -1.6, 0.4);
-  m.put('trm_pallet_wrapped', 4, -3.2, 0.3);
+  m.put('run29_bin', 4, -3.2, 0.3);
   m.put('trm_crate_long', -3.4, -4.6, -0.2);
   lamp(k, -8.2, 14.6, 'mid');
   lamp(k, 11.6, -2.4, 'mid');
@@ -814,6 +816,7 @@ function bumperCars(k, m) {
     '#ffffff',
     0.06,
   );
+  box(k, 13.2, top + 1.5, 10.5, 0.16, 1.82, 5.42, WALNUT, still);
   for (const z of [8.4, 12.6])
     box(k, 13.35, top + 1.2, z, 0.12, 1.6, 0.12, WALNUT, still);
   k.neon(
@@ -827,6 +830,7 @@ function bumperCars(k, m) {
     '#ffffff',
     0.2,
   );
+  box(k, 22.2, top + 1.35, 19.86, 4.22, 1.42, 0.14, WALNUT, still);
   for (const x of [20.6, 23.8])
     box(k, x, top + 1.1, 19.84, 0.12, 1.4, 0.12, WALNUT, still);
   k.rainShelters.push({
@@ -957,8 +961,10 @@ function wheel(k, m) {
   for (const s of [-1, 1]) {
     fenceLow(k, m, 'x', z + s * 1.5, x - 7, x + 7, 0);
     fenceLow(k, m, 'z', x + s * 7, z - 1.5, z + 1.5, 0);
-    for (const q of [-1, 1])
-      box(k, x + s * 5.2, 1.6, z + q * 2.6, 0.9, 3.2, 1, 'metal', hidden);
+    // Przy stopniach zachowujemy ciągłość podpory i drogę wejścia na podest.
+    box(k, x + s * 5.2, 1.6, z + 2.6, 0.9, 3.2, 1, 'metal', hidden);
+    box(k, x + s * 5.2, 1.1, z - 2.6, 0.9, 2.2, 1, 'metal', hidden);
+    box(k, x + s * 4.25, 2.7, z - 2.6, 0.68, 1, 0.48, 'metal', hidden);
   }
   box(k, x, 0.6, z - 2.9, 2.2, 1.2, 1.1, 'metal', hidden);
   // Podest wsiadania ze stopniami po bokach.
@@ -982,7 +988,7 @@ function wheel(k, m) {
   lamp(k, 14, -18.6, 'wheel');
   m.put('trm_crate_long', 14, -5.4, 1.2);
   m.put('kz_barrels', 28.2, -2.4, 0.3);
-  m.put('trm_pallet_wrapped', 19, -4, 0.4);
+  m.put('run29_mascot_broken', 19, -4, 0.4);
   m.put('mall_bench', 30.2, -14, -Q);
   m.put('run29_bin', 17, -3.2, 0.3);
   k.deco('run24_debris', 21.8, 0.012, -4.8, 0.7);
@@ -995,7 +1001,9 @@ function tunnel(k, m) {
   for (const s of [-1, 1])
     box(k, -22 + s * 3.05, 2.6, -7.55, 2.9, 5.2, 0.6, 'metal', hidden);
   box(k, -22, 4.5, -7.5, 3.4, 2.7, 0.7, 'metal', hidden);
-  box(k, -22, 6.6, -7.45, 5.4, 2.9, 1.2, 'metal', hidden);
+  box(k, -22, 5.6, -7.45, 8.6, 0.9, 0.85, 'metal', hidden);
+  box(k, -22, 6.35, -7.4, 5.4, 0.6, 0.72, 'metal', hidden);
+  box(k, -22, 7.3, -7.4, 0.84, 1.3, 0.44, 'metal', hidden);
   // Tor: od paszczy na zachód, przez kryptę i do odbojnicy.
   const rail = (axis, at, a, b) => {
     for (let c = a + 0.5; c < b; c += 1) {
@@ -1048,6 +1056,7 @@ function tunnel(k, m) {
   ])
     tomb(k, x, z, yaw, h);
   m.print('run29_mural', -22.4, 2.45, -22.79, 4, 1.7, 0, {});
+  box(k, -14, 5.9, -7.68, 4.22, 1.42, 0.12, WALNUT, still);
   k.neon('run29_sign_strach', -14, 5.9, -7.6, 4.2, 1.4, 0, '#ffffff', 0.25);
   for (const x of [-15.4, -12.6])
     box(k, x, 5.0, -7.75, 0.12, 1.3, 0.12, WALNUT, still);
@@ -1391,6 +1400,7 @@ function roofs(k, m) {
     '#ffffff',
     0.15,
   );
+  box(k, 4.1, roof + 1.25, -21.96, 3.64, 1.84, 0.16, WALNUT, still);
   for (const x of [2.8, 5.4])
     box(k, x, roof + 0.6, -22.0, 0.12, 1.2, 0.12, WALNUT, still);
   k.rainShelters.push(
@@ -1398,9 +1408,8 @@ function roofs(k, m) {
     { position: vec(4, 2.1, -25.8), size: vec(18, 4.2, 7.7) },
     { position: vec(4.1, 6.1, -25.9), size: vec(16.2, 3.3, 7.6) },
   );
-  m.put('mall_bench', 8.6, -28.9, 0, UP);
+  m.put('mall_bench', 8.6, -22.65, PI, UP);
   m.put('trm_crate_long', -1.8, -23.4, 0.1, UP);
-  m.put('kz_barrels', 9.4, -23.2, 0.4, UP);
   k.deco('brk_tube', 0.8, roof - 0.02, -24.4, 0);
   k.deco('brk_tube', 7.6, roof - 0.02, -24.4, 0);
   lit(k, 0.8, UP + 2.3, -24.4, WARM, 20, 10, 'up', { floorY: UP });
@@ -1426,6 +1435,10 @@ function yards(k, m) {
   // Zaplecze młyna przed wyjściem.
   m.put('trm_crate_long', 16.4, -28.6, 0.1);
   m.put('city_dumpster', 19.6, -29, 0);
+  // Wciągarka przy ogrodzeniu, nad osią opadającej gondoli.
+  box(k, 30.6, 4.3, -21, 0.42, 8.6, 0.42, 'metal', still);
+  box(k, 28.5, 8.8, -21, 4.6, 0.4, 0.38, OCHRE, still);
+  box(k, 26.6, 8.65, -21, 0.66, 0.4, 0.52, STRIPES, still);
   m.put('trm_pallet_wrapped', 29.4, -20.4, 0.3);
   m.put('trm_crate_secure', 22.4, -21.4, 0.4);
   m.put('kz_barrels', 29.6, -28.2, 0.2);
@@ -1467,7 +1480,7 @@ function mechanisms(k) {
           {
             kind: 'switch',
             look: 'lever',
-            position: vec(13.38, 1.35, -24.6),
+            position: vec(13.25, 1.35, -28.55),
             yaw: Q,
           },
         ],
@@ -1476,9 +1489,9 @@ function mechanisms(k) {
             kind: 'mover',
             motion: 'drop',
             from: vec(26.6, 7, -21),
-            to: vec(26.6, 0.83, -21),
-            size: vec(1.92, 1.66, 1.66),
-            model: 'run28_crate',
+            to: vec(26.6, 1.045, -21),
+            size: vec(1.97, 2.09, 1.762),
+            model: 'run29_gondola_a',
             ropeTopY: 8.6,
             shockM: 3.2,
           },
@@ -1494,7 +1507,7 @@ function mechanisms(k) {
           {
             kind: 'switch',
             look: 'valve',
-            position: vec(-17.18, 1.3, -14),
+            position: vec(-17.2, 1.55, -14),
             yaw: -Q,
           },
         ],

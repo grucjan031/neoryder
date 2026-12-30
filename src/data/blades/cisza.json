@@ -1,0 +1,60 @@
+{
+  "id": "cisza",
+  "upgradeable": false,
+  "model": "cisza",
+  "combo": [
+    {
+      "damage": 30,
+      "knockback": 1.8,
+      "reach": 2.2,
+      "width": 2.2
+    },
+    {
+      "damage": 30,
+      "knockback": 2.2,
+      "reach": 2.2,
+      "width": 2.2
+    },
+    {
+      "damage": 50,
+      "knockback": 7,
+      "reach": 2.4,
+      "width": 2.6
+    }
+  ],
+  "heavy": {
+    "damage": 92,
+    "knockback": 10,
+    "reach": 2.8,
+    "width": 2
+  },
+  "throw": {
+    "damage": 35,
+    "speed": 20,
+    "rangeM": 16,
+    "radiusM": 0.35,
+    "returnSpeed": 26
+  },
+  "dashCut": {
+    "damage": 55,
+    "widthM": 2,
+    "knockback": 7
+  },
+  "blockDamageMult": 0.3,
+  "blockEnergyPerHit": 6,
+  "blockEnergyPerDamage": 0.4,
+  "tags": [
+    "#melee"
+  ],
+  "mist": { "glow": "#bb86ff", "core": "#f6eaff" },
+  "concealment": {
+    "delayS": 5,
+    "opacity": 0.35,
+    "sightM": 24,
+    "halfAngleDeg": 55,
+    "revealM": 2.5,
+    "revealHalfAngleDeg": 22,
+    "minMultiplier": 3,
+    "maxMultiplier": 5
+  }
+}

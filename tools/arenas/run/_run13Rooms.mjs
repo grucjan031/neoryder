@@ -18,8 +18,7 @@ function receptionCounter(k, x, z, width, depth, row) {
   const front = z + depth / 2;
   // Podświetlany front w ciepłej bieli i bursztynowe listwy (koniec z pustymi czarnymi bryłami)
   box(k, x, 0.56, front + 0.02, width - 0.36, 0.72, 0.04, 'light_panel');
-  box(k, x, 0.56, front + 0.055, 1.72, 0.58, 0.03, 'res_nero_marble');
-  panel(k, row, x, 0.56, front + 0.08, 1.5, 0.5);
+  panel(k, row, x, 0.56, front + 0.161, 1.5, 0.5);
   box(k, x, 1.03, front + 0.06, width + 0.08, 0.045, 0.04, 'neon_amber');
   box(k, x, 0.12, front + 0.05, width - 0.12, 0.05, 0.04, 'neon_amber');
   // Bok kontuaru widoczny od osi wejścia również otrzymuje ciepłą oprawę
@@ -57,7 +56,11 @@ function jellyfishColumn(k, x, z) {
   box(k, x, 7.94, z, 2.84, 0.06, 2.84, 'neon_amber', ceiling);
   box(k, x, 8.06, z, 2.8, 0.07, 2.8, 'light_panel', ceiling);
 
-  box(k, x, 1.77, z - 1.22, 2.16, 1.68, 0.08, 'machine');
+  // Wąski pas instalacji zasłania posiłki od strony wejścia, szyba nad nim zostaje wolna.
+  box(k, x, 1.4, z - 1.22, 2.18, 0.92, 0.08, 'res_nero_marble');
+  box(k, x, 1.89, z - 1.22, 2.18, 0.06, 0.08, 'hivis');
+  for (const dx of [-0.76, 0, 0.76])
+    box(k, x + dx, 1.45, z - 1.27, 0.58, 0.05, 0.02, 'light_panel');
 
   // Niski pulpit telemetrii przed kolumną
   box(k, x, 0.52, z + 1.66, 1.35, 1.04, 0.48, 'res_nero_marble');
@@ -91,7 +94,7 @@ export function furnish(k) {
 
   // Niskie szafy filtrów z podświetleniem rozbijają długą oś strzału tunelu, zostawiając szerokie obejścia.
   for (const [x, z] of [
-    [-1.35, 2],
+    [-1.35, 4],
     [1.6, -10],
     [-1.6, -24],
   ]) {
@@ -124,12 +127,15 @@ export function furnish(k) {
 
   // Ślady zwiedzających: porzucone bilety, plecak i dziecięcy podest przy szybie.
   box(k, -13.25, 0.785, 31.3, 0.4, 0.36, 0.25, 'res_plush_carpet');
-  box(k, 11.8, 0.1, 21.2, 0.8, 0.2, 0.7, 'metal');
+  box(k, 15.15, 0.09, 22, 1.2, 0.18, 1.36, 'res_dark_walnut');
+  box(k, 15.4, 0.27, 22, 0.7, 0.18, 1.36, 'res_dark_walnut');
+  for (const [x, y] of [[14.59, 0.18], [15.09, 0.36]])
+    box(k, x, y, 22, 0.06, 0.012, 1.3, 'hivis');
   for (const [x, z] of [
     [-3.2, 28.5],
     [5.4, 26.2],
     [1.5, -4],
     [-2, -20],
   ])
-    box(k, x, 0.015, z, 0.18, 0.025, 0.27, 'light_panel');
+    box(k, x, 0.006, z, 0.11, 0.008, 0.2, 'plaster');
 }

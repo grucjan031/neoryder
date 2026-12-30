@@ -27,48 +27,7 @@ const strips = (
 
 const LOOKS = {
   run1(F) {
-    strips(F, {
-      x: [-29, 29],
-      z: [-38, 32],
-      midsX: [-22, -7, 8, 24],
-      midsZ: [-34, -20, 0, 20],
-      y: 3.6,
-      items: ['brk_pipe_wall', 'met_cable_bundle_wall', 'blk_noticeboard'],
-      hang: 1.2,
-      lane: 0.6,
-      reach: 7,
-      space: 2.5,
-    });
-    F.avoid(4.8, -29, 2);
-    const all = {
-      x: [-29, 29],
-      z: [-38, 32],
-      midsX: [-22, -8, 8, 22, 26],
-      midsZ: [-34, -24, -8, 8, 22],
-    };
-    strips(F, {
-      ...all,
-      items: [
-        'wh_weapon_case_stack',
-        'brk_rifle_rack',
-        'trm_pallet_wrapped',
-        'met_switchgear',
-        'trm_tool_cart',
-        'wh_pallet_rack',
-      ],
-      lane: 1.5,
-      reach: 9,
-      space: 4,
-      aisle: 1.8,
-    });
-    strips(F, {
-      ...all,
-      items: ['brk_pipe_wall', 'met_cable_bundle_wall', 'blk_cable_tray'],
-      hang: 2.3,
-      lane: 1,
-      reach: 9,
-      space: 2.5,
-    });
+    // Regały, przeszklenia i poręcze hali nie są ścianami montażowymi.
     for (const y of [0, 5])
       F.brighten(-28, 28, [-34, -20, -6, 8, 22], {
         y,
@@ -79,194 +38,6 @@ const LOOKS = {
         maxDrop: 1.2,
         posts: false,
       });
-  },
-  run7(F) {
-    F.avoid(14, -18, 2.6, 4.8);
-    F.avoid(16, -14, 2.6);
-    F.avoid(0, 31.4, 2.8, -4.8);
-    F.avoid(-12.9, -17.6, 2);
-    for (const y of [0, 4.8, -4.8])
-      strips(F, {
-        x: [-26, 26],
-        z: [-42, 32],
-        midsX: [-18, -6, 6, 18],
-        midsZ: [-37, -28, -16, -4, 10, 22],
-        y,
-        items: [
-          'res_wall_art_triptych',
-          { model: 'res_wall_art_triptych', scale: 0.7 },
-        ],
-        hang: 1.3,
-        lane: 0.8,
-        reach: 9,
-        space: 9,
-      });
-    F.avoid(13, 1.5, 2);
-    for (const y of [0, 4.8, -4.8]) {
-      const all = {
-        x: [-26, 26],
-        z: [-42, 32],
-        midsX: [-18, -6, 6, 18],
-        midsZ: [-34, -22, -10, 4, 18, 27],
-        y,
-      };
-      strips(F, {
-        ...all,
-        items: [
-          'run7_wall_scroll',
-          'res_armor_display_stand',
-          'run7_wall_armor',
-          'res_bonsai_pedestal',
-          'run7_wall_shoji',
-          'res_foyer_console',
-          'run7_wall_trophies',
-          'res_ficus_planter',
-        ],
-        lane: 1.8,
-        reach: 9,
-        space: 4,
-        aisle: 2,
-      });
-      F.scatter(
-        -24,
-        24,
-        -40,
-        30,
-        [
-          [['res_bonsai_pedestal', 0, 0, 0]],
-          [
-            ['res_coffee_table_marble', 0, 0, 0],
-            ['res_lounge_armchair', 0, 1.7, Math.PI],
-          ],
-          [['res_blade_display_pedestal', 0, 0, 0]],
-          [['res_abstract_sculpture', 0, 0, 0.4]],
-        ],
-        { y, step: 12, margin: 2.2 },
-      );
-    }
-  },
-  run9(F) {
-    // Pomarańczowa ściana galerii.
-    F.hug(
-      -13,
-      21,
-      ['off_whiteboard_wall', 'off_whiteboard_wall', 'off_whiteboard_wall'],
-      {
-        axis: 'z',
-        mid: -8.4,
-        sides: [-1],
-        y: 4.8,
-        hang: 1,
-        lane: 0.4,
-        reach: 3,
-        space: 1.4,
-      },
-    );
-    F.avoid(0, 34.5, 3.2);
-    for (const y of [0, 4.8])
-      strips(F, {
-        x: [-30, 30],
-        z: [-38, 30],
-        midsX: [-22, -5, 5, 22],
-        midsZ: [-30, -18, -5, 5, 16, 25],
-        y,
-        items: ['off_whiteboard_wall', 'off_whiteboard_wall'],
-        hang: 1,
-        lane: 0.8,
-        reach: 10,
-        space: 3,
-      });
-    // Prosta droga przez drzwi wagonów.
-    for (const x of [-5, 5, 15, 25])
-      for (const z of [-32, -29, -26, -23]) F.avoid(x, z, 1.6);
-    // Peron pod schodami i zachodni kraniec były puste.
-    for (const [x0, x1, z0, z1] of [
-      [-8, 0, -22.5, -16],
-      [0, 9, -21.8, -16.4],
-      [-31, -24.5, -39, -32.5],
-    ])
-      F.scatter(
-        x0,
-        x1,
-        z0,
-        z1,
-        [
-          [['bw_stn_suitcase_pile', 0, 0, 0.3]],
-          [['mtr_bin', 0, 0, 0]],
-          [['bw_stn_info_totem', 0, 0, 0]],
-        ],
-        { step: 2.2, margin: 0.5 },
-      );
-    for (const y of [0, 4.8]) {
-      const all = {
-        x: [-30, 30],
-        z: [-38, 30],
-        midsX: [-22, -8, 8, 22],
-        midsZ: [-30, -18, -5, 5, 16, 25],
-        y,
-      };
-      strips(F, {
-        ...all,
-        items: [
-          'run9_wall_news',
-          'bw_stn_locker_wall',
-          'run9_wall_phones',
-          'bw_stn_waiting_seats',
-          'run9_wall_board',
-          'bw_stn_suitcase_pile',
-          'run9_wall_alcove',
-        ],
-        lane: 1.6,
-        reach: 10,
-        space: 3.5,
-        aisle: 1.8,
-      });
-      F.scatter(
-        -29,
-        29,
-        -37,
-        29,
-        [
-          [['bw_stn_platform_bench', 0, 0, 0]],
-          [
-            ['bw_stn_luggage_cart', 0, 0, 0.5],
-            ['bw_stn_suitcase_pile', 1.7, 0.3, 0.2],
-          ],
-          [['bw_stn_info_totem', 0, 0, 0]],
-          [
-            ['bw_stn_seat_row', 0, 0, 0],
-            ['bw_stn_seat_row', 0, 1.1, Math.PI],
-          ],
-        ],
-        { y, step: 11, margin: 2 },
-      );
-    }
-  },
-  run10(F) {
-    // Wyjście tunelu na północy.
-    for (const z of [-44, -41, -38]) F.avoid(14, z, 2);
-    const all = {
-      x: [-32, 28],
-      z: [-39, 33],
-      midsX: [-24, -10, 4, 18],
-      midsZ: [-32, -18, -4, 10, 24],
-    };
-    strips(F, {
-      ...all,
-      items: [
-        'pst_sofa',
-        'trm_pallet_wrapped',
-        'ab_shopping_cart',
-        'pst_cabinet',
-        'met_switchgear_open',
-        'pst_crt',
-        'city_trash_bags',
-      ],
-      lane: 1.6,
-      reach: 10,
-      space: 4,
-      aisle: 1.8,
-    });
   },
   run15(F) {
     F.avoid(17.7, -25.6, 1.8);
@@ -337,86 +108,6 @@ const LOOKS = {
       intensity: 42,
       range: 10,
     });
-  },
-  run16(F) {
-    // Wolny widok od wejścia na bramki.
-    for (const z of [6, 10, 14, 18, 22]) F.avoid(0, z, 2.6);
-    // Tył kiosku był czarną płytą, a hale puste.
-    F.hug(-13.5, -2, ['mtr_citylight', 'off_whiteboard_wall'], {
-      mid: -25,
-      sides: [-1],
-      hang: 0.9,
-      lane: 0.4,
-      reach: 4,
-      space: 0.8,
-    });
-    for (const y of [0, -5])
-      F.scatter(
-        -13,
-        13,
-        -25,
-        26,
-        [
-          [['mtr_bench', 0, 0, 0]],
-          [['mtr_bin', 0, 0, 0]],
-          [['bw_planter_bio', 0, 0, 0]],
-          [['mtr_help_point', 0, 0, 0]],
-        ],
-        { y, step: 5.5, margin: 1.6 },
-      );
-    for (const y of [0, -5]) {
-      const all = {
-        x: [-32, 32],
-        z: [-28, 28],
-        midsX: [-22, -8, 0, 8, 22],
-        midsZ: [-21, -8, 0, 8, 20],
-        y,
-      };
-      strips(F, {
-        ...all,
-        items: [
-          'mtr_citylight',
-          'mtr_ticket_machine',
-          'mtr_bench',
-          'bw_stn_vending',
-          'mtr_help_point',
-          'bw_stn_locker_wall',
-          'mtr_bin',
-        ],
-        lane: 1.8,
-        reach: 12,
-        space: 3,
-        aisle: 1.8,
-      });
-      strips(F, {
-        ...all,
-        items: [
-          'off_whiteboard_wall',
-          'off_whiteboard_wall',
-          'off_whiteboard_wall',
-        ],
-        hang: 1.1,
-        lane: 1,
-        reach: 12,
-        space: 3,
-      });
-      F.scatter(
-        -14,
-        14,
-        -26,
-        27,
-        [
-          [
-            ['mtr_bench', 0, 0, 0],
-            ['mtr_bench', 0, 0.9, Math.PI],
-          ],
-          [['bw_stn_info_totem', 0, 0, 0]],
-          [['bw_stn_suitcase_pile', 0, 0, 0.4]],
-          [['bw_planter_bio', 0, 0, 0]],
-        ],
-        { y, step: 9, margin: 2 },
-      );
-    }
   },
   run17(F) {
     F.avoid(-19.6, -23.4, 1.8);
@@ -554,89 +245,6 @@ const LOOKS = {
       posts: false,
     });
   },
-  run25(F) {
-    // Beżowe bloki powtarzały się w każdej sali: strefy dostają własne okładziny.
-    const all = {
-      x: [-30, 30],
-      z: [-24, 24],
-      midsX: [-22, -10, 0, 10, 22],
-      midsZ: [-17, -8, 0, 8, 17],
-    };
-    strips(F, {
-      ...all,
-      items: [
-        'run25_wall_lab',
-        'run25_wall_specimen',
-        'lab_chem_fume_hood',
-        'run25_wall_pipes',
-        'bw_sample_fridge',
-        'lab_centrifuge_bench',
-        'run25_wall_broken',
-      ],
-      lane: 1.8,
-      reach: 10,
-      space: 2.5,
-      aisle: 1.8,
-    });
-  },
-  run26(F) {
-    for (const y of [0, -4.8]) {
-      const all = {
-        x: [-30, 30],
-        z: [-26, 26],
-        midsX: [-22, -10, 0, 10, 22],
-        midsZ: [-18, -8, 0, 8, 18],
-        y,
-      };
-      const west = [
-        'lab_classified_cabinet',
-        'off_filing_cabinet',
-        'lab_corkboard_evidence',
-        'lab_briefing_holotable',
-        'off_server_rack',
-      ];
-      const east = [
-        'brk_rifle_rack',
-        'lab_prototype_weapon_rack',
-        'brk_lockers',
-        'met_radio_rack',
-      ];
-      strips(F, {
-        ...all,
-        x: [-30, 0],
-        midsX: [-22, -10],
-        items: west.filter(
-          (m) => m !== 'lab_corkboard_evidence' && m !== 'off_server_rack',
-        ),
-        lane: 1.8,
-        reach: 9,
-        space: 3,
-        aisle: 1.8,
-      });
-      strips(F, {
-        ...all,
-        x: [0, 30],
-        midsX: [10, 22],
-        items: east,
-        lane: 1.8,
-        reach: 9,
-        space: 3,
-        aisle: 1.8,
-      });
-      strips(F, {
-        ...all,
-        items: [
-          'lab_corkboard_evidence',
-          'fus_whiteboard_equations',
-          'off_whiteboard_wall',
-        ],
-        hang: 1,
-        lane: 1,
-        reach: 9,
-        space: 3.5,
-      });
-    }
-  },
 };
 
 export function finishRun(arena, id) {
@@ -676,7 +284,7 @@ export function finishRun(arena, id) {
         ].includes(key)
       )
         walk(value);
-    if (['run1', 'run7'].includes(id))
+    if (id === 'run1')
       for (const l of room.lights)
         F.avoid(l.position.x, l.position.z, 1.4, l.position.y - 3);
     F.beStrict();
@@ -686,7 +294,8 @@ export function finishRun(arena, id) {
         l.intensity = Math.round(l.intensity * 1.4);
         l.range = Math.round(l.range * 1.25 * 10) / 10;
       }
-    LOOKS[id](F);
+    // W Składzie zostaje tylko korekta ognisk, bez losowego umeblowania.
+    if (id !== 'run10') LOOKS[id](F);
     F.heal();
     for (const k of lists) if (!room[k].length) delete room[k];
     if (process.env.SHOW) console.log(id, F.count);

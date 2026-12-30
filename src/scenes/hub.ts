@@ -554,10 +554,10 @@ export class HubScene implements Scene {
             store.endless?.loadBest(key) ?? Promise.resolve(null),
           freeplayBest: () =>
             store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
-          save: async () => {
+          save: async (draft) => {
             this.pendingSaves++;
             try {
-              this.lastSave = saveMetaManager(store, this.meta);
+              this.lastSave = saveMetaManager(store, draft ?? this.meta);
               await this.lastSave;
             } finally {
               this.pendingSaves--;
@@ -1237,6 +1237,10 @@ export class HubScene implements Scene {
     )
       return false;
     this.rewardChoice = showRunRewardChoice({
+      exchange: () => ({
+        manager: this.meta,
+        save: (draft) => saveMetaManager(this.metaStore!, draft),
+      }),
       ...pending,
       claim: async (card) => {
         this.meta.claimRunRewardCard(pending.runId, card.id);
@@ -1918,6 +1922,10 @@ export class HubScene implements Scene {
     if (!this.canOpenBook()) return false;
     const handle = openKlaser({
       state: () => ({ fragments: this.meta.state.legendFragments ?? {} }),
+      exchange: {
+        manager: this.meta,
+        save: (draft) => saveMetaManager(this.metaStore!, draft),
+      },
       onClose: () => {
         if (this.book === handle) this.book = null;
         // Zamknięcie Esc nie może od razu wywołać kolejnego E z tej samej klatki.

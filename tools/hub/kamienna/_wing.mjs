@@ -375,7 +375,6 @@ function radio(b) {
       b.light(L, 1.9, 2.4, 4.2, C.white, 6, 5);
     }),
     piece(when(3), (L) => {
-      b.furn(L, 'kz_dish', 2.3, 5.1, 0.6, { fit: true });
       b.furn(L, 'kz_booth_sofa', -2.6, 3.3, Q, { fit: true });
       b.npc(L, 'balbina', -2.48, 3.75, 90, {
         animation: 'Sitting_Idle_Loop',
@@ -940,8 +939,8 @@ export function buildWing(base) {
             // Między ekranem sali a korytkiem kabli.
             4.3,
             s * 5.4,
-            1.35,
-            1.8,
+            1.05,
+            1.4,
             Q,
           );
       }),

@@ -3663,3 +3663,30 @@ Wariant `spread` z opcją `momentum` gromadzi energię za poziomy dystans pomię
 - Opcjonalne `when.armedBy` z polami `event`, `tagsAny?`, `windowS?` przygotowuje jednorazowe wykonanie wyzwalacza przez SynergySystem. Sygnalizacja przez `synergy_triggered`.
 - `RunState.implantDice` przechowuje pozostałe wymiany, `implantOffer` zawiera nodeId, options i seen. `RunEconomy.reroll(id)` wymienia jedną kartę na ekranie reward przez `RunManager.spendImplantDie(options, seen)`. Akcja UI i replay `reroll(id)` używają id odrzucanej karty. Checkpoint zachowuje stan wymiany.
 - Dwa niezależne od ścieżek bojowych poziomy talentu kupowane za punkty talentów wpływają na początkową pulę kostek w RunManager.
+
+### Klaser i Cisza
+
+- `MetaManager.exchangeLegendFragment(from, to)` przenosi jeden fragment między legendami, pobiera koszt z konfiguracji nagród i zwraca indeks nowego fragmentu lub null. Klaser zapisuje meta po wymianie.
+- `PlasmaBlade.stepConcealment(dt, held, seen)` aktualizuje ukrycie w kroku symulacji. `seen(rangeM, halfAngleDeg)` sprawdza widoczność w scenie. Oba dostawcy celów AI pomijają gracza przy `blade.concealed`. `BladeDeps.ambushRng` to osobny strumień losowania ciosu z ukrycia. `Hud.setConcealed(active)` sygnalizuje ukrycie.
+
+- `MetaManager.saveLegendExchange(from, to, save)` przygotowuje kopię meta i po udanym zapisie przenosi zmianę na aktywny stan. `HubPanelContext.save(draft?)` przyjmuje opcjonalny stan do zapisu. Zdarzenie `legend_exchanged { from, to, cost }` odświeża saldo. `RewardChoiceOptions.exchange?` zwraca dostęp do aktualnego menedżera po odebraniu karty, również w podsumowaniu runu.
+
+### Ukrycie w widoku FPP
+
+Opcjonalne `BladeView.concealed` informuje o aktywnym ukryciu. `FppViewModel` korzysta z `concealment.opacity` definicji ostrza wyłącznie w przebiegu koloru rąk i trzymanej broni.
+
+### Klinga Inferno
+
+Model `inferno.glb` zachowuje gniazda `blade` i `blade_tip`. Flaga glTF `extras.flameEdge` na `blade` wybiera płomienie wokół fizycznej klingi zamiast standardowego rdzenia plazmowego. Bez flagi pozostaje dotychczasowy efekt.
+
+### Mgła wokół klingi
+
+Opcjonalne `BladeDefinition.mist` definiuje kolory `glow` i `core` dla klingi, poświaty oraz smugi. `BladeFxItem.concealed` zwiększa gęstość dymu tylko w ukryciu. Efekt nie zmienia widoczności dla AI.
+
+### Akcenty rąk FPP
+
+`HandRig.setAccent(color)` ustawia lokalny kolor świateł dłoni i karwasza. `FppBlade` przekazuje kolor wyposażonego ostrza także dodatkowym dłoniom przekazanym przez `FppViewModel`. Aktywny Rezonans tymczasowo zmienia kolor rdzenia dłoni.
+
+### Ostrza Volta i Kręgu Echa
+
+Model `volt.glb` używa gniazd `blade` i `blade_tip`. Flaga `extras.arcEdge` na `blade` włącza łuki między elektrodami. `attachEchoBlade` zakłada klingę Kręgu Echa na lokalnej osi +Y od 0 do 1. Widoki Kane’a i Twin odpowiadają za jej skalę, światło, smugi i zwalnianie zasobów.

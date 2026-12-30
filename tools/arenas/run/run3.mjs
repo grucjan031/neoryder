@@ -3,6 +3,7 @@
 // Projekt: docs/maps/run3.md. Generator jest w pełni deterministyczny.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { snapToWalls } from './_snapWalls.mjs';
 import { buildRooms } from './_run3Rooms.mjs';
 import { SPAWNS, dress, mechanisms } from './_run3Dress.mjs';
@@ -74,7 +75,7 @@ function structure(k) {
   ceilingSlab(k, R(10, 26, 0, 28), H_WING, MAT_CEILING);
   ceilingSlab(k, R(-10, 10, 0, 28), H_HALL, MAT_CEILING);
   ceilingSlab(k, R(-2.4, 2.4, 28, 29.2), 3.6, MAT_CEILING);
-  ceilingSlab(k, ROOMS.B1, Y_B1_CEIL, MAT_CEILING);
+  ceilingSlab(k, R(-20, 20, -44, -0.2), Y_B1_CEIL, MAT_CEILING);
   ceilingSlab(k, R(-2.4, 2.4, -45.2, -44), Y_BASEMENT + 3.8, MAT_BUNKER);
   ceilingSlab(k, ROOMS.B2, Y_B23_CEIL, MAT_CEILING);
   ceilingSlab(k, ROOMS.B3, Y_B23_CEIL, MAT_BUNKER);
@@ -497,6 +498,7 @@ export default function generate() {
   }
 
   snapToWalls(k);
+  fitBodies(k, { only: ['lab_cocoon_tall', 'lab_cocoon_breached', 'lab_centrifuge_bench'] });
   k.finish({
     points: [
       ['A', 0, Y_PARTER, 14],

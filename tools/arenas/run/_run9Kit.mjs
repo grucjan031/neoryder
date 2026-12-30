@@ -74,6 +74,13 @@ const portals = [
 ];
 // Plakaty, przed którymi stoją meble: przesunięcie wzdłuż ściany. Klucz: płaszczyzna, strona, środek odcinka.
 const POSTER_SHIFT = {
+  '34,-1,-6': -2.35,
+  '6,-1,-26': -2,
+  '6,-1,-14': 2,
+  '-14,-1,-26': 2.4,
+  '-14,-1,26': -2.4,
+  '-30,1,-19': -2.2,
+  '-38,1,-9': 2.5,
   '34,-1,20': -3,
   '30,-1,-4': 1.5,
   '-14,1,-26': -1.94,

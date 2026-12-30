@@ -215,7 +215,7 @@ function shell(k) {
         k,
         R(x + divider, x + 4, s < 0 ? -8.5 : depth, s < 0 ? -depth : 8.5),
         0,
-        apartment.bath,
+        'blk_bath_tile',
       );
     }
     k.solid(R(...r), H, H + 0.3, apartment ? 'blk_white' : 'blk_fabric', {
@@ -410,7 +410,9 @@ function apartments(k) {
       );
       against(k, id, 'e', s * 7.05, 'blk_washer');
     }
-    against(k, id, back, x + sink, 'blk_frame', 1.3, false);
+    const mirrorZ = s * 8.26;
+    box(k, x + sink, 1.64, mirrorZ, 0.72, 0.84, 0.06, 'metal', still);
+    box(k, x + sink, 1.64, mirrorZ - s * 0.04, 0.65, 0.77, 0.02, 'brk_mirror', still);
     // W łazienkach z kabiną (gamer, smart) kabina stoi w rogu ściany wschodniej: wieszak bliżej drzwi.
     against(
       k,
@@ -444,7 +446,7 @@ function apartments(k) {
     k.deco('blk_door_torn', x + (s < 0 ? 0.15 : -0.2), 0, s * 3.0, yaw);
     k.deco(
       'blk_chair_fallen',
-      x + (id === 'elders' ? -0.7 : 2.6),
+      x + (id === 'elders' ? -0.7 : id === 'gamer' ? 1.25 : 2.6),
       0,
       s * 2.8,
       s < 0 ? 0.3 : PI + 0.2,
@@ -457,7 +459,7 @@ function apartments(k) {
   put(k, 'blk_gaming_chair', -5.8, 0, -3.1, Q);
   against(k, 'gamer', 'n', -10.95, 'blk_bed');
   put(k, 'blk_side_table', -10, 0, -2.2);
-  k.deco('blk_console', -10.2, 0, -2.95, 0.3); // na podłodze przed stolikiem z telewizorem
+  k.deco('blk_console', -10.2, 0, -2.7, 0.3); // na podłodze przed stolikiem z telewizorem
   k.deco('blk_game_box', -9.72, 0.55, -2.45, 0);
   decal(k, 'dc_poster_event', -9.72, 0.67, -2.426, 0.17, 0.17, 0);
   decal(k, 'dc_poster_event', -4.215, 1.9, -2.98, 0.8, 0.8, -Q);
@@ -477,8 +479,8 @@ function apartments(k) {
   // Odsunięte od okna: `carveOpening` usuwał model stojący w świetle okna, a zostawiał sam blok kolizji.
   put(k, 'blk_bunk', -8.38, 0, 6.8, PI);
   against(k, 'family', 'e', 3.35, 'blk_sofa');
-  k.deco('blk_robot', -8, 0, 4.65, 0.3);
-  k.deco('blk_toys', -10.6, 0, 7.4, 0.4);
+  k.deco('blk_robot', -8.45, 0, 4.45, 0.3);
+  k.deco('blk_toys', -11.02, 0, 7.25, 0.4);
   k.deco('blk_toys', -9.5, 0, 4.6, 1.5);
   // Lodówka na zachodniej ścianie patrzy w +X.
   decal(
@@ -498,7 +500,6 @@ function apartments(k) {
   put(k, 'blk_sleep_pod', 5.08, 0, 7.1, 0);
   against(k, 'smart', 'e', 3.85, 'blk_desk');
   against(k, 'smart', 'e', 2.65, 'blk_control_panel', 1.35, false);
-  box(k, 6.9, 1.5, 8.27, 1.3, 0.035, 0.03, 'neon_violet', still);
 }
 
 function corridor(k) {
@@ -577,16 +578,16 @@ function corridor(k) {
   // Winda nieczynna pod martwą oprawą: amber przy przycisku jest drugim akcentem świetlnym korytarza.
   put(k, 'blk_elevator', -0.185, 0, -1.195, 0);
   k.deco('blk_wall_clock', -5.6, 1.85, 1.28, PI);
-  k.deco('blk_fire_cabinet', 3.3, 0.7, 1.1, PI);
+  put(k, 'blk_fire_cabinet', 3.3, 0.7, 1.1, PI);
   k.deco('blk_radiator', -5.6, 0.18, 1.2, PI);
   k.deco('blk_noticeboard', 5.5, 1.35, -1.265);
   decal(k, 'brk_laundry_note', 5.5, 1.75, -1.19, 0.36, 0.36);
   // Oparte o ścianę; meble zostawiają ponad 1,6 m szerokości korytarza i wolne przejścia
   // w przegrodach x = ±12 i ±4 (pas 0,8 m przed i za nimi).
-  put(k, 'blk_bicycle', 10.0, 0.0325, -1.04);
+  put(k, 'blk_bicycle', 10.84, 0.0325, -1.04);
   k.deco('blk_bags', -10.4, -0.01, -1.08, 0.3);
-  k.deco('blk_groceries', 9.6, 0, 1.08, -0.4);
-  put(k, 'blk_plant', -2.6, 0, -1.0);
+  k.deco('blk_groceries', 10.45, 0, 1.08, -0.4);
+  put(k, 'blk_plant', -1.3, 0, 1.0);
   k.deco('blk_papers', 1.4, 0, -0.5, 0.8);
   k.deco('blk_stain', -7.5, 0, 0.35, 1);
   k.deco('blk_stain', 7.3, 0, -0.4, 0.2);
@@ -621,11 +622,12 @@ function corridor(k) {
 function domesticDetails(k) {
   for (const a of APARTMENTS) {
     const { x, s, id } = a;
-    if (id === 'family') k.deco('blk_coat_rack', -5.3, 0, 1.89);
-    else against(k, id, 'e', s * 2.1, 'blk_coat_rack');
-    k.deco('blk_shoes', x + 3.3, 0, s * 2.6, Q);
-    against(k, id, 'w', s * (a.depth - 2.25), 'blk_wall_shelf', 1.68, false);
-    against(k, id, 'e', s * 4.4, 'blk_frame', 1.85, false);
+    if (id === 'family') put(k, 'blk_coat_rack', -5.3, 0, 1.89);
+    if (id === 'gamer') against(k, id, 'e', -2.35, 'blk_coat_rack');
+    if (id === 'elders') put(k, 'blk_coat_rack', 6.46, 0, -1.89, PI);
+    k.deco('blk_shoes', id === 'elders' || id === 'smart' ? 6.45 : -5.53, 0, s * 2.34, Q);
+    if (id === 'family' || id === 'elders')
+      against(k, id, 'e', s * 4.4, 'blk_frame', 1.85, false);
     // Półka bez zasłaniania okna: na ścianie zachodniej sypialni, gdzie nie ma łóżka piętrowego ani kapsuły.
     if (id === 'gamer' || id === 'elders')
       against(k, id, 'w', s * 7.2, 'blk_wall_shelf', 1.8, false);
@@ -644,7 +646,6 @@ function domesticDetails(k) {
     k.deco('blk_mug', x - 1.9, 0.78, s * 3.65);
     if (id === 'gamer' || id === 'elders')
       against(k, id, 'w', s * 6.28, 'blk_frame', 1.7, false);
-    against(k, id, 'e', s * (a.depth + 0.82), 'blk_wall_shelf', 1.45, false);
   }
   // 71: warsztat i sprzęt technika. Rzeczy na biurku: osie biurka (obrót -90°) to lokalne x -> świat z.
   k.deco('blk_rug_mat', -6.7, 0, -3.55, Q);
@@ -670,7 +671,7 @@ function domesticDetails(k) {
   k.light(11.45, 1.35, -5, COLOR.warm, 0.9, 2.5, { floorY: 0 });
   against(k, 'elders', 'e', -2.35, 'blk_frame', 1.7, false);
   against(k, 'elders', 'e', -3.45, 'blk_wall_clock', 1.7, false);
-  k.deco('blk_groceries', 6.3, 0, -1.95);
+  k.deco('blk_groceries', 5.02, 0, -2.06);
   put(k, 'blk_armchair', 5.55, 0, -2.4, Q);
   k.deco('blk_basket', 5.6, 0, -4.3, 0.4);
   k.deco('blk_walker', 6.1, 0, -7.9, PI - 0.15);
@@ -735,11 +736,6 @@ export function build(k) {
   residents(k);
   life(k, { apartments: APARTMENTS, put, decal });
   number(k, '7', -15.77, 1.8, 5.6, Q, 'neon_blue');
-  // Schody za bramą wejściową pozostają zamknięte; grywalny jest wyłącznie podest piętra.
-  for (const z of [2.4, 3.4, 4.4, 5.4, 6.4])
-    box(k, -15.6, 1.05, z, 0.05, 0.06, 0.95, 'metal', still);
-  for (const z of [2.4, 4.4, 6.4])
-    box(k, -15.6, 0.55, z, 0.05, 1.1, 0.05, 'metal', still);
   k.neon('res_bunker_exit', 15.4, 2.4, -8.28, 0.76, 0.19, 0, COLOR.green, 0); // obok drzwi: bryła drzwi (gł. 1 m, wys. 3 m) zasłaniała szyld
 }
 

@@ -416,7 +416,7 @@ function signage(k) {
   byobu(-16.488, Y_L0 + 2.1, -3.5, -Q, 3.3, 0.044);
   artwork(-9.69, Y_L0 + 2.15, 6.0, 2.4, Q, 0.069);
   artwork(-20.5, Y_L1 + 2.15, -30.335, 2.8, PI, 0.094);
-  neon('res_winter_pool', 12.0, Y_L1 + 3.62, -30.2, 2.1, PI);
+  neon('res_art_neon_forest', 12.0, Y_L1 + 3.62, -30.2, 2.1, PI);
   plated('res_wine_cellar', 0, Y_B + 2.2, 31.72, 2.5, PI, 0.039);
 
   // Środki szyldów mieszczą cały obraz 2:1 pomiędzy dolną i górną krawędzią nadproża.
@@ -627,6 +627,17 @@ export function garden(k, p) {
   };
   pine(4.6, Y_L0, -1.4, 0.6, 0.8);
   pine(14, Y_L1, -35.4, 2.4, 0.9);
+  // Patio za północnym przeszkleniem. Niskie sosny między podporami zostawiają widok na las.
+  for (const side of [-1, 1]) {
+    for (const [x, z, yaw, scale] of [
+      [7, -26.6, 0.4, 0.85],
+      [16, -22.4, 2.2, 0.7],
+      [25, -25.6, 1.5, 0.8],
+    ])
+      k.deco('run7_pine', side * x, 0, z, side * yaw, scale);
+    for (const x of [4, 12, 20])
+      k.deco('res_winter_garden_planter', side * x, 0, -22.6, 0);
+  }
   // Ogród na dachu piwnicy widać z holu, klatek i galerii.
   for (const [x, z, yaw, s] of [
     [-13.5, 20.5, 0.4, 1.25],

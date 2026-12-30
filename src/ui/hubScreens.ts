@@ -129,7 +129,7 @@ export class HtmlHubScreens implements HubScreens {
         freeplayBest: host.freeplayBest,
         weeklyBest: host.weeklyBest,
         debug: host.debug,
-        save: () => host.save(),
+        save: (draft) => (draft ? host.save(draft) : host.save()),
         navigate: (url) => host.navigate(url),
         close: actions.close,
       });

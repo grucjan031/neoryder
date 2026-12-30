@@ -73,8 +73,8 @@ function lining(
 }
 
 /** Mural frachtu w stalowej ramie. */
-function mural(k, x, y, z, w, yaw) {
-  const h = (w * 9) / 16;
+function mural(k, x, y, z, w, yaw, texture = 'run22_mural_freight') {
+  const h = texture === 'run22_mural_freight' ? (w * 9) / 16 : w / 2;
   const odd = Math.abs(Math.sin(yaw)) > 0.5;
   const n = [Math.sin(yaw), Math.cos(yaw)];
   const bar = (along, dy, lw, lh) =>
@@ -94,7 +94,7 @@ function mural(k, x, y, z, w, yaw) {
     bar(s * (w / 2 + 0.08), 0, 0.16, h);
   }
   k.decals.push({
-    texture: 'run22_mural_freight',
+    texture,
     textureFolder: 'posters',
     surface: 'wall',
     position: vec(x + n[0] * 0.03, y, z + n[1] * 0.03),
@@ -110,8 +110,8 @@ export function life(k, { ROOMS, OPENINGS, wallHalf }) {
 
   // Hala: murale nad oknem operatorów i nad bramą magazynu, neon pod dachem.
   mural(k, -11.8, 6.6, 2.2, 9, Q);
-  mural(k, 17, 7.7, 9.8, 7.6, PI);
-  mural(k, 36, 7.4, -13, 7.6, -Q);
+  mural(k, 17, 7.7, 9.8, 7.6, PI, 'trm_we_deliver');
+  mural(k, 36, 7.4, -13, 7.6, -Q, 'trm_kurogane_stencil');
   for (const [x, z, w, d, tone] of [
     [-11.7, -7, 0.08, 32, 'violet'],
     [6, 9.68, 34, 0.08, 'amber'],

@@ -448,6 +448,13 @@ function band(k, id, y0, y1, depth, material, opts = still) {
     ['z', x0, z0, z1, 1],
     ['z', x1, z0, z1, -1],
   ]) {
+    // Balkon zakrywa gzyms na całej północnej i wschodniej ścianie galerii.
+    if (
+      id === 'robots' &&
+      opts === hidden &&
+      ((axis === 'x' && at === z0) || (axis === 'z' && at === x1))
+    )
+      continue;
     const gaps = OPENINGS.filter(
       (o) =>
         o.axis === axis &&
@@ -517,6 +524,13 @@ function shell(k, m) {
       material: 'metal',
       ...hidden,
     });
+  // Elewacja sklepu widoczna przez okna ogrodu.
+  box(k, 22.19, TOP / 2, 20.75, 0.08, TOP, 10.2, NIGHT, still);
+  for (const z of [15.8, 19.1, 22.4, 25.7])
+    box(k, 22.29, TOP / 2, z, 0.12, TOP, 0.17, BRASS, still);
+  for (const y of [4.1, 8.3])
+    box(k, 22.36, y, 20.75, 0.14, 0.08, 10.2, 'light_white', still);
+  m.print(T('art_dandelion'), 22.24, 6.2, 17.45, 2.4, 3.11, Q);
   for (const id of Object.keys(ROOMS)) m.clad(id, null);
   for (const id of Object.keys(ROOMS)) {
     const { h } = ROOMS[id];
@@ -1002,8 +1016,8 @@ function flood(k, m) {
   m.art('flood', 'w', 2.4, 2.1, T('art_tram'), 3.2, 1.8);
   k.deco(T('banner_knot'), -29.5, 0.06, 6.6, Q, 0.93);
   for (const [x, z] of [
-    [-16.1, 9],
-    [-16.1, 3],
+    [-16.36, 9],
+    [-16.36, 3.95],
   ])
     m.put(T('column'), x, z);
   spots(k, 'flood', -24.6, 10.6, 0, WARM, 40, 9);
@@ -1032,7 +1046,9 @@ function storm(k, m) {
       walkable: true,
     });
   octagon(k, x, z, 2.2, 0.22, 5.5);
-  box(k, x - 2.75, 1.7, z, 1.5, 2.4, 0.4, 'metal', hidden);
+  box(k, x - 3.36, 1.85, z, 0.42, 1.5, 0.38, 'metal', hidden);
+  for (const y of [0.98, 2.72])
+    box(k, x - 2.66, y, z, 1.32, 0.4, 0.38, 'metal', hidden);
   k.setPieces.push({
     kind: 'spinner',
     model: T('spoon'),
@@ -1042,9 +1058,7 @@ function storm(k, m) {
     blocksBullets: true,
     blockerTurns: true,
   });
-  solidParts(k, T('sugar'), -16.9, 0, -14.1, 0.1, [
-    [-1.05, 1, 0, 1.45, -0.9, 1.05],
-  ]);
+  m.put(T('sugar'), -16.9, -14.1, 0.1);
   solidParts(k, T('sugar_bitten'), -19.2, 0, -14.3, -0.08, [
     [-0.92, 0.85, 0, 0.86, -0.94, 0.95],
     [-0.75, 0.3, 0.86, 1.36, -0.75, 0.3],
@@ -1080,7 +1094,9 @@ function storm(k, m) {
 function daily(k, m) {
   k.deco(T('throne'), 24.6, 0, 7, -Q);
   octagon(k, 24.6, 7, 1.7, 0, 0.42);
-  box(k, 24.9, 1.6, 7, 1.3, 2.4, 1.5, 'metal', hidden);
+  box(k, 24.6, 0.73, 7, 1.25, 0.64, 1.38, 'metal', hidden);
+  box(k, 25.2, 2.05, 7, 0.24, 2, 0.9, 'metal', hidden);
+  box(k, 25.26, 3.4, 7, 0.18, 0.8, 1.8, 'metal', hidden);
   m.against('daily', 'n', 20.6, T('altar'), { gap: 0.06 });
   m.put(T('cart'), 18.4, 12.4, 0.5);
   m.put(T('ritual'), 27.6, 12.9, 0);
@@ -1101,8 +1117,8 @@ function daily(k, m) {
   m.art('daily', 's', 17.2, 2, T('intro_daily'), 1.05, 1.4);
   m.art('daily', 'e', 7.4, 2.1, T('art_laundry'), 3, 1.69);
   for (const [x, z] of [
-    [16.1, 9.1],
-    [16.1, 4.9],
+    [16.36, 9.1],
+    [16.36, 4.9],
   ])
     m.put(T('column'), x, z);
   spots(k, 'daily', 23, 7, Q, WARM, 30, 9);
@@ -1162,10 +1178,10 @@ function robots(k, m) {
   m.put(T('bench'), 26.4, -5.2, Q);
   m.put(T('crate_b'), 26.2, -10.9, 0.3);
   m.art('robots', 'n', 26, 2, T('intro_robots'), 1.05, 1.4);
-  m.art('robots', 'e', -9.6, 2.1, T('frieze'), 5.2, 1.3);
+  m.art('robots', 'e', -9.6, 2.1, T('art_strike'), 2.6, 1.46);
   m.art('robots', 's', 21.6, 6.2, T('art_dance'), 4.4, 2.475);
   m.art('robots', 'n', 23.4, UP + 2, T('exit'), 1.05, 1.4);
-  m.art('robots', 'e', -7, UP + 2, T('intro_planet'), 1.05, 1.4);
+  m.art('robots', 'e', -7, UP + 2, T('intro_robots'), 1.05, 1.4);
   m.sign(
     'robots',
     'e',
@@ -1266,7 +1282,7 @@ function garden(k, m) {
   m.put(T('lawn'), 18.2, 8.2, 0.2, UP);
   m.put(T('tab_lawn'), 18.2, 9.6, 0, UP);
   m.put(T('tab_dandelion'), 21, 5.1, PI, UP);
-  // Zielsko nie zatrzymuje ciał, tylko koryto i gęsty środek kępy.
+  // Koryto zatrzymuje gracza, łodygi i paprocie ustępują.
   for (const [model, x, z, yaw] of [
     ['bed_nettle', 21.4, 12.2, 0],
     ['bed_thistle', 26.8, 9.2, Q],
@@ -1275,7 +1291,6 @@ function garden(k, m) {
   ])
     solidParts(k, T(model), x, UP, z, yaw, [
       [-1.23, 1.23, 0, 0.62, -0.45, 0.45],
-      [-1, 1, 0.62, 1.3, -0.12, 0.12],
     ]);
   m.put(T('bench'), 26.8, 5.6, Q, UP);
   m.put(T('bench'), 21.6, 14.4, 0, UP);
@@ -1284,7 +1299,6 @@ function garden(k, m) {
     [16.9, 1.4, 2],
   ]) {
     k.deco('bio_fern', x, UP, z, yaw);
-    box(k, x, UP + 0.3, z, 1.1, 0.6, 1.1, 'metal', hidden);
   }
   k.deco('bio_fern_lime', 28.8, UP, 14.2, 1);
   m.art('garden', 'w', 7.2, 2, T('intro_garden'), 1.05, 1.4);
@@ -1336,12 +1350,7 @@ function legends(k, m) {
     blockerTurns: true,
   });
   box(k, -8.6, UP + 1.6, 18.6, 1.2, 1.2, 1.2, 'metal', hidden);
-  solidParts(k, T('planetnik'), 4.6, UP, 21.6, 0.35, [
-    [-1.5, 1.5, 0, 0.32, -0.65, 0.65],
-    [-0.2, 0.8, 0.32, 2.1, -0.32, 0.32],
-    [-1.3, -1.1, 0.32, 2.3, -0.1, 0.1],
-    [-2.1, -0.3, 2.35, 3.3, -0.5, 0.5],
-  ]);
+  m.put(T('planetnik'), 4.6, 21.6, 0.35, UP);
   m.put(T('case_circle'), -9.8, 23.8, 0.6, UP);
   m.put(T('tab_book'), 1.8, 20.4, PI, UP);
   m.put(T('tab_circle'), -8.3, 24.4, 0.6 + PI, UP);
@@ -1421,10 +1430,7 @@ function dock(k, m) {
     [-1.2, 1.2, 0, 0.5, -3.1, -2.1],
     [-1.2, 1.2, 0, 0.5, 1.4, 3.45],
   ]);
-  solidParts(k, T('head'), -14.4, 0, -21.4, -Q + 0.15, [
-    [-1.2, 1.2, 0, 0.5, -1.2, 0.95],
-    [-1.05, 1.05, 0.5, 3.45, -1.45, 0.85],
-  ]);
+  m.put(T('head'), -14.4, -21.4, -Q + 0.15);
   m.put(T('hand'), -11.2, -20.2, 0.2, 0, 0.8);
   m.put(T('tab_head'), -17, -22.4, -Q);
   m.put(T('crate_a'), -23.6, -17, 0.15);
@@ -1445,7 +1451,8 @@ function dock(k, m) {
     box(k, -20, 8.12, z, 19.6, 0.14, 0.1, BRASS, still);
   for (const x of [-27, -20, -13])
     box(k, x, 8.32, -20, 0.2, 0.3, 1.1, NIGHT, still);
-  for (const z of [-22.2, -19.4]) k.deco('trm_shutter', -29.75, 0, z - 0.8, Q);
+  for (const z of [-23.65, -19.85])
+    k.deco('trm_shutter', -29.55, 0, z, Q, 0.78);
   m.art('dock', 'n', -13.4, 2, T('deliveries'), 1.05, 1.4);
   m.art('dock', 's', -23, 2, T('rules'), 1.05, 1.4);
   m.sign('dock', 'n', -25, 6.2, T('sign_zaplecze'), 3.8, 1.19, '#ffffff', 0.03);
@@ -1489,7 +1496,7 @@ function store(k, m) {
   }
   k.deco(T('zero'), ZERO.x, 0, ZERO.z, -Q);
   box(k, ZERO.x, 1.3, ZERO.z, 0.94, 2.6, 1.54, 'metal', hidden);
-  box(k, ZERO.x, 1.3, ZERO.z + 1.6, 0.6, 2.6, 1.5, 'metal', hidden);
+  box(k, ZERO.x, 1.3, ZERO.z + 1.6, 0.12, 2.6, 1.5, 'metal', hidden);
   // Siatka laserowa w poprzek magazynu; słupki przy ścianach.
   LASERS.forEach((id, i) =>
     k.hazards.push({

@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom } from './_runKit.mjs';
 import { buildShops } from './_run2Shops.mjs';
 import { SPAWNS, dress } from './_run2Dress.mjs';
+import { fitBodies } from './_fitBodies.mjs';
 import { nova } from './_run2Nova.mjs';
 import {
   COLOR,
@@ -94,11 +95,12 @@ function structure(k) {
     R(-12, 12, 18, 26),
   ])
     solid(k, rect, ROOF, ROOF + SLAB, CEIL, { ceiling: true });
-  // Płyty podłóg sklepów (niegrywalne): na każdej kondygnacji pod blokiem W i E.
+  // Na parterze tylko S-05 ma podnoszoną kratę.
   for (const level of [0, 1, 2]) {
     const y = LEVELS[level];
-    for (const rect of [R(-24.5, -18, -18, 18), R(18, 24.5, -18, 18)])
+    for (const rect of [R(-24.5, -18, -18, 18), R(18, 24.5, -18, level ? 18 : 6)])
       solid(k, rect, y - (level ? SLAB : 1), y, INLAY, { walkable: false });
+    if (!level) deck(k, R(18, 24.5, 6, 18), y, INLAY, 1);
     if (level)
       solid(k, R(-12, 12, -31.5, -25), y - SLAB, y, INLAY, { walkable: false });
   }
@@ -245,7 +247,7 @@ function closedFlight(k, x, from, to, base) {
   }
   const rx = -dir * Math.atan2(rise, run);
   const railHeight = 1.1;
-  const side = Math.abs(x) === 17 ? Math.sign(x) : -Math.sign(x);
+  const side = Math.sign(x);
   k.arena.block({
     size: vec(0.12, railHeight, Math.hypot(run, rise)),
     position: vec(
@@ -424,10 +426,10 @@ function rails(k) {
     glassRail(k, 'x', -5.93, s0, s1, LEVELS[2]);
   glassRail(k, 'x', -3.07, -11.9, 11.9, LEVELS[2]);
   // Podesty L2 przy wejściach ruchomych schodów.
-  glassRail(k, 'z', 3.67, -7.6, -5.93, LEVELS[2]);
-  glassRail(k, 'z', 5.93, -7.6, -5.93, LEVELS[2]);
-  glassRail(k, 'z', -5.93, 16.4, 18.1, LEVELS[2]);
-  glassRail(k, 'z', -3.67, 16.4, 18.1, LEVELS[2]);
+  glassRail(k, 'z', 3.67, -6.98, -5.93, LEVELS[2]);
+  glassRail(k, 'z', 5.93, -6.98, -5.93, LEVELS[2]);
+  glassRail(k, 'z', -5.93, 17.02, 18.1, LEVELS[2]);
+  glassRail(k, 'z', -3.67, 17.02, 18.1, LEVELS[2]);
 }
 
 export default function generate() {
@@ -452,6 +454,12 @@ export default function generate() {
   buildShops(k, placer);
   dress(k, placer);
   nova(k);
+  const fittings = ['mall_security_gates', 'mall_checkout_counter', 'mall_kurogane_display', 'wh_workbench_weapons'];
+  fitBodies(k, {
+    only: ['mall_kiosk', 'res_ficus_planter'],
+    includeDecor: ({ model, position: p }) =>
+      fittings.includes(model) && p.y === 0 && p.x > 18 && p.z > 6 && p.z < 18,
+  });
   k.arena.roomMeta({
     playerSpawn: vec(0, 0, 22),
     doors: [

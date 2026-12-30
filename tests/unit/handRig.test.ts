@@ -28,6 +28,7 @@ import { FppMotion, shownHeld } from '../../src/render/fppMotion';
 import { getMaterial } from '../../src/render/materials';
 import { surfaceFor } from '../../src/render/fppMaterials';
 import {
+  bladeDefinitions,
   plasmaBladeDefinition,
   staffBladeDefinition,
   twinBladesDefinition,
@@ -768,4 +769,46 @@ describe('ręka jako część ciała', () => {
     settle(blade, { ...idle, state: 'blocking' });
     expect(at().distanceTo(before)).toBeGreaterThan(0.08);
   });
+});
+
+it('akcenty obu rąk i chwytu broni palnej śledzą ostrze bez zmiany wspólnego materiału', async () => {
+  vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(
+    async (url) => {
+      const bytes = readFileSync('public' + url);
+      return new GLTFLoader().parseAsync(new Uint8Array(bytes).buffer, '');
+    },
+  );
+  const shared = getMaterial('player');
+  const original = shared.color.clone();
+  const support = keep(new HandRig('L'));
+  const gun = keep(new HandRig('R'));
+  const blade = keep(
+    new FppBlade(bladeDefinitions.get('infernoBlade')!, [support, gun]),
+  );
+  await Promise.all([blade.load(), support.load(), gun.load()]);
+  const check = (color: string) => {
+    for (const rig of [blade.mainHand, blade.offHand, support, gun]) {
+      let lights = 0;
+      rig.root.traverse((node) => {
+        if (
+          !(node instanceof Mesh) ||
+          !(node.material instanceof MeshBasicMaterial) ||
+          node.material.name !== shared.name
+        )
+          return;
+        expect(node.material).not.toBe(shared);
+        expect(node.material.color.getHexString()).toBe(color.slice(1));
+        lights++;
+      });
+      expect(lights).toBeGreaterThan(0);
+    }
+    expect(shared.color.equals(original)).toBe(true);
+  };
+  check('#ff7a1f');
+  await blade.setDefinition(bladeDefinitions.get('cisza')!);
+  check('#bb86ff');
+  await blade.setDefinition(bladeDefinitions.get('voltBlade')!);
+  check('#7f8dff');
+  await blade.setDefinition(plasmaBladeDefinition);
+  check(tuning.render.player);
 });

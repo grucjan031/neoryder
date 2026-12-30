@@ -26,7 +26,8 @@ export default function generate() {
   k.arena.arenaMeta({ batchCellM: 8, navigationCellM: .5, navigationClearanceM: .35, navigationHeadroomM: 2.2 });
   k.arena.roomMeta({ panoramaDropM: 21 });
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
+  const loose = ['blk_bunk', 'blk_chair_fallen', 'blk_bicycle', 'blk_sofa'];
+  fitBodies(k.arena, undefined, (model) => loose.includes(model));
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

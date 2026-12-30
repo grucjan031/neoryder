@@ -7,5 +7,5 @@
   "grid": [4, 4],
   "splash": "assets/legendary/grawiton.webp",
   "pieceSeed": 9071,
-  "blurb": "Ręczny generator osobliwości: czarna kula wciąga wszystkich wrogów w promieniu 12 metrów, a potem eksploduje."
+  "blurb": "Przez 4 s przyciąga i miażdży wrogów w promieniu 12 m, potem wybucha. Jeden ładunek na mapę. W misjach fabularnych odnawia się co 90 s."
 }

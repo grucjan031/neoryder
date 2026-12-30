@@ -20,6 +20,7 @@ import {
   body,
   conveyor,
   feeder,
+  hopper,
   lamp,
   lit,
   octagon,
@@ -115,7 +116,7 @@ function entry(k, m) {
   });
   m.art('entry', 'n', 2.4, 2, 'run32_gown', 1.05, 1.4);
   m.art('entry', 'e', 18.6, 1.6, 'run32_plan', 1.6, 1.2);
-  m.art('entry', 'w', 24.96, 2, 'run32_robot', 0.9, 1.2);
+  m.art('entry', 'w', 20.95, 2, 'run32_robot', 0.9, 1.2);
   m.sign('entry', 'e', 14.72, 3.2, 'run32_sign_2', 1.1, 0.41, '#ffffff', 0.05);
   voice(k, m, 'entry', 's', -10, 3.1, 0.75);
   lamp(k, 'entry', -5.6, 22.6, 0, WARM, 28, 10);
@@ -288,10 +289,7 @@ function liner(k, m) {
     );
     feeder(k, x - 1, z + side * 1.15, 0.9, UP, 'run32_lilac');
   }
-  solidParts(k, 'run32_rchair', -26.4, UP, 1.9, 2.5, [
-    [-0.5, 0.5, 0, 1.1, -0.5, 0.7],
-    [-0.35, 0.35, 1, 1.7, -0.6, -0.2],
-  ]);
+  m.put('run32_rchair', -26.4, 1.9, 2.5, UP);
   m.put('run32_stocker', -22, 2.1, 0, UP);
   m.against('liner', 'w', -5.2, 'run32_gascab');
   m.put('run32_metro', -20, -5, 0, UP);
@@ -336,7 +334,7 @@ function chem(k, m) {
   m.put('run32_vacpump', 19.4, 1.6, Q);
   m.put('run32_hamper', 28.6, 2.6, 0);
   for (const z of [-4, 0, 4]) k.deco('run32_manifold', 21.4, 3.2, z, 0);
-  m.sign('chem', 's', 21.4, 3.2, 'run32_sign_3', 1.5, 0.56, '#ffffff', 0.05);
+  m.sign('chem', 's', 23.8, 3.2, 'run32_sign_3', 1.5, 0.56, '#ffffff', 0.05);
   m.art('chem', 'w', 9, 2, 'run32_dust', 1.05, 1.4);
   k.fx('steam', 24, 2.8, 2.4, 0.9);
   k.fx('drip', 22.4, 3, 0.2, 1);
@@ -354,7 +352,7 @@ function chem(k, m) {
 function fans(k, m) {
   const fan = (side, along, period) => {
     const [x, z] = m.against('fans', side, along, 'run32_fanframe', {
-      gap: 0.2,
+      gap: 0.27,
     });
     const [dx, dz, yaw] = {
       n: [0, 1, 0],
@@ -383,7 +381,7 @@ function fans(k, m) {
     [21, -2.6, Q],
   ])
     m.put('run32_filterbank', x, z, yaw, UP);
-  for (const z of [-5, -1, 3]) k.deco('run32_duct', 23.2, UP + 3.02, z, 0);
+  for (const z of [-5, -1, 3]) k.deco('run32_duct', 23.9, UP + 3.02, z, 0);
   m.put('run32_drums', 26.6, 4, 0, UP);
   m.put('run32_hamper', 20, 10.8, 0.0, UP);
   m.put('run32_toolbox', 25.6, 7.4, 0.3, UP);
@@ -424,7 +422,7 @@ function drain(k, m) {
   m.against('drain', 'n', -5.4, 'run32_lockers');
   m.put('run32_messtable', -16.4, 2.2, Q, LOW);
   for (const x of [-15, -11, -7, -3])
-    k.deco('run32_manifold', x, LOW + 3.2, 0, 0);
+    k.deco('run32_manifold', x, LOW + 3.2, -1.65, 0);
   m.sign(
     'drain',
     'w',
@@ -489,18 +487,24 @@ function yard(k, m) {
     k.solid(R(-30, 30, z0, z1), -0.2, 0, material, { walkable: true });
   k.solid(R(-30, 30, -26.24, -26.16), 0, 0.012, SILVER, still);
   const wall = (x0, x1) => {
-    k.solid(R(x0, x1, -28.4, -28), 0, 5.4, 'facade', { walkable: false });
+    k.solid(R(x0, x1, -28.4, -28), 0, 5.4, 'corrugated', { walkable: false });
     k.solid(R(x0, x1, -28.44, -27.96), 5.4, 5.6, HONEY, still);
   };
   wall(-30.4, EXIT_X - 1.2);
   wall(EXIT_X + 1.2, 30.4);
-  k.solid(R(EXIT_X - 1.2, EXIT_X + 1.2, -28.4, -28), 3, 5.4, 'facade', still);
+  k.solid(
+    R(EXIT_X - 1.2, EXIT_X + 1.2, -28.4, -28),
+    3,
+    5.4,
+    'corrugated',
+    still,
+  );
   for (const s of [-1, 1])
     k.solid(
       R(s * 30.2 - 0.2, s * 30.2 + 0.2, -28, -20.15),
       0,
       5.4,
-      'facade',
+      'corrugated',
       still,
     );
   for (const s of [-1, 1]) m.edge('z', s * 30.2, -28, -20, 5.4, 16);
@@ -551,13 +555,13 @@ function yard(k, m) {
   m.put('run32_pallet', 19.8, -24.6, Q);
   m.put('run32_pallet', -4.4, -27, 0);
   m.put('run32_rejects', 18.2, -21.2, 0);
-  m.put('run32_drums', -9.6, -21.2, 0);
+  m.put('run32_drums', -9.6, -21.55, 0);
   m.put('city_highway_barrier', -1, -21.6, 0);
   m.put('city_highway_barrier', 5.8, -26.6, 0);
   m.put('wh_forklift', 1.4, -26.4, Q);
   m.put('city_dumpster', -28.8, -25.6, Q);
-  m.put('city_highway_barrier', -20.6, -25.6, 0.12);
-  m.put('run32_hopper', -8.4, -26.9, 0);
+  m.put('city_highway_barrier', -20.6, -25.1, 0.12);
+  hopper(k, -8.4, -26.9, 0);
   m.put('run32_cart', 7, -21.3, 0.2);
   m.put('run32_barrier', 21.6, -21.6, Q);
   m.put('run32_barrier', 21.6, -23.8, Q);
@@ -640,7 +644,7 @@ function yard(k, m) {
       0,
       z,
       z < -24 ? 0 : PI,
-      [[-0.18, 0.18, 0, 4.4, -0.18, 0.18]],
+      [[-0.12, 0.12, 0, 4, -0.54, -0.3]],
       0.85,
     );
     outside(k, x, 3.4, z + (z < -24 ? 1.4 : -1.4), c, 30, 13);

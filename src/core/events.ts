@@ -442,6 +442,7 @@ export interface GameEvents {
   /** Odebrana karta nagrody po runie (wybór 1 z 3). */
   reward_card_claimed: { runId: string; card: RewardCard };
   /** Komplet 16 fragmentów legendy: odblokowano legendarną broń (`unlock`). */
+  legend_exchanged: { from: string; to: string; cost: number };
   legend_completed: { legendId: string; unlock: string };
   loadout_changed: { loadout: LoadoutChoiceInput };
   threat_selected: { level: number };

@@ -140,7 +140,10 @@ function hall(k) {
     wall(-WALL, -6.5, BED, TOP);
     wall(-6.5, 6.5, P + 4.2, TOP);
     k.deco('mtr_portal_wall', e * X, P, 0, -e * Q);
-    box(k, e * (X + 0.2), (BED + P + 4.2) / 2, 0, 0.3, P + 4.2 - BED, 13, 'metal', hidden);
+    // Optyczna kurtyna bezpieczeństwa przepuszcza widok nadjeżdżającego składu.
+    box(k, e * (X + 0.08), (BED + P + 4.2) / 2, 0, 0.06, P + 4.2 - BED, 13, 'glass_clear', still);
+    for (const height of [0.35, 1.05, 1.75])
+      box(k, e * (X + 0.03), BED + height, 0, 0.025, 0.025, EDGE * 2, 'neon_amber', still);
     for (const s of sides) {
       k.deco('mtr_tunnel', e * (X + 0.4), P, s * TRACK, -e * Q);
       // Furtka techniczna na końcu peronu.
@@ -317,7 +320,9 @@ function concourses(k, placer) {
   kiosk('mtr_kiosk_food', 'mtr_sign_zapiekanki', -11.66, -20, Q);
   for (const z of [-18.2, -21.8]) {
     k.deco('dc_cocktail_table', -7.6, 0, z);
-    hit(k, -7.6, 0, z, 0.8, 1.1, 0.8);
+    hit(k, -7.6, 0, z, 0.54, 0.04, 0.54);
+    hit(k, -7.6, 0.04, z, 0.1, 1.02, 0.1);
+    hit(k, -7.6, 1.06, z, 0.76, 0.04, 0.76);
   }
   // Ławki i kosze w halach; ławki tyłem do ściany.
   bench(k, 11.5, 0, 14.82, 0);
@@ -336,11 +341,12 @@ function concourses(k, placer) {
     for (const z of [16.8, 22.2, 25.6]) k.deco('mtr_lamp_low', x, LOW, z);
     for (const z of [-17.4, -20.8, -24.2]) k.deco('mtr_lamp_low', x * 0.9, LOW, z);
   }
-  for (const x of [-9, 0, 9]) {
-    k.light(x, 2.1, 23, COLOR.warm, 18, 12, { floorY: 0 });
-    k.light(x, 2.1, -20.5, COLOR.warm, 18, 11, { floorY: 0 });
+  for (const z of [16.8, 22.2, -20.8]) k.deco('mtr_lamp_low', 0, LOW, z);
+  for (const x of [-10, 0, 10]) {
+    k.light(x, LOW - 0.5, 22.2, COLOR.warm, 18, 12, { floorY: 0 });
+    k.light(x * 0.9, LOW - 0.5, -20.8, COLOR.warm, 18, 11, { floorY: 0 });
   }
-  k.light(0, 2.1, 16.6, COLOR.warm, 13, 9, { floorY: 0 });
+  k.light(0, LOW - 0.5, 16.8, COLOR.warm, 13, 9, { floorY: 0 });
   // Wejście do hal: świetlna rama otworu.
   for (const s of sides) {
     const z = s * 13.97;
@@ -407,7 +413,7 @@ function platforms(k) {
     }
     // Pod antresolą: oprawy, ławka i zegar.
     for (const x of [-5, 0, 5]) k.deco('mtr_lamp_low', x, -0.4, s * 10.8);
-    for (const x of [-5, 5]) k.light(x, -2.2, s * 10.6, COLOR.warm, 14, 9, { floorY: P });
+    for (const x of [-5, 5]) k.light(x, -0.9, s * 10.8, COLOR.warm, 14, 9, { floorY: P });
     bench(k, 0, P, s * 13.6, yaw);
     k.deco('mtr_clock_low', 0, -0.4, s * 8.9);
     k.light(0, 3.2, s * 11, COLOR.warm, 20, 9, { floorY: 0 });

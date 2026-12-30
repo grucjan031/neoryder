@@ -116,6 +116,13 @@ styl: `docs/adr/0006-neon-noir.md`.
   rozbudowy), `_ambience.mjs` (dźwięk i drobne zdarzenia).
   Po zmianie generatora: `node tools/hub/kamienna/build.mjs --check`, `node tools/levels/buildM15.mjs --level` (misja M15 toczy się
   w tej samej stacji), `npm run map:qa -- hideout`, testy `hub*` i `missionM15Level`.
+  Po zmianie geometrii porównaj `npm run map:qa -- hideout hideout-expanded m15`
+  i `node tools/maps/playerProbe.mjs hideout hideout-expanded m15`.
+  Południowa rampa biegnie od x = 11 na galerii do x = 19,7 na peronie.
+  Obie pary namiotów w Dolnej mają cztery przekroje zwężające się ku kalenicy
+  i zostawiają przejście dla wózka. Wariant z drugą parą sprawdzisz przez
+  `?scene=hub&debug=1&upgrades=all&strength=384`. Szczegóły w
+  [audycie Kamiennej](../maps/audyt-2026-12-29.md#run23run27-i-kamienna).
   Walidacja: `src/world/hubSchema.ts` (`loadHubLayout`). Układ, zawartość pomieszczeń i kadry kontrolne: `docs/maps/hideout.md`.
   Format pokoju:
   `playerSpawn`, `blocks` (`material`, `model` `city_*`), pola oprawy z `dressingSchema` (`theme`, `signs`, `lights`,

@@ -1,4 +1,3 @@
-import { finishRun } from './_finishRuns.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRunRoom, R, vec } from './_runKit.mjs';
 import { fixtureFloatingLights } from './_lampFixtures.mjs';
@@ -60,8 +59,7 @@ export default function generate() {
     }),
   );
   bodyBlocks(k.arena);
-  fitBodies(k.arena);
-  finishRun(k.arena, 'run26');
+  fitBodies(k.arena, undefined, (model) => model === 'pr_console');
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
