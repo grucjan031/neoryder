@@ -1,3 +1,5 @@
+import type { PhotoHost } from '../core/photo';
+import { createPhotoHost } from '../physics/photoHost';
 import { executionCamera } from '../render/fppBlade';
 import {
   addBulletBlockers,
@@ -2588,6 +2590,12 @@ export class Arena implements Scene {
 
   heldView(): HeldItemView {
     return this.heldItem.view();
+  }
+
+  photo(): PhotoHost | null {
+    const camera = this.ctx?.camera;
+    if (this.state !== 'playing' || !camera || !this.previous) return null;
+    return createPhotoHost(this.world, camera, this.ctx.tuning);
   }
 
   query(name: string): unknown {

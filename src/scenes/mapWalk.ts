@@ -34,6 +34,9 @@ export class MapWalkScene implements Scene {
   render(alpha: number, frameDt?: number, cameraOverride?: CameraPose) {
     this.inner?.render(alpha, frameDt, cameraOverride);
   }
+  photo() {
+    return this.inner?.photo?.() ?? null;
+  }
   query(name: string) {
     if (name === 'walkMap') return this.mapId;
     return this.inner?.query?.(name);

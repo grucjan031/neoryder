@@ -1,3 +1,5 @@
+import type { PhotoHost } from '../core/photo';
+import { createPhotoHost } from '../physics/photoHost';
 import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers } from '../world/bulletBlockers';
 import {
@@ -3133,6 +3135,13 @@ export class HubScene implements Scene {
     this.player.teleport(this.spawnPosition());
     this.pendingLook = this.spawnLook();
     this.previous = this.player.getState();
+  }
+
+  photo(): PhotoHost | null {
+    const camera = this.ctx?.camera;
+    if (this.disposed || this.cutaway?.active || !camera || !this.previous)
+      return null;
+    return createPhotoHost(this.world, camera, this.ctx.tuning);
   }
 
   query(name: string): unknown {

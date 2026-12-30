@@ -21,6 +21,7 @@ import { createSceneMenu } from './ui/sceneMenu';
 import { MainMenu } from './ui/mainMenu';
 import { ChallengeHistoryScreen } from './ui/challengeHistory';
 import { PauseMenu } from './ui/pauseMenu';
+import { PHOTO_ACTIVE_CLASS, PhotoMode } from './ui/photoMode';
 import { MapTestScreen } from './ui/mapTestScreen';
 import { SettingsScreen } from './ui/settingsScreen';
 import type { RunState } from './core/runTypes';
@@ -262,6 +263,7 @@ async function main(): Promise<void> {
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
   );
   renderer.domElement.tabIndex = 0;
+  renderer.domElement.className = 'game-canvas';
   renderer.domElement.setAttribute('aria-label', copy.sceneLabel);
   app.append(renderer.domElement);
   const pipeline = createRenderPipeline(renderer);
@@ -277,7 +279,12 @@ async function main(): Promise<void> {
     if (!autoResolutionAllowed || settings.autoResolution === false)
       autoResolution = undefined;
     else autoResolution ??= new AutoResolution(tuning.autoResolution);
-    setResolutionScale(autoResolution?.scale ?? 1);
+    // Zdjęcie powstaje w pełnej rozdzielczości płótna.
+    setResolutionScale(
+      document.body.classList.contains(PHOTO_ACTIVE_CLASS)
+        ? 1
+        : (autoResolution?.scale ?? 1),
+    );
     applyQuality(settings.quality, {
       renderer,
       pipeline,
@@ -396,7 +403,13 @@ async function main(): Promise<void> {
         feel.update(frameDt);
         profiler?.begin('sceneRender');
         try {
-          scene.render(alpha, frameDt);
+          const photoPose = photoMode.update(
+            frameDt,
+            input.activeDevice.device === 'gamepad' ? input.padFrame : null,
+          );
+          // W trybie foto czas świata stoi: deszcz, iskry i animacje zostają w kadrze.
+          scene.render(alpha, photoPose ? 0 : frameDt, photoPose);
+          if (photoPose) photoMode.frame(camera, three);
           audio.updateVoices(
             loop.paused ||
               (scene.id === 'mission' && scene.query?.('screen') !== 'playing'),
@@ -409,6 +422,7 @@ async function main(): Promise<void> {
         try {
           if (!renderWarmingUp()) pipeline.render(three, camera, frameDt);
           bugShot?.afterRender();
+          if (!renderWarmingUp()) photoMode.afterRender();
         } finally {
           profiler?.end();
           renderInfo?.endFrame();
@@ -621,8 +635,27 @@ async function main(): Promise<void> {
           });
       }
     },
-    () => pauseMenu.show(canReturnToHub()),
+    () => showPauseMenu(),
   );
+  const photoAvailable = (): boolean => !replay.playback && !!scene.photo?.();
+  const showPauseMenu = (): void =>
+    pauseMenu.show(canReturnToHub(), photoAvailable());
+  const openPhotoMode = (): void => {
+    const host = scene.photo?.();
+    if (!host) return;
+    pauseMenu.hide();
+    photoMode.open(host, camera);
+    updateQuality();
+  };
+  const photoMode = new PhotoMode({
+    canvas: renderer.domElement,
+    tuning,
+    sceneId: () => scene.id,
+    onClose: () => {
+      updateQuality();
+      showPauseMenu();
+    },
+  });
   const pauseMenu: PauseMenu = new PauseMenu({
     replay: debug ? (args) => replay.command(args) : undefined,
     infoProvider: () => ({
@@ -634,6 +667,7 @@ async function main(): Promise<void> {
       pauseMenu.hide();
       settingsScreen.show();
     },
+    photo: openPhotoMode,
     hub: returnToHub,
     freeReturn: spellTrial,
     // TODO: powrót do listy „Testy map” (tymczasowe, do usunięcia po audycie map).
@@ -646,10 +680,11 @@ async function main(): Promise<void> {
     if (
       (!replay.playback && ownsInterface()) ||
       settingsScreen.visible ||
-      pauseMenu.visible
+      pauseMenu.visible ||
+      photoMode.visible
     )
       return;
-    pauseMenu.show(canReturnToHub());
+    showPauseMenu();
     if (input.pointerLocked) document.exitPointerLock();
   };
   const focusOff = input.onFocusLost(pause);
@@ -675,6 +710,7 @@ async function main(): Promise<void> {
       (!event.isTrusted && input.activeDevice.device === 'gamepad') ||
       settingsScreen.visible ||
       pauseMenu.visible ||
+      photoMode.visible ||
       (!replay.playback && ownsInterface()) ||
       padScope()?.matches('.hub-map, .sector-map, .mission-dialogue-player')
     )
@@ -686,7 +722,8 @@ async function main(): Promise<void> {
   };
   window.addEventListener('keydown', pauseKey, true);
   const resume = (): void => {
-    if (document.hidden) return;
+    // Tryb foto wychodzi tylko przez menu pauzy.
+    if (document.hidden || photoMode.visible) return;
     pauseMenu.hide();
     loop.paused = false;
     syncAudioPause();
@@ -904,6 +941,7 @@ async function main(): Promise<void> {
     window.removeEventListener('keydown', pauseKey, true);
     settingsScreen.dispose();
     pauseMenu.dispose();
+    photoMode.dispose();
     feel.dispose();
     director?.dispose();
     music?.dispose();

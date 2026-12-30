@@ -1,0 +1,38 @@
+{
+  "button": "Tryb foto",
+  "title": "Tryb foto",
+  "filter": "Filtr",
+  "filters": {
+    "none": "Bez filtra",
+    "neon": "Neon",
+    "rain": "Deszcz",
+    "crt": "Kineskop",
+    "noir": "Noir",
+    "faded": "Wyblakły"
+  },
+  "brightness": "Jasność",
+  "contrast": "Kontrast",
+  "saturation": "Nasycenie",
+  "vignette": "Winieta",
+  "frame": "Kadr",
+  "frames": {
+    "full": "Pełny",
+    "16x9": "16:9",
+    "21x9": "21:9",
+    "1x1": "1:1",
+    "4x5": "4:5",
+    "9x16": "9:16"
+  },
+  "grid": "Siatka trójpodziału",
+  "signature": "Podpis „NEORYDER”",
+  "signatureMark": "NEORYDER",
+  "shoot": "Zrób zdjęcie",
+  "hide": "Ukryj panel",
+  "reset": "Przywróć",
+  "back": "Wróć",
+  "saved": "Zapisano zdjęcie",
+  "savedNoFilter": "Zapisano zdjęcie bez filtra: ta przeglądarka nie dodaje go do pliku",
+  "failed": "Nie udało się zapisać zdjęcia",
+  "controls": "WASD ruch · Q/E dół i góra · Shift szybciej · przeciągnij myszą, by się rozejrzeć · kółko pole widzenia · Z/C przechył · R start kamery",
+  "controlsPad": "Lewa gałka ruch · prawa obrót · LB/RB dół i góra · LT/RT pole widzenia · A wybierz lub zdjęcie · Y ukryj panel · B wróć"
+}

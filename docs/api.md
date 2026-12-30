@@ -3641,6 +3641,10 @@ Zdarzenie `enemy_ordnance { id, owner }`: ładunek (granat, rakieta, mina) nale�
 
 `SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.
 
+## Tryb foto
+
+`Scene.photo?(): PhotoHost | null` (`src/scenes/index.ts`), tylko odczyt świata; `null` = teraz niedostępny. `PhotoHost { origin: { position, yaw, pitch }; sweep(from, to): Vec3 }` (`src/core/photo.ts`). Scena z `photo()` musi w `render` przyjmować obcą kamerę i chować wtedy ręce gracza. `PauseMenu.show(canReturnToHub, canPhoto)`. Znaczniki w świecie chowa się po nazwie obiektu (`WORLD_MARKERS` w `src/ui/photoMode.ts`).
+
 ## Wyjście ze sceny i zaległe zapisy
 
 - `Scene.beforeLeave?(): Promise<unknown>`: menu pauzy („Menu główne”, „Kryjówka”) woła je przed zmianą strony i czeka najwyżej `tuning.run.rewardSaveTimeoutS`. Kryjówka ponawia nieudany zapis, rewanż dopisuje zaległe wyniki, a arena, rewanż i misja pokonanych wrogów.

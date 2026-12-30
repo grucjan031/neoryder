@@ -471,6 +471,9 @@ export class RangeScene implements Scene {
     const target = this.room.terminalHint();
     setInputHint(this.hint, target ? `${t.terminal} · ${target}` : '');
   }
+  photo() {
+    return this.room?.photo() ?? null;
+  }
   query(name: string) {
     return name === 'range' ? this.room?.reading() : this.room?.query(name);
   }

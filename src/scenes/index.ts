@@ -1,5 +1,6 @@
 import type { PerspectiveCamera, Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
+import type { PhotoHost } from '../core/photo';
 import type { InputSnapshot } from '../core/input';
 
 export type CameraPose = Pick<PerspectiveCamera, 'position' | 'rotation'>;
@@ -11,6 +12,8 @@ export interface Scene {
   render(alpha: number, frameDt?: number, cameraOverride?: CameraPose): void;
   dispose(): void;
   query?(name: string): unknown;
+  /** Tryb foto: punkt startu i blokada ruchu kamery. Tylko odczyt świata. null = teraz niedostępny. */
+  photo?(): PhotoHost | null;
   reset?(): void;
   /** Kończy zapisy przed wyjściem z menu pauzy; zmiana sceny przeładowuje stronę i by je przerwała. */
   beforeLeave?(): Promise<unknown>;

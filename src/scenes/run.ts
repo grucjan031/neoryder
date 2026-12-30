@@ -1,3 +1,4 @@
+import type { PhotoHost } from '../core/photo';
 import { ZodError } from 'zod';
 import { modeIdSchema, selectArena } from '../world/modeSchema';
 import { modeDefinitions, modeSources } from '../world/modes';
@@ -59,7 +60,7 @@ import type { SectorDefinition } from '../world/sectorSchema';
 import { bulwarSector, bulwarUnlocked, kuroganeSector } from '../world/sectors';
 import { roomPlanner } from '../world/threat';
 import type { WavesDefinition } from '../world/waves';
-import type { Scene } from './index';
+import type { CameraPose, Scene } from './index';
 import { getLiteFx } from '../render/fxMode';
 import { warmUpRender } from '../render/renderWarmUp';
 import { RoomScene } from './roomScene';
@@ -1405,12 +1406,17 @@ export class RunScene implements Scene {
     this.flushTransitions();
   }
 
-  render(alpha: number, frameDt?: number): void {
+  render(alpha: number, frameDt?: number, cameraOverride?: CameraPose): void {
     if (
       this.roomReady &&
       (this.manager.screen === 'room' || this.victoryHoldRemainingS !== null)
     )
-      this.room?.render(alpha, frameDt);
+      this.room?.render(alpha, frameDt, cameraOverride);
+  }
+
+  photo(): PhotoHost | null {
+    if (!this.roomReady || this.manager.screen !== 'room') return null;
+    return this.room?.photo?.() ?? null;
   }
 
   async whenReady(): Promise<void> {

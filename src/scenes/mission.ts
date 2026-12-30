@@ -1,3 +1,4 @@
+import type { PhotoHost } from '../core/photo';
 import { Stats } from '../core/stats';
 import { resolveGear } from '../progression/gear';
 import { resolveTalents } from '../progression/talents';
@@ -3815,6 +3816,11 @@ export class MissionScene implements Scene {
         return 'Ponowiono zapis.';
       },
     );
+  }
+
+  photo(): PhotoHost | null {
+    if (!this.ready || this.disposed || this.state !== 'playing') return null;
+    return this.room?.photo() ?? null;
   }
 
   query(name: string): unknown {
