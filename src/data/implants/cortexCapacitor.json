@@ -1,12 +1,24 @@
 {
   "id": "cortexCapacitor",
-  "name": "Kondensator kory Mk I",
-  "description": "Maks. energia +20, regeneracja energii +12%.",
+  "name": "Kondensator kory",
+  "description": "Zabójstwo mocą zwraca 10 energii.",
   "rarity": "common",
   "tags": ["#power"],
-  "modifiers": [
-    { "stat": "maxEnergy", "type": "flat", "value": 20 },
-    { "stat": "energyRegen", "type": "percent", "value": 0.12 }
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "enemy_killed",
+        "tagsAny": ["#power"]
+      },
+      "effects": [
+        {
+          "kind": "add_energy",
+          "amount": 10
+        }
+      ],
+      "cooldownS": 1
+    }
   ],
-  "upgradesTo": "cortexCapacitorRare"
+  "upgradesTo": "resonanceLoop"
 }

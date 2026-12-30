@@ -2,7 +2,7 @@
   "titles": {
     "map": "Sector map",
     "room": "Room",
-    "reward": "Reward",
+    "reward": "Choose an implant",
     "shop": "Shop",
     "rest": "Rest",
     "summary": "Run summary"
@@ -33,6 +33,9 @@
     "confirm": "Buy",
     "cancel": "Cancel"
   },
+  "cooldown": "Cooldown · {n} s",
+  "dice": "Swap dice · {n}",
+  "reroll": "Swap card",
   "noRewards": "No rewards",
   "placeholder": "Temporary screen. Continue to proceed.",
   "next": "Continue",
@@ -53,7 +56,7 @@
   "heal": "Healing",
   "healAmount": "Heal: +{n} health",
   "healFull": "Heal: you are at full health",
-  "upgrade": "Upgrade",
+  "upgrade": "Give up",
   "map": {
     "legend": "Room types",
     "current": "Current",
@@ -121,10 +124,9 @@
   "nextRarity": "Next rarity",
   "leave": "Exit",
   "rarities": {
-    "common": "Common",
-    "rare": "Rare",
-    "epic": "Epic",
-    "legendary": "Legendary"
+    "common": "Pulse",
+    "rare": "Weave",
+    "epic": "Singularity"
   },
   "tags": {
     "elektrycznosc": "Electricity",

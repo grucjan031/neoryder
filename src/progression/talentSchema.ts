@@ -6,7 +6,7 @@ import { STAT_IDS } from '../core/stats';
 export const TALENT_PERKS = ['dualPrimary', 'thirdPower'] as const;
 export type TalentPerk = (typeof TALENT_PERKS)[number];
 
-/** Perki w ścieżce kupuje się po kolei, więc ich liczba jest stała. */
+/** Liczba ścieżek i perków bojowych, bez Laboratorium. */
 export const PATHS_PER_TREE = 3;
 export const PERKS_PER_PATH = 5;
 
@@ -45,6 +45,8 @@ export const PERK_PARAMS = {
   gunArcRelay: ['damage', 'rangeM', 'cooldownS'],
   gunChainReaction: ['damage', 'radiusM', 'burnS', 'delayS'],
   gunSparkArsenal: ['kills', 'damage', 'radiusM'],
+  spareDie: ['dice'],
+  spareDieMaster: ['dice'],
   melPerfectParry: ['window', 'energy'],
   melRiposte: ['damage', 'durationS'],
   melReturnFire: ['damage', 'turnRadS'],
@@ -136,20 +138,40 @@ export const talentNodeSchema = z
   });
 export type TalentNode = z.infer<typeof talentNodeSchema>;
 
-export const talentPathSchema = z.strictObject({
-  id: text,
-  name: text,
-  summary: text,
-  perks: z.array(talentNodeSchema).length(PERKS_PER_PATH),
-});
+export const talentPathSchema = z
+  .strictObject({
+    id: text,
+    name: text,
+    summary: text,
+    perks: z.array(talentNodeSchema),
+  })
+  .refine((path) =>
+    path.id === 'implantLab'
+      ? path.perks.length === 2 &&
+        path.perks[0]?.id === 'spareDie' &&
+        path.perks[1]?.id === 'spareDieMaster' &&
+        path.perks.every(
+          (perk) =>
+            Number.isSafeInteger(perk.params.dice) && perk.params.dice! > 0,
+        )
+      : path.perks.length === PERKS_PER_PATH,
+  );
 export type TalentPath = z.infer<typeof talentPathSchema>;
 
-export const talentTreeSchema = z.strictObject({
-  tree: z.enum(TREE_IDS),
-  name: text,
-  summary: text,
-  paths: z.array(talentPathSchema).length(PATHS_PER_TREE),
-});
+export const talentTreeSchema = z
+  .strictObject({
+    tree: z.enum(TREE_IDS),
+    name: text,
+    summary: text,
+    paths: z.array(talentPathSchema),
+  })
+  .refine(
+    (tree) =>
+      tree.paths.filter((path) => path.id !== 'implantLab').length ===
+        PATHS_PER_TREE &&
+      tree.paths.filter((path) => path.id === 'implantLab').length ===
+        (tree.tree === 'gunner' ? 1 : 0),
+  );
 export type TalentTree = z.infer<typeof talentTreeSchema>;
 
 /** Perk razem z miejscem: `previous` trzeba kupić wcześniej. */

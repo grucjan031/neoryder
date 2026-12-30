@@ -169,6 +169,12 @@ export class EndlessScreens {
     for (const { id, name, description, rarity, tags } of offers) {
       const card = this.button('', () => choose(id), undefined, 'card');
       card.dataset.rarity = rarity;
+      card.classList.add('run-screen__card--new');
+      const art = el('img', 'run-screen__art');
+      art.src = '/assets/implants/' + id + '.webp';
+      art.alt = '';
+      art.draggable = false;
+      card.append(art);
       for (const [content, cssClass] of [
         [inventoryText.rarities[rarity], 'run-screen__rarity'],
         [name, 'run-screen__name'],

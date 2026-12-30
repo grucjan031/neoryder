@@ -103,6 +103,13 @@ export type SynergyEffect = z.infer<typeof effectSchema>;
 export const whenSchema = z
   .object({
     event: z.enum(SYNERGY_EVENTS),
+    armedBy: z
+      .object({
+        event: z.enum(['power_used', 'dash_used', 'enemy_killed']),
+        tagsAny: z.array(tag).nonempty().optional(),
+        windowS: positive.optional(),
+      })
+      .optional(),
     /** Tagi zdarzenia (enemy_killed, damage_dealt): wystarczy jeden. */
     tagsAny: z.array(tag).min(1).optional(),
     /** Status celu zdarzenia (enemy_killed, damage_dealt). */
@@ -110,6 +117,16 @@ export const whenSchema = z
     targetIsUser: z.boolean().optional(),
   })
   .superRefine((when, ctx) => {
+    if (
+      when.armedBy &&
+      (!['damage_dealt', 'dash_used'].includes(when.event) ||
+        when.armedBy.event === when.event ||
+        (when.armedBy.tagsAny && when.armedBy.event !== 'enemy_killed'))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Niepoprawna sekwencja przygotowania implantu',
+      });
     if (when.targetIsUser !== undefined && when.event !== 'damage_dealt')
       ctx.addIssue({
         code: 'custom',
@@ -222,6 +239,7 @@ interface TimedEntry {
 export class SynergySystem {
   private held?: 'blade' | 'gun';
   private timeS = 0;
+  private readonly armedUntil = new Map<string, number>();
   private readonly hitTimes = new Map<string, number[]>();
   private readonly allies = new Set<EntityId>();
   private overheated = false;
@@ -379,6 +397,7 @@ export class SynergySystem {
         this.ctx.damage.stats?.(ally)?.removeBySource(def.id);
       this.cooldowns.delete(def.id);
       this.hitTimes.delete(def.id);
+      this.armedUntil.delete(def.id);
       this.timed.delete(def.id);
       this.rebuildModifiers(def.id);
     }
@@ -425,6 +444,7 @@ export class SynergySystem {
     }
     this.cooldowns.clear();
     this.hitTimes.clear();
+    this.armedUntil.clear();
     this.overheated = false;
   }
 
@@ -450,7 +470,17 @@ export class SynergySystem {
   private fire(event: SynergyEvent, facts: EventFacts): void {
     if (facts.tags?.includes(SYNERGY_TAG)) return;
     for (const def of [...this.defs, ...this.implantTriggers]) {
-      if (def.when.event !== event || !this.isActive(def)) continue;
+      const arm = def.when.armedBy;
+      if (def.when.event !== event && arm?.event !== event) continue;
+      if (!this.isActive(def)) continue;
+      if (
+        arm?.event === event &&
+        (!arm.tagsAny || arm.tagsAny.some((tag) => facts.tags?.includes(tag)))
+      ) {
+        this.armedUntil.set(def.id, this.timeS + (arm.windowS ?? Infinity));
+      }
+      if (def.when.event !== event) continue;
+      if (arm && (this.armedUntil.get(def.id) ?? -1) < this.timeS) continue;
       if (this.cooldowns.has(def.id)) continue;
       if (!this.matches(def, facts)) continue;
       // Wyzwolenie liczy się tylko, gdy choć jeden efekt zadziałał (np. łańcuch bez celu — nie).
@@ -458,6 +488,7 @@ export class SynergySystem {
       for (const effect of def.effects)
         applied = this.apply(def, effect, facts) || applied;
       if (!applied) continue;
+      if (arm) this.armedUntil.delete(def.id);
       if (def.cooldownS !== undefined)
         this.cooldowns.set(def.id, def.cooldownS);
       this.bus.emit('synergy_triggered', {

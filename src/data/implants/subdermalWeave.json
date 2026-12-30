@@ -1,12 +1,29 @@
 {
   "id": "subdermalWeave",
-  "name": "Splot podskórny Mk I",
-  "description": "Maks. zdrowie +20, wszystkie obrażenia +6%. Bonusy działają stale.",
+  "name": "Splot podskórny",
+  "description": "Egzekucja przywraca 8 PZ, a splot zwiększa limit zdrowia o 20.",
   "rarity": "common",
   "tags": ["#melee"],
   "modifiers": [
-    { "stat": "maxHealth", "type": "flat", "value": 20 },
-    { "stat": "damage", "type": "percent", "value": 0.06 }
+    {
+      "stat": "maxHealth",
+      "type": "flat",
+      "value": 20
+    }
   ],
-  "upgradesTo": "subdermalWeaveRare"
+  "triggers": [
+    {
+      "when": {
+        "event": "execute_performed"
+      },
+      "effects": [
+        {
+          "kind": "heal",
+          "amount": 8
+        }
+      ],
+      "cooldownS": 1
+    }
+  ],
+  "upgradesTo": "orbisArmor"
 }

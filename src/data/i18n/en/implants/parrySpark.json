@@ -1,4 +1,4 @@
 {
   "name": "Parry Spark",
-  "description": "Parries overload enemies within 3 m for 3 s and restore 6 energy. Cooldown 3 s."
+  "description": "Parrying overloads nearby enemies for 3 s and restores 6 energy."
 }

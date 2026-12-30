@@ -1,4 +1,4 @@
 {
-  "name": "Core Overclock",
-  "description": "Damage +15%, max health +20. Parries restore 8 energy. Cooldown 1.5 s."
+  "name": "Overclock",
+  "description": "Parrying restores 8 energy and halves dash cooldown for 3 s."
 }

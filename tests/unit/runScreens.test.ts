@@ -243,9 +243,34 @@ it('shows rest upgrade preview and omits upgrades when none are available', () =
   );
   expect(
     document.querySelectorAll('.run-screen button')[1]!.textContent,
-  ).toContain('Rzadki');
+  ).toContain('Splot');
   window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit2' }));
   expect(rest).toHaveBeenCalledWith('upgrade', 'old');
+});
+
+it('odpoczynek pokazuje tracony efekt i odnowienie nowego implantu', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  screens.show(
+    {
+      ...view,
+      screen: 'rest',
+      offers: [
+        {
+          id: 'servoTendons',
+          label: 'Serwościęgna',
+          rarity: 'common',
+          nextRarity: 'rare',
+          evolution: 'Żarowa krawędź — Cięcie podpala cel na 2 s.',
+        },
+      ],
+    },
+    { selectNode() {}, next() {}, menu() {} },
+  );
+  const card = document.querySelector('.run-screen__card')!;
+  expect(card.textContent).toContain('Oddajesz: Serwościęgna');
+  expect(card.textContent).toContain('→ Splot · Żarowa krawędź');
+  expect(card.textContent).toContain('Odnowienie · 1,5 s');
 });
 
 it('shows all summary data and dispatches navigation actions', () => {
@@ -485,4 +510,49 @@ it('leczenie podaje liczbę punktów, a w sklepie przy pełnym zdrowiu jest wył
   );
   expect(heal().textContent).toContain('masz pełne zdrowie');
   expect(heal().disabled).toBe(true);
+});
+
+it('osobne przyciski wymiany nie zmieniają skrótów wyboru i działają przez Enter', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const reroll = vi.fn();
+  const chooseReward = vi.fn();
+  const actions = {
+    selectNode() {},
+    next() {},
+    menu() {},
+    reroll,
+    chooseReward,
+  };
+  const reward = {
+    ...view,
+    screen: 'reward' as const,
+    state: { ...view.state, implantDice: 2 },
+    canReroll: true,
+    offers: ['emberEdge', 'cryoVents', 'overclock'].map((id) => ({
+      id,
+      label: id,
+    })),
+  };
+  screens.show(reward, actions);
+  const swaps =
+    document.querySelectorAll<HTMLButtonElement>('.run-screen__swap');
+  expect(swaps.length).toBe(3);
+  expect(
+    document.querySelectorAll('.run-screen__detail--cooldown')[1]?.textContent,
+  ).toBe('Odnowienie · 4 s');
+  expect(document.querySelectorAll('.run-screen__art').length).toBe(3);
+  expect(document.querySelector('.run-screen__dice')?.textContent).toContain(
+    '2',
+  );
+  swaps[1]!.focus();
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
+  expect(reroll).toHaveBeenCalledExactlyOnceWith('cryoVents');
+  expect(chooseReward).not.toHaveBeenCalled();
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit3' }));
+  expect(chooseReward).toHaveBeenCalledExactlyOnceWith('overclock');
+  screens.show({ ...reward, canReroll: false }, actions);
+  expect(document.querySelectorAll('.run-screen__swap:disabled').length).toBe(
+    3,
+  );
 });

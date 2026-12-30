@@ -1,10 +1,11 @@
 {
   "id": "nanoBloodstream",
   "name": "Nanokrwiobieg",
-  "description": "Zabójstwo ostrzem przywraca 6 zdrowia, co najwyżej raz na sekundę.",
+  "description": "Zabójstwo ostrzem przywraca 6 PZ.",
   "rarity": "rare",
   "tags": ["#melee"],
   "modifiers": [],
+  "upgradesTo": "overdriveHeart",
   "triggers": [
     {
       "when": {
@@ -19,6 +20,5 @@
       ],
       "cooldownS": 1
     }
-  ],
-  "upgradesTo": "nanoBloodstreamPlus"
+  ]
 }

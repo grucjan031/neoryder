@@ -1,10 +1,11 @@
 {
   "id": "choirMetronome",
   "name": "Metronom Chóru",
-  "description": "Co 4. trafienie w ciągu 3 s zadaje o 50% więcej obrażeń.",
+  "description": "Co czwarte trafienie w ciągu 3 s zadaje o połowę więcej obrażeń.",
   "rarity": "rare",
-  "tags": ["#tempo"],
+  "tags": ["#gun"],
   "modifiers": [],
+  "upgradesTo": "glassCore",
   "triggers": [
     {
       "when": {
@@ -22,6 +23,5 @@
         }
       ]
     }
-  ],
-  "upgradesTo": "choirMetronomePlus"
+  ]
 }

@@ -2,7 +2,7 @@
   "titles": {
     "map": "Mapa sektora",
     "room": "Pokój",
-    "reward": "Nagroda",
+    "reward": "Wybierz implant",
     "shop": "Sklep",
     "rest": "Odpoczynek",
     "summary": "Podsumowanie runu"
@@ -33,6 +33,9 @@
     "confirm": "Kup",
     "cancel": "Anuluj"
   },
+  "cooldown": "Odnowienie · {n} s",
+  "dice": "Kostki wymiany · {n}",
+  "reroll": "Wymień kartę",
   "noRewards": "brak nagród",
   "placeholder": "Ekran tymczasowy — przejdź dalej.",
   "next": "Dalej",
@@ -53,7 +56,7 @@
   "heal": "Leczenie",
   "healAmount": "Leczenie: +{n} zdrowia",
   "healFull": "Leczenie: masz pełne zdrowie",
-  "upgrade": "Ulepszenie",
+  "upgrade": "Oddajesz",
   "map": {
     "legend": "Typy pokoi",
     "current": "Bieżący",
@@ -121,10 +124,9 @@
   "nextRarity": "Następna rzadkość",
   "leave": "Wyjdź",
   "rarities": {
-    "common": "Pospolity",
-    "rare": "Rzadki",
-    "epic": "Epicki",
-    "legendary": "Legendarny"
+    "common": "Impuls",
+    "rare": "Splot",
+    "epic": "Osobliwość"
   },
   "tags": {
     "elektrycznosc": "Elektryczność",

@@ -11,7 +11,7 @@ import {
 } from './implants';
 import { resolveGear } from './gear';
 import { resolveTalents } from './talents';
-import { offerReward } from './rewards';
+import { drawImplants, offerReward } from './rewards';
 import { stockShop, type ShopItem } from './shop';
 import { upgradeOptions } from './rest';
 
@@ -82,16 +82,61 @@ export class RunEconomy {
     if (this.run.screen !== 'reward') return [];
     if (this.rewardNode !== this.run.state.currentNodeId) {
       this.rewardNode = this.run.state.currentNodeId;
-      this.rewards = offerReward(
-        this.run.state,
-        this.run.currentNode!.type,
-        new Rng(this.run.state.seed),
-        this.sector,
-        this.definitions,
-        this.bus,
-      );
+      const saved = this.run.state.implantOffer;
+      if (
+        saved &&
+        saved.nodeId === this.rewardNode &&
+        saved.options.every((id) => this.definitions.has(id))
+      ) {
+        this.rewards = [...saved.options];
+        this.bus.emit('reward_offered', {
+          nodeId: saved.nodeId,
+          options: [...this.rewards],
+        });
+      } else
+        this.rewards = offerReward(
+          this.run.state,
+          this.run.currentNode!.type,
+          new Rng(this.run.state.seed),
+          this.sector,
+          this.definitions,
+          this.bus,
+        );
     }
     return [...this.rewards];
+  }
+  private replacement() {
+    if (this.run.screen !== 'reward') return;
+    const state = this.run.state;
+    if (!state.implantDice) return;
+    const options = this.offerReward();
+    if (!options.length) return;
+    const seen =
+      state.implantOffer?.nodeId === state.currentNodeId
+        ? state.implantOffer.seen
+        : options;
+    const [next] = drawImplants(
+      [...state.implants, ...seen],
+      this.run.currentNode!.type,
+      new Rng(state.seed).fork(`reroll:${state.currentNodeId}:${seen.length}`),
+      this.sector,
+      this.definitions,
+    );
+    return next ? { next, seen } : undefined;
+  }
+  canReroll(): boolean {
+    return !!this.replacement();
+  }
+  reroll(id: string): boolean {
+    const swap = this.replacement();
+    const index = this.rewards.indexOf(id);
+    if (!swap || index < 0) return false;
+    const options = [...this.rewards];
+    options[index] = swap.next;
+    if (!this.run.spendImplantDie(options, [...swap.seen, swap.next]))
+      return false;
+    this.rewards = options;
+    return true;
   }
   stockShop(): readonly ShopItem[] {
     if (this.run.screen !== 'shop') return [];

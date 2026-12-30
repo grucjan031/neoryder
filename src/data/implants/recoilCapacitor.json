@@ -1,10 +1,11 @@
 {
   "id": "recoilCapacitor",
-  "name": "Kondensator odrzutu",
-  "description": "Doskok: 6 obrażeń, odrzut 8, promień 2,5 m. Odnowienie: 2 s.",
-  "rarity": "rare",
-  "tags": ["#melee", "#elektrycznosc"],
+  "name": "Taran",
+  "description": "Doskok odrzuca pobliskich wrogów i zadaje 6 obrażeń.",
+  "rarity": "common",
+  "tags": ["#melee"],
   "modifiers": [],
+  "upgradesTo": "nanoBloodstream",
   "triggers": [
     {
       "when": {
@@ -22,6 +23,5 @@
       ],
       "cooldownS": 2
     }
-  ],
-  "upgradesTo": "recoilCapacitorPlus"
+  ]
 }

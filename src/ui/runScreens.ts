@@ -1,4 +1,5 @@
 import { progression } from '../progression/progressionSchema';
+import { getLanguage } from '../core/i18n';
 import copy from '../data/ui/gameplay.pl.json';
 import { implantDefinitions } from '../progression/implants';
 import type { ApplyRunResult } from '../progression/meta';
@@ -61,6 +62,9 @@ const text = z
       confirm: z.string(),
       cancel: z.string(),
     }),
+    cooldown: z.string(),
+    dice: z.string(),
+    reroll: z.string(),
     noRewards: z.string(),
     placeholder: z.string(),
     next: z.string(),
@@ -103,7 +107,6 @@ const text = z
       common: z.string(),
       rare: z.string(),
       epic: z.string(),
-      legendary: z.string(),
     }),
     paths: z.object({
       melee: z.string(),
@@ -160,6 +163,7 @@ export interface RunScreenView {
   /** Splashart tła ekranu ładowania pokoju (`busy`); brak = ekran jak dotąd. */
   splash?: { file: string; title: string };
   error: string | null;
+  canReroll?: boolean;
   offers?: readonly {
     id: string;
     label: string;
@@ -168,6 +172,7 @@ export interface RunScreenView {
     rarity?: Rarity;
     tags?: string[];
     nextRarity?: Rarity;
+    evolution?: string;
     synergies?: string[];
   }[];
   healPrice?: number;
@@ -180,6 +185,7 @@ export interface RunScreenActions {
   selectNode(id: string): void;
   next(): void;
   chooseReward?(id?: string): void;
+  reroll?(id: string): void;
   buy?(id: string): void;
   rest?(choice: 'heal' | 'upgrade', id?: string): void;
   menu(): void;
@@ -242,6 +248,16 @@ export class HtmlRunScreens implements RunScreens {
       return;
     const index = ['Digit1', 'Digit2', 'Digit3'].indexOf(event.code);
     const focused = document.activeElement;
+    if (
+      this.root.dataset.screen === 'reward' &&
+      focused instanceof HTMLButtonElement &&
+      this.panel.contains(focused) &&
+      event.code === 'Enter'
+    ) {
+      event.preventDefault();
+      focused.click();
+      return;
+    }
     const button =
       index >= 0
         ? this.buttons[index]
@@ -489,8 +505,39 @@ export class HtmlRunScreens implements RunScreens {
         else actions.chooseReward?.();
       };
       const cards = this.group('run-screen__offers');
-      for (const offer of view.offers ?? [])
-        this.offer(offer, () => choose(offer.id), cards);
+      if (view.offers?.length && actions.reroll) {
+        const counter = el(
+          'span',
+          'run-screen__dice',
+          fill(text.dice, { n: view.state.implantDice ?? 0 }),
+        );
+        counter.setAttribute('role', 'status');
+        head.append(counter);
+      }
+      for (const [index, offer] of (view.offers ?? []).entries()) {
+        const slot = el('div', 'run-screen__slot');
+        cards.append(slot);
+        const card = this.offer(offer, () => choose(offer.id), slot);
+        if (actions.reroll) {
+          const swap = el(
+            'button',
+            'ui-button ui-interactive run-screen__swap',
+            text.reroll,
+          );
+          swap.type = 'button';
+          swap.setAttribute('aria-label', text.reroll + ' · ' + offer.label);
+          swap.disabled = !view.canReroll;
+          bindUiFeedback(swap, 'confirm');
+          swap.addEventListener('click', () => {
+            actions.reroll?.(offer.id);
+            const replacement = this.buttons[index];
+            replacement?.classList.add('run-screen__card--new');
+            replacement?.focus();
+          });
+          slot.append(swap);
+        }
+        if (entering) card.classList.add('run-screen__card--new');
+      }
       if (!view.offers?.length) {
         cards.remove();
         this.line(text.noRewards);
@@ -781,6 +828,14 @@ export class HtmlRunScreens implements RunScreens {
     const button = this.button('', action, parent);
     button.classList.remove('ui-button', 'ui-button--secondary');
     button.classList.add('run-screen__card');
+    const implant = implantDefinitions.get(offer.id);
+    if (!upgrade && implant) {
+      const art = el('img', 'run-screen__art');
+      art.src = '/assets/implants/' + offer.id + '.webp';
+      art.alt = '';
+      art.draggable = false;
+      button.append(art);
+    }
     if (offer.rarity) {
       button.dataset.rarity = offer.rarity;
       const rarity = document.createElement('span');
@@ -799,6 +854,27 @@ export class HtmlRunScreens implements RunScreens {
     name.append(offer.label);
     button.append(name);
     if (offer.description) this.detail(button, offer.description, 'desc');
+    if (offer.nextRarity && upgrade) {
+      const next = this.detail(
+        button,
+        offer.evolution
+          ? `→ ${text.rarities[offer.nextRarity]} · ${offer.evolution}`
+          : `${text.nextRarity}: ${text.rarities[offer.nextRarity]}`,
+        'next',
+      );
+      next.dataset.rarity = offer.nextRarity;
+    }
+    const result =
+      upgrade && implant?.upgradesTo
+        ? implantDefinitions.get(implant.upgradesTo)
+        : implant;
+    const cooldown = result?.triggers?.[0]?.cooldownS;
+    if (cooldown)
+      this.detail(
+        button,
+        fill(text.cooldown, { n: cooldown.toLocaleString(getLanguage()) }),
+        'cooldown',
+      );
     const tagList = offer.tags ?? [];
     if (tagList.length > 0) {
       const tags = document.createElement('span');
@@ -825,14 +901,6 @@ export class HtmlRunScreens implements RunScreens {
         `${text.synergies}: ${offer.synergies.join(', ')}`,
         'synergy',
       );
-    if (offer.nextRarity && upgrade) {
-      const next = this.detail(
-        button,
-        `${text.nextRarity}: ${text.rarities[offer.nextRarity]}`,
-        'next',
-      );
-      next.dataset.rarity = offer.nextRarity;
-    }
     if (offer.price !== undefined)
       this.detail(
         button,

@@ -777,6 +777,15 @@ it('real offers reach the run screen, selection persists and a second selection 
   });
   screens.actions.next();
   expect(scene.query('screen')).toBe('reward');
+  expect(screens.view.canReroll).toBe(true);
+  screens.actions.reroll!(offers[1]!.id);
+  await Promise.resolve();
+  await scene.whenReady();
+  expect(save.state!.implantDice).toBe(1);
+  expect(save.state!.implantOffer?.options).toEqual(
+    screens.view.offers!.map((offer) => offer.id),
+  );
+  expect(save.state!.implantOffer?.seen).toHaveLength(4);
   screens.actions.chooseReward!(offers[0]!.id);
   await scene.whenReady();
   expect(scene.query('screen')).toBe('map');

@@ -21,6 +21,7 @@ import { enemyDefinitions } from '../enemies/registry';
 import type { ImplantDefinition } from '../progression/implantSchema';
 import { implantDefinitions } from '../progression/implants';
 import { RunEconomy } from '../progression/runEconomy';
+import { resolveTalents } from '../progression/talents';
 import { runIdOf } from '../progression/meta';
 import { MetaManager, type ApplyRunResult } from '../progression/meta';
 import {
@@ -832,15 +833,21 @@ export class RunScene implements Scene {
         busy: this.manager.screen === 'room' && !this.roomReady,
         splash: this.loadingSplash(),
         error: this.runError,
+        canReroll: this.economy.canReroll(),
         offers: (() => {
           const definitions =
             this.options.implantDefinitions ?? implantDefinitions;
-          const tags = [
+          const buildTags = [
             ...this.manager.state.loadout.tags,
-            ...this.manager.state.implants.flatMap(
-              (id) => definitions.get(id)?.tags ?? [],
+            ...resolveTalents(this.manager.state.talents).tags,
+          ];
+          const tagsWithout = (removed?: string) => [
+            ...buildTags,
+            ...this.manager.state.implants.flatMap((id) =>
+              id === removed ? [] : (definitions.get(id)?.tags ?? []),
             ),
           ];
+          const tags = tagsWithout();
           const active = (
             all: string[],
             def: (typeof synergyDefinitions)[number],
@@ -852,23 +859,26 @@ export class RunScene implements Scene {
             );
           const describe = (id: string, price?: number) => {
             const implant = definitions.get(id)!;
-            const target = implant.upgradesTo
-              ? definitions.get(implant.upgradesTo)
-              : undefined;
+            const target =
+              this.manager.screen === 'rest' && implant.upgradesTo
+                ? definitions.get(implant.upgradesTo)
+                : undefined;
+            const nextTags = target
+              ? [...tagsWithout(id), ...target.tags]
+              : [...tags, ...implant.tags];
             return {
               id,
               label: implant.name,
               price,
               description: implant.description,
               rarity: implant.rarity,
-              tags: implant.tags,
+              tags: (target ?? implant).tags,
               nextRarity: target?.rarity,
+              evolution: target
+                ? [target.name, target.description].join(' — ')
+                : undefined,
               synergies: synergyDefinitions
-                .filter(
-                  (def) =>
-                    !active(tags, def) &&
-                    active([...tags, ...implant.tags], def),
-                )
+                .filter((def) => !active(tags, def) && active(nextTags, def))
                 .map((def) => def.name),
             };
           };
@@ -891,6 +901,11 @@ export class RunScene implements Scene {
           this.selectNode(id);
         }),
         chooseReward: (id) => pickReward(id, undefined),
+        reroll: replayChoice(this.ctx.replayChoices, 'reroll', (id) => {
+          if (!this.economy.reroll(id)) return;
+          this.scheduleRewardSave(true);
+          this.show();
+        }),
         buy: replayChoice(this.ctx.replayChoices, 'buy', (id) => {
           this.economy.buy(id);
           this.show();
@@ -1472,6 +1487,9 @@ export class RunScene implements Scene {
           this.manager.screen,
           this.manager.state.objectives,
           this.manager.state.objectiveProgress,
+          this.manager.state.implantDice,
+          this.manager.state.implantOffer,
+          this.manager.state.implants,
           this.manager.state.hp,
           this.manager.state.currentNodeId,
           this.manager.state.seed,

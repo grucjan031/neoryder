@@ -97,6 +97,23 @@
           "description": "Every {kills}th firearm kill loads an explosive shot: {damage} damage within {radiusM} m."
         }
       ]
+    },
+    {
+      "id": "implantLab",
+      "name": "Implant lab",
+      "summary": "Swap individual implants during a run",
+      "perks": [
+        {
+          "id": "spareDie",
+          "name": "Spare Die I",
+          "description": "Start each run with {dice} extra die to replace one implant offer."
+        },
+        {
+          "id": "spareDieMaster",
+          "name": "Spare Die II",
+          "description": "Start each run with {dice} extra die to replace one implant offer."
+        }
+      ]
     }
   ]
 }

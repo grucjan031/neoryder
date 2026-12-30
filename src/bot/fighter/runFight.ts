@@ -525,9 +525,22 @@ export async function runFight(
         continue;
       }
       if (screen === 'reward') {
-        screens.actions.chooseReward!(
-          pickImplant(config.path, screens.view.offers ?? []),
-        );
+        const offers = screens.view.offers ?? [];
+        const wanted = fighterKits.paths[config.path].tags;
+        if (
+          screens.view.canReroll &&
+          screens.actions.reroll &&
+          offers[0] &&
+          !offers.some(({ id }) =>
+            implantDefinitions
+              .get(id)
+              ?.tags.some((tag) => wanted.includes(tag)),
+          )
+        ) {
+          screens.actions.reroll(offers[0].id);
+          continue;
+        }
+        screens.actions.chooseReward!(pickImplant(config.path, offers));
         if (scene.query('screen') === 'reward') screens.actions.next();
         continue;
       }
@@ -640,7 +653,7 @@ function pickImplant(
   offers: readonly { id: string }[],
 ): string | undefined {
   const wanted = fighterKits.paths[path].tags;
-  const rank = ['common', 'rare', 'epic', 'legendary'];
+  const rank = ['common', 'rare', 'epic'];
   const score = (id: string): number => {
     const def = implantDefinitions.get(id);
     if (!def) return -1;

@@ -1,115 +1,56 @@
-# Implanty (F3-09)
+# Implanty runu
 
-Implanty to per-runowe ulepszenia zdobywane z nagród po pokojach, w sklepie oraz rozwijane podczas odpoczynku (ADR 0005 pkt 6). Definicje znajdują się w `src/data/implants/*.json` (jeden plik na implant), a walidację, ładowanie i nakładanie modyfikatorów realizują `src/progression/implantSchema.ts` oraz `src/progression/implants.ts`.
+Po walce wybierasz jedną z trzech kart. Impuls (zieleń), Splot (fiolet) i Osobliwość (bursztyn) odpowiadają kluczom common, rare i epic. Każdy poziom zawiera dziesięć różnych mechanik. W sklepie płacisz odpowiednio 40, 75 lub 120 Kredytów. Przy odpoczynku możesz zamienić kartę na wskazaną ewolucję o poziom wyżej zamiast leczenia. Tracisz działanie poprzedniej karty. Posiadany cel blokuje wymianę.
 
-## Schemat danych (`ImplantDefinition`)
+| Poziom | Implant | Ścieżki | Działanie | Ewolucja |
+| --- | --- | --- | --- | --- |
+| Impuls | Serwościęgna (`servoTendons`) | Ostrze | Po doskoku pierwsze cięcie ogłusza na 1 s. | Żarowa krawędź |
+| Impuls | Splot podskórny (`subdermalWeave`) | Ostrze | Egzekucja przywraca 8 PZ, a splot zwiększa limit zdrowia o 20. | Pancerz Orbis |
+| Impuls | Kondensator kory (`cortexCapacitor`) | Rezonans | Zabójstwo mocą zwraca 10 energii. | Pętla Rezonansu |
+| Impuls | Zimny wyrzut (`cryoVents`) | Strzelec | Przegrzanie spowalnia wrogów w promieniu 5 m na 3 s. | Kocioł reaktora |
+| Impuls | Zapłon (`corePrimer`) | Strzelec | Pierwszy strzał po doskoku podpala cel na 3 s. | Pęknięcie |
+| Impuls | Synapsa burzowa (`stormSynapse`) | Rezonans | Po użyciu mocy doskok w ciągu 4 s razi pobliskich wrogów za 18 obrażeń. | Faza |
+| Impuls | Zwierciadło (`mirrorCoil`) | Ostrze, Strzelec | Odbicie pocisku chłodzi broń o 12 i zwraca 5 energii. | Przetaktowanie |
+| Impuls | Taran (`recoilCapacitor`) | Ostrze | Doskok odrzuca pobliskich wrogów i zadaje 6 obrażeń. | Nanokrwiobieg |
+| Impuls | Detonator Helixy (`helixDetonator`) | Strzelec | Twoje wybuchy spowalniają trafionych wrogów na 2 s. | Metronom Chóru |
+| Impuls | Łącze drużyny (`squadLink`) | Rezonans, Strzelec | Sojusznicy zadają o 15% więcej obrażeń i zwracają ci 4 energii za zabójstwo. | Iskrownik |
+| Splot | Żarowa krawędź (`emberEdge`) | Ostrze | Cięcie podpala cel na 2 s. | Nawałnica |
+| Splot | Nanokrwiobieg (`nanoBloodstream`) | Ostrze | Zabójstwo ostrzem przywraca 6 PZ. | Drugie serce |
+| Splot | Przetaktowanie (`overclock`) | Ostrze, Rezonans | Parowanie zwraca 8 energii i podwaja częstotliwość doskoków na 3 s. | Iskra parowania |
+| Splot | Pancerz Orbis (`orbisArmor`) | Ostrze, Strzelec | Po trafieniu przez 1,5 s otrzymujesz o 30% mniej obrażeń. | Pancerz reaktywny |
+| Splot | Kocioł reaktora (`reactorBoiler`) | Strzelec, Ostrze, Rezonans | Po przegrzaniu przez 3 s ostrze i moce zadają o 25% więcej obrażeń. | Krzyżowy ogień |
+| Splot | Metronom Chóru (`choirMetronome`) | Strzelec | Co czwarte trafienie w ciągu 3 s zadaje o połowę więcej obrażeń. | Szklany rdzeń |
+| Splot | Pętla Rezonansu (`resonanceLoop`) | Rezonans | Użycie mocy leczy 4 PZ i wzmacnia obrażenia o 12% na 3 s. | Zmrok |
+| Splot | Iskrownik (`sparkCoil`) | Rezonans, Strzelec | Łukomiot i Błyskawica rażą jeden dodatkowy cel. | Linia ognia |
+| Splot | Faza (`phaseShell`) | Rezonans | Użycie mocy unieruchamia pobliskich wrogów ogłuszeniem na 1 s. | Wstrząs wtórny |
+| Splot | Pęknięcie (`fracture`) | Strzelec | Trafienie z broni palnej nakłada kruchość na 3 s, zwiększając dalsze obrażenia o 20%. | Bezpiecznik termiczny |
+| Osobliwość | Iskra parowania (`parrySpark`) | Ostrze | Parowanie przeciąża pobliskich wrogów na 3 s i zwraca 6 energii. | — |
+| Osobliwość | Pancerz reaktywny (`reactiveArmor`) | Ostrze | Trafienie w ciebie wywołuje wybuch odrzucający wrogów i zadający 18 obrażeń. | — |
+| Osobliwość | Bezpiecznik termiczny (`thermalFuse`) | Strzelec | Zabici strzałem wybuchają za 16 obrażeń i podpalają sąsiadów na 2 s. | — |
+| Osobliwość | Szklany rdzeń (`glassCore`) | Strzelec, Rezonans | Tracisz 20% limitu zdrowia, ale strzały przenoszą 70% obrażeń na drugi cel. | — |
+| Osobliwość | Drugie serce (`overdriveHeart`) | Ostrze, Rezonans | Egzekucja w pełni chłodzi broń i zwraca 30 energii. | — |
+| Osobliwość | Zmrok (`nightfall`) | Rezonans | Zabójstwo mocą ogłusza wrogów w promieniu 4 m na 2 s. | — |
+| Osobliwość | Krzyżowy ogień (`crossfire`) | Rezonans, Strzelec | Po użyciu mocy pierwszy strzał detonuje ładunek za 24 obrażenia. | — |
+| Osobliwość | Nawałnica (`bladeStorm`) | Ostrze | Cięcie przenosi połowę obrażeń na drugiego wroga w promieniu 6 m. | — |
+| Osobliwość | Wstrząs wtórny (`aftershock`) | Rezonans | Trafienie mocą wywołuje wybuch za 20 obrażeń, który rozrzuca wrogów. | — |
+| Osobliwość | Linia ognia (`firingLine`) | Strzelec, Ostrze | Zabójstwo ostrzem ładuje pierwszy strzał falą ogłuszającą na 2 s. | — |
 
-Pancerz Orbis zmniejsza obrażenia kolejnych trafień o 30% przez 1,5 s. Trafienie uruchamiające ochronę zadaje pełne obrażenia. Odnowienie zaczyna się w chwili tego trafienia i trwa 6 s, a po ulepszeniu do Pancerza Orbis II trwa 4 s.
+## Działanie
 
-```json
-{
-  "id": "overclock",
-  "name": "Przetaktowanie rdzenia",
-  "description": "Podkręcony koprocesor walki zwiększa obrażenia oraz zdrowie i ładuje energię po udanym parowaniu.",
-  "rarity": "rare",
-  "tags": ["#melee", "#power", "#gun"],
-  "modifiers": [
-    { "stat": "damage", "type": "percent", "value": 0.15 },
-    { "stat": "maxHealth", "type": "flat", "value": 20 }
-  ],
-  "triggers": [
-    {
-      "when": { "event": "parry_success" },
-      "effects": [{ "kind": "add_energy", "amount": 8 }],
-      "cooldownS": 1.5
-    }
-  ],
-  "upgradesTo": "overclockPlus"
-}
-```
+Definicje w `src/data/implants/*.json` przechodzą przez `implantSchema` i `loadImplantDefinitions`. Nazwa i opis mają odpowiedniki w `src/data/i18n/en/implants`, grafika w `public/assets/implants/<id>.webp`. Tagi sumują się do progów synergii. Modyfikatory mają źródło `implant:<id>`, wzrost limitu zdrowia dodaje różnicę PZ żywemu graczowi. `ImplantSystem` pilnuje unikalności i relacji ewolucji.
 
-Reguły walidacji (`implantSchema` i `loadImplantDefinitions`):
+`SynergySystem` wykonuje wyzwalacze. Warunek `armedBy` przechowuje jeden ładunek na wyzwalacz. Ponowne przygotowanie odświeża okno, trafienie niewłaściwą bronią go nie zużywa. Ładunek nie przechodzi między pokojami. Efekty obszarowe mają odnowienie w danych. Obrażenia z tagiem `#synergy` nie tworzą pętli. HUD podaje nazwę przy aktywacji.
 
-- `id` — niepusty identyfikator, unikalny w kolekcji (powtórzenie = błąd ładowania). Konwencja: zgodny z nazwą pliku `<id>.json` — loader tego nie sprawdza.
-- `name` (wymagane), `description` (opcjonalne w schemacie, w danych zawsze obecne) — polskie teksty UI w stylistyce cyberpunkowej, bez nazw chronionych z `AGENTS.md`.
-- `rarity` — `'common' | 'rare' | 'epic' | 'legendary'`.
-- `tags` — tablica tagów zaczynających się od `#` (`#melee`, `#power`, `#gun`, `#elektrycznosc`).
-- `modifiers` — modyfikatory statystyk (`stat ∈ STAT_IDS`, `type ∈ 'flat' | 'percent' | 'mult'`, `value` skończone; wartość statu = `max(0, (baza + Σflat) × (1 + Σpercent) × Πmult)`); pole `source` (`implant:<id>`) nadaje `ImplantSystem` przy nakładaniu.
-- `triggers` (opcjonalne) — wyzwalacze `{ when, effects (≥ 1), cooldownS? > 0 }` oparte o te same schematy `whenSchema` i `effectSchema` co `SynergySystem` (`heal`, `explode`, `apply_status_area`, `add_energy`, `cool_weapon`, `stat_modifier_timed`, `chain_on_hit`). Reguły: `heal`, `explode` i `apply_status_area` wymagają `cooldownS`; `at: 'target'` tylko przy `enemy_killed`/`damage_dealt`; `tagsAny`/`targetStatus` tylko przy tych dwóch zdarzeniach; `chain_on_hit` tylko przy `damage_dealt`; `targetIsUser` tylko przy `damage_dealt`. Odnowienie jest per wyzwalacz, startuje tylko gdy choć jeden efekt zadziałał (patrz `synergies.md`).
-- `upgradesTo` (opcjonalne) — id implantu o **dokładnie jedną rzadkość wyżej** (`common → rare → epic → legendary`). Implant o rzadkości `legendary` nie może mieć `upgradesTo`, implant nie może wskazywać sam na siebie, a cel musi istnieć w zestawie danych i mieć rzadkość `nextRarity(rarity)`.
+`DamageSystem` stosuje mnożnik obrażeń wychodzących z `Stats` z wyjątkiem `#hazard`, `#status` i `#derived`. Przeskok łańcucha otrzymuje `#derived`, bo bazuje na już zadanych obrażeniach. Wybuch o stałej sile z danych podlega skalowaniu. Odnowienie wyzwalacza zaczyna się, gdy zadziała przynajmniej jeden efekt. Karta pokazuje czas w sekundach.
 
-## `ImplantSystem` i nakładanie na `Stats`
+Dwie kostki na run, po jednej dodatkowej za każdy poziom talentu. Wymiana dotyczy jednego miejsca, wyklucza posiadane i wszystkie dotąd pokazane karty tego wyboru. Pusta pula nie zużywa kostki. Nie można wymieniać w sklepie.
 
-```ts
-const system = new ImplantSystem([playerStats, controllerStats], {
-  health,
-  bus,
-  definitions: implantDefinitions,
-});
-```
+Podczas odpoczynku karta zestawia tracony efekt z nowym. Tagi, czas odnowienia i podgląd nowych synergii dotyczą implantu po zamianie. Wyliczenie progów pomija tagi usuwanego implantu.
 
-- **Dwie instancje `Stats`:** w pokoju (`RoomScene`) statystyki walki (`maxHealth`, `damage`, `attackSpeed`, `maxEnergy`, `energyRegen`, `heatCapacity`, `coolingRate`, `damageTaken`) żyją w `playerStats`, a statystyki ruchu (`moveSpeed`, `dashCooldown`) w `PlayerController.stats`. `ImplantSystem` nakłada i zdejmuje modyfikatory ze źródłem `implant:<id>` na wszystkie przekazane instancje `Stats`.
-- **Unikalność:** ten sam implant nie może wystąpić dwa razy w runie — `add(id)` zwraca `false` dla duplikatu, nie podwaja modyfikatorów i nie emituje zdarzenia. Nieznany id w `add`/`set` to błąd. `add(id, source = 'reward')` emituje `implant_acquired { id, rarity, source }`.
-- **Pozostałe operacje:** `remove(id)` (false, gdy nie założony), `clear()`/`reset()` (zdejmują wszystko), `set(ids, { adjustHealth = true, emit = false, source = 'reward' })` (usuwa duplikaty z wejścia, zdejmuje stare i nakłada nowe modyfikatory; `implant_acquired` tylko dla id nieposiadanych wcześniej i tylko przy `emit`; zwraca `tags()`), `has`, `get`, `ids()`, `list()` (kolejność nabycia), `canUpgrade`, `upgradeTarget`. Callback `onChange` jest wołany po każdej zmianie zestawu.
-- **Korekta `maxHealth`:** gdy nałożenie (`add`, `set`) lub ulepszenie (`upgrade`) implantu zwiększa `maxHealth` (zarówno `flat`, jak i `percent`), `ImplantSystem` dodaje dodatnią różnicę `nextMax - prevMax` do bieżącego zdrowia `Health` (o ile gracz żyje). Zdjęcie implantu zmniejszającego `maxHealth` przycina bieżące zdrowie do nowego maksimum (`min(bieżące, nowe max)`; to samo dotyczy każdego spadku maksimum). Maksimum jest czytane z pierwszej instancji `Stats`, której `maxHealth > 0`. Dodatnia korekta nie działa na martwego gracza (`dead` lub zdrowie ≤ 0) i nie przekracza nowego maksimum.
-- **Ulepszenie (`upgrade(id)`):** zastępuje posiadany implant jego docelowym `upgradesTo` na tej samej pozycji listy, wymienia modyfikatory na `Stats`, dodaje tylko różnicę `maxHealth`, pilnuje unikalności (`upgrade` zwraca `false`, jeśli implant nie jest założony, nie ma `upgradesTo` albo cel jest już posiadany; niespójne dane — brak celu lub zła rzadkość — rzucają błąd) i emituje `implant_acquired` ze źródłem `'upgrade'`. Gdy w runie działa `RunManager`, przed `implantSystem.upgrade(id)` należy wywołać `runManager.upgradeImplant(id, targetId)`.
-- **Tagi i wyzwalacze:** `tags()` zwraca płaską tablicę tagów wszystkich założonych implantów (z zachowaniem krotności wystąpień dla progów `requiresCount` w `SynergySystem`), a `triggers()` zwraca listę wyzwalaczy aktywnych implantów.
+## Balans
 
-## Pula implantów (24 definicje, 6 łańcuchów ulepszeń)
+`implantBalance.test.ts` porównuje każdą kartę z tym samym zestawem bez implantów. Ostrze i Łukomiot mierzymy na pięciu egzekutorach w grupie, Błyskawicę i Rezonans na 3, 5 i 8 kolejnych celach. Zwrot 10 energii za zabójstwo pozwala od razu użyć jednej z tych mocy. Przy 15 energii gracz omijał przerwę na regenerację w krótkiej walce i ponad dwukrotnie zwiększał DPS. Pomiar nie obejmuje korzyści obronnych ani wszystkich kombinacji kart.
 
-| Łańcuch (common → rare → epic → legendary)                                                | Tagi                       | Główne modyfikatory                                 | Wyzwalacz (epic / legendary / rare)                                                                  |
-| ----------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `servoTendons` → `servoTendonsRare` → `servoTendonsEpic` → `servoTendonsApex`             | `#melee`                   | `attackSpeed`, `moveSpeed`, `dashCooldown`          | `dash_used` → czasowy bonus `attackSpeed` (+ energia na `legendary`)                                 |
-| `subdermalWeave` → `subdermalWeaveRare` → `subdermalWeaveEpic` → `subdermalWeaveApex`     | `#melee`                   | `maxHealth`, `damage`, `damageTaken`                | `enemy_killed` (`#melee`) → `add_energy` (+ czasowy `moveSpeed` na `legendary`)                      |
-| `cortexCapacitor` → `cortexCapacitorRare` → `cortexCapacitorEpic` → `cortexCapacitorApex` | `#power`                   | `maxEnergy`, `energyRegen`, `damage`                | `power_used` → `cool_weapon` (+ czasowy `damage` na `legendary`)                                     |
-| `stormSynapse` → `stormSynapseRare` → `stormSynapseEpic` → `stormSynapseApex`             | `#power`, `#elektrycznosc` | `energyRegen`, `maxEnergy`, `moveSpeed`             | `projectile_reflected` → `add_energy` (`rare`); `damage_dealt` → `chain_on_hit` (`epic`/`legendary`) |
-| `cryoVents` → `cryoVentsRare` → `cryoVentsEpic` → `cryoVentsApex`                         | `#gun`                     | `heatCapacity`, `coolingRate`, `damage`             | `enemy_killed` (`#gun`) → `cool_weapon` (+ `add_energy` na `legendary`)                              |
-| `corePrimer` → `overclock` → `overclockPlus` → `overclockApex`                            | `#melee`, `#power`, `#gun` | `damage`, `maxHealth`, `coolingRate`, `energyRegen` | `parry_success` → `add_energy` (+ `cool_weapon` na `epic`/`legendary`)                               |
+## Kontrola ręczna
 
-## Z4 — 10 nowych rodzin (20 definicji)
-
-Każda nowa rodzina ma wariant `rare` i ulepszenie `epic` (`Plus`). Implanty
-przeklęte mają tag `#cursed`, dodatni bonus oraz stałą wadę: obniżone zdrowie
-lub zwiększone `damageTaken`. Opis zaczyna się od „Przeklęty:” i ujawnia wadę.
-Ulepszenie wzmacnia bonus i może łagodzić wadę, ale nigdy jej nie usuwa.
-Wszystkie liczby pozostają w JSON; nowe efekty wymagają `cooldownS`.
-
-| Rodzina (rare → epic)                     | Tagi                                  | Wyzwalacz                                     | Efekty: rare → epic                                                                |
-| ----------------------------------------- | ------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `nanoBloodstream` → `nanoBloodstreamPlus` | `#melee`                              | {"event":"enemy_killed","tagsAny":["#melee"]} | leczenie 6 → 8; CD 1 → 0,8 s                                                       |
-| `thermalFuse` → `thermalFusePlus`         | `#gun`                                | {"event":"enemy_killed","tagsAny":["#gun"]}   | wybuch 16 → 21, promień 2,5 → 3 m, odrzut 2 → 2,5; burning 2 → 2,5 s; CD 3 → 2,5 s |
-| `recoilCapacitor` → `recoilCapacitorPlus` | `#melee`, `#elektrycznosc`            | {"event":"dash_used"}                         | wybuch 6 → 8, promień 2,5 → 3 m, odrzut 8 → 10; CD 2 → 1,6 s                       |
-| `reactiveArmor` → `reactiveArmorPlus`     | `#melee`, `#elektrycznosc`            | {"event":"damage_dealt","targetIsUser":true}  | wybuch 10 → 13, promień 3 → 3,5 m, odrzut 14 → 18; CD 8 → 6,5 s                    |
-| `parrySpark` → `parrySparkPlus`           | `#melee`, `#power`, `#elektrycznosc`  | {"event":"parry_success"}                     | overload 3 → 4 s, promień 3 → 3,5 m; energia 6 → 8; CD 3 → 2,5 s                   |
-| `emberEdge` → `emberEdgePlus`             | `#melee`                              | {"event":"damage_dealt","tagsAny":["#melee"]} | burning 2 → 3 s tylko na celu; CD 1,5 → 1,2 s                                      |
-| `resonanceLoop` → `resonanceLoopPlus`     | `#power`                              | {"event":"power_used"}                        | leczenie 4 → 6; damage +12% przez 3 s → +16% przez 4 s; CD 4 → 3,5 s               |
-| `mirrorCoil` → `mirrorCoilPlus`           | `#gun`, `#power`, `#elektrycznosc`    | {"event":"projectile_reflected"}              | chłodzenie 12 → 16; energia 5 → 7; CD 1 → 0,8 s                                    |
-| `glassCore` → `glassCorePlus`             | `#melee`, `#gun`, `#power`, `#cursed` | stałe modyfikatory                            | damage +35% → +45%; maxHealth −25% → −20%                                          |
-| `overdriveHeart` → `overdriveHeartPlus`   | `#melee`, `#power`, `#cursed`         | stałe modyfikatory                            | moveSpeed +15% → +20%; energyRegen +25% → +35%; damageTaken +20% → +15%            |
-
-`resonanceLoop` korzysta z `stat_modifier_timed`. Pokój i arena przekazują
-`[playerStats, player.stats]`, więc czasowe modyfikatory trafiają do obu obiektów
-`Stats` (walka i ruch). `DamageSystem` odczytuje `playerStats.damage` przez
-mnożnik `outgoing`; wyjątki to `#hazard`, `#status` i `#derived`. Bonusy
-`resonanceLoop` i `glassCore` wpływają na trafienia. Łańcuch używa `#derived`,
-ponieważ bazuje na już zadanych obrażeniach; wybuch z danych nadal się skaluje.
-W pokoju i arenie podpięto `heal` (z emisją `health_changed`), `userPosition`
-i `applyStatus` (zwraca wynik `StatusSystem.apply`).
-
-## Integracja z `RoomScene` i sprawdzenie w 30 sekund
-
-| Implant          | Wersja podstawowa                                      | Wersja II                                                      |
-| ---------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
-| Iskrownik        | Łukomiot i Błyskawica wykonują dodatkowy przeskok.     | Dodatkowo +15% obrażeń kolejnych celów.                        |
-| Detonator Helixy | Wybuch gracza spowalnia wrogów w zasięgu na 2 s.       | Spowolnienie trwa 3 s, promień wybuchów pocisków rośnie o 10%. |
-| Metronom Chóru   | Co czwarte trafienie w ciągu 3 s zadaje +50% obrażeń.  | Premia co trzecie trafienie.                                   |
-| Łącze drużyny    | +15% obrażeń sojuszników i 4 energii za ich zabójstwo. | +25% i 6 energii.                                              |
-| Kocioł reaktora  | Po przegrzaniu +25% obrażeń ostrza i mocy na 3 s.      | Premia trwa 4 s. Natychmiast usuwa 30% pojemności cieplnej.    |
-
-`RoomScene` domyślnie korzysta z `implantDefinitions` (z możliwością nadpisania przez `options.implantDefinitions` w testach) i przekazuje tagi z `ImplantSystem.tags()` do `SynergySystem`.
-
-Sprawdzenie ręczne (`?scene=room-test&debug=1`):
-
-1. Otwórz konsolę debug i sprawdź początkowe zdrowie: `__neoryder.query('playerHp')` (100).
-2. Wykonaj komendę `implant subdermalWeave` — w konsoli pojawi się potwierdzenie, a `__neoryder.query('playerHp')` oraz `__neoryder.query('playerMaxHp')` wzrosną do `120`.
-3. Wykonaj `implant overclock` — zdrowie wzrośnie do `140`, a `__neoryder.query('implants')` zwróci `['subdermalWeave', 'overclock']`.
+W `?scene=room-test&debug=1` wpisz `implant <id>` z tabeli, np. `implant servoTendons`, wykonaj doskok i dwa cięcia. Tylko pierwsze ogłuszy. W `?scene=run&debug=1&seed=B3` wybierz walkę, użyj `run clear` i przejdź dalej. Sprawdź zmianę jednej karty, licznik, opis ewolucji w odpoczynku i koszt w sklepie.

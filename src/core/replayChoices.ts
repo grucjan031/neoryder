@@ -4,6 +4,7 @@ const optionalId = id.nullish().transform((v) => v ?? undefined);
 export const choiceSchemas = {
   selectNode: z.tuple([id]),
   buy: z.tuple([id]),
+  reroll: z.tuple([id]),
   next: z.tuple([]),
   chooseReward: z.tuple([optionalId, optionalId]),
   rest: z.tuple([z.enum(['heal', 'upgrade']), optionalId]),

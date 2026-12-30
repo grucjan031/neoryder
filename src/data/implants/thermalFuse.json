@@ -1,8 +1,8 @@
 {
   "id": "thermalFuse",
   "name": "Bezpiecznik termiczny",
-  "description": "Zabójstwo bronią palną: wybuch za 16 obrażeń, odrzut 2, promień 2,5 m i podpalenie na 2 s. Odnowienie: 3 s.",
-  "rarity": "rare",
+  "description": "Zabici strzałem wybuchają za 16 obrażeń i podpalają sąsiadów na 2 s.",
+  "rarity": "epic",
   "tags": ["#gun"],
   "modifiers": [],
   "triggers": [
@@ -30,6 +30,5 @@
       ],
       "cooldownS": 3
     }
-  ],
-  "upgradesTo": "thermalFusePlus"
+  ]
 }

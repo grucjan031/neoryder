@@ -1,10 +1,11 @@
 {
   "id": "emberEdge",
   "name": "Żarowa krawędź",
-  "description": "Trafienie ostrzem podpala trafionego wroga na 2 s, co 1,5 s.",
+  "description": "Cięcie podpala cel na 2 s.",
   "rarity": "rare",
   "tags": ["#melee"],
   "modifiers": [],
+  "upgradesTo": "bladeStorm",
   "triggers": [
     {
       "when": {
@@ -22,6 +23,5 @@
       ],
       "cooldownS": 1.5
     }
-  ],
-  "upgradesTo": "emberEdgePlus"
+  ]
 }

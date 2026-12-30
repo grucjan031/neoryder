@@ -1,12 +1,30 @@
 {
   "id": "servoTendons",
-  "name": "Serwo-ścięgna Mk I",
-  "description": "Szybkość ataku +10%, szybkość ruchu +5%.",
+  "name": "Serwościęgna",
+  "description": "Po doskoku pierwsze cięcie ogłusza na 1 s.",
   "rarity": "common",
   "tags": ["#melee"],
-  "modifiers": [
-    { "stat": "attackSpeed", "type": "percent", "value": 0.1 },
-    { "stat": "moveSpeed", "type": "percent", "value": 0.05 }
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#melee"],
+        "armedBy": {
+          "event": "dash_used"
+        }
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "target",
+          "radiusM": 0,
+          "status": "stunned",
+          "durationS": 1
+        }
+      ],
+      "cooldownS": 1
+    }
   ],
-  "upgradesTo": "servoTendonsRare"
+  "upgradesTo": "emberEdge"
 }

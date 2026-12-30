@@ -684,7 +684,14 @@ describe('Arsenał drugiej generacji w świecie Rapier', () => {
       const h = setupProjectiles();
       const stats = new Stats({});
       const implants = new ImplantSystem(stats);
-      implants.add(plus ? 'helixDetonatorPlus' : 'helixDetonator');
+      implants.add('helixDetonator');
+      if (plus)
+        stats.add({
+          stat: 'explosionRadius',
+          type: 'percent',
+          value: 0.1,
+          source: 'test',
+        });
       h.damage.register(h.owner, new Health(() => 100), { stats });
       const edge = h.target(-4.7);
       const blasts = vi.fn();

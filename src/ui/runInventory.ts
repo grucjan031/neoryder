@@ -65,7 +65,6 @@ const text = z
       common: z.string(),
       rare: z.string(),
       epic: z.string(),
-      legendary: z.string(),
     }),
   })
   .parse(textData);

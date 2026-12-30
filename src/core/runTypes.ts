@@ -32,7 +32,7 @@ export interface SectorMap {
   layers: MapNode[][];
 }
 
-export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
+export const RARITIES = ['common', 'rare', 'epic'] as const;
 export type Rarity = (typeof RARITIES)[number];
 
 export type RunOutcome = 'victory' | 'death';
@@ -79,6 +79,8 @@ export interface RunState {
   credits: number;
   /** Id posiadanych implantów, bez duplikatów. */
   implants: string[];
+  implantDice?: number;
+  implantOffer?: { nodeId: string; options: string[]; seen: string[] };
   stats: {
     kills: number;
     headshotKills?: number;

@@ -1163,7 +1163,7 @@
   list-style: none;
 }
 .run-hud__implant {
-  --rarity: var(--c-rarity-common);
+  --rarity: #87e9aa;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -1179,13 +1179,10 @@
   cursor: help;
 }
 .run-hud__implant[data-rarity='rare'] {
-  --rarity: var(--c-rarity-rare);
+  --rarity: #c1a0ff;
 }
 .run-hud__implant[data-rarity='epic'] {
-  --rarity: var(--c-rarity-epic);
-}
-.run-hud__implant[data-rarity='legendary'] {
-  --rarity: var(--c-rarity-legendary);
+  --rarity: #ffc461;
 }
 .run-hud__implant--new {
   animation: run-hud-implant 0.5s ease-out;

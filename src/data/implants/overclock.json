@@ -1,19 +1,30 @@
 {
   "id": "overclock",
-  "name": "Przetaktowanie rdzenia",
-  "description": "Obrażenia +15%, maks. zdrowie +20. Parowanie przywraca 8 energii; odnowienie 1,5 s.",
+  "name": "Przetaktowanie",
+  "description": "Parowanie zwraca 8 energii i podwaja częstotliwość doskoków na 3 s.",
   "rarity": "rare",
-  "tags": ["#melee", "#power", "#gun"],
-  "modifiers": [
-    { "stat": "damage", "type": "percent", "value": 0.15 },
-    { "stat": "maxHealth", "type": "flat", "value": 20 }
-  ],
+  "tags": ["#melee", "#power"],
+  "modifiers": [],
   "triggers": [
     {
-      "when": { "event": "parry_success" },
-      "effects": [{ "kind": "add_energy", "amount": 8 }],
-      "cooldownS": 1.5
+      "when": {
+        "event": "parry_success"
+      },
+      "effects": [
+        {
+          "kind": "add_energy",
+          "amount": 8
+        },
+        {
+          "kind": "stat_modifier_timed",
+          "stat": "dashCooldown",
+          "type": "mult",
+          "value": 0.5,
+          "durationS": 3
+        }
+      ],
+      "cooldownS": 3
     }
   ],
-  "upgradesTo": "overclockPlus"
+  "upgradesTo": "parrySpark"
 }

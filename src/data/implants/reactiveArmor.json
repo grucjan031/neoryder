@@ -1,9 +1,9 @@
 {
   "id": "reactiveArmor",
   "name": "Pancerz reaktywny",
-  "description": "Otrzymanie obrażeń: fala za 10 obrażeń, odrzut 14, promień 3 m. Odnowienie: 8 s.",
-  "rarity": "rare",
-  "tags": ["#melee", "#elektrycznosc"],
+  "description": "Trafienie w ciebie wywołuje wybuch odrzucający wrogów i zadający 18 obrażeń.",
+  "rarity": "epic",
+  "tags": ["#melee"],
   "modifiers": [],
   "triggers": [
     {
@@ -16,13 +16,12 @@
           "kind": "explode",
           "at": "user",
           "radiusM": 3,
-          "damage": 10,
+          "damage": 18,
           "knockback": 14,
           "tags": ["#elektrycznosc"]
         }
       ],
       "cooldownS": 8
     }
-  ],
-  "upgradesTo": "reactiveArmorPlus"
+  ]
 }

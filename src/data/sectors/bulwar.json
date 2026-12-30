@@ -259,26 +259,22 @@
     "combat": {
       "common": 70,
       "rare": 25,
-      "epic": 5,
-      "legendary": 0
+      "epic": 5
     },
     "elite": {
       "common": 20,
       "rare": 50,
-      "epic": 25,
-      "legendary": 5
+      "epic": 30
     },
     "puzzle": {
       "common": 70,
       "rare": 25,
-      "epic": 5,
-      "legendary": 0
+      "epic": 5
     },
     "shop": {
       "common": 45,
       "rare": 35,
-      "epic": 15,
-      "legendary": 5
+      "epic": 20
     }
   },
   "economy": {
@@ -287,8 +283,7 @@
     "shopPrices": {
       "common": 40,
       "rare": 75,
-      "epic": 120,
-      "legendary": 180
+      "epic": 120
     },
     "shopHealPrice": 35,
     "shopHealFraction": 0.3,

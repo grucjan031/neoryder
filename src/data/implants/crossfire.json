@@ -1,0 +1,30 @@
+{
+  "id": "crossfire",
+  "name": "Krzyżowy ogień",
+  "description": "Po użyciu mocy pierwszy strzał detonuje ładunek za 24 obrażenia.",
+  "rarity": "epic",
+  "tags": ["#power", "#gun"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#gun"],
+        "armedBy": {
+          "event": "power_used"
+        }
+      },
+      "effects": [
+        {
+          "kind": "explode",
+          "at": "target",
+          "damage": 24,
+          "radiusM": 3,
+          "knockback": 4,
+          "tags": ["#elektrycznosc"]
+        }
+      ],
+      "cooldownS": 2
+    }
+  ]
+}

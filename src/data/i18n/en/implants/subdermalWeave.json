@@ -1,4 +1,4 @@
 {
-  "name": "Subdermal Weave Mk I",
-  "description": "Max health +20, all damage +6%. Always active."
+  "name": "Subdermal Weave",
+  "description": "Executions restore 8 HP and the weave adds 20 maximum HP."
 }

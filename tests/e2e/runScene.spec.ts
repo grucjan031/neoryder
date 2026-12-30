@@ -78,7 +78,17 @@ test('run: wybór węzła, wejście do pokoju, run clear, wybór implantu i powr
     .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
     .toBe('reward');
   // F3-11: ekran nagrody pokazuje 3 prawdziwe implanty; klawisz 1 wybiera pierwszy.
-  await expect(page.locator('.run-screen button')).toHaveCount(3);
+  const cards = page.locator('.run-screen__card');
+  await expect(cards).toHaveCount(3);
+  const names = page.locator('.run-screen__name');
+  const before = await names.allTextContents();
+  await page.locator('.run-screen__swap').nth(1).click();
+  const after = await names.allTextContents();
+  expect(after[0]).toBe(before[0]);
+  expect(after[2]).toBe(before[2]);
+  expect(before).not.toContain(after[1]);
+  await expect(page.locator('.run-screen__dice')).toContainText('1');
+  await expect(cards.nth(1)).toBeFocused();
   await page.keyboard.press('Digit1');
   await expect
     .poll(() => query('screen'), { timeout: LOAD_TIMEOUT })

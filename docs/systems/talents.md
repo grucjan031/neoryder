@@ -1,6 +1,6 @@
 # System: Talenty
 
-Rozwój za doświadczenie: trzy zakładki (Rezonant, Strzelec, Walka wręcz), w każdej trzy ścieżki po pięć perków. Kontrakt zawartości: `docs/plan-xii24.md`, rozdział „Talenty (D)”. Dawne cztery drzewka z hybrydami opisuje już tylko historyczny ADR 0007.
+Rozwój za doświadczenie: trzy zakładki (Rezonant, Strzelec, Walka wręcz), w każdej trzy ścieżki bojowe po pięć perków, a u Strzelca także Laboratorium. Kontrakt zawartości: `docs/plan-xii24.md`, rozdział „Talenty (D)”. Dawne cztery drzewka z hybrydami opisuje już tylko historyczny ADR 0007.
 
 | Plik                                                | Zawartość                                                                      |
 | --------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -19,6 +19,10 @@ Rozwój za doświadczenie: trzy zakładki (Rezonant, Strzelec, Walka wręcz), w 
 - `MetaManager.buyTalent(id)` rzuca `Error` z komunikatem po polsku, gdy perk jest nieznany, już kupiony, brakuje poprzedniego perka ścieżki albo punktów. Sukces emituje `talents_changed`.
 - `resetTalents()` jest darmowy i pełny. Druga broń główna i trzeci spell wypadają wtedy z ekwipunku, ale zostają kupione.
 - Run i misja zamrażają listę perków na starcie (`RunState.talents`, punkt kontrolny misji). Arena czyta ją z zapisu mety. Presety runu i wyzwanie tygodnia z narzuconym ekwipunkiem grają bez perków.
+
+### Laboratorium
+
+Dodatkowa ścieżka w zakładce Strzelec jest dostępna dla każdego buildu bez wcześniejszych zakupów bojowych. Zapasowa kostka I i II kosztują kolejno 1 i 2 punkty talentów. Każdy poziom daje jedną dodatkową wymianę do wykorzystania w całym runie (łącznie 3 lub 4). Drugi poziom wymaga pierwszego. Ścieżka nie daje tagu bojowego. Reset zwraca punkty, aktywny run zachowuje swoją pulę.
 
 ## Dane
 

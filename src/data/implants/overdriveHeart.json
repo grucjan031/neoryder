@@ -1,25 +1,26 @@
 {
   "id": "overdriveHeart",
-  "name": "Serce nadbiegu",
-  "description": "Przeklęty: zwiększa szybkość ruchu o 15% i regenerację energii o 25%, ale otrzymujesz o 20% więcej obrażeń.",
-  "rarity": "rare",
-  "tags": ["#melee", "#power", "#cursed"],
-  "modifiers": [
+  "name": "Drugie serce",
+  "description": "Egzekucja w pełni chłodzi broń i zwraca 30 energii.",
+  "rarity": "epic",
+  "tags": ["#melee", "#power"],
+  "modifiers": [],
+  "triggers": [
     {
-      "stat": "moveSpeed",
-      "type": "percent",
-      "value": 0.15
-    },
-    {
-      "stat": "energyRegen",
-      "type": "percent",
-      "value": 0.25
-    },
-    {
-      "stat": "damageTaken",
-      "type": "percent",
-      "value": 0.2
+      "when": {
+        "event": "execute_performed"
+      },
+      "effects": [
+        {
+          "kind": "cool_weapon",
+          "amount": "full"
+        },
+        {
+          "kind": "add_energy",
+          "amount": 30
+        }
+      ],
+      "cooldownS": 1
     }
-  ],
-  "upgradesTo": "overdriveHeartPlus"
+  ]
 }

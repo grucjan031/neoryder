@@ -23,9 +23,8 @@
   "hint": "{tab} or {back}: return to game",
   "padHint": "{back}: return to game",
   "rarities": {
-    "common": "Common",
-    "rare": "Rare",
-    "epic": "Epic",
-    "legendary": "Legendary"
+    "common": "Pulse",
+    "rare": "Weave",
+    "epic": "Singularity"
   }
 }

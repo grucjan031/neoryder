@@ -1,0 +1,27 @@
+{
+  "id": "fracture",
+  "name": "Pęknięcie",
+  "description": "Trafienie z broni palnej nakłada kruchość na 3 s, zwiększając dalsze obrażenia o 20%.",
+  "rarity": "rare",
+  "tags": ["#gun"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#gun"]
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "target",
+          "radiusM": 0,
+          "status": "brittle",
+          "durationS": 3
+        }
+      ],
+      "cooldownS": 2
+    }
+  ],
+  "upgradesTo": "thermalFuse"
+}

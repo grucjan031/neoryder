@@ -136,6 +136,7 @@ describe('RunManager (F3-05)', () => {
       energy: 100,
       credits: 0,
       implants: [],
+      implantDice: 2,
       stats: {
         kills: 0,
         headshotKills: 0,

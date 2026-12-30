@@ -91,6 +91,20 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
       .record(z.string(), z.number().int().nonnegative())
       .optional(),
     squad: squadStateSchema.optional(),
+    implantDice: z.int().nonnegative().optional(),
+    implantOffer: z
+      .object({
+        nodeId: z.string().min(1),
+        options: z.array(z.string().min(1)).min(1).max(3),
+        seen: z.array(z.string().min(1)),
+      })
+      .refine(
+        ({ options, seen }) =>
+          new Set(options).size === options.length &&
+          new Set(seen).size === seen.length &&
+          options.every((id) => seen.includes(id)),
+      )
+      .optional(),
     implants: z
       .array(z.string().min(1))
       .refine(
@@ -109,6 +123,16 @@ export const runStateSchema: z.ZodType<CheckpointRunState> = z
     for (const layer of state.map.layers)
       for (const node of layer) validIds.add(node.id);
 
+    if (
+      state.implantOffer &&
+      (!validIds.has(state.implantOffer.nodeId) ||
+        state.implantOffer.options.some((id) => state.implants.includes(id)))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['implantOffer'],
+        message: 'Niepoprawna oferta implantów',
+      });
     if (state.currentNodeId !== null && !validIds.has(state.currentNodeId))
       ctx.addIssue({
         code: 'custom',

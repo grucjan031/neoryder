@@ -1,3 +1,5 @@
+import { tuning } from '../core/tuning';
+import { perkParams } from '../progression/talentSchema';
 import { dailyChallenge } from './dailyChallenge';
 import { resolveGear } from '../progression/gear';
 import type { PowerLevels } from '../combat/powers/powerSchema';
@@ -368,6 +370,12 @@ export class RunManager {
       credits: 0,
       ...(squad.length ? { squad } : {}),
       implants: [],
+      implantDice:
+        Math.max(0, Math.floor(tuning.run.implantDice)) +
+        (talents.includes('spareDie') ? perkParams('spareDie').dice : 0) +
+        (talents.includes('spareDieMaster')
+          ? perkParams('spareDieMaster').dice
+          : 0),
       stats: {
         kills: 0,
         headshotKills: 0,
@@ -420,6 +428,8 @@ export class RunManager {
     const node = this.nodeIndex.get(id);
     if (!node) return false;
 
+    if (this.currentState.implantOffer?.nodeId !== id)
+      delete this.currentState.implantOffer;
     this.beforeRoom = this.serialize();
     this.roomEarned = 0;
     this.currentState.currentNodeId = node.id;
@@ -541,7 +551,29 @@ export class RunManager {
         this.currentScreen !== 'rest')
     )
       return false;
+    if (this.currentScreen === 'reward') delete this.currentState.implantOffer;
     this.currentScreen = 'map';
+    return true;
+  }
+
+  spendImplantDie(
+    options: readonly string[],
+    seen: readonly string[],
+  ): boolean {
+    const state = this.currentState;
+    if (
+      !state ||
+      this.currentScreen !== 'reward' ||
+      !state.currentNodeId ||
+      !state.implantDice
+    )
+      return false;
+    state.implantDice--;
+    state.implantOffer = {
+      nodeId: state.currentNodeId,
+      options: [...options],
+      seen: [...seen],
+    };
     return true;
   }
 
@@ -816,6 +848,8 @@ export class RunManager {
       ...structuredClone(this.beforeRoom),
       credits: state.credits,
       implants: state.implants,
+      implantDice: state.implantDice,
+      implantOffer: state.implantOffer,
       ...(this.currentScreen === 'shop'
         ? { hp: state.hp, ...(state.squad ? { squad: state.squad } : {}) }
         : {}),

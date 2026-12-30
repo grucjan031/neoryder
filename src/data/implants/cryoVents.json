@@ -1,12 +1,26 @@
 {
   "id": "cryoVents",
-  "name": "Radiator kriogeniczny Mk I",
-  "description": "Limit ciepła +15, tempo chłodzenia +12%.",
+  "name": "Zimny wyrzut",
+  "description": "Przegrzanie spowalnia wrogów w promieniu 5 m na 3 s.",
   "rarity": "common",
   "tags": ["#gun"],
-  "modifiers": [
-    { "stat": "heatCapacity", "type": "flat", "value": 15 },
-    { "stat": "coolingRate", "type": "percent", "value": 0.12 }
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "overheated"
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "user",
+          "radiusM": 5,
+          "status": "slowed",
+          "durationS": 3
+        }
+      ],
+      "cooldownS": 4
+    }
   ],
-  "upgradesTo": "cryoVentsRare"
+  "upgradesTo": "reactorBoiler"
 }

@@ -49,7 +49,7 @@ export type {
   ChallengeSavePort,
 } from './challengeSave';
 
-export const SAVE_VERSION = 15;
+export const SAVE_VERSION = 16;
 export interface MissionSave extends MissionCheckpoint {
   saveVersion: number;
 }
@@ -331,6 +331,7 @@ const metaMigrations: readonly Migration[] = [
   (data) => ({ ...data, meta: dropTalents(data.meta) }),
   identity, // 13→14: brak gear oznacza pusty ekwipunek.
   (data) => ({ ...data, meta: grantExtractions(data.meta) }),
+  identity, // 15→16: implanty runu i punktu kontrolnego misji.
 ];
 
 /** 14→15: wydobycie modułu w warsztacie znika. Każda czekająca oferta daje od razu pierwszy brakujący moduł. */
@@ -395,6 +396,28 @@ const runMigrations: readonly Migration[] = [
   (data) => ({ ...data, run: dropTalents(data.run) }),
   identity, // 13→14: brak gear oznacza pusty ekwipunek.
   identity, // 14→15: moduły znalezione w runie znikają (schemat je pomija).
+  (data) => {
+    if (data.run === null) return data;
+    const run = recordSchema.parse(data.run);
+    const migrated = {
+      ...data,
+      run: {
+        ...run,
+        implants: migrateImplants(run.implants),
+        implantDice: tuning.run.implantDice,
+      },
+    };
+    if (!data.ended) return migrated;
+    const ended = recordSchema.parse(data.ended);
+    const summary = recordSchema.parse(ended.summary);
+    return {
+      ...migrated,
+      ended: {
+        ...ended,
+        summary: { ...summary, implants: migrateImplants(summary.implants) },
+      },
+    };
+  },
 ];
 
 // Rekord punktu kontrolnego istnieje od v6, jego zawartość w v7 i v8 jest taka sama.
@@ -408,6 +431,60 @@ missionMigrations[11] = identity;
 missionMigrations[12] = (data) => ({ ...data, talents: [] });
 missionMigrations[13] = identity;
 missionMigrations[14] = identity;
+missionMigrations[15] = (data) => ({
+  ...data,
+  implants: migrateImplants(data.implants),
+});
+
+/** Przy zbiegu dawnych rang zachowaj bazę i przydziel inną kartę za każdą kolejną rangę. */
+function migrateImplants(value: unknown): string[] {
+  const ids = z.array(z.string()).parse(value);
+  if (new Set(ids).size !== ids.length) return ids;
+  const pool = [
+    'servoTendons',
+    'subdermalWeave',
+    'cortexCapacitor',
+    'cryoVents',
+    'corePrimer',
+    'stormSynapse',
+    'mirrorCoil',
+    'recoilCapacitor',
+    'helixDetonator',
+    'squadLink',
+    'emberEdge',
+    'nanoBloodstream',
+    'overclock',
+    'orbisArmor',
+    'reactorBoiler',
+    'choirMetronome',
+    'resonanceLoop',
+    'sparkCoil',
+    'phaseShell',
+    'fracture',
+    'parrySpark',
+    'reactiveArmor',
+    'thermalFuse',
+    'glassCore',
+    'overdriveHeart',
+    'nightfall',
+    'crossfire',
+    'bladeStorm',
+    'aftershock',
+    'firingLine',
+  ];
+  const owned = new Set(ids);
+  return ids
+    .map((id) => {
+      const base = id.replace(/(Rare|Epic|Plus|Apex)$/, '');
+      if (id === base || !pool.includes(base)) return id;
+      const next = !owned.has(base)
+        ? base
+        : pool.find((card) => !owned.has(card));
+      if (next) owned.add(next);
+      return next;
+    })
+    .filter((id): id is string => !!id);
+}
 
 function isFuture(data: unknown): boolean {
   const record = recordSchema.safeParse(data);

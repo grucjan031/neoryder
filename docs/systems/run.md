@@ -43,11 +43,11 @@ Podgląd Bulwaru: `?scene=run&sector=bulwar&debug=1`. Pokoje otwiera `?scene=roo
   - Po przejściu na `summary` run jest nieaktywny: statystyki, Kredyty i implanty ignorują zdarzenia.
   - `serialize()` zwraca głęboką kopię `RunState` (z `roomCredits`, jeśli niepuste), a `restore(state)` waliduje ją schematem zod `runStateSchema` (m.in. unikalność implantów i talentów, obecność `currentNodeId` i `visited` w mapie).
 
-## Zapis runu (`RunSave`, wersja zapisu 6) — F3-06
+## Zapis runu (`RunSave`, wersja zapisu 16) — F3-06
 
-Moduł `src/core/save.ts` przechowuje `RunSave` z pełnym `run: RunState` (walidowany `runStateSchema` z `src/world/run.ts`); `SAVE_VERSION = 6` jest wspólna dla meta, runu i rekordu misji (ADR 0005 pkt 5):
+Moduł `src/core/save.ts` przechowuje `RunSave` z pełnym `run: RunState` (walidowany `runStateSchema` z `src/world/run.ts`); `SAVE_VERSION = 16` jest wspólna dla meta, runu i rekordu misji (ADR 0005 pkt 5):
 
-- **Struktura:** `{ saveVersion: 6, seed, startedAt (= startedAtMs), run: RunState, ended?: { runId, summary } }`. `runId` = `"<seed>:<startedAtMs>"`. Pole `ended` oznacza run zakończony, ale nierozliczony z meta; brak pola = run w toku. `SaveStore` (pamięć i IndexedDB): `saveRun`, `loadRun`, `clearRun`, a osobno rekord misji liniowej (`loadMission`, `saveMission`, `clearMission`; patrz `missions.md`).
+- **Struktura:** `{ saveVersion: 16, seed, startedAt (= startedAtMs), run: RunState, ended?: { runId, summary } }`. `runId` = `"<seed>:<startedAtMs>"`. Pole `ended` oznacza run zakończony, ale nierozliczony z meta; brak pola = run w toku. `SaveStore` (pamięć i IndexedDB): `saveRun`, `loadRun`, `clearRun`, a osobno rekord misji liniowej (`loadMission`, `saveMission`, `clearMission`; patrz `missions.md`).
 - **Migracje runu:** 1→2 szkielet v1 (tylko `seed` i `startedAt`) staje się brakiem runu (`loadRun()` zwraca `null` bez ostrzeżenia); 2→3 dopisuje `loadout` (kopia presetu z `loadoutId`, nieznany preset = zapis nieczytelny), `talents: []`, `threatLevel: 0`; 3→6 bez zmian danych. Migracje meta: 2→3 stan startowy meta, 3→4 `campaign { completed: [], pendingDebrief: null }`, 4→5 `achievements`, 5→6 bez zmian.
 - **Ochrona danych gracza:**
   - Zapis z przyszłej wersji (`saveVersion > SAVE_VERSION`) zwraca `null` z ostrzeżeniem i blokuje nadpisanie oraz skasowanie, pozostawiając dane nietknięte.
@@ -76,7 +76,7 @@ obliczanie maksimum zdrowia i zmiany implantów przechodzą przez `Stats`.
 Po combat/elite gracz wybiera jeden z trzech różnych implantów. Posiadane id są
 wykluczone. Algorytm losowania (`drawImplants`), deterministyczny dla seeda:
 pula (implanty nieposiadane) jest sortowana rosnąco po id; dla każdej z (do) trzech
-pozycji: z rzadkości `common, rare, epic, legendary`, które mają jeszcze implant w puli
+pozycji: z rzadkości `common, rare, epic`, które mają jeszcze implant w puli
 i wagę > 0 w `rewardWeights[typ węzła]`, losowana jest rzadkość (`rng.next() * suma wag`,
 odejmowanie kolejnych wag w tej kolejności), następnie `rng.pick` z implantów tej
 rzadkości (w kolejności id), a wylosowany wypada z puli. Gdy żadna rzadkość nie jest
@@ -86,6 +86,8 @@ Kredyty w wysokości `economy.puzzleCredits` zamiast implantu. Strumień:
 pamiętana w pamięci (po wczytaniu zapisu losowana ponownie z tym samym strumieniem, ale
 już względem aktualnie posiadanych implantów). Zdarzenie `reward_offered` jest emitowane
 raz dla danego ekranu nagrody.
+
+Po pierwszej wymianie checkpoint zachowuje `implantOffer` (węzeł, karty i historia pokazywanych id) oraz `implantDice`. Po ponownym przejściu tego pokoju wracają te same karty. Replay zapisuje `reroll(id)`, a strumień `reroll:<nodeId>:<liczba dotąd pokazanych>` wyklucza całą historię oraz posiadane implanty. Odebranie nagrody czyści ofertę. Początkowa pula to 2 plus poziom Zapasowej kostki. Migracja 15→16 zamienia dawne warianty na karty bazowe także w nierozliczonym wyniku, za kolizje przydziela wolne karty do wyczerpania katalogu. Migracja obejmuje też implanty punktu kontrolnego misji. Zapis meta przechodzi bez zmian.
 
 Sklep losuje trzy implanty tym samym algorytmem przez `new Rng(seed).fork('shop:<nodeId>')`
 i `rewardWeights.shop`. Ceny według rzadkości (`economy.shopPrices`), cena leczenia
@@ -104,8 +106,8 @@ pasywnego; zwiększenie maksimum przez implant zachowuje regułę dodania różn
 RunScene korzysta z istniejącego `creditKill(threatCost)` (stawka `creditsPerThreat` z danych sektora: Kurogane 4, Bulwar 4; liczą się zabójstwa gracza, sojuszników drużyny i drona sojuszniczego)
 oraz bonusu za wyczyszczenie elity (`eliteBonusCredits` = 30). `RunEconomy.maxHealth()` uwzględnia talenty, sprzęt EQ2 i implanty (spójnie z `RunManager.newRun`).
 Pusta pula implantów daje `puzzleCredits` = 60. Wszystkie wartości są w sekcji `economy`
-sektora. Tymczasowe ekrany pokazują rzeczywiste oferty i ceny, obsługują
-mysz, 1/2/3, Enter oraz Tab dla dalszych opcji. Docelowy styl pozostaje dla F3-14.
+sektora. Ekran nagrody obsługuje mysz, dotyk i pad. Klawisze 1/2/3 wybierają
+karty, Tab przełącza między kartami i przyciskami wymiany, a Enter zatwierdza.
 
 Sprawdzenie ręczne: `?scene=run&debug=1&seed=economy`, `run clear`, wybór nagrody,
 `credits 500`, wejście do sklepu, zakup i leczenie, następnie odpoczynek i ulepszenie.

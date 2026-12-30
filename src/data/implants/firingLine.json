@@ -1,0 +1,30 @@
+{
+  "id": "firingLine",
+  "name": "Linia ognia",
+  "description": "Zabójstwo ostrzem ładuje pierwszy strzał falą ogłuszającą na 2 s.",
+  "rarity": "epic",
+  "tags": ["#gun", "#melee"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "damage_dealt",
+        "tagsAny": ["#gun"],
+        "armedBy": {
+          "event": "enemy_killed",
+          "tagsAny": ["#melee"]
+        }
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "target",
+          "radiusM": 4,
+          "status": "stunned",
+          "durationS": 2
+        }
+      ],
+      "cooldownS": 2
+    }
+  ]
+}

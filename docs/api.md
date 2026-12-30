@@ -1559,7 +1559,7 @@ export interface SectorMap {
   layers: MapNode[][];
 }
 
-export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
+export const RARITIES = ['common', 'rare', 'epic'] as const;
 export type Rarity = (typeof RARITIES)[number];
 
 export type RunOutcome = 'victory' | 'death';
@@ -3643,3 +3643,9 @@ Wariant `spread` z opcją `momentum` gromadzi energię za poziomy dystans pomię
 ### Krosno
 
 `ProjectileSpec.tripwire` opisuje zaczep stawiany przy pierwszym trafieniu. `ProjectileSystem.tripwires` przechowuje aktywne odcinki i pojedyncze zaczepy dla renderera. `pendingPin(owner)` zwraca oczekiwanie na drugi zaczep. `Weapon` przekazuje ten stan przez `weapon_cycle`, a przy połączeniu `ProjectileSystem` emituje `weapon_link` do audio. Scena `weapons-test` udostępnia liczbę gotowych pułapek w `query('tripwires')`. Rozstawione odcinki pozostają aktywne po zmianie broni, `dispose()` systemu pocisków czyści wszystkie pułapki.
+
+## B3 — implanty
+
+- Opcjonalne `when.armedBy` z polami `event`, `tagsAny?`, `windowS?` przygotowuje jednorazowe wykonanie wyzwalacza przez SynergySystem. Sygnalizacja przez `synergy_triggered`.
+- `RunState.implantDice` przechowuje pozostałe wymiany, `implantOffer` zawiera nodeId, options i seen. `RunEconomy.reroll(id)` wymienia jedną kartę na ekranie reward przez `RunManager.spendImplantDie(options, seen)`. Akcja UI i replay `reroll(id)` używają id odrzucanej karty. Checkpoint zachowuje stan wymiany.
+- Dwa niezależne od ścieżek bojowych poziomy talentu kupowane za punkty talentów wpływają na początkową pulę kostek w RunManager.

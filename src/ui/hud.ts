@@ -30,6 +30,7 @@ import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { PerkHud } from './perkHud';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
 import type { Loadout } from '../progression/loadout';
+import { implantDefinitions } from '../progression/implants';
 import { synergyDefinitions } from '../progression/synergies';
 import { echo } from '../progression/coreDefinitions';
 
@@ -746,7 +747,10 @@ export class Hud {
         if (user !== opts.playerId) return;
         setText(
           this.toast.node,
-          synergyDefinitions.find((def) => def.id === synergy)?.name ?? synergy,
+          (synergy.startsWith('implant:')
+            ? implantDefinitions.get(synergy.split(':')[1]!)?.name
+            : synergyDefinitions.find((def) => def.id === synergy)?.name) ??
+            synergy,
         );
         this.toast.show();
       }),

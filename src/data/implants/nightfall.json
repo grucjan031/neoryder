@@ -1,0 +1,26 @@
+{
+  "id": "nightfall",
+  "name": "Zmrok",
+  "description": "Zabójstwo mocą ogłusza wrogów w promieniu 4 m na 2 s.",
+  "rarity": "epic",
+  "tags": ["#power"],
+  "modifiers": [],
+  "triggers": [
+    {
+      "when": {
+        "event": "enemy_killed",
+        "tagsAny": ["#power"]
+      },
+      "effects": [
+        {
+          "kind": "apply_status_area",
+          "at": "target",
+          "radiusM": 4,
+          "status": "stunned",
+          "durationS": 2
+        }
+      ],
+      "cooldownS": 3
+    }
+  ]
+}
