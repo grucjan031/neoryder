@@ -101,10 +101,6 @@ function clad(k, id, salt) {
         const c = from + rest + 1.5 + j * 3;
         const model = modules[n++ % modules.length];
         k.deco(model, axis === 'x' ? c : inner, 0, axis === 'x' ? inner : c, yaw);
-        if (model === TORN || model === PIPES) {
-          const m = inner + sign * 0.17;
-          box(k, axis === 'x' ? c : m, 1.9, axis === 'x' ? m : c, axis === 'x' ? 2.8 : 0.34, 3.7, axis === 'x' ? 0.34 : 2.8, 'metal', hidden);
-        }
       }
       from = Math.max(from, q);
     }
@@ -116,6 +112,10 @@ function put(k, model, x, y, z, yaw = 0) {
   const w = max[0] - min[0], h = max[1] - min[1], d = max[2] - min[2];
   const odd = Math.abs(Math.sin(yaw)) > 0.5;
   k.deco(model, x, y, z, yaw);
+  if (model.startsWith('brc_plant_')) {
+    box(k, x, 0.39, z, 0.82, 0.78, 0.82, 'metal', { ...hidden, bullets: false });
+    return;
+  }
   box(k, x + cx * Math.cos(yaw) + cz * Math.sin(yaw), y + (min[1] + max[1]) / 2,
     z - cx * Math.sin(yaw) + cz * Math.cos(yaw), odd ? d : w, h, odd ? w : d, 'metal', hidden);
 }
@@ -142,7 +142,7 @@ function wallDecal(k, room, side, along, y, texture, w, h) {
   const [x, z, yaw] = { n: [along, z0 + f, 0], s: [along, z1 - f, PI], w: [x0 + f, along, Q], e: [x1 - f, along, -Q] }[side];
   decal(k, texture, x, y, z, w, h, yaw);
   // Ramka na wspornikach: plansza nie wisi przed okładziną.
-  if (w < 0.36 || texture === 'bio_nature_way') return;
+  if (w < 0.36) return;
   const depth = f - faceOffset(room, side) - 0.03, back = depth / 2 + 0.015;
   const flat = side === 'n' || side === 's', dir = side === 'n' || side === 'w' ? -1 : 1;
   box(k, flat ? x : x + dir * back, y, flat ? z + dir * back : z, flat ? w + 0.1 : depth, h + 0.1, flat ? depth : w + 0.1, 'bio_frame', still);
@@ -165,8 +165,7 @@ const alarm = (k, x, y, z) => {
   light(k, x, y - 0.2, z, ALARM, 4, 7, { pattern: 'pulse', strength: 0.8 });
 };
 /** Element na ścianie bez kolizji (pnącza, grzyby) w jej płaszczyźnie. */
-// Wysokie pnącza dostają kolider przy podstawie (reguła noCollisionLargeProp), niskie są tylko dekoracją.
-const wallDeco = (k, room, side, along, model) => against(k, room, side, along, model, { collide: bounds(model).max[1] > 3.6, gap: 0.05 });
+const wallDeco = (k, room, side, along, model) => against(k, room, side, along, model, { collide: false, gap: 0.05 });
 const hang = (k, x, z, h, yaw = 0, model = 'run25_hang') => k.deco(model, x, h, z, yaw);
 
 /** Posadzka holu: płytki HEX w ciemnej ramie prowadzą od drzwi przez bramkę do organizmu. */
@@ -241,7 +240,7 @@ function hall(k) {
   wallDecal(k, 'hall', 'e', 10.2, 5.25, 'run25_chart', 1.7, 2.26);
   box(k, 0, 4.75, -5.7, 4.2, 1.15, 0.14, 'bio_frame', still);
   decal(k, 'bio_sign_eden', 0, 4.75, -5.615, 4, 1, 0);
-  light(k, 0, 4.4, -4.6, GREEN, 5, 5);
+  light(k, 0, 4.6, -5.15, GREEN, 5, 5);
   for (const z of [16, 0]) strip(k, 0, z, BIG, 'x', '#eef4ff', 7, 11, z === 0 ? { pattern: 'fail', strength: 0.45 } : undefined);
   light(k, 6.2, 1.4, 5.4, BLUE, 5, 6);
   light(k, -6.2, 1.4, 5.4, GREEN, 5, 6);
@@ -271,14 +270,17 @@ function entryZone(k) {
   }
   hang(k, -4.6, 13.6, BIG, 0.7);
   hang(k, 5.2, 15.6, BIG, 2.2);
-  light(k, 0, 3.6, 17.6, '#ffd9a0', 9, 8);
+  light(k, 0, BIG - 0.55, 17.4, '#ffd9a0', 9, 8);
 }
 
 /** Organizm matka: rozsadzony zbiornik pośrodku holu, punkt centralny i osłona. */
 const HEART_Z = 6.2;
 function heart(k) {
   k.deco('run25_heart', 0, 0, HEART_Z, 0);
-  for (const [w, d] of [[4.5, 1.8], [3.4, 3.4], [1.8, 4.5]]) box(k, 0, 2.05, HEART_Z, w, 4.1, d, 'metal', hidden);
+  for (const [w, d] of [[4.5, 1.8], [3.4, 3.4], [1.8, 4.5]]) {
+    box(k, 0, 0.25, HEART_Z, w, 0.5, d, 'metal', hidden);
+    box(k, 0, 2.3, HEART_Z, w === 4.5 ? w : w * 0.87, 3.6, d * 0.87, 'metal', hidden);
+  }
   k.light(0, 5.7, HEART_Z, ALARM, 16, 10, { priority: 10 });
   k.light(2.6, 1.9, HEART_Z + 2.6, GREEN, 12, 9, { floorY: 0, priority: 9 });
   k.light(-2.6, 1.9, HEART_Z - 2.6, '#8a5cff', 12, 9, { floorY: 0, priority: 9 });
@@ -293,14 +295,14 @@ function cellLab(k) {
   put(k, 'brc_microscope_bench', -22, 0, 15, PI);
   against(k, 'cell', 'w', 16, 'lab_chem_fume_hood');
   against(k, 'cell', 'w', 11.4, 'brc_sample_rack_b');
-  against(k, 'cell', 's', -26.4, 'brc_sample_fridge');
+  against(k, 'cell', 's', -26.4, 'bw_sample_fridge');
   against(k, 'cell', 's', -18.4, 'lab_centrifuge_bench');
   against(k, 'cell', 's', -22.4, 'lab_classified_cabinet');
   put(k, 'off_office_chair', -22.4, 0, 13.6, 0.4);
   k.deco('brc_fungus', -24, 0, 12.4, 0.3);
   put(k, 'bw_med_cart', -18, 0, 11, 0.4);
   k.deco('brc_roots_b', -26, 0, 18.2, 0.2);
-  wallDeco(k, 'cell', 'w', 19.2, 'run25_vines_low_b');
+  wallDeco(k, 'cell', 'w', 17.8, 'run25_vines_low_b');
   wallDecal(k, 'cell', 's', -20.4, 2.3, 'run25_chart', 1.2, 1.6);
   wallDecal(k, 'cell', 'n', -17.8, 1.9, 'bio_growth_monitor', 0.8, 0.45);
   strip(k, -22, 13, H);
@@ -340,9 +342,8 @@ function storage(k) {
   put(k, 'trm_crate_bio', 13.6, 0, 11.6, -0.3);
   put(k, 'trm_crate_secure', 13.4, 0, 16.4, 0.5);
   k.deco('brc_fungus_b', 12, 0, 14.6, 0.6);
-  wallDeco(k, 'storage', 'e', 10.4, 'run25_vines_low_a');
   wallDecal(k, 'storage', 'e', 12.6, 1.9, 'bio_hazard_sign', 0.9, 0.6);
-  wallDecal(k, 'storage', 's', 10.4, 1.6, 'bio_project_eden', 0.36, 0.48);
+  wallDecal(k, 'storage', 's', 10.4, 2.45, 'bio_project_eden', 0.36, 0.48);
   alarm(k, 12, H - 0.3, 9);
   strip(k, 12, 15, H, 'x', '#eef4ff', 3, 6, { pattern: 'buzz', strength: 0.3 });
 }
@@ -350,6 +351,7 @@ function storage(k) {
 function quarantine(k) {
   put(k, 'lab_decon_shower', 22.5, 0, 9.6, 0);
   for (let x = 20.2; x <= 23.81; x += 0.3) box(k, x, 1.7, 16.4, 0.05, 3.4, 0.05, 'metal', still);
+  for (const x of [20.1, 23.9]) box(k, x, H / 2, 16.4, 0.14, H, 0.18, 'bio_frame', still);
   box(k, 22, 3.45, 16.4, 3.8, 0.1, 0.1, 'metal', still);
   put(k, 'pr_bunk', 19.4, 0, 18.6, Q);
   put(k, 'pr_bunk_broken', 25, 0, 18.6, Q);
@@ -373,21 +375,21 @@ function tech(k) {
   against(k, 'tech', 's', -24.6, 'brc_root_pipes');
   wallDeco(k, 'tech', 'n', -26, 'run25_vines_low_a');
   wallDeco(k, 'tech', 'w', 5, 'run25_vines_low_b');
-  wallDeco(k, 'tech', 's', -26.8, 'run25_vines_low_b');
+  wallDeco(k, 'tech', 's', -26.1, 'run25_vines_low_b');
   hang(k, -24, -1, H, 0.3);
   hang(k, -19, 3, H, 1.2);
   wallDecal(k, 'tech', 'e', -3, 2.75, 'bio_hazard_sign', 0.9, 0.6);
   strip(k, -22, 1, H, 'z', '#cfe0ff', 4, 7, { pattern: 'buzz', strength: 0.35 });
   k.fx('sparks', -18.4, 1.4, 6.2, 0.4);
   against(k, 'tech', 'e', -3, 'lab_hazmat_suit_rack');
-  for (const x of [-26, -20]) k.deco('city_pipe_run', x, H - 0.3, 7.6, Q);
+  for (const y of [3.24, 3.48]) box(k, -22, y, 7.54, 11.6, 0.14, 0.14, 'metal', still);
   put(k, 'trm_tool_cart', -22, 0, 4.4, 0.5);
   put(k, 'brc_robot_broken', -24.6, 0, 3, 1.8);
   k.fx('steam', -24, 0.6, 7.4, 0.4);
 }
 
 function samples(k) {
-  for (const z of [-4, -1.8, 3.4, 5.4]) against(k, 'samples', 'w', z, 'brc_sample_fridge');
+  for (const z of [-4, -1.8, 3.4, 5.4]) against(k, 'samples', 'w', z, 'bw_sample_fridge');
   against(k, 'samples', 'e', 6, 'brc_sample_rack');
   against(k, 'samples', 'e', -1.5, 'brc_sample_rack_b');
   put(k, 'brc_tank_broken', -11.4, 0, -2.6, 0.3);
@@ -398,8 +400,8 @@ function samples(k) {
   k.deco('brc_fungus', -14.4, 0, -5, 0.6); // pnącze 3,7 m zachodziło na drzwi
   wallDeco(k, 'samples', 'n', -9.9, 'run25_vines_low_b');
   wallDeco(k, 'samples', 's', -10.4, 'run25_vines_low_a');
-  hang(k, -12.4, 0.4, H, 0.8);
-  hang(k, -10, 5.8, H, 2.2);
+  hang(k, -13.35, 0.4, H, 0.8);
+  hang(k, -10.2, 4.3, H, 2.2);
   strip(k, -12, 1, H, 'z', '#eef4ff', 4, 7);
   light(k, -11.4, 1.2, -2.6, '#8a5cff', 3, 5);
 }
@@ -421,7 +423,7 @@ function observation(k) {
   light(k, 12, 1.4, -4, BLUE, 3, 5);
   npc(k, 'scientist', 14.6, 5.6, -2.4, 'cowering');
   against(k, 'observation', 's', 10, 'lab_classified_cabinet');
-  against(k, 'observation', 'w', 5.5, 'brc_sample_fridge');
+  against(k, 'observation', 'w', 5.5, 'bw_sample_fridge');
   k.deco('blk_papers', 12, 0, 1, 0.6);
 }
 
@@ -446,30 +448,38 @@ function genetics(k) {
 function greenhouse(k) {
   // Szklarnia: rośliny nietypowych kształtów rozsadzają donice, pnącza i korzenie wchodzą na białe ściany.
   for (const [m, x, z, yaw] of [
-    ['bio_banana', -24, -16, 0.4], ['bio_palm_low', -9, -17.05, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
-  ]) put(k, m, x, 0, z, yaw);
+    ['bio_banana', -24.4, -16.6, 0], ['bio_palm_low', -9, -17.05, 1.2], ['bio_bamboo', -26.4, -8.6, 0], ['bio_bush_blue', -14, -8.6, 0.6],
+  ]) {
+    // Ogranicznik rabaty i pień, korona pozostaje przepuszczalna.
+    const width = m === 'bio_bamboo' ? 1.65 : 1.16;
+    box(k, x, 0.14, z, width, 0.28, width, 'bio_frame', still);
+    box(k, x, 0.29, z, width - 0.12, 0.04, width - 0.12, FO, still);
+    k.deco(m, x, 0.3, z, yaw);
+    const trunk = m === 'bio_bamboo' ? 1.2 : 0.27;
+    box(k, x, 0.9, z, trunk, 1.2, trunk, 'metal', { ...hidden, bullets: false });
+  }
   for (const [m, x, z] of [
     ['run25_trap', -19, -12], ['brc_plant_tall_b', -12.6, -14.6], ['brc_plant_low', -22.6, -9], ['brc_plant_low_b', -6.6, -9.4], ['run25_trap', -16, -17.4],
   ]) put(k, m, x, 0, z, x);
   for (const [m, x, z, yaw] of [
-    ['bio_fern', -20.6, -15, 0], ['bio_fern_lime', -10.6, -11.6, 1], ['brc_roots', -15, -12.4, 0.3], ['brc_roots_b', -23, -18.4, 1.6], ['brc_fungus', -13.4, -18.4, 0],
+    ['bio_fern', -20.6, -15, 0], ['bio_fern_lime', -10.6, -11.6, 1], ['brc_roots', -15, -12.4, 0.3], ['brc_roots_b', -22.4, -18.5, 0], ['brc_fungus', -13.4, -18.4, 0],
     ['brc_roots', -7, -14, 2.4], ['brc_fungus', -17.6, -7.4, 2],
   ]) k.deco(m, x, 0, z, yaw);
   for (const [m, x, z] of [['bio_mushrooms', -17, -9.6], ['bio_flowers_violet', -25.6, -12.4], ['bio_flowers_gold', -8, -12.8]]) put(k, m, x, 0, z, 0);
-  for (const x of [-22, -13]) {
+  for (const x of [-22, -15]) {
     k.deco('bio_grow_lamp', x, 0, -13.6, 0);
     box(k, x, 2.5, -13.6, 0.3, 5, 0.3, 'metal', hidden);
   }
   // Pnącza i grzyby na ścianach.
   for (const [side, along, m] of [
-    ['n', -26, 'run25_vines_a'], ['n', -21.2, 'run25_vines_low_b'], ['n', -11.6, 'run25_vines_a'], ['n', -8.6, 'run25_vines_low_b'], ['n', -5.6, 'run25_vines_a'],
+    ['n', -25.3, 'run25_vines_a'], ['n', -21.2, 'run25_vines_low_b'], ['n', -10.2, 'run25_vines_a'], ['n', -5.6, 'run25_vines_a'],
     ['w', -17.2, 'run25_vines_a'], ['w', -10.4, 'run25_vines_a'],
-    ['s', -26.2, 'run25_vines_a'], ['s', -17.6, 'run25_vines_a'], ['s', -10.1, 'run25_vines_low_b'], ['n', -16, 'run25_vines_low_b'],
+    ['s', -25.4, 'run25_vines_a'], ['s', -17.6, 'run25_vines_a'], ['s', -10.1, 'run25_vines_low_b'],
   ]) wallDeco(k, 'greenhouse', side, along, m);
   for (const [x, z, yaw] of [[-24, -9, 0.3], [-18, -15, 1.1], [-14, -10, 2], [-9, -16, 0.7], [-26, -17, 2.4], [-21, -12, 1.6], [-6, -12, 0.2]]) hang(k, x, z, BIG, yaw);
-  wallDecal(k, 'greenhouse', 'n', -16, 3.4, 'bio_nature_way', 6, 3);
+  wallDecal(k, 'greenhouse', 'n', -16, 4.83, 'bio_nature_way', 5.4, 2.7);
   light(k, -22, 4.4, -13.6, '#b9ff8a', 8, 11);
-  light(k, -13, 4.4, -13.6, '#b9ff8a', 8, 11);
+  light(k, -15, 4.4, -13.6, '#b9ff8a', 8, 11);
   light(k, -8, 2.6, -18, '#ffae1a', 3, 6, { pattern: 'buzz', strength: 0.2 });
   k.fx('drip', -18, BIG - 0.3, -10, 0.5);
   k.fx('steam', -24, 0.4, -18.6, 0.5);
@@ -531,7 +541,8 @@ function catwalk(k) {
   }
   for (const x of [15.2, 20.2]) box(k, x, (WALK - 0.2) / 2, -7.9, 0.12, WALK - 0.2, 0.12, 'bio_frame', still);
   k.light(14, WALK + 1.6, -7.2, ALARM, 5, 6, { floorY: WALK });
-  k.light(23, WALK + 2, -8.6, GREEN, 5, 7, { floorY: WALK });
+  panel(k, 23, -8.6, BIG, 'z');
+  k.light(23, BIG - 0.55, -8.6, GREEN, 5, 7, { floorY: WALK });
 }
 
 /* ───────────── elementy interaktywne ───────────── */
@@ -579,7 +590,7 @@ function growth(k) {
   put(k, 'run25_tank_sleeper', 23.8, 0, -9.7, 0);
   put(k, 'run25_tank_jelly', 1.6, 0, -8.4, 0);
   put(k, 'run25_tank_bloom', 4.8, 0, -10, 0);
-  put(k, 'brc_tank_broken', 17.4, 0, -9.6, 0.4);
+  put(k, 'brc_tank_broken', 18.2, 0, -9.6, 0);
   put(k, 'lab_anomaly_containment_pod', 15, 0, -11.6, 0.3);
   put(k, 'brc_robot_broken', 5.4, 0, -14.2, 2.1);
   put(k, 'run25_trap', 11.6, 0, -9.6, 0.4);
@@ -588,7 +599,12 @@ function growth(k) {
   k.deco('brc_roots', 20, 0, -8.6, 2.6);
   k.deco('brc_fungus_b', 14.6, 0, -9.2, 1.2);
   k.deco('brc_fungus', 3, 0, -13.6, 0.4);
-  k.deco('lab_ceiling_manifold', 9.8, BIG - 5.2, -17, 0);
+  // Kolektor podwieszony nad kapsułami, bez pionów w świetle wyjścia.
+  for (const z of [-18.8, -17.2]) {
+    box(k, 10, BIG - 0.55, z, 6, 0.24, 0.24, 'metal', still);
+    for (const x of [7.2, 12.8]) box(k, x, BIG - 0.22, z, 0.16, 0.44, 0.16, 'bio_frame', still);
+  }
+  for (const x of [8.8, 11.4]) box(k, x, BIG - 0.55, -18, 0.18, 0.18, 1.6, 'bio_frame', still);
   for (const [side, along, m] of [
     ['e', -17.6, 'run25_vines_b'], ['n', 9.6, 'run25_vines_low_a'], ['n', 21.4, 'run25_vines_a'],
   ]) wallDeco(k, 'growth', side, along, m);

@@ -155,7 +155,7 @@ export function applyCampaign(layout) {
     desk('CHÓR: 3 DNI', C.amber, span(M[16], M[17])),
     desk('BULWAR — ZACIEMNIENIE', C.green, span(M[17])),
     text('K-112', -12.3, 1.5, 20.96, 0.7, PI, C.violet, span(M[4], M[8])),
-    text('UMOWA TYMONA', -46.6, 1.9, -8.96, 1.25, 0, C.white, span(M[7], M[9])),
+    text('UMOWA TYMONA', -46.6, 1.9, -8.75, 1.25, 0, C.white, span(M[7], M[9])),
     text(
       'MAGAZYN · KLUCZ U SZRONA',
       // Tymon siedzi za roletą zbrojowni; klucz ma tylko kapitan.
@@ -228,7 +228,7 @@ export function applyCampaign(layout) {
   layout.panels.push({
     kind: 'screen',
     texture: 'screen_comms',
-    position: { x: -45.2, y: 2, z: -8.96 },
+    position: { x: -45.2, y: 2, z: -8.75 },
     size: { w: 0.9, h: 0.54 },
     yaw: 0,
     after: M[1],

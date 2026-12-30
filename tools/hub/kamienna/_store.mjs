@@ -106,7 +106,6 @@ function counter(L) {
   poster('wh_poster_days', r.x0 + 0.02, 1.75, -19.7, 0.76, 1.14, Q);
   poster('trm_iskra_label', -20.75, 2.1, r.z1 - 0.02, 1.2, 0.8, PI);
   furn(L, 'kz_tool_cart', r.x0 + 0.42, 0, -15.3, Q);
-  furn(L, 'kz_ladder', r.x0 + 0.42, 0, -17.25, Q);
   decor(L, 'kz_breaker', r.x0 + 0.01, 0.6, -18.4, Q, { scale: 0.75 });
   hangLamp(L, -25.6, 2.8, -16.6, 'white', H, 1.4);
   light(L, -25.4, 2.7, -16.6, C.white, 14, 8, { cone: true, priority: 3 });

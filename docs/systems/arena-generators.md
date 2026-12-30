@@ -261,6 +261,14 @@ do obejrzenia w `tests/e2e/mapWalk.spec.ts`. W trybie debug otwórz np.
 [Audyt run12–run22](../maps/audyt-2026-12-29.md#run12run22) zawiera
 werdykty i wyniki sondy.
 
+Na mapach `run23`–`run27` rozstaw mebli i źródeł światła pozostaje w generatorze
+danej areny. Nie dodawaj tam kolejnego przebiegu `finishRun`. Może zastawić
+przyciski, ekrany i dojścia. Własne przekroje stoisk, krzeseł i kasy
+zostawiają przestrzeń nad ladami i siedziskami. Na run25 bryły paneli
+powstają dopiero po wyborze ostatecznej okładziny, a na run27 obie warstwy
+sterty gruzu są dostępne dla nawigacji. Zmiany sprawdzają
+`mapAuditA4.test.ts` i [kadry kontrolne audytu](../maps/audyt-2026-12-29.md#run23run27-i-kamienna).
+
 `checkArena(arena, metadata, { profile: 'run' })` (CLI wybiera go sam dla generatorów z
 `run/`) zastępuje progi dużych aren (240–450 m, 40 000 m², ≥16 spawnów). Profil dużych
 aren jest bez zmian. Progi (`RUN_PROFILE` w `lib/check.mjs`):

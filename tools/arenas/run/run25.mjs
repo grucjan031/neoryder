@@ -62,14 +62,26 @@ export default function generate() {
         Math.abs(o.position.x - d.position.x) < (side ? out : along) && Math.abs(o.position.z - d.position.z) < (side ? along : out);
       if (flat.some((o) => near(o, 1.9, 0.4)) || tall.some((o) => near(o, 1.6, 0.9))) d.model = 'run25_wall_lab';
     }
+    // Dopiero po wyborze ostatecznego panelu powstaje bryła jego wystającej części.
+    for (const { model, position: p, yaw } of decor) {
+      if (!/^run25_wall_(pipes|broken)$/.test(model)) continue;
+      const side = Math.abs(Math.sin(yaw)) > 0.5;
+      blocks.push({
+        material: 'metal', visible: false, walkable: false, bullets: false,
+        position: vec(p.x + Math.sin(yaw) * 0.17, 1.9, p.z + Math.cos(yaw) * 0.17),
+        size: vec(side ? 0.34 : 2.8, 3.7, side ? 2.8 : 0.34),
+      });
+    }
     return { blocks, decor };
   });
-  const arm = [[-2.87, -2.13], [2.13, 2.87]];
   bodyBlocks(k.arena, {
-    lab_ceiling_manifold: arm.flatMap(([x0, x1]) => [[-2.62, -1.88], [1.88, 2.62]].map(([z0, z1]) => [x0, x1, 0, 5.2, z0, z1])),
     run25_heart: [[-2.8, -2.2, 0, 0.6, -0.6, 0.8], [2.2, 2.7, 0, 0.6, -0.6, 0.6], [-2.1, 2.1, 0, 0.9, -1.6, 1.5]],
   });
-  fitBodies(k.arena);
+  // Odłamki wokół dna tworzyły kieszeń bez wyjścia po wskoczeniu do rozbitego zbiornika.
+  fitBodies(k.arena,
+    (d) => d.model === 'brc_tank_broken' && d.position.x > 0,
+    (model) => ['brc_robot_broken', 'lab_cocoon_breached'].includes(model),
+  );
   return k.arena;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

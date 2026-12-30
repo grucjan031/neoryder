@@ -13,6 +13,7 @@ import {
   glow,
   column,
   hangLamp,
+  hangLantern,
   light,
   mblock,
   neonText,
@@ -161,7 +162,7 @@ function homes(L) {
   furn(L, 'kz_range_weights', 20.2, 0, -10.25, 0, { h: 0.6, inset: 0.1 });
   decor(L, 'kz_range_rail', 20.8, 2.08, -9.2, 0, { scale: 1.2 });
   // Ciepły stół z amunicją wśród błękitu poligonu.
-  hangLamp(L, 20.6, 2.5, -12, 'amber', 5, 0.6);
+  hangLamp(L, 20.6, 3.18, -12, 'amber', 5, 0.6);
   light(L, 20.6, 2.3, -11.7, C.amber, 9, 5, {
     flicker: { pattern: 'fail', strength: 0.4, periodS: 19 },
   });
@@ -259,7 +260,7 @@ function camp(L) {
     glow(L, 'soft', wx, 4.6, -10.44, 2.2, 1.6, 0, C[tone], 0.3);
   }
   neonText(L, 'OSTATNI KURS', -8.2, 3.62, -10.45, 3.6, 0.6, 0, C.violet);
-  decor(L, 'kz_ladder', -18.95, 0, -11.2, -Q);
+  furn(L, 'kz_ladder', -18.95, 0, -11.2, -Q, { fit: true });
   decor(L, 'kz_ac_unit', -16, 6, -10.2, 0);
   decor(L, 'kz_dish', x + 1.4, 7.79, -11.4, 0.3);
   // Pralnia Bogny: bębny pod schodami, kosze, sznur.
@@ -319,7 +320,7 @@ function trainRoof(L) {
   const visibleFrom = { x0: -28, x1: 40, z0: -13.5, z1: 13.5 };
   light(L, -3.9, y + 1.3, TRAIN_Z, C.amber, 8, 6, { floorY: y, visibleFrom });
   light(L, 12, y + 1.2, TRAIN_Z, C.amber, 6, 5, { floorY: y, visibleFrom });
-  decor(L, 'kz_ladder', -10.7, 0, 6.3, PI, { scale: 0.85 });
+  furn(L, 'kz_ladder', -10.7, 0, 6.3, PI, { scale: 0.85, fit: true });
 }
 /** Lampy na górze nie liczą się dla kogoś, kto stoi jeszcze w śluzie. */
 const NEAR_DECK = { x0: -24, x1: 40, z0: -13.5, z1: 13.5 };
@@ -346,8 +347,8 @@ function deckLife(L) {
     visibleFrom: NEAR_DECK,
   });
   furn(L, 'kz_kitchenette', 5.5, y, -12.65, 0, { scale: 0.95 });
-  decor(L, 'kz_lantern_amber', 16.4, y + 1.9, -9.9, 0);
-  light(L, 16.4, y + 1.7, -9.9, C.amber, 7, 6, { floorY: y });
+  hangLantern(L, 'amber', 15.85, y + 1.9, -9.9, 12.9);
+  light(L, 15.85, y + 1.7, -9.9, C.amber, 7, 6, { floorY: y });
   furn(L, 'kz_toy_chest', 23.5, y, -12.55, 0);
   // Ściana sypialni, teatrzyk dzieci i latawce, których nie wolno puszczać na powierzchni.
   decor(L, 'kz_bunk_wall', 17.88, y, -12.97, 0);
@@ -400,7 +401,7 @@ function southSide(L) {
   furn(L, 'kz_ticket_booth', -2.3, 0, 11.85, PI);
   decor(L, 'kz_station_clock', -4, 5, 7.75, 0, { scale: 0.8 });
   furn(L, 'kz_stall_cloth', -8.3, 0, 11.9, PI, { h: 1.1, scale: 0.86 });
-  furn(L, 'kz_kids_fort', 12.9, 0, 11.7, PI);
+  furn(L, 'kz_kids_fort', 12.9, 0, 11.7, PI, { fit: true });
   // Łóżko Oli i Stasia stoi pod biegiem schodów, zaraz za fortem.
   furn(L, 'kz_kids_bed', KIDS_BED.x, 0, KIDS_BED.z, PI, { h: 0.3 });
   collider(L, 14.86, 16.34, 0.3, 1.05, 12.66, 12.78);
@@ -413,7 +414,7 @@ function southSide(L) {
   furn(L, 'kz_barrels', 26.6, 0, 11.6, 0);
   decor(L, 'kz_pipe_manifold', 25.8, 3, 12.66, PI);
   // Tor kończy się przed pomostem.
-  for (const z of [-3.5, 3.5]) furn(L, 'kz_track_buffer', -23.4, Y.pit, z, Q);
+  for (const z of [-3.5, 3.5]) furn(L, 'kz_track_buffer', -23.4, Y.pit, z, Q, { fit: true });
 
   // Stragan Marka, pranie, graty za składem.
   furn(L, 'kz_stall_parts', -12, 0, 11.6, PI, { h: 1.1 });
@@ -555,7 +556,10 @@ function murals(L) {
     const yaw = s < 0 ? 0 : PI;
     panel(L, 'poster', id, x, y, z, w, h, yaw, { glow: 0.3 });
     glow(L, 'down', x, y + 0.5, z - s * 0.05, w + 2, h + 2, yaw, C[tone], 0.16);
-    hangLamp(L, x, y + h / 2 + 0.25, s * 12.6, tone, y + h / 2 + 1.1, w * 0.5);
+    const top = y + h / 2 + 1.4;
+    box(L, x - w / 4, x + w / 4, top, top + 0.06,
+      ...[s * 12.5, s * 12.98].sort((a, b) => a - b), 'metal');
+    hangLamp(L, x, y + h / 2 + 0.25, s * 12.6, tone, top, w * 0.5);
   };
   paint('met_mural_iskra_hall', -8, 4.5, 6.9, 2.3, 1, 'amber');
   paint('kz_mural_lamplighter', -16, 6, 5.2, 2.6, 1, 'amber');

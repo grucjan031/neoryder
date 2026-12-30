@@ -14,6 +14,11 @@ for (const [map, x, z, yaw, pitch, floor] of [
   ['run20', 12.2, -7.2, 39, -14, 7.2],
   ['run21', 6.9, 6.3, 174, -4, 0],
   ['run22', 14.5, 15.7, 0, 0, 0],
+  ['run23', 20.12, -19.08, -9, -5, 0],
+  ['run24', 2.63, -3.97, -27, -4, 3.7],
+  ['run25', -16.08, -10.85, 0, 18, 0],
+  ['run26', -25.43, -1.23, 90, 0, 0],
+  ['run27', -3.02, -7.38, 0, 12, 0],
 ] as const) {
   test(`${map} — stabilne podłoże w punkcie audytu`, async ({ page }) => {
     await page.goto(`/?scene=map-walk&map=${map}&debug=1&fx=lite`);
@@ -81,3 +86,32 @@ test('misja m01-maszty ładuje się bez wrogów', async ({ page }) => {
   expect(pos.y).toBeLessThan(2);
   await page.screenshot({ path: 'test-results/map-walk-m01.png' });
 });
+
+for (const expanded of [false, true]) {
+  const variant = expanded ? 'hideout-expanded' : 'hideout';
+  test(variant + ' — przejście przy namiotach obozu', async ({ page }) => {
+    const params = expanded ? '&upgrades=all&strength=384' : '&strength=0';
+    await page.goto('/?scene=hub&debug=1&fx=lite' + params);
+    await expect
+      .poll(() => page.evaluate(() => window.__neoryder?.sceneId()), {
+        timeout: LOAD_TIMEOUT,
+      })
+      .toBe('hub');
+    await waitSimSteps(page, 10);
+    await page.evaluate(() =>
+      window.__neoryder!.command('hub tp -39.2 23 180 0 -4.8'),
+    );
+    await waitSimSteps(page, 30);
+    await page.screenshot({
+      path: 'test-results/map-walk-' + variant + '.png',
+    });
+    await page.keyboard.down('w');
+    await waitSimSteps(page, 90);
+    await page.keyboard.up('w');
+    const p = (await page.evaluate(() =>
+      window.__neoryder!.query('playerPos'),
+    )) as { x: number; y: number; z: number };
+    expect(p.z).toBeGreaterThan(27);
+    expect(p.y).toBeCloseTo(-3.9, 0);
+  });
+}

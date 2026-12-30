@@ -69,7 +69,7 @@ const ring = (s, x, z, r, list, o = {}) =>
 /** Ławka przy stole: miejsca wzdłuż X, twarzą do blatu. */
 const bench = (x, z, side, seats) =>
   seats.forEach(([dx, s, clip]) =>
-    one(s, clip, x + dx, z + side * 0.84, side > 0 ? 180 : 0, {
+    one(s, clip, x + dx, z + side * 0.89, side > 0 ? 180 : 0, {
       prop: clip === 'eat' ? 'bowl' : undefined,
     }),
   );
@@ -77,7 +77,7 @@ const bench = (x, z, side, seats) =>
 function kitchen() {
   zone('kitchen', () => {
     one(2, 'work', -53.4, 11.55, 180, { pool: 'medic' });
-    one(3, 'work', -51.2, 11.55, 180, { pool: 'work' });
+    one(3, 'work', -50.2, 11.55, 180, { pool: 'work' });
   });
   zone('queue', () => {
     one(1, 'idle', -54.4, 14.2, 180, { prop: 'bowl', clip: 'read' });
@@ -93,13 +93,13 @@ function kitchen() {
   });
   zone('mess', () => {
     bench(-53.7, 17.6, -1, [
-      [-0.95, 1, 'eat'],
-      [-0.05, 1, 'sitTalk'],
-      [0.9, 3, 'eat'],
+      [-1, 1, 'eat'],
+      [0, 1, 'sitTalk'],
+      [1, 3, 'eat'],
     ]);
     bench(-53.7, 17.6, 1, [
-      [-0.8, 1, 'sitTalk'],
-      [0.2, 2, 'eat'],
+      [-1, 1, 'sitTalk'],
+      [0, 2, 'eat'],
       [1, 4, 'sit'],
     ]);
     bench(-53.7, 20.1, -1, [
@@ -107,13 +107,13 @@ function kitchen() {
       [0.8, 4, 'eat'],
     ]);
     bench(-53.7, 20.1, 1, [
-      [-0.3, 2, 'eat'],
-      [0.75, 3, 'sitTalk'],
-      [-1.1, 5, 'sit'],
+      [0, 2, 'eat'],
+      [1, 3, 'sitTalk'],
+      [-1, 5, 'sit'],
     ]);
     bench(-57.6, 16.4, 1, [
-      [-0.9, 3, 'eat'],
-      [0.1, 3, 'sitTalk'],
+      [-1, 3, 'eat'],
+      [0, 3, 'sitTalk'],
       [1, 5, 'eat'],
     ]);
     bench(-57.6, 16.4, -1, [
