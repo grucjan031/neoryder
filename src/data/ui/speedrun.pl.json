@@ -17,5 +17,9 @@
   "columns": ["Miejsce", "Czas", "Data"],
   "retry": "Jeszcze raz",
   "back": "Wróć do kryjówki",
-  "failure": "Próba nieudana."
+  "failure": "Próba nieudana.",
+  "splits": "Międzyczasy",
+  "splitColumns": ["Cel", "Czas", "Różnica"],
+  "pace": { "faster": "szybciej", "slower": "wolniej", "even": "równo" },
+  "decimal": ","
 }

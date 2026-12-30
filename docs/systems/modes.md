@@ -374,6 +374,16 @@ Na tablicy ukończona misja dostaje drugi przycisk w swoim kafelku. Przycisk pok
 
 Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy wypłaca od razu wszystkie nowo zdobyte progi (brąz 10 NOX, srebro +20, złoto +50), więc bezpośrednie złoto daje pełne 80 NOX bez kary za pominięcie niższych medali. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
 
+### Duch najlepszej próby
+
+Przy nowym rekordzie gra zapisuje przebieg próby (gdy misja ma rekord, ale nie ma ducha, zapisuje pierwszą ukończoną próbę i podmienia ją na każdą szybszą): co 0,1 s czasu misji pozycję stóp (cm), obrót (stopnie) i stan (stoi, biegnie, ślizg, skok, doskok) różnicowo, plus moment ukończenia każdego celu. W kolejnej próbie obok biegnie cyjanowy hologram z krótką smugą. Jest tylko obrazem (`src/render/ghostView.ts`): bez cienia, kolizji i wpływu na symulację, RNG i sumy odtworzeń; ściany go zasłaniają. Zanika od 2 m od kamery, a po dobiegnięciu do końca rozprasza się. Skok pozycji w jednym kroku (teleport) to przerwa: duch czeka i przeskakuje. Po 15 min nagrywanie ustaje.
+
+Po każdym celu zegar przez 2,5 s pokazuje różnicę do najlepszej próby ze znakiem i ikoną, a podsumowanie ma tabelę międzyczasów. Ustawienie rozgrywki „Duch najlepszej próby” (domyślnie włączone) chowa sylwetkę; międzyczasy zostają. Podczas odtwarzania zapisu próby duch jest wyłączony.
+
+Zapis (`src/core/ghostSave.ts`): osobny rekord `ghost:<missionId>` z własną wersją, jedna próba na misję. Uszkodzony rekord oznacza brak ducha; rekord nowszej wersji nie jest nadpisywany. Rekord pamięta skrót liczb mapy: po zmianie mapy sylwetka nie pojawia się, a międzyczasy służą dalej do porównania. Po nieudanym odczycie wolniejsza próba nie nadpisuje zapisu. Liczby: `tuning.ghost`.
+
+W trybie debug `ghost fake [przewaga s]` tworzy ducha biegnącego przez cele bieżącej misji (domyślnie 1 s przed graczem); nie zapisuje się. `query('ghost')` podaje liczbę próbek, wczytaną próbę i widoczność.
+
 ### Progi w sekundach
 
 Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 na Normalnym bez assist. Przy porażce decyduje model. Złoto wynosi 110% podstawy, co najmniej sumę obowiązkowych timerów. Srebro i brąz wynoszą 135% i 180% niezaokrąglonego złota. Każdy próg zaokrąglamy w górę do 5 s. Jeśli brąz po zaokrągleniu jest krótszy niż ukończona próba normalna, podnosimy go do 110% czasu bota, również w górę do 5 s.

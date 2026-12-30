@@ -789,6 +789,7 @@ describe('settings', () => {
       flashes: true,
       cameraTilt: true,
       missionHints: true,
+      speedrunGhost: true,
       minimap: { enabled: true, size: 'medium', rotate: true },
       seenMissionHints: {},
       quality: 'medium',

@@ -89,6 +89,7 @@ import type { LevelDefinition } from '../world/levelSchema';
 import { speedrun } from '../world/speedrun';
 import { showRaceSummary } from '../ui/speedrunSummary';
 import { SpeedrunClock } from '../ui/hudSpeedrun';
+import { MissionGhost } from './missionGhost';
 import speedrunText from '../data/ui/speedrun.pl.json';
 import { missionDefinitions } from '../world/missions';
 import type {
@@ -941,6 +942,7 @@ export class MissionScene implements Scene {
   private timed = false;
   private raceRecord?: ReturnType<MetaManager['serialize']>['speedrun'][string];
   private raceClock?: SpeedrunClock;
+  private ghost?: MissionGhost;
   private firstDown = false;
   private radio?: MissionRadio;
   private lastStealth?: boolean;
@@ -1653,6 +1655,26 @@ export class MissionScene implements Scene {
     if (this.timed && thresholds && typeof document !== 'undefined') {
       this.raceClock = new SpeedrunClock(thresholds.gold);
       document.querySelector('.mission-goals')?.prepend(this.raceClock.root);
+    }
+    // Odtworzenie zapisu próby pokazuje ją bez ducha.
+    if (this.timed && !params.has('replay')) {
+      this.ghost = new MissionGhost({
+        missionId,
+        level: this.level,
+        objectives: definition.objectives,
+        states: () => this.objectives(),
+        player: () => this.room!.playerView,
+        tuning: ctx.tuning,
+        store: this.store.ghost,
+        three,
+        camera: ctx.camera,
+        loadModels: this.options.loadModels !== false,
+        commands: ctx.commands,
+        debug: ctx.debug,
+        clock: this.raceClock,
+      });
+      await this.ghost.load();
+      if (this.disposed) return;
     }
     this.registerCommands();
     this.state = 'playing';
@@ -2660,6 +2682,7 @@ export class MissionScene implements Scene {
     if (this.room instanceof MissionRoom && !(this.room instanceof PionRoom))
       this.room.clearFallenEnemies();
     this.room!.step(dt, input);
+    this.ghost?.step(this.snapshot.elapsedS);
     if (this.timed && this.state !== 'playing') return;
     if (!this.debugNoFail && this.escortRoom?.escortHealth.dead) {
       this.failureMessage = ESCORT_LOST;
@@ -2929,6 +2952,7 @@ export class MissionScene implements Scene {
       );
     });
     this.raceClock?.update(this.snapshot.elapsedS);
+    this.ghost?.render(alpha, frameDt ?? SIM_DT);
     this.direction?.setStatus(
       this.state,
       this.saveError,
@@ -3066,18 +3090,23 @@ export class MissionScene implements Scene {
     result: Parameters<typeof showRaceSummary>[1],
   ): void {
     if (this.disposed || typeof document === 'undefined') return;
-    this.disposeSummary = showRaceSummary(this.definition, result, {
-      retry: () =>
-        this.navigate(
-          `?${new URLSearchParams({
-            scene: 'mission',
-            mission: this.definition.id,
-            speedrun: '1',
-            seed: this.snapshot.seed,
-          })}`,
-        ),
-      back: () => this.navigate('?scene=hub'),
-    });
+    const splits = this.ghost?.summary();
+    this.disposeSummary = showRaceSummary(
+      this.definition,
+      { ...result, splits },
+      {
+        retry: () =>
+          this.navigate(
+            `?${new URLSearchParams({
+              scene: 'mission',
+              mission: this.definition.id,
+              speedrun: '1',
+              seed: this.snapshot.seed,
+            })}`,
+          ),
+        back: () => this.navigate('?scene=hub'),
+      },
+    );
   }
 
   private async finish(): Promise<void> {
@@ -3102,6 +3131,8 @@ export class MissionScene implements Scene {
         this.saveError = String(error);
         return;
       }
+      await this.ghost?.finish(result);
+      if (this.disposed) return;
       this.state = 'summary';
       this.saveError = null;
       this.showTimedSummary(result);
@@ -3797,6 +3828,7 @@ export class MissionScene implements Scene {
             state: this.state,
           }
         : null;
+    if (name === 'ghost') return this.ghost?.status() ?? null;
     if (name === 'saveError') return this.saveError;
     if (name === 'savePending')
       return this.pendingWrites > 0 || this.state === 'settling';
@@ -3861,6 +3893,7 @@ export class MissionScene implements Scene {
     this.chaseClock?.remove();
     this.clockPanel?.remove();
     this.raceClock?.root.remove();
+    this.ghost?.dispose();
     this.failureDialog?.remove();
     for (const view of this.objectiveNpcs) view.dispose();
     this.terminal?.dispose();

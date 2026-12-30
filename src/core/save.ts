@@ -44,6 +44,13 @@ import {
   type BoardResult,
   type EndlessScore,
 } from './endlessSave';
+import {
+  decodeGhost,
+  ghostKey,
+  isFutureGhost,
+  type GhostRun,
+  type GhostSavePort,
+} from './ghostSave';
 
 export type {
   ChallengeHistory,
@@ -176,6 +183,8 @@ export interface SaveStore {
   /** Historia wyzwania dnia: osobny rekord `challenge` z własną wersją. */
   challenge?: ChallengeSavePort;
   endless?: EndlessSavePort;
+  /** Duch najlepszej próby „Na czas”: osobny rekord na misję. */
+  ghost?: GhostSavePort;
 }
 
 export const metaSchema: z.ZodType<MetaSave> = z.object({
@@ -575,7 +584,15 @@ export function createMemorySaveStore(): SaveStore {
   };
   let challenge: unknown = null;
   let endless: unknown = null;
+  const ghosts = new Map<string, GhostRun>();
   return {
+    ghost: {
+      load: async (missionId) =>
+        decodeGhost(structuredClone(ghosts.get(missionId)), missionId),
+      save: async (run) => {
+        ghosts.set(run.missionId, structuredClone(run));
+      },
+    },
     replays: {
       list: async (key = 'replays') => structuredClone(entries[key]),
       put: async (entry, key = 'replays') => {
@@ -714,7 +731,7 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       | MetaSave
       | RunSave
       | MissionSave
-      | ((raw: unknown) => MetaSave | ReplayEntry[] | null),
+      | ((raw: unknown) => MetaSave | ReplayEntry[] | GhostRun | null),
   ): Promise<void> {
     const db = await open();
     return new Promise((resolve, reject) => {
@@ -724,7 +741,11 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       let failure: unknown;
       request.onsuccess = () => {
         try {
-          if (key !== 'replays' && key !== 'replayImports') {
+          if (
+            key !== 'replays' &&
+            key !== 'replayImports' &&
+            !key.startsWith('ghost:')
+          ) {
             assertWritable(request.result);
             backupCorrupt(store, key, request.result);
           }
@@ -800,6 +821,14 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
   }
 
   return {
+    ghost: {
+      load: async (missionId) =>
+        decodeGhost(await readRaw(ghostKey(missionId)), missionId),
+      save: (run) =>
+        write(ghostKey(run.missionId), (raw) =>
+          isFutureGhost(raw) ? null : run,
+        ),
+    },
     endless: {
       loadBoard: async (profile) =>
         boardOrWarn(decodeEndless(await readRaw('endless')), profile),
@@ -937,6 +966,8 @@ export interface Settings {
   cameraTilt: boolean;
   autoReplay?: boolean;
   missionHints: boolean;
+  /** Hologram najlepszej próby w trybie „Na czas”. */
+  speedrunGhost: boolean;
   minimap: MinimapSettings;
   seenMissionHints: Record<string, string[]>;
   quality: 'low' | 'medium' | 'high';
@@ -1012,6 +1043,7 @@ export const settingsSchema = z.object({
   flashes: z.boolean().catch(true),
   cameraTilt: z.boolean().catch(true),
   missionHints: z.boolean().catch(true),
+  speedrunGhost: z.boolean().catch(true),
   minimap: minimapSettingsSchema.catch(defaultMinimap),
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
@@ -1048,6 +1080,7 @@ export const defaultSettings = (): Settings => ({
   cameraTilt: true,
   autoReplay: true,
   missionHints: true,
+  speedrunGhost: true,
   minimap: defaultMinimap(),
   seenMissionHints: {},
   quality: 'medium',

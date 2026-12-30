@@ -4405,6 +4405,29 @@ export const tuning = {
       stopPostHeightM: 4,
     },
   },
+  /** Duch najlepszej próby w trybie „Na czas”. */
+  ghost: {
+    /** Po tym czasie próby nagrywanie ustaje (s). */
+    limitS: 900,
+    /** Przesunięcie w jednym kroku uznawane za skok pozycji (m). */
+    breakStepM: 1.5,
+    runMinMps: 0.8,
+    /** Czas widoczności różnicy po celu (s). */
+    splitShowS: 2.5,
+    color: '#36dce7',
+    opacity: 0.55,
+    /** Zanikanie przy kamerze: pełny od `fadeFarM`, niewidoczny od `fadeNearM`. */
+    fadeFarM: 2,
+    fadeNearM: 0.9,
+    scanLineM: 0.07,
+    blendS: 0.15,
+    trailS: 0.8,
+    trailWidthM: 0.34,
+    dissolveS: 1.2,
+    fakeSpeedMps: 7,
+    /** Przewaga ducha z komendy `ghost fake` (s). */
+    fakeLeadS: 1,
+  },
 };
 export type Tuning = typeof tuning;
 

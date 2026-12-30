@@ -5,6 +5,7 @@ import text from '../data/ui/speedrun.pl.json';
 import { medals, raceTime, speedrun, type Medal } from '../world/speedrun';
 import { el, uniqueId } from './components/dom';
 import { uiButton } from './components/button';
+import { splitBadge } from './hudSpeedrun';
 import { createRunPanel } from './runPanel';
 import './runScreens.css';
 import './speedrun.css';
@@ -15,7 +16,14 @@ type RaceSummary = Pick<
   's' | 'previousS' | 'medal' | 'history' | 'reward' | 'rank'
 > & {
   failure?: string;
+  splits?: readonly RaceSplit[];
 };
+export interface RaceSplit {
+  label: string;
+  s: number;
+  /** null: brak wcześniejszego międzyczasu tego celu. */
+  deltaS: number | null;
+}
 
 export function medalBadge(medal: Medal | null): HTMLElement {
   const tier = medal ?? 'none';
@@ -45,6 +53,29 @@ function leaderboard({ history, rank }: RaceSummary): HTMLElement {
     const cell = body.insertRow().insertCell();
     cell.colSpan = text.columns.length;
     cell.textContent = text.emptyBoard;
+  }
+  scroll.append(table);
+  return scroll;
+}
+
+function splitTable(splits: readonly RaceSplit[]): HTMLElement {
+  const scroll = el('div', 'endless-board-scroll ui-scroll');
+  const table = el('table', 'endless-board race-splits');
+  table.createCaption().textContent = text.splits;
+  const headers = table.createTHead().insertRow();
+  for (const label of text.splitColumns) {
+    const th = el('th', undefined, label);
+    th.scope = 'col';
+    headers.append(th);
+  }
+  const body = table.createTBody();
+  for (const { label, s, deltaS } of splits) {
+    const row = body.insertRow();
+    row.insertCell().textContent = label;
+    row.insertCell().textContent = raceTime(s);
+    const delta = row.insertCell();
+    if (deltaS === null) delta.textContent = '—';
+    else delta.append(splitBadge(deltaS));
   }
   scroll.append(table);
   return scroll;
@@ -125,6 +156,7 @@ export function showRaceSummary(
     onClick: () => dialog.close(),
   });
   buttons.append(retry, back);
+  if (result.splits?.length) body.append(splitTable(result.splits));
   body.append(leaderboard(result), buttons);
   dialog.append(frame);
   dialog.addEventListener(

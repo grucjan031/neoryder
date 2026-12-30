@@ -274,6 +274,7 @@ export class SettingsScreen {
       case 'gameplay':
         settings.fov = base.fov;
         settings.minimap = base.minimap;
+        settings.speedrunGhost = base.speedrunGhost;
         break;
       case 'graphics':
         settings.quality = base.quality;
@@ -368,6 +369,14 @@ export class SettingsScreen {
         s.minimap.rotate,
         (value) => {
           s.minimap.rotate = value;
+        },
+      );
+      this.toggleRow(
+        text.speedrunGhost,
+        text.speedrunGhostHint,
+        s.speedrunGhost,
+        (value) => {
+          s.speedrunGhost = value;
         },
       );
     } else if (tab === 'graphics') {

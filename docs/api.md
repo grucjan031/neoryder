@@ -3629,6 +3629,10 @@ repairMetaState(raw: unknown): MetaState | null; // src/progression/metaRepair.t
 
 `saveMetaManager` odrzuca (`SaveRefusedError`), gdy profil w bazie zmienił się od ostatniego odczytu lub zapisu tej karty. `updatedAt` rośnie ściśle i służy jako numer wersji.
 
+## Duch „Na czas”
+
+`SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.
+
 ## Wyjście ze sceny i zaległe zapisy
 
 - `Scene.beforeLeave?(): Promise<unknown>`: menu pauzy („Menu główne”, „Kryjówka”) woła je przed zmianą strony i czeka najwyżej `tuning.run.rewardSaveTimeoutS`. Kryjówka ponawia nieudany zapis, rewanż dopisuje zaległe wyniki, a arena, rewanż i misja pokonanych wrogów.

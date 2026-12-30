@@ -17,5 +17,9 @@
   "columns": ["Rank", "Time", "Date"],
   "retry": "Try again",
   "back": "Return to hideout",
-  "failure": "Attempt failed."
+  "failure": "Attempt failed.",
+  "splits": "Split times",
+  "splitColumns": ["Objective", "Time", "Difference"],
+  "pace": { "faster": "faster", "slower": "slower", "even": "level" },
+  "decimal": "."
 }

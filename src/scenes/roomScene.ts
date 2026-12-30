@@ -3803,6 +3803,11 @@ export class RoomScene implements Scene {
     return this.player.id;
   }
 
+  /** Stan gracza bez kopii, tylko do odczytu w obrębie kroku lub klatki. */
+  get playerView(): Readonly<PlayerState> {
+    return this.player.view;
+  }
+
   playerSnapshot(): PlayerState {
     return structuredClone(this.player.getState());
   }
