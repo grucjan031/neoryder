@@ -687,7 +687,7 @@ function checkpoint(k) {
   put(k, 'off_security_turnstile', -21.6, 0, 16.5, 0, 0.75);
   put(k, 'off_security_turnstile', -14.4, 0, 16.5, 0, 0.75);
   k.deco('bw_stn_scanner_arch', -18, 0, 16.5, 0);
-  wallDecal(k, 'checkpoint', 's', -18, 3.55, 'trm_kurogane_stencil', 2, 1); // nad bryłą drzwi (wys. 3 m)
+  wallDecal(k, 'checkpoint', 's', -18, 3.92, 'trm_kurogane_stencil', 2, 1); // na nadprożu (od 3,4 m)
   for (const dx of [-0.7, 0.7])
     box(k, -18 + dx, 1.25, 16.5, 0.12, 2.5, 0.9, 'metal', hidden);
   against(k, 'checkpoint', 'e', 13, 'lab_security_desk');
@@ -908,7 +908,7 @@ function office(k) {
   put(k, 'blk_plant', -24.9, 0, -3.0, 0);
   against(k, 'office', 'e', 8.6, 'res_trophy_case_tall');
   wallDecal(k, 'office', 's', -26.5, 3.4, 'trm_kurogane_stencil', 2.4, 1.2);
-  wallDecal(k, 'office', 'n', -30, 3.4, 'trm_kurogane_stencil', 2.4, 1.2);
+  wallDecal(k, 'office', 'n', -30, 3.65, 'trm_kurogane_stencil', 2.4, 1.2);
   against(k, 'office', 'n', -34.4, 'off_filing_cabinet');
   against(k, 'office', 'n', -26, 'off_filing_cabinet');
   put(k, 'off_office_chair', -32.0, 0, 3.42, 0.3);
