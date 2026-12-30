@@ -12,6 +12,8 @@ export interface Scene {
   dispose(): void;
   query?(name: string): unknown;
   reset?(): void;
+  /** Kończy zapisy przed wyjściem z menu pauzy; zmiana sceny przeładowuje stronę i by je przerwała. */
+  beforeLeave?(): Promise<unknown>;
 }
 export type SceneFactory = () => Scene;
 /** Pobiera chunk sceny i zwraca jej fabrykę; `main.ts` buduje scenę dopiero po rendererze i kamerze. */

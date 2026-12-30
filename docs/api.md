@@ -2392,7 +2392,7 @@ Opis: `docs/systems/meta.md` (zapis i integracja), `docs/systems/run.md`.
 // src/progression/metaSave.ts — jedyna droga odczytu i zapisu meta (RunScene, kryjówka, komendy debug)
 loadMetaManager(store: SaveStore, bus?: EventBus, rules?: MetaRules): Promise<MetaManager>;
 // Brak zapisu → stan startowy z danych. Zapis nieczytelny (uszkodzony, nowszej wersji, błąd bazy)
-// → stan startowy + console.warn, bez nadpisywania zapisu do pierwszego saveMetaManager.
+// → stan startowy + console.warn, ale po błędzie odczytu istniejący zapis nie zostanie nadpisany (SaveRefusedError).
 saveMetaManager(store: SaveStore, manager: MetaManager, now?: () => number): Promise<void>;
 // MetaSave v3: zachowuje createdAt istniejącego zapisu, ustawia updatedAt. Migawka stanu powstaje w chwili
 // wywołania, a zapisy do jednego SaveStore idą kolejno (starszy stan nie nadpisze nowszego). Błąd odrzuca obietnicę.
@@ -3613,6 +3613,28 @@ Zdarzenie `player_footstep: { id: EntityId; point: Vec3; speed: number }` wysył
 Nowe pętle: `menu` (`audio/menuMusic.ts`, `startMenuMusic(): () => void`), `club` i `clubCombat`. Pole pokoju `music?: RoomMusic` = `{ calm?, combat?, boss?, stealth?, clearZone?: { minX, maxX, minZ, maxZ, fadeM } }` ma pierwszeństwo przed paletą misji. `RoomScene` wysyła przy starcie `room_music: { music: RoomMusic | null; next: 'combat' | 'boss' }`. `MusicDirector.muffledAt(point)` (0–1) mówi, jak bardzo muzyka jest za ścianą, a `MusicSystem.setMuffled(amount)` ustawia filtr dolnoprzepustowy. `MusicDirectorOptions.onNext?(id)` zapowiada utwór do wczytania: walkę lub bossa podczas spokoju, spokój podczas walki.
 
 `src/data/audio/uiSamples.json`: nazwa dźwięku interfejsu → lista `{ file, gain }`; `UiSounds` losuje kolejno i ma zapas w przepisie.
+
+## Pewny zapis (28 XII 2026)
+
+```ts
+// SaveStore
+saveMeta(data: MetaSave, check?: (saved: MetaSave | null) => void): Promise<void>;
+// `check` dostaje zapis obecny w bazie, w tej samej transakcji; wyjątek przerywa zapis.
+class SaveRefusedError extends Error {} // odmowa zapisu, gracz dostał już dokładny komunikat
+showSaveWarning(message: string): void;
+dismissSaveWarning(): void;
+claimRewardAndSave(store, manager, runId, cardId); // manager zmienia się dopiero po udanym zapisie
+repairMetaState(raw: unknown): MetaState | null; // src/progression/metaRepair.ts
+```
+
+`saveMetaManager` odrzuca (`SaveRefusedError`), gdy profil w bazie zmienił się od ostatniego odczytu lub zapisu tej karty. `updatedAt` rośnie ściśle i służy jako numer wersji.
+
+## Wyjście ze sceny i zaległe zapisy
+
+- `Scene.beforeLeave?(): Promise<unknown>`: menu pauzy („Menu główne”, „Kryjówka”) woła je przed zmianą strony i czeka najwyżej `tuning.run.rewardSaveTimeoutS`. Kryjówka ponawia nieudany zapis, rewanż dopisuje zaległe wyniki, a arena, rewanż i misja pokonanych wrogów.
+- `settled(work, timeoutS)` (`src/core/settled.ts`): czeka na koniec pracy albo na limit, nigdy nie rzuca.
+- `returnIdleTime(time)` (`src/ui/idleClockHost.ts`): oddaje do zegara kryjówki czas z rozliczenia, które odrzuciła kontrola dwóch kart.
+- `rematch` i `bestiary` w zapisie nie mają cichego `.catch`: uszkodzenie naprawia `repairMetaState`, z kopią i komunikatem.
 
 ## Zdarzenia na trasie
 

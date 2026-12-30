@@ -50,3 +50,13 @@ export function takeIdleTime(): { playMs: number; awayMs: number } {
   store(startIdleClock(Date.now()));
   return { playMs, awayMs };
 }
+
+/** Oddaje do zegara czas, którego rozliczenie się nie zapisało. */
+export function returnIdleTime(time: { playMs: number; awayMs: number }): void {
+  const state = tick();
+  store({
+    ...state,
+    playMs: state.playMs + time.playMs,
+    awayMs: state.awayMs + time.awayMs,
+  });
+}

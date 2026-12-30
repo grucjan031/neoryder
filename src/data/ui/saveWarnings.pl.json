@@ -1,5 +1,9 @@
 {
+  "conflict": "Postęp zmienił się w innej karcie gry. Odśwież tę stronę, aby grać dalej; ostatnie zmiany z tej karty nie zostały zapisane.",
   "dismiss": "Zamknij komunikat",
+  "failed": "Nie udało się zapisać postępu. Ostatnie zmiany są tylko w tej karcie: nie zamykaj jej. Gra spróbuje zapisać je ponownie.",
   "future": "Zapis pochodzi z nowszej wersji gry. Otwórz nowszą wersję, aby kontynuować; zapis jest chroniony przed zmianami.",
-  "invalid": "Nie można odczytać zapisu. Zachowano oryginał i kopię bezpieczeństwa; ten postęp nie może zostać wznowiony."
+  "invalid": "Nie można odczytać zapisu. Zachowano oryginał i kopię bezpieczeństwa; ten postęp nie może zostać wznowiony.",
+  "repaired": "Część zapisu była uszkodzona i została naprawiona. Reszta postępu jest nietknięta, a oryginał ma kopię bezpieczeństwa.",
+  "unreadable": "Nie udało się wczytać postępu. Odśwież stronę; zapis w przeglądarce pozostał nietknięty."
 }

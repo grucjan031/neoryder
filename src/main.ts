@@ -42,6 +42,7 @@ import {
   loadSettings,
   saveSettings,
 } from './core/save';
+import { settled } from './core/settled';
 import { currentWeek, validWeek, weeklyChallenge } from './world/weekly';
 import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
@@ -578,12 +579,19 @@ async function main(): Promise<void> {
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');
+  /** Zmiana strony przerywa trwające zapisy, więc scena najpierw je kończy. */
+  const leaveTo = (url: string): void => {
+    void settled(
+      scene.beforeLeave?.() ?? Promise.resolve(),
+      tuning.run.rewardSaveTimeoutS,
+    ).then(() => location.assign(url));
+  };
   const returnToHub = (): void => {
     const query = new URLSearchParams({ scene: 'hub' });
     if (spellTrial) query.set('at', 'mentor');
     if (params.get('debug') === '1') query.set('debug', '1');
     preserveLiteFx(params, query);
-    location.assign(`/?${query}`);
+    leaveTo(`/?${query}`);
   };
   const buildBar = document.querySelector('.build-select__bar');
   if (buildBar && canReturnToHub()) {
@@ -629,7 +637,7 @@ async function main(): Promise<void> {
     hub: returnToHub,
     freeReturn: spellTrial,
     // TODO: powrót do listy „Testy map” (tymczasowe, do usunięcia po audycie map).
-    menu: () => location.assign(scene.id === 'map-walk' ? '/?maps=1' : '/'),
+    menu: () => leaveTo(scene.id === 'map-walk' ? '/?maps=1' : '/'),
   });
   const pause = (): void => {
     loop.paused = true;

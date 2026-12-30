@@ -15,6 +15,7 @@ import type { GamepadBindingOverrides } from './input';
 import type { GamepadSettings } from './input/gamepad';
 import { loadoutDefinitions } from '../progression/loadout';
 import { runAchievementProgressSchema } from '../progression/achievementsSchema';
+import { repairMetaState } from '../progression/metaRepair';
 import { metaStateSchema } from '../progression/metaStateSchema';
 import { moduleLootSchema } from '../progression/moduleSchema';
 import { seedAchievementsFromMeta } from '../progression/achievements';
@@ -154,7 +155,14 @@ export interface SaveStore {
    * startowym. Opcjonalny: bez niego `loadMetaManagerStrict` korzysta z `loadMeta`.
    */
   loadMetaStrict?(): Promise<MetaSave | null>;
-  saveMeta(data: MetaSave): Promise<void>;
+  /**
+   * `check` dostaje zapis obecny w bazie (null = brak albo nieczytelny) w tej samej transakcji
+   * co zapis; wyjątek przerywa zapis i zostawia bazę bez zmian.
+   */
+  saveMeta(
+    data: MetaSave,
+    check?: (saved: MetaSave | null) => void,
+  ): Promise<void>;
   /** Odczyt i opcjonalny zapis meta w jednej transakcji. Zwrócenie null pomija zapis. */
   updateMeta?(
     change: (saved: MetaSave | null) => MetaSave | null,
@@ -310,7 +318,7 @@ const metaMigrations: readonly Migration[] = [
           .parse(meta.lastRuns)
           .map((run) => ({
             ...run,
-            rewards: coresToNox(recordSchema.parse(run.rewards)),
+            rewards: coresToNox(recordSchema.catch({}).parse(run.rewards)),
           })),
       },
     };
@@ -398,7 +406,15 @@ function isFuture(data: unknown): boolean {
   );
 }
 
-function showSaveWarning(message: string): void {
+/** Odmowa zapisu, o której gracz dostał już dokładny komunikat. */
+export class SaveRefusedError extends Error {}
+
+export function dismissSaveWarning(): void {
+  if (typeof document === 'undefined') return;
+  document.getElementById('save-warning')?.remove();
+}
+
+export function showSaveWarning(message: string): void {
   if (typeof document === 'undefined') return;
   let notice = document.getElementById('save-warning');
   if (!notice) {
@@ -406,10 +422,17 @@ function showSaveWarning(message: string): void {
     notice.id = 'save-warning';
     notice.setAttribute('role', 'alert');
     notice.setAttribute('popover', 'manual');
+    notice.className = 'ui-panel';
+    // Na dole ekranu, żeby nie zasłaniało celownika ani okien na środku.
+    notice.setAttribute(
+      'style',
+      'position: fixed; inset: auto 0 6vh; margin: 0 auto; border: 0; max-width: min(56rem, 92vw); padding: var(--sp-4); display: flex; align-items: center; gap: var(--sp-4)',
+    );
     document.body.append(notice);
   }
   const close = document.createElement('button');
   close.type = 'button';
+  close.className = 'ui-button ui-interactive';
   close.textContent = copy.dismiss;
   close.addEventListener('click', () => notice.remove());
   notice.replaceChildren(document.createTextNode(message), close);
@@ -446,7 +469,62 @@ function decode<T>(
   }
 }
 
-/** Jak `decode` dla meta, ale nieczytelny zapis rzuca zamiast udawać brak zapisu. */
+function decodeMeta(raw: unknown): MetaSave | null {
+  const repaired = repairMeta(raw);
+  if (!repaired) return decode(raw, metaSchema, metaMigrations);
+  showSaveWarning(copy.repaired);
+  console.warn('Naprawiono uszkodzone pola zapisu; oryginał ma kopię.');
+  return repaired;
+}
+
+/** Zapis z pojedynczymi uszkodzeniami po naprawie; null, gdy jest zdrowy albo nie do odzyskania. */
+function repairMeta(raw: unknown): MetaSave | null {
+  if (raw == null || isFuture(raw)) return null;
+  try {
+    decodeMetaStrict(raw);
+    return null;
+  } catch {
+    try {
+      const record = recordSchema.parse(raw);
+      recordSchema.parse(record.meta);
+      const version = record.saveVersion;
+      // Nieczytelny numer wersji przy zdrowym stanie: zapis zrobiła ta wersja gry.
+      const current =
+        !(Number.isInteger(version) && Number(version) >= 0) &&
+        metaStateSchema.safeParse(record.meta).success;
+      const data = current
+        ? record
+        : migrate(record, metaMigrations, SAVE_VERSION);
+      const meta = repairMetaState(data.meta);
+      const stamp = z.number().finite().catch(0);
+      return (
+        meta && {
+          saveVersion: SAVE_VERSION,
+          createdAt: stamp.parse(data.createdAt),
+          updatedAt: stamp.parse(data.updatedAt),
+          meta,
+        }
+      );
+    } catch {
+      return null;
+    }
+  }
+}
+
+/** Jak `decodeMeta`, ale zapis nie do odzyskania rzuca zamiast udawać brak zapisu. */
+const readMeta = (raw: unknown): MetaSave | null =>
+  repairMeta(raw) ?? decodeMetaStrict(raw);
+
+/** Zapis obecny w bazie dla `check` z `saveMeta`; nieczytelny liczy się jak brak. */
+function savedMeta(raw: unknown): MetaSave | null {
+  try {
+    return readMeta(raw);
+  } catch {
+    return null;
+  }
+}
+
+/** Zapis bez żadnej naprawy; uszkodzenie rzuca (po tym poznaje się potrzebę kopii). */
 function decodeMetaStrict(raw: unknown): MetaSave | null {
   if (raw == null) return null;
   if (isFuture(raw)) throw new Error('Zapis pochodzi z nowszej wersji gry.');
@@ -457,7 +535,8 @@ function decodeMetaStrict(raw: unknown): MetaSave | null {
 function assertWritable(raw: unknown): void {
   if (isFuture(raw)) {
     console.warn('Odmowa nadpisania zapisu z nowszej wersji gry.');
-    throw new Error('Zapis pochodzi z nowszej wersji gry.');
+    showSaveWarning(copy.future);
+    throw new SaveRefusedError('Zapis pochodzi z nowszej wersji gry.');
   }
 }
 
@@ -514,7 +593,7 @@ export function createMemorySaveStore(): SaveStore {
         if (current.status === 'future')
           throw new Error('Zapis pochodzi z nowszej wersji gry.');
         const next = insertEndless(current.boards, profile, score);
-        const nextMeta = updateMeta?.(decodeMetaStrict(meta));
+        const nextMeta = updateMeta?.(readMeta(meta));
         if (nextMeta) meta = metaSchema.parse(nextMeta);
         endless = next.record;
         return structuredClone(next.result);
@@ -544,16 +623,17 @@ export function createMemorySaveStore(): SaveStore {
       assertWritable(mission);
       mission = null;
     },
-    loadMeta: async () => decode(meta, metaSchema, metaMigrations),
-    loadMetaStrict: async () => decodeMetaStrict(meta),
+    loadMeta: async () => decodeMeta(meta),
+    loadMetaStrict: async () => readMeta(meta),
     updateMeta: async (change) => {
-      const next = change(decodeMetaStrict(meta));
+      const next = change(readMeta(meta));
       if (next === null) return false;
       meta = metaSchema.parse(next);
       return true;
     },
-    saveMeta: async (data) => {
+    saveMeta: async (data, check) => {
       assertWritable(meta);
+      check?.(savedMeta(meta));
       meta = structuredClone(metaSchema.parse(data));
     },
     loadRun: async () => decode(run, runSchema, runMigrations),
@@ -741,9 +821,11 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
               if (current.status === 'future')
                 throw new Error('Zapis pochodzi z nowszej wersji gry.');
               const next = insertEndless(current.boards, profile, score);
-              const nextMeta =
-                meta && updateMeta(decodeMetaStrict(meta.result));
-              if (nextMeta) store.put(metaSchema.parse(nextMeta), 'meta');
+              const nextMeta = meta && updateMeta(readMeta(meta.result));
+              if (nextMeta) {
+                backupCorrupt(store, 'meta', meta!.result);
+                store.put(metaSchema.parse(nextMeta), 'meta');
+              }
               if (current.status === 'corrupt')
                 store.put(request.result, [
                   'corrupt',
@@ -785,20 +867,25 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
     saveMission: async (data) =>
       write('mission', missionSaveSchema.parse(data)),
     clearMission: () => write('mission'),
-    loadMeta: async () =>
-      decode(await read('meta'), metaSchema, metaMigrations),
-    loadMetaStrict: async () => decodeMetaStrict(await read('meta')),
+    loadMeta: async () => decodeMeta(await read('meta')),
+    loadMetaStrict: async () => readMeta(await read('meta')),
     updateMeta: async (change) => {
       let changed = false;
       await write('meta', (raw) => {
-        const next = change(decodeMetaStrict(raw));
+        const next = change(readMeta(raw));
         if (next === null) return null;
         changed = true;
         return metaSchema.parse(next);
       });
       return changed;
     },
-    saveMeta: async (data) => write('meta', metaSchema.parse(data)),
+    saveMeta: async (data, check) => {
+      const parsed = metaSchema.parse(data);
+      await write('meta', (raw) => {
+        check?.(savedMeta(raw));
+        return parsed;
+      });
+    },
     loadRun: async () => decode(await read('run'), runSchema, runMigrations),
     saveRun: async (data) => write('run', runSchema.parse(data)),
     clearRun: () => write('run'),
