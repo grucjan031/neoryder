@@ -1919,7 +1919,7 @@ Fabryka dostaje definicję pokoju, kopię RunState i WavesDefinition.
 `dispose()`; view zawiera ekran, kopię stanu, dostępne węzły, podsumowanie i stan ładowania.
 Akcje: `selectNode(id)`, `next()`, `menu()`. `RunSavePort` udostępnia asynchroniczne
 `loadRun(): Promise<RunState | null>`, `saveRun(state, ended?): Promise<void>`, `clearRun(): Promise<void>`
-oraz opcjonalne `loadEnded(): Promise<RunEnded | null>`. `RunSave.ended?: RunEnded` (`{ runId, summary }`,
+oraz opcjonalne `loadEnded(): Promise<RunEnded | null>` i `loadSaved(): Promise<{ run, ended? } | null>` (oba z jednego odczytu). `RunSave.ended?: RunEnded` (`{ runId, summary }`,
 `src/core/save.ts`) oznacza zakończony, nierozliczony run; pole jest opcjonalne, więc zapisy bez niego
 wczytują się jak dotąd (bez zmiany `SAVE_VERSION`). `continue=1` z `ended` pokazuje podsumowanie i rozlicza
 run zamiast go wznawiać; `RunManager.restoreEnded(state, summary)` odtwarza ekran `summary` bez `run_ended`.

@@ -75,6 +75,7 @@ import { SIM_DT } from '../core/loop';
 import { openGoals } from '../ui/minimapMarks';
 import { MissionHints } from '../world/missionHints';
 import type { HintEvent } from '../world/missionSchema';
+import { SaveGuard } from '../core/saveGuard';
 import { MissionHintPanel } from '../ui/missionHints';
 import warnings from '../data/ui/saveWarnings.pl.json';
 import {
@@ -82,7 +83,7 @@ import {
   loadSettings,
   saveSettings,
   SAVE_VERSION,
-  SaveRefusedError,
+  savedMission,
   showSaveWarning,
   type MissionSave,
   type SaveStore,
@@ -936,8 +937,7 @@ export class MissionScene implements Scene {
   private level!: LevelDefinition;
   private runtime!: LevelRuntime;
   private snapshot!: MissionSave & { kills: number };
-  /** Próba tej karty była już w zapisie; wcześniej nowa misja zastępuje poprzednią. */
-  private ownsCheckpoint = false;
+  private readonly guard = new SaveGuard<MissionSave>();
   private room?: RoomScene;
   private bestiary?: BestiaryTracker;
   private payloadRoom?: PayloadMissionRoom;
@@ -1078,9 +1078,10 @@ export class MissionScene implements Scene {
       )
         throw new StartBlockedError(copy.noCheckpoint);
       this.snapshot = { ...saved, kills: saved.kills ?? 0 };
-      this.ownsCheckpoint = true;
+      this.guard.seen(saved);
     } else {
       const existing = this.timed ? null : await this.store.loadMission();
+      this.guard.seen(existing);
       if (this.disposed) return;
       // Najpierw rozliczamy ukończoną próbę, której zapis meta mógł zostać przerwany.
       if (existing?.completed || existing?.failed) {
@@ -2157,28 +2158,13 @@ export class MissionScene implements Scene {
     });
   }
 
-  /**
-   * Zapis (albo skasowanie przy null) punktu kontrolnego. Zwraca false i nic nie rusza, gdy inna
-   * karta zaczęła w międzyczasie swoją próbę; nagrody rozlicza wtedy samo meta po `attemptId`.
-   */
-  private async writeMission(save: MissionSave | null): Promise<boolean> {
-    let foreign = false;
-    const check = (saved: MissionSave | null): void => {
-      foreign =
-        this.ownsCheckpoint &&
-        !!saved &&
-        saved.attemptId !== this.snapshot.attemptId;
-      if (foreign) throw new SaveRefusedError(warnings.conflict);
-    };
-    try {
-      if (save) await this.store.saveMission!(save, check);
-      else await this.store.clearMission!(check);
-      this.ownsCheckpoint = true;
-      return true;
-    } catch (error) {
-      if (foreign) return false;
-      throw error;
-    }
+  /** Zapis (null = skasowanie) punktu kontrolnego. False: należy już do innej karty i zostaje. */
+  private writeMission(save: MissionSave | null): Promise<boolean> {
+    return this.guard.write(save && savedMission(save), (check) =>
+      save
+        ? this.store.saveMission!(save, check)
+        : this.store.clearMission!(check),
+    );
   }
 
   private snapshotBestiary(): void {
@@ -3119,8 +3105,8 @@ export class MissionScene implements Scene {
         await updateMetaManager(this.store, (meta) => {
           const paid =
             !!allies?.length &&
-            meta.applyAllyOutcome(allies, 'death', save.attemptId);
-          // Osobny znacznik: porażka nie zużywa `attemptId`, którym rozlicza się ukończenie.
+            meta.applyAllyOutcome(allies, 'death', `${save.attemptId}:death`);
+          // Osobne znaczniki: porażka nie zużywa `attemptId`, którym rozlicza się ukończenie.
           const counted =
             !!save.bestiary &&
             meta.applyAllyOutcome([], 'death', `${save.attemptId}:bestiary`);

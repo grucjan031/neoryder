@@ -167,6 +167,24 @@ export const runGearSchema = items
     });
   })
   .optional();
+/** Czy odczyt pominął przedmiot, jego cechę albo blokadę (schemat robi to po cichu). */
+export function gearLost(raw: unknown, parsed?: GearState): boolean {
+  const list = z.object({ items: z.array(z.unknown()) }).safeParse(raw);
+  if (!list.success) return false;
+  const kept = parsed?.items ?? [];
+  if (list.data.items.length !== kept.length) return true;
+  return kept.some((item, index) => {
+    const { affixes, locked } = Object(list.data.items[index]) as {
+      affixes?: unknown;
+      locked?: unknown;
+    };
+    return (
+      !Array.isArray(affixes) ||
+      affixes.length !== item.affixes.length ||
+      (locked !== undefined && locked !== item.locked)
+    );
+  });
+}
 export const gearStateSchema = z
   .object({
     items,

@@ -40,6 +40,9 @@ export async function loadMetaManager(
       bases.set(store, save.updatedAt);
       return manager;
     }
+    // Zapis nowszej wersji albo nie do odzyskania też daje null (komunikat pokazał już odczyt).
+    // Ścisły odczyt odróżnia go od braku zapisu.
+    await store.loadMetaStrict?.().catch(() => unreadable.add(store));
   } catch (error) {
     unreadable.add(store);
     showSaveWarning(copy.unreadable);

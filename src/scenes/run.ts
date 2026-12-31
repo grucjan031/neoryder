@@ -33,7 +33,7 @@ import {
 } from '../progression/metaSave';
 import missionStatus from '../data/ui/missionStatus.pl.json';
 import { StartBlockedError } from '../core/startBlocked';
-import { createIndexedDbSaveStore } from '../core/save';
+import { createIndexedDbSaveStore, SaveRefusedError } from '../core/save';
 import type { RunEnded, SaveStore } from '../core/save';
 import { localChallengeDate } from '../core/challengeDate';
 import { pathToNode, pickRoomChain, rememberRoom } from '../world/roomChain';
@@ -97,6 +97,8 @@ export interface RunSavePort {
   clearRun(): Promise<void>;
   /** Zakończenie zapisanego runu (null = run w toku albo brak zapisu); brak metody = jak null. */
   loadEnded?(): Promise<RunEnded | null>;
+  /** Run i jego zakończenie z jednego odczytu, żeby inna karta nie weszła pomiędzy. */
+  loadSaved?(): Promise<{ run: RunState; ended?: RunEnded } | null>;
 }
 
 export interface RunRoom extends Scene {
@@ -230,7 +232,8 @@ export class RunScene implements Scene {
     this.meta = await loadMetaManager(this.getMetaStore(), ctx.bus);
     const continuing =
       !this.options.dailyChallenge && params.get('continue') === '1';
-    const checkpoint = continuing ? await this.save.loadRun() : null;
+    const saved = continuing ? await this.loadSaved() : null;
+    const checkpoint = saved?.state ?? null;
     if (this.disposed) return;
     if (!this.options.sector && !this.options.dailyChallenge) {
       if (checkpoint) {
@@ -431,8 +434,7 @@ export class RunScene implements Scene {
       this.achievementToast = new AchievementToast(ctx.bus);
     if (continuing) {
       const state = checkpoint;
-      const ended = state ? ((await this.save.loadEnded?.()) ?? null) : null;
-      if (this.disposed) return;
+      const ended = saved?.ended ?? null;
       if (!state) {
         // Np. odświeżenie podsumowania po rozliczeniu: nie ma czego wznawiać.
         console.warn('Brak zapisu runu do wznowienia; powrót do menu.');
@@ -762,17 +764,27 @@ export class RunScene implements Scene {
     });
   }
 
+  private async loadSaved(): Promise<{
+    state: RunState;
+    ended: RunEnded | null;
+  } | null> {
+    if (this.save.loadSaved) {
+      const saved = await this.save.loadSaved();
+      return saved && { state: saved.run, ended: saved.ended ?? null };
+    }
+    const state = await this.save.loadRun();
+    return state && { state, ended: (await this.save.loadEnded?.()) ?? null };
+  }
+
   /** Zostawiony w zapisie zakończony run (błąd odczytu wstrzymuje nowy run). */
   private async loadLeftover(): Promise<{
     state: RunState;
     ended: RunEnded;
   } | null> {
-    if (!this.save.loadEnded) return null;
+    if (!this.save.loadSaved && !this.save.loadEnded) return null;
     try {
-      const ended = await this.save.loadEnded();
-      if (!ended) return null;
-      const state = await this.save.loadRun();
-      return state ? { state, ended } : null;
+      const saved = await this.loadSaved();
+      return saved?.ended ? { state: saved.state, ended: saved.ended } : null;
     } catch (error) {
       throw new Error(
         'Nie można odczytać zapisu runu; nowy run wstrzymany, żeby nie nadpisać nierozliczonej nagrody.',
@@ -1543,7 +1555,16 @@ export class RunScene implements Scene {
   async beforeLeave(): Promise<void> {
     if (this.rewardSaveTimer !== null || this.immediateRewardSave) {
       this.cancelRewardSave();
-      this.saveRewards();
+      if (this.manager.active) {
+        const state = this.manager.checkpoint();
+        // Po wyjściu nie będzie kolejnej okazji, więc chwilowy błąd bazy dostaje drugą próbę.
+        this.persist(() =>
+          this.save.saveRun(state).catch((error: unknown) => {
+            if (error instanceof SaveRefusedError) throw error;
+            return this.save.saveRun(state);
+          }),
+        );
+      }
     }
     await this.saving;
   }

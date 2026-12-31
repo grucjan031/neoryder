@@ -100,6 +100,29 @@ describe.each(stores)('run w dwóch kartach (%s)', (_name, create) => {
     expect((await store.loadRun())!.run.credits).toBe(20);
   });
 
+  it('run rozliczony i skasowany w jednej karcie nie wraca z drugiej', async () => {
+    const first = run('a', 1);
+    await createRunSavePort(store).saveRun(first);
+    const a = createRunSavePort(store);
+    const b = createRunSavePort(store);
+    await a.loadRun();
+    const inB = (await b.loadRun())!;
+    await a.clearRun();
+    await expect(b.saveRun(inB)).rejects.toBeInstanceOf(SaveRefusedError);
+    expect(await store.loadRun()).toBeNull();
+  });
+
+  it('run i jego zakończenie pochodzą z jednego odczytu', async () => {
+    const port = createRunSavePort(store);
+    await port.saveRun(run('a', 1), { runId: 'a:1', summary: summary('a', 1) });
+    const read = vi.spyOn(store, 'loadRun');
+    expect(await port.loadSaved!()).toMatchObject({
+      run: { seed: 'a' },
+      ended: { runId: 'a:1' },
+    });
+    expect(read).toHaveBeenCalledTimes(1);
+  });
+
   it('błąd bazy to nadal błąd, a nie konflikt', async () => {
     const port = createRunSavePort(store);
     vi.spyOn(store, 'saveRun').mockRejectedValue(new Error('brak miejsca'));

@@ -174,6 +174,14 @@ it('wyjście do kryjówki zapisuje kredyty czekające na opóźniony zapis', asy
   expect(saveRun).toHaveBeenCalledTimes(1);
 });
 
+it('wyjście do kryjówki ponawia zapis kredytów po chwilowym błędzie bazy', async () => {
+  const { commands, port, saveRun, scene } = await setup();
+  commands.execute('credits 10');
+  saveRun.mockRejectedValueOnce(new Error('baza zajęta'));
+  await scene.beforeLeave();
+  expect(await port.loadRun()).toMatchObject({ credits: 10 });
+});
+
 it('zakup zapisuje koszt i implant natychmiast w jednej migawce', async () => {
   const { bus, commands, scene, port, saveRun } = await setup();
   const run = Reflect.get(scene, 'manager') as RunManager;

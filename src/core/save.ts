@@ -15,6 +15,7 @@ import type { GamepadBindingOverrides } from './input';
 import type { GamepadSettings } from './input/gamepad';
 import { loadoutDefinitions } from '../progression/loadout';
 import { runAchievementProgressSchema } from '../progression/achievementsSchema';
+import { gearLost } from '../progression/gearSchema';
 import { repairMetaState } from '../progression/metaRepair';
 import { metaStateSchema } from '../progression/metaStateSchema';
 import { seedAchievementsFromMeta } from '../progression/achievements';
@@ -649,7 +650,7 @@ export function savedRun(raw: unknown): RunSave | null {
   }
 }
 
-function savedMission(raw: unknown): MissionSave | null {
+export function savedMission(raw: unknown): MissionSave | null {
   if (raw == null) return null;
   try {
     const record = recordSchema.parse(raw);
@@ -666,7 +667,11 @@ function decodeMetaStrict(raw: unknown): MetaSave | null {
   if (raw == null) return null;
   if (isFuture(raw)) throw new Error('Zapis pochodzi z nowszej wersji gry.');
   const record = recordSchema.parse(raw);
-  return metaSchema.parse(migrate(record, metaMigrations, SAVE_VERSION));
+  const migrated = migrate(record, metaMigrations, SAVE_VERSION);
+  const save = metaSchema.parse(migrated);
+  if (gearLost(recordSchema.parse(migrated.meta).gear, save.meta.gear))
+    throw new Error('Zapis ma uszkodzone przedmioty ekwipunku.');
+  return save;
 }
 
 function assertWritable(raw: unknown): void {
