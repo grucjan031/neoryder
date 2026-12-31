@@ -314,6 +314,30 @@ it('ukończenie po checkpoincie zachowuje cel po śmierci i po ponownym wczytani
   expect((await store.loadMission!())?.kills).toBe(0);
 });
 
+it('misja zaczęta w drugiej karcie: pierwsza nie nadpisuje jej punktu, a jej ukończenie i tak daje nagrodę', async () => {
+  const store = createMemorySaveStore();
+  const first = await setup(store);
+  await vi.waitFor(async () =>
+    expect(await store.loadMission!()).not.toBeNull(),
+  );
+  const own = (await store.loadMission!())!;
+  const other = { ...own, attemptId: 'mission:druga-karta:1' };
+  await store.saveMission!(other);
+  first.commands.execute('god');
+  first.commands.execute('objective done mast-1');
+  first.commands.execute('checkpoint po-maszcie-1');
+  await vi.waitFor(() => expect(first.scene.query('savePending')).toBe(false));
+  expect(await store.loadMission!()).toEqual(other);
+  expect(first.scene.query('screen')).toBe('playing');
+  for (const id of levelDefinitions.get('m01-maszty')!.objectiveOrder)
+    first.commands.execute(`objective done ${id}`);
+  await vi.waitFor(() => expect(first.scene.query('screen')).toBe('summary'));
+  expect((await store.loadMeta())?.meta.campaign.completed).toEqual([
+    'm01-maszty',
+  ]);
+  expect(await store.loadMission!()).toEqual(other);
+});
+
 it('cały zestaw celów ma oryginalne czasy i pozycje z poziomu, firstClear rozlicza się tylko raz, a powtórka daje 25% zwykłych nagród runu', async () => {
   const store = createMemorySaveStore();
   const meta = await loadMetaManagerStrict(store);

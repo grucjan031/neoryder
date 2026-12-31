@@ -76,11 +76,14 @@ import { openGoals } from '../ui/minimapMarks';
 import { MissionHints } from '../world/missionHints';
 import type { HintEvent } from '../world/missionSchema';
 import { MissionHintPanel } from '../ui/missionHints';
+import warnings from '../data/ui/saveWarnings.pl.json';
 import {
   createIndexedDbSaveStore,
   loadSettings,
   saveSettings,
   SAVE_VERSION,
+  SaveRefusedError,
+  showSaveWarning,
   type MissionSave,
   type SaveStore,
 } from '../core/save';
@@ -933,6 +936,8 @@ export class MissionScene implements Scene {
   private level!: LevelDefinition;
   private runtime!: LevelRuntime;
   private snapshot!: MissionSave & { kills: number };
+  /** Próba tej karty była już w zapisie; wcześniej nowa misja zastępuje poprzednią. */
+  private ownsCheckpoint = false;
   private room?: RoomScene;
   private bestiary?: BestiaryTracker;
   private payloadRoom?: PayloadMissionRoom;
@@ -1073,6 +1078,7 @@ export class MissionScene implements Scene {
       )
         throw new StartBlockedError(copy.noCheckpoint);
       this.snapshot = { ...saved, kills: saved.kills ?? 0 };
+      this.ownsCheckpoint = true;
     } else {
       const existing = this.timed ? null : await this.store.loadMission();
       if (this.disposed) return;
@@ -2145,7 +2151,34 @@ export class MissionScene implements Scene {
       this.snapshot.squad = this.room.exportState().squad;
     this.snapshotBestiary();
     const save = structuredClone(this.snapshot);
-    this.enqueue(() => this.store.saveMission!(save));
+    this.enqueue(async () => {
+      if ((await this.writeMission(save)) || save.completed) return;
+      showSaveWarning(warnings.conflict);
+    });
+  }
+
+  /**
+   * Zapis (albo skasowanie przy null) punktu kontrolnego. Zwraca false i nic nie rusza, gdy inna
+   * karta zaczęła w międzyczasie swoją próbę; nagrody rozlicza wtedy samo meta po `attemptId`.
+   */
+  private async writeMission(save: MissionSave | null): Promise<boolean> {
+    let foreign = false;
+    const check = (saved: MissionSave | null): void => {
+      foreign =
+        this.ownsCheckpoint &&
+        !!saved &&
+        saved.attemptId !== this.snapshot.attemptId;
+      if (foreign) throw new SaveRefusedError(warnings.conflict);
+    };
+    try {
+      if (save) await this.store.saveMission!(save, check);
+      else await this.store.clearMission!(check);
+      this.ownsCheckpoint = true;
+      return true;
+    } catch (error) {
+      if (foreign) return false;
+      throw error;
+    }
   }
 
   private snapshotBestiary(): void {
@@ -3082,7 +3115,7 @@ export class MissionScene implements Scene {
     }));
     this.enqueue(async () => {
       if (allies?.length || save.bestiary) {
-        await this.store.saveMission!(save);
+        await this.writeMission(save);
         await updateMetaManager(this.store, (meta) => {
           const paid =
             !!allies?.length &&
@@ -3095,7 +3128,7 @@ export class MissionScene implements Scene {
           return paid || counted;
         });
       }
-      await this.store.clearMission!();
+      await this.writeMission(null);
     });
     void this.saving.then(() => {
       if (this.disposed || this.saveError) return;
@@ -3255,7 +3288,7 @@ export class MissionScene implements Scene {
         data: claimed.get(b.id) ?? 0,
       }));
       await saveMetaManager(this.store, meta);
-      await this.store.clearMission!();
+      await this.writeMission(null);
       if (this.disposed) return;
       this.state = 'summary';
       if (typeof document !== 'undefined')

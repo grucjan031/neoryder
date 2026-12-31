@@ -181,8 +181,12 @@ export interface SaveStore {
   ): Promise<void>;
   clearRun(check?: (saved: RunSave | null) => void): Promise<void>;
   loadMission?(): Promise<MissionSave | null>;
-  saveMission?(data: MissionSave): Promise<void>;
-  clearMission?(): Promise<void>;
+  /** `check` jak w `saveRun`. */
+  saveMission?(
+    data: MissionSave,
+    check?: (saved: MissionSave | null) => void,
+  ): Promise<void>;
+  clearMission?(check?: (saved: MissionSave | null) => void): Promise<void>;
   /** Historia wyzwania dnia: osobny rekord `challenge` z własną wersją. */
   challenge?: ChallengeSavePort;
   endless?: EndlessSavePort;
@@ -645,6 +649,18 @@ export function savedRun(raw: unknown): RunSave | null {
   }
 }
 
+function savedMission(raw: unknown): MissionSave | null {
+  if (raw == null) return null;
+  try {
+    const record = recordSchema.parse(raw);
+    return missionSaveSchema.parse(
+      migrate(record, missionMigrations, SAVE_VERSION),
+    );
+  } catch {
+    return null;
+  }
+}
+
 /** Zapis bez żadnej naprawy; uszkodzenie rzuca (po tym poznaje się potrzebę kopii). */
 function decodeMetaStrict(raw: unknown): MetaSave | null {
   if (raw == null) return null;
@@ -744,12 +760,14 @@ export function createMemorySaveStore(): SaveStore {
       mission == null
         ? null
         : missionSaveSchema.parse(structuredClone(mission)),
-    saveMission: async (data) => {
+    saveMission: async (data, check) => {
       assertWritable(mission);
+      check?.(savedMission(mission));
       mission = structuredClone(missionSaveSchema.parse(data));
     },
-    clearMission: async () => {
+    clearMission: async (check) => {
       assertWritable(mission);
+      check?.(savedMission(mission));
       mission = null;
     },
     loadMeta: async () => decodeMeta(meta),
@@ -847,7 +865,14 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       | MissionSave
       | ((
           raw: unknown,
-        ) => MetaSave | RunSave | ReplayEntry[] | GhostRun | null | undefined),
+        ) =>
+          | MetaSave
+          | RunSave
+          | MissionSave
+          | ReplayEntry[]
+          | GhostRun
+          | null
+          | undefined),
   ): Promise<void> {
     const db = await open();
     return new Promise((resolve, reject) => {
@@ -1009,9 +1034,18 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       const raw = await read('mission');
       return decode(raw, missionSaveSchema, missionMigrations);
     },
-    saveMission: async (data) =>
-      write('mission', missionSaveSchema.parse(data)),
-    clearMission: () => write('mission'),
+    saveMission: async (data, check) => {
+      const parsed = missionSaveSchema.parse(data);
+      await write('mission', (raw) => {
+        check?.(savedMission(raw));
+        return parsed;
+      });
+    },
+    clearMission: (check) =>
+      write('mission', (raw) => {
+        check?.(savedMission(raw));
+        return undefined;
+      }),
     loadMeta: async () => decodeMeta(await read('meta')),
     loadMetaStrict: async () => readMeta(await read('meta')),
     updateMeta: async (change) => {
