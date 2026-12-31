@@ -1553,9 +1553,14 @@ export class RunScene implements Scene {
 
   /** Wyjście do kryjówki: kredyty czekające na opóźniony zapis trafiają do niego od razu. */
   async beforeLeave(): Promise<void> {
-    if (this.rewardSaveTimer !== null || this.immediateRewardSave) {
+    await this.saving;
+    if (
+      this.rewardSaveTimer !== null ||
+      this.immediateRewardSave ||
+      this.saveError
+    ) {
       this.cancelRewardSave();
-      if (this.manager.active) {
+      if (this.manager.active && !this.challengeDay) {
         const state = this.manager.checkpoint();
         // Po wyjściu nie będzie kolejnej okazji, więc chwilowy błąd bazy dostaje drugą próbę.
         this.persist(() =>

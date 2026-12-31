@@ -67,6 +67,8 @@ Rekord z `saveVersion` większym niż `SAVE_VERSION` nie jest uszkodzony: odczyt
 ## Ograniczenia znane
 
 - Gdy inna karta zastąpiła zapis próby, zakończenie nie ma trwałego śladu poza meta: jeśli zapis meta też zawiedzie, a gracz zamknie stronę bez ponowienia, nagroda tej próby przepada.
+- Ta sama próba dokończona w drugiej karcie: meta pamięta 20 ostatnich rozliczeń, więc po 20 innych próbach zapłaci za nią drugi raz. Porażka w jednej karcie i zwycięstwo w drugiej dają sojusznikowi doświadczenie za oba wyniki.
+- Uszkodzona cecha przedmiotu w niewybranej jeszcze nagrodzie albo w kopii ekwipunku runu i misji jest pomijana bez komunikatu i kopii.
 - Postęp walki w bieżącym pokoju (zabici wrogowie, zebrane nagrody pokoju poza kredytami i implantami) nie jest utrwalany; F5 w pokoju wraca na mapę sprzed wejścia do pokoju.
 - Zdarzenia osiągnięć w trakcie pokoju giną przy odświeżeniu pokoju (patrz `achievements.md`).
 - Ustawienia localStorage nie są częścią migracji postępu IndexedDB.

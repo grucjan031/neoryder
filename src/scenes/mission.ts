@@ -3105,6 +3105,8 @@ export class MissionScene implements Scene {
         await updateMetaManager(this.store, (meta) => {
           const paid =
             !!allies?.length &&
+            // Próba rozliczona już jako ukończona albo przez starszą wersję gry.
+            !meta.state.appliedRunIds.includes(save.attemptId) &&
             meta.applyAllyOutcome(allies, 'death', `${save.attemptId}:death`);
           // Osobne znaczniki: porażka nie zużywa `attemptId`, którym rozlicza się ukończenie.
           const counted =
