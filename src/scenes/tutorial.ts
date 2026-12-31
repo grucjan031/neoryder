@@ -57,6 +57,8 @@ export class Tutorial implements Scene {
   private target: EntityId | null = null;
   private targetKilled = false;
   private turretS = 0;
+  /** Za ile sekund symulacji ostatni strzał działka doleci do gracza (ujemne: już po). */
+  private shotArrivesS = -Infinity;
   private disposed = false;
   private suppressEvents = false;
 
@@ -228,6 +230,7 @@ export class Tutorial implements Scene {
     const spawn = this.machine.current.spawn;
     if (!spawn?.turret || this.target === null || !this.room) return;
     this.turretS -= dt;
+    this.shotArrivesS -= dt;
     if (this.turretS > 0) return;
     const t = spawn.turret;
     this.turretS = t.intervalS;
@@ -243,6 +246,7 @@ export class Tutorial implements Scene {
       z: player.position.z - origin.z,
     };
     const length = Math.hypot(dir.x, dir.y, dir.z) || 1;
+    this.shotArrivesS = length / t.speed;
     this.room.fireEncounterProjectile({
       owner: this.target,
       team: 'enemy',
@@ -284,6 +288,7 @@ export class Tutorial implements Scene {
     if (name === 'tutorialStep') return this.machine.number;
     if (name === 'tutorialComplete') return this.machine.finished;
     if (name === 'tutorialTarget') return this.target;
+    if (name === 'tutorialShotS') return this.shotArrivesS;
     return this.room?.query(name);
   }
   dispose(): void {
