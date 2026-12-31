@@ -342,7 +342,7 @@ ostrzeżenie w konsoli, a zapis wyniku przy rekordzie z nowszej wersji jest
 odrzucany bez zmiany meta.
 
 Po co trzeciej ukończonej fali walka czeka na wybór jednego z maksymalnie
-trzech nieposiadanych implantów. Gracz może też pominąć ofertę. Po wyborze
+trzech nieposiadanych implantów. Gracz może też pominąć ofertę przyciskiem (Esc i „wstecz” na padzie nic nie robią, bo pominięcia nie da się cofnąć). Po wyborze
 rusza zwykła krótka przerwa. Zestaw implantów wpływa na statystyki i synergie
 przez resztę próby. Po wyczerpaniu katalogu pozostają zwykłe przerwy.
 Dane skalowania i częstotliwości są w `src/data/modes/endless.json`, a czasy

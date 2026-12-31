@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import rules from '../data/modes/rematch.json';
 import { enemySchema, type EnemyDefinition } from '../enemies/enemySchema';
+import {
+  arenaMutators,
+  mutatorModifiers,
+  type ArenaMutator,
+} from './arenaMutators';
 
 export const REMATCH_TIERS = ['1', '2', '3'] as const;
 export type RematchTier = (typeof REMATCH_TIERS)[number];
@@ -67,6 +72,11 @@ export const rematchSchema = z.strictObject({
   healMissing: z.number().min(0).max(1),
   implantChoices: z.int().positive(),
   introS: positive,
+  /** Warunki walki: mutatory areny do wyboru i nagroda za pierwsze ukończenie z każdym. */
+  conditions: z.strictObject({
+    reward: z.int().nonnegative(),
+    mutators: z.array(z.string().refine((id) => arenaMutators.has(id))).min(1),
+  }),
   tiers: z.strictObject({ '1': tier, '2': tier, '3': tier }),
   bosses: z
     .array(
@@ -101,6 +111,20 @@ export function highestRematchTier(records?: RematchRecords): 1 | 2 | 3 {
   return records['2'].bestS === null ? 2 : 3;
 }
 
+export const rematchConditions: readonly ArenaMutator[] =
+  rematchRules.conditions.mutators.map((id) => arenaMutators.get(id)!);
+
+export const parseRematchCondition = (
+  value: string | null,
+): ArenaMutator | null =>
+  rematchConditions.find(({ id }) => id === value) ?? null;
+
+/** Bossowie nie czytają `attackSpeed`: częstsze ataki to u nich krótsze przerwy między wzorcami. */
+export const conditionCooldownMult = (condition: ArenaMutator | null): number =>
+  mutatorModifiers(condition ? [condition] : [])
+    .enemies.filter(({ stat }) => stat === 'attackSpeed')
+    .reduce((mult, { value }) => mult / value, 1);
+
 export function parseRematchTier(value: string | null): RematchTier {
   return REMATCH_TIERS.find((id) => id === value) ?? '1';
 }
@@ -126,11 +150,12 @@ function sourcePattern(
 
 /**
  * Definicja bossa dla stopnia: kopia danych z łatkami (zwrot, finał fazę wcześniej, zdrowie, przerwy),
- * sprawdzona ponownie schematem wroga. Kopie wzorców biorą się z danych sprzed łatek.
+ * sprawdzona ponownie schematem wroga. `cooldownMult` dokłada warunek walki. Kopie wzorców biorą się z danych sprzed łatek.
  */
 export function rematchBoss(
   base: EnemyDefinition,
   tierId: RematchTier,
+  cooldownMult = 1,
 ): EnemyDefinition {
   const entry = rematchRules.bosses.find((boss) => boss.enemy === base.id);
   if (!entry) throw new Error(`Rewanż: nieznany boss ${base.id}.`);
@@ -174,9 +199,9 @@ export function rematchBoss(
     );
   }
   definition.maxHealth *= rules.healthMult;
-  definition.cooldownS *= rules.cooldownMult;
+  const pause = rules.cooldownMult * cooldownMult;
+  definition.cooldownS *= pause;
   for (const current of phases)
-    for (const pattern of current.patterns)
-      pattern.cooldownS *= rules.cooldownMult;
+    for (const pattern of current.patterns) pattern.cooldownS *= pause;
   return enemySchema.parse(definition);
 }

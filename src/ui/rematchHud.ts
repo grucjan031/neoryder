@@ -7,6 +7,7 @@ import './rematch.css';
 export interface RematchIntro {
   boss: string;
   twist?: { name: string; description: string };
+  condition?: { name: string; description: string };
 }
 
 /** Licznik rewanży i czas; na wejściu nazwa bossa ze zwrotem. Czas trwania pilnuje scena. */
@@ -14,11 +15,13 @@ export class RematchHud {
   private readonly root = el('div', 'rematch-hud');
   private readonly counter = el('span', 'rematch-hud__counter');
   private readonly clock = el('strong', 'rematch-hud__clock');
+  private readonly condition = el('span', 'rematch-hud__condition');
   private readonly intro = el('div', 'rematch-hud__intro');
 
   constructor() {
     const status = el('div', 'rematch-hud__status ui-panel');
-    status.append(this.counter, this.clock);
+    this.condition.hidden = true;
+    status.append(this.counter, this.clock, this.condition);
     this.intro.setAttribute('role', 'status');
     this.intro.hidden = true;
     this.root.hidden = true;
@@ -28,12 +31,24 @@ export class RematchHud {
 
   start(number: number, intro: RematchIntro): void {
     this.counter.textContent = format(text.counter, { n: number });
+    this.condition.textContent = intro.condition?.name ?? '';
+    this.condition.hidden = !intro.condition;
     this.intro.replaceChildren(
       el('h2', 'rematch-hud__boss', intro.boss),
       ...(intro.twist
         ? [
             el('p', 'rematch-hud__twist', intro.twist.name),
             el('p', 'rematch-hud__detail', intro.twist.description),
+          ]
+        : []),
+      // Przypomnienie na wejściu do pierwszej walki; dalej wystarcza nazwa przy zegarze.
+      ...(intro.condition && number === 1
+        ? [
+            el(
+              'p',
+              'rematch-hud__detail',
+              `${intro.condition.name}: ${intro.condition.description}`,
+            ),
           ]
         : []),
     );

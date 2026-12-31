@@ -368,10 +368,37 @@ export class MetaManager {
     };
   }
 
-  /** Wynik próby rewanży: czas liczy się tylko po sześciu bossach, nagroda tylko za pierwsze ukończenie. */
-  recordRematch(tier: RematchTier, s: number, bosses: number) {
+  /**
+   * Wynik próby rewanży: czas liczy się tylko po sześciu bossach, nagroda tylko za pierwsze ukończenie.
+   * Próba z warunkiem walki nie rusza rekordów stopnia: daje znaczek i osobną nagrodę.
+   */
+  recordRematch(
+    tier: RematchTier,
+    s: number,
+    bosses: number,
+    condition?: string,
+  ) {
     if (!Number.isFinite(s) || s < 0 || !Number.isInteger(bosses) || bosses < 0)
       throw new Error('Niepoprawny wynik próby.');
+    if (condition !== undefined) {
+      if (!rematchRules.conditions.mutators.includes(condition))
+        throw new Error(`Nieznany warunek rewanży: ${condition}`);
+      const completed = bosses === rematchRules.bosses.length;
+      const done = this.current.rematchConditions ?? [];
+      const marked = completed && !done.includes(condition);
+      const reward = marked ? rematchRules.conditions.reward : 0;
+      if (marked) this.current.rematchConditions = [...done, condition];
+      this.current.data += reward;
+      return {
+        s,
+        bosses,
+        completed,
+        previousS: null,
+        bestS: null,
+        reward,
+        marked,
+      };
+    }
     const records = this.current.rematch ?? emptyRematchRecords();
     const record = records[tier];
     const previousS = record.bestS;
@@ -382,7 +409,15 @@ export class MetaManager {
     if (completed) record.bestS = Math.min(previousS ?? s, s);
     this.current.rematch = records;
     this.current.data += reward;
-    return { s, bosses, completed, previousS, bestS: record.bestS, reward };
+    return {
+      s,
+      bosses,
+      completed,
+      previousS,
+      bestS: record.bestS,
+      reward,
+      marked: false,
+    };
   }
 
   claimWeekly(week: string, wave: number) {

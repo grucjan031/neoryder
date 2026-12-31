@@ -3,6 +3,7 @@ import enData from '../../src/data/i18n/en/hub/favors.pl.json';
 import hideoutData from '../../src/data/hub/hideout.json';
 import { MetaManager, defaultMetaRules } from '../../src/progression/meta';
 import { metaStateSchema } from '../../src/progression/metaStateSchema';
+import { repairMetaState } from '../../src/progression/metaRepair';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import {
   HubFavors,
@@ -135,8 +136,8 @@ describe('drobne sprawy kryjówki', () => {
       metaStateSchema.parse({ ...state, hubFavors: { buty: 2 } }).hubFavors,
     ).toEqual({ buty: 2 });
     expect(
-      metaStateSchema.parse({ ...state, hubFavors: { buty: -1 } }).hubFavors,
-    ).toBeUndefined();
+      repairMetaState({ ...state, hubFavors: { buty: 'x', zab: 1 } }),
+    ).toMatchObject({ xp: state.xp, hubFavors: { zab: 1 } });
     expect(metaStateSchema.parse(state).hubFavors).toBeUndefined();
     const manager = new MetaManager(state);
     manager.setHubFavor('zab', 2);

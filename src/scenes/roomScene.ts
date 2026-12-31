@@ -233,6 +233,11 @@ import { modulePatches } from '../progression/moduleSchema';
 import type { ResolvedLoadout } from '../progression/patches';
 import type { DefinitionPatch } from '../core/metaTypes';
 import { SynergySystem } from '../progression/synergies';
+import {
+  mutatorModifiers,
+  mutatorTriggers,
+  type ArenaMutator,
+} from '../world/arenaMutators';
 import { talentIndex } from '../progression/talentSchema';
 import { TalentSystem } from '../progression/talents';
 import { ScenePerks } from './scenePerks';
@@ -313,6 +318,8 @@ export interface RoomSceneOptions {
   /** Host zamyka pokój lub odradza gracza po upadku. */
   hostedDeath?: boolean;
   hideCredits?: boolean;
+  /** Stałe warunki walki (rewanże). Amunicja i światło areny działają tylko w `Arena`. */
+  mutators?: readonly ArenaMutator[];
   loadModels?: boolean;
   /** Wrogowie spoza fal pokoju (spotkania misji), których modele ma objąć rozgrzewka. */
   expectedEnemies?: readonly string[];
@@ -466,6 +473,7 @@ export class RoomScene implements Scene {
   private hitSparks!: HitSparks;
   private hitSparksView!: HitSparksRenderer;
   private synergies!: SynergySystem;
+  private bodyGravityScale = 1;
   private readonly missionSignal: ((trigger: string) => void) | undefined;
   private mission?: MissionObjectives;
   private conquest?: Conquest;
@@ -841,6 +849,12 @@ export class RoomScene implements Scene {
     });
     this.gearSystem.set(this.run.gear ?? []);
     this.applyTalents();
+    const { movement, player } = mutatorModifiers(this.options.mutators ?? []);
+    for (const modifier of movement) this.player.stats.add(modifier);
+    for (const modifier of player) this.playerStats.add(modifier);
+    this.bodyGravityScale = movement
+      .filter(({ stat }) => stat === 'gravityScale')
+      .reduce((scale, { value }) => scale * value, 1);
     this.health.set(this.run.hp);
     this.registerPlayer();
     this.damageLog = new DamageLog(ctx.bus, {
@@ -1416,6 +1430,9 @@ export class RoomScene implements Scene {
       targets: () => this.enemyIds(),
       position: (id) => this.enemyPosition(id),
     });
+    this.synergies.setMutatorTriggers(
+      mutatorTriggers(this.options.mutators ?? []),
+    );
     this.refreshSynergyInputs();
 
     if (this.layout.arena && !this.navigation)
@@ -2830,7 +2847,8 @@ export class RoomScene implements Scene {
             },
       );
     }
-    this.world.gravity.y = this.ctx.tuning.physics.gravity;
+    this.world.gravity.y =
+      this.ctx.tuning.physics.gravity * this.bodyGravityScale;
     this.world.timestep = dt;
     this.world.step();
     this.manager.captureControlled();
@@ -3658,6 +3676,7 @@ export class RoomScene implements Scene {
   private baseSpawnModifiers(boss = false): StatModifier[] {
     return [
       ...threatModifiers(this.run.threatLevel, boss),
+      ...mutatorModifiers(this.options.mutators ?? []).enemies,
       ...(this.run.modeId
         ? squadHealthModifiers(
             squadOf(this.run).length,

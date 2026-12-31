@@ -26,6 +26,13 @@
   font: 700 var(--fs-20) / 1.1 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
+.rematch-hud__condition {
+  color: var(--c-accent);
+  font: 700 var(--fs-14) / 1.2 var(--font-display);
+}
+.rematch-hud__condition[hidden] {
+  display: none;
+}
 .rematch-hud__intro {
   position: absolute;
   top: 60%;

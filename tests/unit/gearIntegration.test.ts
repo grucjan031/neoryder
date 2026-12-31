@@ -5,6 +5,7 @@ import { EventBus } from '../../src/core/events';
 import { createIndexedDbSaveStore, SAVE_VERSION } from '../../src/core/save';
 import { gearConfig, rollGear } from '../../src/progression/gear';
 import { MetaManager } from '../../src/progression/meta';
+import { repairMetaState } from '../../src/progression/metaRepair';
 import {
   metaStateSchema,
   rewardCardSchema,
@@ -139,7 +140,7 @@ it('migracja 13 do 14 i izolacja uszkodzeń', async () => {
     nextId: 4,
     pity: 2,
   });
-  expect(metaStateSchema.parse({ ...meta, gear: 'bad' }).data).toBe(123);
+  expect(repairMetaState({ ...meta, gear: 'bad' })!.data).toBe(123);
 });
 it('kopia w runie i misji, pełne HP, wyzwanie dnia i czasówka bez sprzętu', () => {
   const manager = new MetaManager(createStarterMetaState());

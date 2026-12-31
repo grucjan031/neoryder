@@ -10,7 +10,7 @@ import {
   loadMetaManagerStrict,
   saveMetaManager,
 } from '../../src/progression/metaSave';
-import { metaStateSchema } from '../../src/progression/metaStateSchema';
+import { repairMetaState } from '../../src/progression/metaRepair';
 import { moduleDefinitions } from '../../src/progression/moduleSchema';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import {
@@ -347,7 +347,7 @@ describe('nagroda po runie w MetaManager', () => {
         cards: [{ id: 'z', kind: 'weapon', weaponId: 'nie-ma' }],
       },
     };
-    const parsed = metaStateSchema.parse(raw);
+    const parsed = repairMetaState(raw)!;
     expect(parsed.xp).toBe(77);
     expect(parsed.pendingRewardChoice).toBeNull();
   });

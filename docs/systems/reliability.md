@@ -48,7 +48,8 @@ Rekord z `saveVersion` większym niż `SAVE_VERSION` nie jest uszkodzony: odczyt
 - Odczyt zwykły (`loadMeta`, `loadRun`, `loadMission`) łapie każdy błąd migracji i walidacji, pokazuje komunikat („Nie można odczytać zapisu. Zachowano oryginał i kopię bezpieczeństwa; ten postęp nie może zostać wznowiony.”), loguje `console.warn` i zwraca `null`. Gra może zacząć nową sesję; dane zostają w bazie.
 - Odczyt ścisły meta (`loadMetaStrict`, używany przy rozliczaniu nagród) odróżnia brak zapisu (`null`) od zapisu nieczytelnego (wyjątek), żeby nie nadpisać meta stanem startowym. `loadMetaManager` (start gry) przy każdym błędzie daje stan startowy z ostrzeżeniem w konsoli, ale niczego nie zapisuje do pierwszego `saveMetaManager`.
 - Kopia: przy odczycie, zapisie i usunięciu uszkodzonego (ale nie nowszego) rekordu, w tej samej transakcji, do object store `saves` trafia niezmieniony surowy rekord pod kluczem tablicowym `['corrupt', nazwaRekordu, czasMs, uuid]` (również tekst niepoprawnego JSON). Każdy odczyt tworzy osobną kopię; kopie nie są kasowane automatycznie. Błąd zapisu kopii przerywa transakcję, więc nie dojdzie do destrukcyjnej podmiany bez kopii. Rekord runu, który po migracji jest `run: null` (v1), nie jest uszkodzeniem.
-- Meta: uszkodzone `achievements` nie unieważniają reszty (schemat zamienia je na puste); reszta pól jest ścisła.
+- Meta: pojedyncze uszkodzenia naprawia `repairMetaState` (`src/progression/metaRepair.ts`): liczba → zaokrąglona w dół i nieujemna, element listy albo wpis słownika → usunięty, pole → wartość startowa. Dotyczy to też placówek kryjówki, poziomów mocy, fragmentów legend, osiągnięć, przysług, premii misji i ekwipunku. Schemat nie ma dla nich `.catch`, bo wtedy dorobek znikał bez kopii i komunikatu; nie dopisuj go. Wyjątek: pojedyncze przedmioty ekwipunku o nieznanym `defId` albo afiksie są pomijane po cichu.
+- Po błędzie odczytu meta (`isMetaUnreadable`) kryjówka nie rusza zegara dochodu, więc zebrany czas czeka na odświeżenie strony.
 
 ## Rozliczanie nagród i wznowienie runu (`RunScene`)
 
@@ -59,7 +60,11 @@ Rekord z `saveVersion` większym niż `SAVE_VERSION` nie jest uszkodzony: odczyt
 - Wejście z `continue=1`: brak zapisu runu = powrót do menu; zapis z `ended` = rozliczenie i podsumowanie zamiast gry; inaczej `RunManager.restore` (walidacja `runStateSchema`) i `AchievementTracker.restore`. Nowy run przy zostawionym, nierozliczonym runie najpierw go rozlicza; błąd odczytu wstrzymuje nowy run („nowy run wstrzymany, żeby nie nadpisać nierozliczonej nagrody”).
 - Misja liniowa (`src/scenes/mission.ts`): kontynuacja (`continue=1`) bez pasującego punktu kontrolnego (brak, inna misja lub inny poziom) rzuca „Brak punktu kontrolnego tej misji.”; zabezpieczenie magazynu nie odtwarza brakujących danych. Nowa próba przy istniejącym ukończonym punkcie kontrolnym przechodzi najpierw na `continue=1`, żeby rozliczyć przerwane zapisanie meta. Walidacja zapisu (`validateSnapshot`): znany punkt kontrolny, zgodny zestaw celów, ukończony zapis ma wszystkie cele `done`.
 
+- Dwie karty gry naraz: zapis runu (`src/ui/runSave.ts`) porównuje run w bazie z tym, który ta karta ostatnio czytała lub zapisała, w tej samej transakcji co zapis. Gdy inna karta zapisała swój run, ta karta go nie nadpisze ani nie skasuje: postęp jest odrzucany z komunikatem jak przy meta, a zakończenie runu od razu rozlicza nagrodę w meta (pilnuje jej `runId`). Nowy run nadpisuje poprzedni normalnie, bo wcześniej go czyta.
+
 ## Ograniczenia znane
+
+- Punkt kontrolny misji nie ma kontroli dwóch kart: zostaje ten zapisany później.
 
 - Postęp walki w bieżącym pokoju (zabici wrogowie, zebrane nagrody pokoju poza kredytami i implantami) nie jest utrwalany; F5 w pokoju wraca na mapę sprzed wejścia do pokoju.
 - Zdarzenia osiągnięć w trakcie pokoju giną przy odświeżeniu pokoju (patrz `achievements.md`).

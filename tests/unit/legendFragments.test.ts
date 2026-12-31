@@ -9,6 +9,7 @@ import {
 } from '../../src/progression/legendarySchema';
 import { MetaManager } from '../../src/progression/meta';
 import { metaStateSchema } from '../../src/progression/metaStateSchema';
+import { repairMetaState } from '../../src/progression/metaRepair';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import {
   claimRewardCard,
@@ -314,12 +315,12 @@ describe('Klaser w MetaManager', () => {
     expect(metaStateSchema.parse(state).legendFragments).toEqual({
       halny: [0, 5],
     });
-    const broken = metaStateSchema.parse({
+    const broken = repairMetaState({
       ...state,
-      legendFragments: { halny: [99] },
+      legendFragments: { halny: [2, 99] },
       legendPity: -4,
-    });
-    expect(broken.legendFragments).toEqual({});
+    })!;
+    expect(broken.legendFragments).toEqual({ halny: [2] });
     expect(broken.legendPity).toBe(0);
     expect(broken.xp).toBe(state.xp);
   });

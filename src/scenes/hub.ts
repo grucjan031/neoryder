@@ -76,6 +76,7 @@ import type { MetaManager } from '../progression/meta';
 import { powerShop } from '../progression/powerShop';
 import {
   claimRewardAndSave,
+  isMetaUnreadable,
   loadMetaManager,
   saveMetaManager,
 } from '../progression/metaSave';
@@ -1037,6 +1038,8 @@ export class HubScene implements Scene {
   }): HideoutPayout | null {
     if (!this.metaStore || (!time && typeof localStorage === 'undefined'))
       return null;
+    // Po błędzie odczytu nie znamy placówek gracza: zegar czeka na odświeżenie strony.
+    if (isMetaUnreadable(this.metaStore)) return null;
     if (hideoutIncome(this.meta.state.hideout).play <= 0) {
       // Bez placówek przepada tylko zmierzony czas, żeby pierwszy zakup nie płacił wstecz.
       // Zapisu nie ruszamy: nieczytelny stan meta musi zostać nietknięty.

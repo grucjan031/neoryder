@@ -121,6 +121,8 @@ export interface MetaState {
   >;
   /** Rekordy rewanży na stopień; brak pola = tryb nierozegrany. */
   rematch?: Record<'1' | '2' | '3', { bestS: number | null; bosses: number }>;
+  /** Warunki walki, z którymi ukończono rewanże (id mutatorów). */
+  rematchConditions?: string[];
   weekly: { lastClaimedWeek: string | null };
   allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */

@@ -14,6 +14,8 @@ export interface RematchSummaryView {
   s: number;
   bosses: number;
   completed: boolean;
+  /** Nazwa warunku walki, jeśli próba go miała. */
+  condition?: string;
   status: 'saving' | 'saved' | 'error' | 'practice';
   result?: ReturnType<MetaManager['recordRematch']>;
 }
@@ -30,7 +32,9 @@ export function showRematchSummary(
   const title = el(
     'h2',
     'ui-kicker',
-    `${text.title} · ${format(text.tier, { n: view.tier })}`,
+    [text.title, format(text.tier, { n: view.tier }), view.condition]
+      .filter(Boolean)
+      .join(' · '),
   );
   title.id = uniqueId('rematch-summary');
   dialog.setAttribute('aria-labelledby', title.id);
@@ -62,6 +66,16 @@ export function showRematchSummary(
     if (better) line.classList.add('race-summary__delta--better');
     body.append(line);
   }
+  if (view.condition && view.completed && result)
+    body.append(
+      el(
+        'p',
+        'race-summary__delta',
+        format(result.marked ? text.conditionMarked : text.conditionAgain, {
+          name: view.condition,
+        }),
+      ),
+    );
   if (result?.reward) {
     const reward = el('div', 'run-screen__rewards');
     reward.append(

@@ -86,3 +86,7 @@
   box-shadow: var(--shadow);
   pointer-events: none;
 }
+/* Panel celu (`.hub-guide`) stoi w tym samym miejscu: dymek schodzi pod niego. */
+:root:has(.hub-guide:not([hidden])) .hideout-toast {
+  top: calc(var(--meta-bar-h, 3.25rem) + 6rem);
+}

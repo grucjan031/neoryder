@@ -18,7 +18,9 @@ import { RematchScene } from '../../src/scenes/rematch';
 import { latestDeathReport } from '../../src/combat/damage/damageLog';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import {
+  conditionCooldownMult,
   highestRematchTier,
+  parseRematchCondition,
   rematchBoss,
   rematchRules,
   rematchSchema,
@@ -172,6 +174,43 @@ describe('rewanże: odblokowania, nagroda i zapis', () => {
     expect(meta.recordRematch('2', 600, 6).reward).toBe(120);
     expect(meta.recordRematch('3', 700, 6).reward).toBe(200);
     expect(meta.state.data - start).toBe(380);
+  });
+
+  it('próba z warunkiem daje znaczek i nagrodę raz, a rekordów i stopni nie rusza', () => {
+    const meta = new MetaManager(createStarterMetaState());
+    const start = meta.state.data;
+    expect(meta.recordRematch('1', 90, 5, 'glass')).toMatchObject({
+      reward: 0,
+      marked: false,
+    });
+    expect(meta.state.rematchConditions).toBeUndefined();
+    expect(meta.recordRematch('1', 300, 6, 'glass')).toMatchObject({
+      reward: rematchRules.conditions.reward,
+      marked: true,
+      bestS: null,
+    });
+    expect(meta.recordRematch('1', 200, 6, 'glass')).toMatchObject({
+      reward: 0,
+      marked: false,
+    });
+    expect(meta.state.rematchConditions).toEqual(['glass']);
+    expect(meta.state.rematch).toBeUndefined();
+    expect(meta.state.data - start).toBe(rematchRules.conditions.reward);
+    expect(() => meta.recordRematch('1', 200, 6, 'darkness')).toThrow();
+    const saved = MetaManager.restore(structuredClone(meta.state)).state;
+    expect(saved.rematchConditions).toEqual(['glass']);
+  });
+
+  it('warunek z częstszymi atakami skraca przerwy bossa', () => {
+    expect(conditionCooldownMult(null)).toBe(1);
+    expect(conditionCooldownMult(parseRematchCondition('glass'))).toBe(1);
+    expect(
+      conditionCooldownMult(parseRematchCondition('adrenaline')),
+    ).toBeCloseTo(0.8);
+    expect(parseRematchCondition('darkness')).toBeNull();
+    expect(rematchBoss(base('kane'), '1', 0.8).cooldownS).toBeCloseTo(
+      base('kane').cooldownS * 0.8,
+    );
   });
 
   it('stary zapis bez pola wczytuje się bez zmian, zepsute pole nie blokuje reszty', () => {
@@ -459,6 +498,61 @@ describe('scena rewanży', () => {
     const saved = (await t.store.loadMeta())!.meta;
     expect(saved.bestiary).toEqual({ scrapMech: 1 });
     expect(saved.rematch).toBeUndefined();
+  }, 60_000);
+
+  it('warunek działa w każdej walce, a ukończenie daje znaczek zamiast rekordu', async () => {
+    const maxHealth = (t: Awaited<ReturnType<typeof setup>>) =>
+      (
+        Reflect.get(Reflect.get(t.scene, 'room') as object, 'boss') as {
+          health: { max: number };
+        }
+      ).health.max;
+    const plain = await setup();
+    await plain.scene.whenReady();
+    const normal = maxHealth(plain);
+    plain.scene.dispose();
+    const t = await setup('tier=1&loadout=classic&seed=rew&condition=colossi');
+    await t.scene.whenReady();
+    expect(t.scene.query('rematch')).toMatchObject({ condition: 'colossi' });
+    expect(maxHealth(t)).toBeCloseTo(normal * 1.5);
+    t.cheat('god');
+    t.killBoss();
+    t.scene.chooseImplant();
+    await t.scene.whenReady();
+    expect(maxHealth(t)).toBeGreaterThan(base('paragon').maxHealth * 1.4);
+    t.scene['bosses'] = 6;
+    t.scene['finish'](true);
+    await t.scene.whenReady();
+    const { meta } = (await t.store.loadMeta())!;
+    expect(meta.rematchConditions).toEqual(['colossi']);
+    expect(meta.rematch).toBeUndefined();
+    expect(meta.data).toBe(
+      createStarterMetaState().data + rematchRules.conditions.reward,
+    );
+  }, 60_000);
+
+  it('szkło podnosi obrażenia gracza, niska grawitacja zwalnia ciała', async () => {
+    const part = (t: Awaited<ReturnType<typeof setup>>, name: string) =>
+      Reflect.get(Reflect.get(t.scene, 'room') as object, name) as unknown;
+    const glass = await setup(
+      'tier=1&loadout=classic&seed=rew&condition=glass',
+    );
+    await glass.scene.whenReady();
+    const health = part(glass, 'health') as { current: number };
+    const before = health.current;
+    (part(glass, 'damage') as { deal(id: unknown, info: object): void }).deal(
+      part(glass, 'playerId'),
+      { source: null, amount: 10, tags: ['#debug'] },
+    );
+    expect(before - health.current).toBeCloseTo(16);
+    glass.scene.dispose();
+    const low = await setup(
+      'tier=1&loadout=classic&seed=rew&condition=low-gravity',
+    );
+    await low.scene.whenReady();
+    low.steps(0.1);
+    const world = part(low, 'world') as { gravity: { y: number } };
+    expect(world.gravity.y).toBeCloseTo(tuning.physics.gravity * 0.5);
   }, 60_000);
 
   it('start od wybranego bossa to trening bez zapisu', async () => {

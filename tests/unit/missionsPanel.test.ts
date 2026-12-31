@@ -385,6 +385,49 @@ it('pokazuje wymaganie blokady, uniemożliwia start i wraca z odprawy z zachowan
   expect(seed.value).toBe('ad');
 });
 
+it('warunek rewanży wybiera się strzałkami i trafia do adresu próby', () => {
+  const { manager, navigate, panel } = setup();
+  Reflect.get(manager, 'current').achievements.unlocked.push(
+    'pierwsze-zwyciestwo',
+  );
+  Reflect.get(manager, 'current').rematchConditions = ['adrenaline'];
+  panel.refresh();
+  const { root } = panel;
+  const card = root.querySelector<HTMLElement>('.mission-card')!;
+  root
+    .querySelector('.missions-panel__stage')!
+    .dispatchEvent(new WheelEvent('wheel', { deltaY: -100 }));
+  const picker = root.querySelector<HTMLElement>('.missions-panel__condition')!;
+  const start = root.querySelector<HTMLButtonElement>(
+    '.missions-panel__start',
+  )!;
+  expect(picker.closest('[hidden]')).toBeNull();
+  expect(picker.getAttribute('aria-valuetext')).toBe('Bez warunku');
+  start.click();
+  expect(navigate).toHaveBeenLastCalledWith('?scene=rematch&tier=1');
+  const right = () =>
+    picker.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowRight',
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  right();
+  // Strzałki na przełączniku nie przewijają karuzeli misji.
+  expect(card.dataset.selection).toBe('rematch');
+  expect(picker.getAttribute('aria-valuetext')).toBe('Adrenalina ✓');
+  expect(card.textContent).toContain('ukończone 1/8');
+  expect(card.textContent).toContain('Już ukończone.');
+  expect(card.textContent).not.toContain('Nagroda za pierwsze ukończenie');
+  right();
+  expect(picker.getAttribute('aria-valuetext')).toBe('Kolosy');
+  start.click();
+  expect(navigate).toHaveBeenLastCalledWith(
+    '?scene=rematch&tier=1&condition=colossi',
+  );
+});
+
 it('kółko, strzałki i A/D przechodzą przez koniec listy bez uruchamiania scen', () => {
   const { panel, navigate } = setup();
   const { root } = panel;
