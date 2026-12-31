@@ -516,11 +516,10 @@ test('karuzela misji mieści kartę i pasek, pokazuje blokadę i wraca z odprawy
   const threat = panel.getByRole('button', { name: /Poziom zagrożenia 0/ });
   await expect(threat).toBeInViewport({ ratio: 1 });
   await threat.click();
-  await expect(panel.locator('.missions-panel__levels')).toBeInViewport({
-    ratio: 1,
-  });
+  const levels = panel.getByRole('group', { name: 'Poziom zagrożenia' });
+  await expect(levels).toBeInViewport({ ratio: 1 });
   await threat.click();
-  await expect(panel.locator('.missions-panel__levels')).toBeHidden();
+  await expect(levels).toBeHidden();
   await page.keyboard.press('ArrowRight');
   await expect(card).toHaveAttribute('data-selection', 'm02-punkt-kontrolny');
   await expect(card).toContainText('Wymagane misje: Maszty');
