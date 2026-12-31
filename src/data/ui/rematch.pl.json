@@ -10,6 +10,7 @@
     "2": "Każdy boss walczy inaczej niż w runie: ma nazwany zwrot.",
     "3": "Zwrot, krótsze przerwy między atakami i finałowy atak już w przedostatniej fazie."
   },
+  "recommendedLevel": "Polecany poziom postaci: {n}",
   "bestTime": "Najlepszy czas",
   "noTime": "Brak ukończonej próby",
   "bestBosses": "Najdalej: {n}/6",

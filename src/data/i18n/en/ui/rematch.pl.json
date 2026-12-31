@@ -10,6 +10,7 @@
     "2": "Every boss fights differently than in a run: each has a named twist.",
     "3": "Twists, shorter gaps between attacks and the final attack one phase early."
   },
+  "recommendedLevel": "Recommended character level: {n}",
   "bestTime": "Best time",
   "noTime": "No completed attempt",
   "bestBosses": "Furthest: {n}/6",

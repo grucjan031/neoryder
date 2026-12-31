@@ -1,6 +1,7 @@
 {
   "unlock": "pierwsze-zwyciestwo",
   "threatLevel": 3,
+  "recommendedLevel": 20,
   "healMissing": 0.35,
   "implantChoices": 3,
   "introS": 3,

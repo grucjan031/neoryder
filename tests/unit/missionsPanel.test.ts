@@ -403,6 +403,7 @@ it('warunek rewanży wybiera się strzałkami i trafia do adresu próby', () => 
   )!;
   expect(picker.closest('[hidden]')).toBeNull();
   expect(picker.getAttribute('aria-valuetext')).toBe('Bez warunku');
+  expect(card.textContent).toContain('Polecany poziom postaci: 20');
   start.click();
   expect(navigate).toHaveBeenLastCalledWith('?scene=rematch&tier=1');
   const right = () =>
@@ -419,6 +420,7 @@ it('warunek rewanży wybiera się strzałkami i trafia do adresu próby', () => 
   expect(picker.getAttribute('aria-valuetext')).toBe('Adrenalina ✓');
   expect(card.textContent).toContain('ukończone 1/8');
   expect(card.textContent).toContain('Już ukończone.');
+  expect(card.textContent).toContain('Polecany poziom postaci: 20');
   expect(card.textContent).not.toContain('Nagroda za pierwsze ukończenie');
   right();
   expect(picker.getAttribute('aria-valuetext')).toBe('Kolosy');

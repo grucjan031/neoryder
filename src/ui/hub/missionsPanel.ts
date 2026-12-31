@@ -567,23 +567,27 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       : rematchText.conditionHint;
     rematchCaption.textContent = rematchText.tiers[rematchTier];
     rematchDetails.replaceChildren(
-      ...(condition
-        ? [rematchText.conditionNoRecord]
-        : [
-            rematchTime(),
-            ...(record?.bosses
-              ? [fill(rematchText.bestBosses, { n: record.bosses })]
-              : []),
-            record?.bestS !== undefined && record.bestS !== null
-              ? rematchText.rewardClaimed
-              : fill(rematchText.reward, {
-                  n: rematchRules.tiers[rematchTier].reward,
-                }),
-            ...(highest < 3
-              ? [fill(rematchText.tierLocked, { n: highest })]
-              : []),
-          ]
-      ).map((line) => el('li', undefined, line)),
+      ...[
+        fill(rematchText.recommendedLevel, {
+          n: rematchRules.recommendedLevel,
+        }),
+        ...(condition
+          ? [rematchText.conditionNoRecord]
+          : [
+              rematchTime(),
+              ...(record?.bosses
+                ? [fill(rematchText.bestBosses, { n: record.bosses })]
+                : []),
+              record?.bestS !== undefined && record.bestS !== null
+                ? rematchText.rewardClaimed
+                : fill(rematchText.reward, {
+                    n: rematchRules.tiers[rematchTier].reward,
+                  }),
+              ...(highest < 3
+                ? [fill(rematchText.tierLocked, { n: highest })]
+                : []),
+            ]),
+      ].map((line) => el('li', undefined, line)),
     );
   }
 

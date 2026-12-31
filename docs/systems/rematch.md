@@ -14,6 +14,8 @@ Tryb otwiera naszywka `pierwsze-zwyciestwo`. Stopień 2 otwiera ukończenie stop
 | 2 | tak | nie | ×1,1 | ×1 | 120 NOX |
 | 3 | tak | tak | ×1,2 | ×0,85 | 200 NOX |
 
+Karta trybu podaje polecany poziom postaci (`recommendedLevel`, teraz 20). To tylko podpowiedź, niższy poziom nie blokuje startu. W pomiarach botem postać na poziomie 5 i 10 nie wygrała ani jednej z 24 walk na poziom z Kane'em i Bliźniakiem, a na poziomie 20 wygrała 9 z 24.
+
 Zagrożenie jest zawsze 3 (`threatLevel`), a ustawiona trudność działa jak w runie. Czasy zapowiedzi i obrażenia ciosów nie zmieniają się na żadnym stopniu. Schemat łatek nie pozwala ich ruszyć i ogranicza zdrowie do ×1,25.
 
 ## Zwroty

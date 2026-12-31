@@ -69,6 +69,8 @@ const tier = z.strictObject({
 export const rematchSchema = z.strictObject({
   unlock: z.string().min(1),
   threatLevel: z.int().nonnegative(),
+  /** Tylko podpowiedź na karcie: niższy poziom postaci nie blokuje startu. */
+  recommendedLevel: positive.int(),
   healMissing: z.number().min(0).max(1),
   implantChoices: z.int().positive(),
   introS: positive,
