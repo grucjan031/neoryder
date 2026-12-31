@@ -60,7 +60,11 @@ Rekord z `saveVersion` większym niż `SAVE_VERSION` nie jest uszkodzony: odczyt
 - Wejście z `continue=1`: brak zapisu runu = powrót do menu; zapis z `ended` = rozliczenie i podsumowanie zamiast gry; inaczej `RunManager.restore` (walidacja `runStateSchema`) i `AchievementTracker.restore`. Nowy run przy zostawionym, nierozliczonym runie najpierw go rozlicza; błąd odczytu wstrzymuje nowy run („nowy run wstrzymany, żeby nie nadpisać nierozliczonej nagrody”).
 - Misja liniowa (`src/scenes/mission.ts`): kontynuacja (`continue=1`) bez pasującego punktu kontrolnego (brak, inna misja lub inny poziom) rzuca „Brak punktu kontrolnego tej misji.”; zabezpieczenie magazynu nie odtwarza brakujących danych. Nowa próba przy istniejącym ukończonym punkcie kontrolnym przechodzi najpierw na `continue=1`, żeby rozliczyć przerwane zapisanie meta. Walidacja zapisu (`validateSnapshot`): znany punkt kontrolny, zgodny zestaw celów, ukończony zapis ma wszystkie cele `done`.
 
+- Dwie karty gry naraz: zapis runu (`src/ui/runSave.ts`) porównuje run w bazie z tym, który ta karta ostatnio czytała lub zapisała, w tej samej transakcji co zapis. Gdy inna karta zapisała swój run, ta karta go nie nadpisze ani nie skasuje: postęp jest odrzucany z komunikatem jak przy meta, a zakończenie runu od razu rozlicza nagrodę w meta (pilnuje jej `runId`). Nowy run nadpisuje poprzedni normalnie, bo wcześniej go czyta.
+
 ## Ograniczenia znane
+
+- Punkt kontrolny misji nie ma kontroli dwóch kart: zostaje ten zapisany później.
 
 - Postęp walki w bieżącym pokoju (zabici wrogowie, zebrane nagrody pokoju poza kredytami i implantami) nie jest utrwalany; F5 w pokoju wraca na mapę sprzed wejścia do pokoju.
 - Zdarzenia osiągnięć w trakcie pokoju giną przy odświeżeniu pokoju (patrz `achievements.md`).
