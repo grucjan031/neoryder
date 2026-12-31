@@ -148,28 +148,25 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     sideMissions: z
       .object({ accepted: z.array(z.string()), completed: z.array(z.string()) })
       .default({ accepted: [], completed: [] }),
-    // Uszkodzone sprawy kryjówki nie unieważniają reszty zapisu meta.
-    hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
-    hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
+    // Bez `.catch`: uszkodzone pole naprawia `repairMetaState`, z kopią oryginału i komunikatem.
+    hubFavors: z.record(z.string().min(1), count).optional(),
+    hubRecords: z.record(z.string().min(1), count).optional(),
     bestiary: bestiaryTallySchema.optional(),
-    recentRooms: ids.optional().catch(undefined),
-    defeatedBosses: ids.optional().catch(undefined),
-    hideout: hideoutStateSchema.optional().catch(undefined),
+    recentRooms: ids.optional(),
+    defeatedBosses: ids.optional(),
+    hideout: hideoutStateSchema.optional(),
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),
-      paidBonuses: ids.optional().catch(undefined),
+      paidBonuses: ids.optional(),
     }),
     xp: count,
     data: count,
     talents: ids,
     drone: droneSelectionSchema.nullable().default(null),
     unlocks: ids,
-    // Uszkodzone poziomy spelli wracają do 1, reszta zapisu zostaje.
-    powerLevels: powerLevelsSchema.optional().catch(undefined),
-    // Uszkodzona nagroda po runie nie unieważnia reszty zapisu meta.
-    pendingRewardChoice: pendingRewardChoiceSchema.nullable().catch(null),
-    // Klaser: uszkodzone fragmenty nie unieważniają reszty zapisu meta.
+    powerLevels: powerLevelsSchema.optional(),
+    pendingRewardChoice: pendingRewardChoiceSchema.nullable().default(null),
     legendFragments: z
       .record(
         z.string().min(1),
@@ -183,8 +180,8 @@ export const metaStateSchema: z.ZodType<MetaState> = z
           )
           .max(LEGEND_FRAGMENTS),
       )
-      .catch({}),
-    legendPity: count.catch(0),
+      .default({}),
+    legendPity: count.default(0),
     gear: gearStateSchema,
     loadout: loadoutChoiceSchema,
     savedBuilds: z
@@ -208,13 +205,12 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     }),
     lastRuns: z.array(metaRunRecordSchema).max(MAX_LAST_RUNS),
     appliedRunIds: ids.max(MAX_APPLIED_RUN_IDS),
-    // Uszkodzone osiągnięcia nie unieważniają reszty zapisu meta.
     achievements: z
       .object({
         unlocked: ids,
         counters: z.record(z.string().min(1), count),
       })
-      .catch({ unlocked: [], counters: {} }),
+      .default({ unlocked: [], counters: {} }),
   })
   .refine((state) => state.threat.selected <= state.threat.max, {
     message: 'Wybrany Poziom zagrożenia przekracza maksymalny.',

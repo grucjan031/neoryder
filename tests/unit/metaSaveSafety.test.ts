@@ -337,6 +337,54 @@ describe('uszkodzone pole nie zeruje profilu', () => {
         (g) => (g.bestiary = { gunner: 4 }),
       ],
       [
+        'jedna placówka kryjówki',
+        (m) =>
+          (m.hideout = {
+            tiers: { bar: 2, workshop: 'x' },
+            carry: 0.5,
+            earned: 90,
+          } as never),
+        (g) => (g.hideout = { tiers: { bar: 2 }, carry: 0.5, earned: 90 }),
+      ],
+      [
+        'jeden poziom mocy',
+        (m) => (m.powerLevels = { push: 3, grab: null } as never),
+        (g) => (g.powerLevels = { push: 3 }),
+      ],
+      [
+        'jeden fragment legendy',
+        (m) => (m.legendFragments = { halny: [0, 1, 'x', 4] } as never),
+        (g) => (g.legendFragments = { halny: [0, 1, 4] }),
+      ],
+      [
+        'jeden licznik osiągnięć',
+        (m) =>
+          (m.achievements = {
+            unlocked: ['first_kill'],
+            counters: { kills: 12, parries: 'x' },
+          } as never),
+        (g) =>
+          (g.achievements = {
+            unlocked: ['first_kill'],
+            counters: { kills: 12 },
+          }),
+      ],
+      [
+        'jedna przysługa mieszkańca',
+        (m) => (m.hubFavors = { iskra: 2, bajt: -1.5 } as never),
+        (g) => (g.hubFavors = { iskra: 2, bajt: 0 }),
+      ],
+      [
+        'jedna wypłacona premia misji',
+        (m) => (m.campaign.paidBonuses = ['m01-maszty:cichy', null] as never),
+        (g) => (g.campaign.paidBonuses = ['m01-maszty:cichy']),
+      ],
+      [
+        'licznik losowań ekwipunku',
+        (m) => Object.assign(m.gear!, { pity: 'x' }),
+        () => {},
+      ],
+      [
         'brak statystyk',
         (m) => Reflect.deleteProperty(m, 'stats'),
         (g) => (g.stats = createStarterMetaState().stats),

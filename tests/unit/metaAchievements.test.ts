@@ -5,6 +5,7 @@ import type { RunSummary } from '../../src/core/runTypes';
 import { MetaManager } from '../../src/progression/meta';
 import { runAchievementProgressSchema } from '../../src/progression/achievementsSchema';
 import { metaStateSchema } from '../../src/progression/metaStateSchema';
+import { repairMetaState } from '../../src/progression/metaRepair';
 import { createStarterMetaState } from '../../src/progression/progressionSchema';
 import { CommandRegistry } from '../../src/ui/debugCommands';
 import { registerMetaCommands } from '../../src/ui/metaCommands';
@@ -40,14 +41,17 @@ describe('MetaManager: naszywki Iskry', () => {
     expect(
       metaStateSchema.parse({ ...state, achievements: undefined }).achievements,
     ).toEqual({ unlocked: [], counters: {} });
-    // Uszkodzone osiągnięcia nie unieważniają reszty meta (wracają puste).
-    const broken = metaStateSchema.parse({
+    // Uszkodzony licznik nie unieważnia reszty meta ani zdobytych osiągnięć.
+    const broken = repairMetaState({
       ...state,
       data: 77,
       xp: 12,
-      achievements: { unlocked: [], counters: { x: -1 } },
+      achievements: { unlocked: ['first_kill'], counters: { x: 'zepsuty' } },
     });
-    expect(broken.achievements).toEqual({ unlocked: [], counters: {} });
+    expect(broken!.achievements).toEqual({
+      unlocked: ['first_kill'],
+      counters: {},
+    });
     expect(broken).toMatchObject({ data: 77, xp: 12, unlocks: state.unlocks });
   });
 

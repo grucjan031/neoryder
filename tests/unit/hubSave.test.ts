@@ -193,3 +193,40 @@ it.each([
   await hub.scene.beforeLeave();
   expect((await hub.onDisk()).data).toBe(paid);
 });
+
+it('chwilowy błąd odczytu profilu nie zeruje zebranego czasu kryjówki', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const values = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => void values.set(key, value),
+  });
+  const start = Date.now();
+  takeIdleTime();
+  vi.spyOn(Date, 'now').mockReturnValue(start + 3_600_000 * 2);
+  const inner = createMemorySaveStore();
+  const scene = new HubScene({
+    screens,
+    metaStore: {
+      ...inner,
+      loadMeta: () => Promise.reject(new Error('baza zajęta')),
+    },
+    params: new URLSearchParams(),
+    loadModels: false,
+  });
+  active.push(scene);
+  await scene.init(
+    {
+      bus: new EventBus(),
+      commands: new CommandRegistry(),
+      rng: new Rng('hub-read'),
+      loop: new GameLoop({ step() {}, render() {} }),
+      tuning: structuredClone(tuning),
+      debug: true,
+      resume: vi.fn(),
+    },
+    new ThreeScene(),
+  );
+  const left = takeIdleTime();
+  expect(left.playMs + left.awayMs).toBeGreaterThan(3_600_000);
+});

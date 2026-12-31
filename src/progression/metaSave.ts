@@ -11,6 +11,11 @@ import { createStarterMetaState } from './progressionSchema';
  * nieczytelny). Inny znacznik w bazie oznacza, że zapisała go inna karta, a stan tutaj jest stary.
  */
 const bases = new WeakMap<SaveStore, number | null>();
+const unreadable = new WeakSet<SaveStore>();
+
+/** Ostatni odczyt rzucił błąd: stan w karcie to tylko stan startowy, profil gracza leży w bazie nietknięty. */
+export const isMetaUnreadable = (store: SaveStore): boolean =>
+  unreadable.has(store);
 
 /** Znacznik zawsze rośnie, także przy cofniętym zegarze i dwóch zapisach w jednej milisekundzie. */
 export const nextStamp = (now: number, saved: MetaSave | null): number =>
@@ -28,6 +33,7 @@ export async function loadMetaManager(
 ): Promise<MetaManager> {
   try {
     bases.set(store, null);
+    unreadable.delete(store);
     const save = await store.loadMeta();
     if (save) {
       const manager = MetaManager.restore(save.meta, bus, rules);
@@ -35,6 +41,7 @@ export async function loadMetaManager(
       return manager;
     }
   } catch (error) {
+    unreadable.add(store);
     showSaveWarning(copy.unreadable);
     console.warn('Nie można wczytać meta-progresu; stan startowy.', error);
   }
