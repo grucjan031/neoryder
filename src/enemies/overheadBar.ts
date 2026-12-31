@@ -11,8 +11,19 @@ export interface OverheadBarOptions {
   tuning: OverheadBarTuning;
 }
 
+import { trait } from './traits/traitSchema';
+export function traitLabel(ids: readonly string[] = []) {
+  return ids
+    .map((id) => {
+      const t = trait(id);
+      return t.glyph + ' ' + t.name.toUpperCase();
+    })
+    .join('  ·  ');
+}
 const W = 256;
 const H = 64;
+/** Wysokość podpisu cechy nad paskiem. */
+const LABEL_H = 34;
 const BAR_X = 66;
 const BAR_W = W - BAR_X - 10;
 const BAR_Y = 25;
@@ -40,8 +51,20 @@ function draw(
   fill: number,
   ghost: number,
   flash: number,
+  label: string,
 ): void {
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, label ? H + LABEL_H : H);
+  if (label) {
+    // Nazwa cechy nad paskiem: pod nim zasłaniałyby ją głowa i broń wroga.
+    ctx.fillStyle = 'rgba(6,9,15,0.94)';
+    ctx.fillRect(0, 0, W, LABEL_H);
+    ctx.font = 'bold 22px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff1e4';
+    ctx.fillText(label, W / 2, LABEL_H / 2 + 1, W - 6);
+    ctx.translate(0, LABEL_H);
+  }
   // Romb z poziomem.
   const cx = 32;
   const cy = 32;
@@ -57,6 +80,16 @@ function draw(
   ctx.lineWidth = 3;
   ctx.strokeStyle = ENEMY;
   ctx.stroke();
+  if (label) {
+    ctx.beginPath();
+    ctx.moveTo(cx, 10);
+    ctx.lineTo(54, cy);
+    ctx.lineTo(cx, 54);
+    ctx.lineTo(10, cy);
+    ctx.closePath();
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ff9a8a';
@@ -97,6 +130,7 @@ function draw(
   // Cienka kreska pod paskiem (akcent wizjera).
   ctx.fillStyle = 'rgba(255, 58, 48, 0.55)';
   ctx.fillRect(BAR_X + SKEW, BAR_Y + BAR_H + 4, BAR_W * 0.38, 2);
+  if (label) ctx.translate(0, -LABEL_H);
 }
 
 /**
@@ -112,9 +146,13 @@ export function overheadBar(
 ) {
   const t = options.tuning;
   const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
+  const label = traitLabel(enemy.traits),
+    scale = label ? 2 : 1,
+    h = label ? H + LABEL_H : H;
+  canvas.width = W * scale;
+  canvas.height = h * scale;
   const ctx = canvas.getContext('2d');
+  if (label) ctx?.scale(scale, scale);
   const texture = new CanvasTexture(canvas);
   const material = new SpriteMaterial({
     map: texture,
@@ -127,7 +165,12 @@ export function overheadBar(
   sprite.userData.noOutline = true;
   sprite.renderOrder = 10;
   sprite.position.y = height;
-  sprite.scale.set(t.widthM, (t.widthM * H) / W, 1);
+  const width = label
+    ? t.widthM * (enemy.traits?.length === 2 ? 4 : 2.6)
+    : t.widthM;
+  sprite.scale.set(width, (width * h) / W, 1);
+  // Większy pasek rośnie w górę; dolna krawędź zostaje tam, gdzie u zwykłego wroga.
+  if (label) sprite.position.y += (width * h - t.widthM * H) / (2 * W);
   sprite.visible = false;
   root.add(sprite);
 
@@ -136,7 +179,7 @@ export function overheadBar(
   sprite.onBeforeRender = (_renderer, _scene, camera) => {
     sprite.getWorldPosition(world);
     const distance = world.distanceTo(camera.position);
-    const range = damaged ? t.fadeRangeM : t.showRangeM;
+    const range = damaged || label ? t.fadeRangeM : t.showRangeM;
     const fade = Math.max(0, Math.min(1, (range + 4 - distance) / 4));
     material.opacity = fade;
   };
@@ -175,7 +218,7 @@ export function overheadBar(
       const next = `${options.level}|${Math.round(fill * 300)}|${Math.round(ghost * 300)}|${flashS > 0 ? 1 : 0}`;
       if (next === key) return;
       key = next;
-      draw(ctx, options.level, fill, ghost, flashS);
+      draw(ctx, options.level, fill, ghost, flashS, label);
       texture.needsUpdate = true;
     },
     dispose() {

@@ -28,6 +28,12 @@ import type { Action } from '../core/input';
 import { setInputGlyph, setInputHint } from './inputGlyphs';
 import { PerkHud } from './perkHud';
 import { RunHud, defeatMessage, type RunHudSeed } from './runHud';
+import {
+  buildDeathReport,
+  type DamageLog,
+  type DeathReport,
+} from '../combat/damage/damageLog';
+import { createDeathReport } from './deathReport';
 import type { Loadout } from '../progression/loadout';
 import { implantDefinitions } from '../progression/implants';
 import { synergyDefinitions } from '../progression/synergies';
@@ -56,6 +62,10 @@ interface HudOptions {
   waveCaption?(wave: number): string;
   /** Stan runu do odtworzenia Kredytów i implantów w nowym pokoju. */
   run?: RunHudSeed;
+  /** Dziennik obrażeń gracza; bez niego ekran śmierci pokazuje tylko przyczynę. */
+  damageLog?: DamageLog;
+  /** Misja z samoczynnym odrodzeniem (bez ekranu śmierci): raport w bocznym panelu. */
+  respawnReport?: boolean;
 }
 
 /** Na telefonie element HUD-u jest zarazem przyciskiem akcji (`TouchControls`). */
@@ -261,6 +271,16 @@ function createFlash(className: string) {
   };
 }
 
+/** Nazwa wyzwalacza dla gracza: synergia po id, implant po `implant:<id>:<numer>`. */
+function triggerName(id: string): string {
+  const [kind, owner = ''] = id.split(':');
+  return (
+    (kind === 'implant'
+      ? implantDefinitions.get(owner)?.name
+      : synergyDefinitions.find((def) => def.id === id)?.name) ?? id
+  );
+}
+
 /** Widok stanu gracza; wszystkie dane rozgrywki pochodzą z EventBus. */
 export class Hud {
   private readonly arenaMutator = element(
@@ -275,6 +295,20 @@ export class Hud {
     );
     this.arenaMutator.hidden = !name;
   }
+
+  /** Dłuższy opis nowych warunków walki, wiersze po znaku nowej linii. Pusty tekst chowa tylko ten opis. */
+  notice(message: string): void {
+    if (message) this.showToast(message, true);
+    else if (this.toast.node.classList.contains('hud__toast--notice'))
+      this.toast.node.hidden = true;
+  }
+
+  private showToast(message: string, notice = false): void {
+    this.toast.node.style.color = '';
+    this.toast.node.classList.toggle('hud__toast--notice', notice);
+    setText(this.toast.node, message);
+    this.toast.show();
+  }
   private readonly unsubscribe: (() => void)[];
   private readonly root = element('div', 'hud');
   private readonly retryButton = element('button', 'hud__retry', text.retry);
@@ -286,6 +320,11 @@ export class Hud {
   private readonly death = element('section', 'hud__death');
   private readonly deathCause = element('p', 'hud__death-cause');
   private readonly deathTip = element('p', 'hud__death-tip');
+  private deathReport: HTMLElement | null = null;
+  private readonly respawnPanel = element('div', 'hud__death-report');
+  private respawnPanelS = 0;
+  /** Raport z ostatniej śmierci; scena pokazuje ekran dopiero po upadku kamery. */
+  private lastReport: DeathReport | null = null;
   private readonly denial = createFlash('hud__denial');
   /** B-Z20: wskaźnik oznaczenia laserem Znacznika (obrażenia ×1,3), widoczny do końca statusu. */
   private readonly spottedTag = element('div', 'hud__spotted', text.spotted);
@@ -295,6 +334,7 @@ export class Hud {
   private readonly hitMarker = createFlash('hud__hitmarker');
   private hitPriorityS = 0;
   private readonly banner = createFlash('hud__banner');
+  private readonly traitMessages: string[] = [];
   private readonly toast = createFlash('hud__toast');
   private readonly blade = element('div', 'hud__blade', text.bladeInFlight);
   private readonly crosshairTicks = element('div', 'hud__crosshair-ticks');
@@ -499,6 +539,8 @@ export class Hud {
       this.deathTip,
       actions,
     );
+    this.respawnPanel.hidden = true;
+    this.respawnPanel.setAttribute('role', 'status');
     this.runHud = new RunHud(bus, opts.run);
     this.perkHud = new PerkHud(bus, opts.playerId);
     this.root.append(
@@ -519,6 +561,7 @@ export class Hud {
       this.wave,
       this.banner.node,
       this.toast.node,
+      this.respawnPanel,
       this.death,
     );
     (opts.root ?? document.body).append(this.root);
@@ -758,27 +801,20 @@ export class Hud {
       bus.on('perk_triggered', () => this.refreshDim()),
       bus.on('synergy_triggered', ({ synergy, user }) => {
         if (user !== opts.playerId) return;
-        setText(
-          this.toast.node,
-          (synergy.startsWith('implant:')
-            ? implantDefinitions.get(synergy.split(':')[1]!)?.name
-            : synergyDefinitions.find((def) => def.id === synergy)?.name) ??
-            synergy,
-        );
-        this.toast.show();
+        this.showToast(triggerName(synergy));
       }),
       bus.on('metroEjected', () => {
-        setText(this.toast.node, text.metroEjected);
-        this.toast.show();
+        this.showToast(text.metroEjected);
+      }),
+      bus.on('trait_message', ({ text }) => {
+        this.traitMessages.push(text);
       }),
       bus.on('mechanism_message', (event) => {
-        setText(
-          this.toast.node,
+        this.showToast(
           mechanismText.messages[
             event.text as keyof typeof mechanismText.messages
           ],
         );
-        this.toast.show();
       }),
       bus.on('blade_thrown', ({ owner }) => {
         if (owner === opts.playerId) this.blade.hidden = false;
@@ -788,27 +824,43 @@ export class Hud {
       }),
       bus.on('player_died', ({ id, cause }) => {
         if (id === opts.playerId) this.setJammed(false);
-        if (
-          id !== opts.playerId ||
-          opts.deathScreen === false ||
-          !this.death.hidden
-        )
+        if (id !== opts.playerId) return;
+        const report = opts.damageLog
+          ? buildDeathReport(opts.damageLog, cause)
+          : null;
+        this.lastReport = report;
+        if (opts.deathScreen === false) {
+          if (opts.respawnReport && report) this.showRespawnReport(report);
           return;
-        this.showDeath(cause);
+        }
+        if (this.death.hidden) this.showDeath(cause);
       }),
     ];
   }
 
-  showDeath(cause?: string): void {
-    this.previousFocus =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
+  /** Ekran śmierci; także podgląd z konsoli debug (`death demo`). */
+  showDeath(cause?: string, report = this.lastReport): void {
+    if (this.death.hidden)
+      this.previousFocus =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
     const message = defeatMessage(cause);
     this.deathCause.textContent = message.cause;
     this.deathTip.textContent = message.tip;
+    this.deathReport?.remove();
+    this.deathReport = report ? createDeathReport(report) : null;
+    this.deathCause.hidden = !!report;
+    this.deathTip.hidden = !!report;
+    if (this.deathReport) this.deathTip.after(this.deathReport);
     this.death.hidden = false;
     this.retryButton.focus();
+  }
+
+  private showRespawnReport(report: DeathReport): void {
+    this.respawnPanel.replaceChildren(createDeathReport(report));
+    this.respawnPanel.hidden = false;
+    this.respawnPanelS = tuning.damageLog.respawnPanelS;
   }
 
   clearImplants(): void {
@@ -943,6 +995,14 @@ export class Hud {
     if (this.disposed) return;
     this.refreshFlashes();
     if (!(dt > 0)) return;
+    if (this.respawnPanelS > 0) {
+      this.respawnPanelS -= dt;
+      if (this.respawnPanelS <= 0) this.respawnPanel.hidden = true;
+    }
+    if (this.traitMessages.length && this.toast.node.hidden) {
+      this.showToast(this.traitMessages.shift()!);
+      this.toast.node.style.color = '#fff1e4';
+    }
     this.perkHud.step(dt);
     this.hitPriorityS = Math.max(0, this.hitPriorityS - dt);
     for (const slot of this.powerSlots) {

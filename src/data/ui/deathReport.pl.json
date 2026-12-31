@@ -1,0 +1,344 @@
+{
+  "rules": {
+    "burst": {
+      "healthShare": 0.6,
+      "withinS": 1,
+      "minSources": 2,
+      "tip": "Seria z kilku źródeł naraz: szukaj osłony i nie wychodź na środek."
+    },
+    "behind": {
+      "share": 0.5,
+      "tip": "Większość obrażeń przyszła od tyłu: rozglądaj się, użyj doskoku i trzymaj ścianę za plecami."
+    },
+    "source": {
+      "share": 0.5
+    },
+    "environment": {
+      "share": 0.4,
+      "tip": "Szkodziło ci podłoże lub efekt w czasie: wyjdź ze strefy, zanim wrócisz do walki."
+    }
+  },
+  "enemies": {
+    "absorber": {
+      "name": "Pochłaniacz",
+      "tip": "Pochłania strzały i oddaje je wybuchem: tnij go ostrzem albo przerwij ogień."
+    },
+    "assaulter": {
+      "name": "Szturmowiec",
+      "tip": "Zatrzymaj go strzałem w biegu albo sparuj cios."
+    },
+    "bastion": {
+      "name": "Bastion",
+      "tip": "Jego bariera kryje strzelców: zniszcz emiter na plecach."
+    },
+    "bladeDancer": {
+      "name": "Ostrzarz",
+      "tip": "Paruj jego serię trzech cięć, okno jest szerokie."
+    },
+    "blinker": {
+      "name": "Mignięcie",
+      "tip": "Teleportuje się za plecy: nasłuchuj sygnału i obróć się."
+    },
+    "bombDrone": {
+      "name": "Dron bombowy",
+      "tip": "Zestrzel go, zanim doleci i wybuchnie."
+    },
+    "bomber": {
+      "name": "Kamikadze",
+      "tip": "Zabij go z dystansu albo doskocz w bok przed wybuchem."
+    },
+    "broodMother": {
+      "name": "Matka roju",
+      "tip": "Po śmierci rozpada się na Pełzacze: miej gotowy rozrzut lub atak obszarowy."
+    },
+    "caller": {
+      "name": "Wzywacz",
+      "tip": "Zabij go, zanim przyzwie drony."
+    },
+    "carapace": {
+      "name": "Pancernik",
+      "tip": "Z przodu nic go nie rusza: zajdź od tyłu i uderz w świecący plecak."
+    },
+    "chainer": {
+      "name": "Łańcuchowiec",
+      "tip": "Zejdź z linii haka albo przerwij mu strzałem."
+    },
+    "chimera": {
+      "name": "Chimera",
+      "tip": "Czytaj zamach i uskocz przed łapami; kontratakuj, gdy się rozgląda."
+    },
+    "colossus": {
+      "name": "Kolos",
+      "tip": "Gdy rzuca, schowaj się za osłonę; celuj w głowę."
+    },
+    "crawler": {
+      "name": "Pełzacz",
+      "tip": "Celuj nisko albo tnij go, gdy dobiegnie."
+    },
+    "crusher": {
+      "name": "Miażdżyciel",
+      "tip": "Przeskocz falę po uderzeniu młotem."
+    },
+    "drone": {
+      "name": "Dron",
+      "tip": "Patrz w górę: zestrzel go albo użyj EMP."
+    },
+    "engineer": {
+      "name": "Inżynier",
+      "tip": "Zabij go, zanim dokończy stawiać wieżyczkę."
+    },
+    "engineerTurret": {
+      "name": "Wieżyczka Inżyniera",
+      "tip": "Przerwij linię ognia osłoną i zniszcz wieżyczkę."
+    },
+    "executor": {
+      "name": "Egzekutor",
+      "tip": "Bursztynowa zapowiedź oznacza cios przez blok: uskocz."
+    },
+    "flamer": {
+      "name": "Miotacz",
+      "tip": "Trzymaj dystans, stożek ognia ma krótki zasięg."
+    },
+    "goliat": {
+      "name": "GOLIAT",
+      "tip": "Uskakuj przed szarżą i zapowiedzianymi ciosami, atakuj w przerwie po nich."
+    },
+    "grenadier": {
+      "name": "Granatnik",
+      "tip": "Po rzucie zmień osłonę; granat możesz zestrzelić."
+    },
+    "gunner": {
+      "name": "Strzelec",
+      "tip": "Przerwij linię ognia osłoną albo zajdź go z boku."
+    },
+    "hacker": {
+      "name": "Haker",
+      "tip": "Przerwij mu celowanie, zanim zagłuszy moce."
+    },
+    "heavyGunner": {
+      "name": "Ciężki karabin",
+      "tip": "Obraca się wolno: przeczekaj serię za osłoną i zajdź z boku."
+    },
+    "helixGuard": {
+      "name": "Ochroniarz Helixy",
+      "tip": "Z dystansu jest twardy: dobiegnij i tnij ostrzem."
+    },
+    "helixMedic": {
+      "name": "Sanitariusz Helixy",
+      "tip": "Wyjdź z chmury bokiem i zabij go w pierwszej kolejności."
+    },
+    "hunter": {
+      "name": "Łowca",
+      "tip": "Zachodzi z boku: obróć się i nie stój przy ścianie, z której wyskakuje."
+    },
+    "illusionist": {
+      "name": "Iluzjonista",
+      "tip": "Prawdziwy rzuca cień, hologramy nie: strzelaj w niego."
+    },
+    "illusionistDecoy": {
+      "name": "Hologram Iluzjonisty",
+      "tip": "Szukaj tego z cieniem na ziemi: to prawdziwy przeciwnik."
+    },
+    "infernex": {
+      "name": "INFERNEX",
+      "tip": "Nie zostawaj w płonących plamach i przeskakuj fale."
+    },
+    "infernexSpore": {
+      "name": "Zarodnik INFERNEXA",
+      "tip": "Zestrzel zarodniki, zanim podlecą."
+    },
+    "jammer": {
+      "name": "Zagłuszacz",
+      "tip": "W jego strefie nie działają moce: walcz bronią albo zabij go z dystansu."
+    },
+    "kamikazeDrone": {
+      "name": "Dron kamikadze",
+      "tip": "Zestrzel go w locie albo doskocz w bok tuż przed uderzeniem."
+    },
+    "kane": {
+      "name": "KANE",
+      "tip": "Czytaj serię ciosów, paruj albo doskocz; po teleporcie od razu się obróć."
+    },
+    "laserTurret": {
+      "name": "Wieżyczka laserowa",
+      "tip": "Kucnij lub ślizgnij się pod wiązką i zniszcz soczewkę."
+    },
+    "leaper": {
+      "name": "Skoczek",
+      "tip": "Doskocz w bok w chwili, gdy się wybija."
+    },
+    "lind": {
+      "name": "dr Agata Lind",
+      "tip": "Obejdź barierę i nie stój na linii odepchnięcia."
+    },
+    "minelayer": {
+      "name": "Minerka",
+      "tip": "Patrz pod nogi i zestrzeliwuj miny."
+    },
+    "monk": {
+      "name": "Mnich Chóru",
+      "tip": "Zmyl go jednym strzałem, potem puść serię."
+    },
+    "mortarman": {
+      "name": "Moździerzowiec",
+      "tip": "Wyjdź ze znacznika na ziemi, osłona przed pociskiem nie chroni."
+    },
+    "netter": {
+      "name": "Łapacz",
+      "tip": "Doskocz, gdy rzuca sieć, albo przetnij ją ostrzem."
+    },
+    "orbisDirector": {
+      "name": "Dyrektor Systemów Orbis Grid",
+      "tip": "Śledź zapowiedzi siatki i lasera, przemieszczaj się, zanim wystrzelą."
+    },
+    "orbisStrikeLead": {
+      "name": "Dowódca Orbis",
+      "tip": "Siatka hakerska zapowiada się na ziemi: zejdź z niej i szukaj osłony."
+    },
+    "paragon": {
+      "name": "Wzorzec",
+      "tip": "Uskakuj przed zapowiedzianymi uderzeniami, atakuj, gdy tarcza zniknie."
+    },
+    "pistolero": {
+      "name": "Pistolero",
+      "tip": "Strzela w biegu bokiem: przewidź tor albo skróć dystans."
+    },
+    "poisoner": {
+      "name": "Truciciel",
+      "tip": "Wyjdź z mgły bokiem i nie walcz w chmurze."
+    },
+    "ram": {
+      "name": "Taran",
+      "tip": "Doskocz w bok przed szarżą; po uderzeniu w ścianę jest ogłuszony."
+    },
+    "rocketeer": {
+      "name": "Rakietnik",
+      "tip": "Zestrzel rakietę albo przerwij jej drogę osłoną."
+    },
+    "rozstrojony": {
+      "name": "Rozstrojony",
+      "tip": "Strzelaj, gdy nagle staje."
+    },
+    "scrapBot": {
+      "name": "Złomowy bot",
+      "tip": "Usuń boty bronią z rozrzutem, zanim cię otoczą."
+    },
+    "scrapMech": {
+      "name": "Stary mech bojowy",
+      "tip": "Chowaj się przed salwami; gdy się zacina, uderzaj z pełną siłą."
+    },
+    "securityChief": {
+      "name": "Dyrektor Ochrony Kurogane Arms",
+      "tip": "Odsuń się od uderzenia w ziemię i strzelaj, gdy tarcza zniknie."
+    },
+    "sentinelMech": {
+      "name": "Mech-strażnik",
+      "tip": "Schowaj się przed salwą i celuj w chłodnice."
+    },
+    "shade": {
+      "name": "Cień",
+      "tip": "Nasłuchuj kroków i strzelaj, gdy się ujawnia do ataku."
+    },
+    "shieldDrone": {
+      "name": "Dron-tarcza",
+      "tip": "Zestrzel go albo zajdź chronionego z boku."
+    },
+    "shielder": {
+      "name": "Tarczownik",
+      "tip": "Zajdź go z flanki albo przebij tarczę ciężkim ciosem."
+    },
+    "shotgunner": {
+      "name": "Strzelba",
+      "tip": "Trzymaj dystans, z bliska rozrzut i odrzut są zabójcze."
+    },
+    "signaler": {
+      "name": "Sygnalista",
+      "tip": "Przyspiesza wrogów wokół: zabij go jako pierwszego."
+    },
+    "sniper": {
+      "name": "Snajper",
+      "tip": "Gdy widzisz laser, zejdź z linii albo schowaj się."
+    },
+    "spider": {
+      "name": "Pająk",
+      "tip": "Strzelaj, gdy ląduje po skoku między osłonami."
+    },
+    "spotter": {
+      "name": "Znacznik",
+      "tip": "Oznacza cię i wzmacnia ogień innych: zabij go jako pierwszego."
+    },
+    "swarmNest": {
+      "name": "Rój mini-dronów",
+      "tip": "Użyj EMP albo broni z rozrzutem."
+    },
+    "swarmling": {
+      "name": "Mini-drony",
+      "tip": "Użyj EMP albo broni z rozrzutem, zanim cię otoczą."
+    },
+    "tunnelRat": {
+      "name": "Szczur tunelowy",
+      "tip": "Patrz pod nogi przy włazach i tnij go z bliska."
+    },
+    "turret": {
+      "name": "Wieżyczka",
+      "tip": "Atakuj z boku lub zza osłony, nie stój przed lufą."
+    },
+    "twin": {
+      "name": "TWIN",
+      "tip": "Po rozszczepieniu pilnuj obu połów i miej wolną drogę ucieczki."
+    },
+    "twin_echo": {
+      "name": "TWIN — połowa",
+      "tip": "Nie daj się wziąć w dwa ognie: trzymaj obie połowy przed sobą."
+    },
+    "warden": {
+      "name": "Osłaniacz",
+      "tip": "Zabij go: tarcza na sojuszniku zniknie."
+    }
+  },
+  "sources": {
+    "fall": "Upadek",
+    "explosion": "Wybuch otoczenia",
+    "eliteBlast": "Wybuch elity",
+    "laserHazard": "Laser otoczenia",
+    "electricHazard": "Prąd w podłożu",
+    "toxicHazard": "Skażone podłoże",
+    "hazard": "Zagrożenie otoczenia",
+    "burning": "Pożar",
+    "overload": "Wyładowanie Przeciążenia",
+    "bleeding": "Krwawienie",
+    "self": "Własne obrażenia",
+    "unknown": "Nieustalone źródło",
+    "other": "Inne"
+  },
+  "attacks": {
+    "melee": "wręcz",
+    "shot": "strzał",
+    "power": "energia",
+    "explosion": "wybuch",
+    "fire": "ogień",
+    "electric": "prąd",
+    "laser": "laser",
+    "toxic": "skażenie",
+    "bleed": "krwawienie",
+    "fall": "upadek",
+    "other": "trafienie"
+  },
+  "directions": {
+    "front": "Przód",
+    "back": "Tył",
+    "left": "Lewo",
+    "right": "Prawo"
+  },
+  "ui": {
+    "title": "Ostatnie {n} s",
+    "total": "Obrażenia: {n}",
+    "sources": "Kto zadał",
+    "directions": "Skąd",
+    "you": "Ty",
+    "health": "Zdrowie",
+    "lastHit": "Ostatni cios",
+    "advice": "Rada",
+    "burst": "Najwięcej w 1 s: {n}"
+  }
+}

@@ -9,12 +9,13 @@ import {
   Quaternion,
   Vector3,
 } from 'three';
-import type { Object3D } from 'three';
+import type { Object3D, PerspectiveCamera } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { plasmaBladeDefinition } from '../combat/melee/bladeSchema';
 import type { BladeDefinition } from '../combat/melee/bladeSchema';
 import type { BladeView } from '../combat/melee/plasmaBlade';
 import { tuning } from '../core/tuning';
+import type { Tuning } from '../core/tuning';
 import { clearBladeGlowState, setBladeGlowState } from './bladeGlowState';
 import { applyStyle } from './materials';
 import { bladeGrip } from './handPoses';
@@ -40,6 +41,7 @@ import {
   swingAt,
 } from './bladePoses';
 import type { BladePose, Swing } from './bladePoses';
+import { executionPose, plungeGripOffsetM } from './executionPoses';
 import { bindIgnition, type FppEquip } from './fppEquip';
 import { FppBladeFx } from './fppBladeFx';
 import type { BladeFxItem } from './fppBladeFx';
@@ -55,6 +57,8 @@ interface Track {
   offset: BladePose;
   ageS: number;
   blendS: number;
+  /** Czas pokazanego wykończenia; cofnięcie oznacza, że zaczęło się następne. */
+  executionS: number;
 }
 const newTrack = (): Track => ({
   key: '',
@@ -62,6 +66,7 @@ const newTrack = (): Track => ({
   offset: { pos: new Vector3(), rot: new Quaternion() },
   ageS: Infinity,
   blendS: 0,
+  executionS: 0,
 });
 
 const OFF_BLOCK_DROP_M = 0.08;
@@ -340,10 +345,18 @@ export class FppBlade {
     }
     const swings = this.twoHanded ? TWO_HAND_SWINGS : SWINGS;
     const adapt = (p: BladePose): BladePose => (main ? p : mirrorPose(p));
-    if (view.state === 'idle' && view.execution)
-      return main
-        ? this.swingPose(view.execution, idle, swings.execution!)
-        : idle;
+    const e = view.execution;
+    if (e?.style)
+      return executionPose(
+        e.style,
+        e.timeS!,
+        e.contactS!,
+        e.endS!,
+        e.durationS!,
+        !main,
+      );
+    if (view.state === 'idle' && e)
+      return main ? this.swingPose(e, idle, swings.execution!) : idle;
     const spin = this.def.heavyShape === 'spin';
     if (view.state === 'blocking') {
       const block = this.twoHanded ? TWO_HAND_BLOCK : adapt(POSE_BLOCK);
@@ -431,19 +444,26 @@ export class FppBlade {
     const target = this.poseFor(view, hand);
     const track = this.tracks[hand];
     const t = tuning.hands.swing;
-    const key = [
-      view.state,
-      view.stage,
-      // Fazy jednego cięcia mają wspólne krańcowe pozy. Ponowny blend zatrzymywał ruch.
-      !!view.execution,
-      view.flight !== null,
-    ].join();
-    if (track.shown && key !== track.key) {
+    const style = view.execution?.style;
+    // Wykończenie to jeden ruch: wygładzanie w chwili kontaktu odciągałoby klingę od celu.
+    const key =
+      style ??
+      [
+        view.state,
+        view.stage,
+        // Fazy jednego cięcia mają wspólne krańcowe pozy. Ponowny blend zatrzymywał ruch.
+        !!view.execution,
+        view.flight !== null,
+      ].join();
+    const executionS = view.execution?.timeS ?? 0;
+    const restarted = !!style && executionS < track.executionS;
+    track.executionS = executionS;
+    if (track.shown && (key !== track.key || restarted)) {
       track.offset.pos.copy(track.shown.pos).sub(target.pos);
       track.offset.rot.copy(target.rot).invert().premultiply(track.shown.rot);
       track.ageS = 0;
       track.blendS =
-        view.phase === 'windup'
+        style || view.phase === 'windup'
           ? t.windupBlendS
           : view.phase === 'active'
             ? t.activeBlendS
@@ -513,8 +533,11 @@ export class FppBlade {
   /** Czy dłoń prowadzi teraz cięcie (aktywna faza) — dla smugi. */
   private slashing(view: BladeView, hand: Hand): boolean {
     if (view.flight !== null) return false;
-    if (view.state === 'idle' && view.execution)
-      return hand === 'main' && view.execution.phase === 'active';
+    if (view.execution && (view.state === 'idle' || view.execution.style))
+      return (
+        (hand === 'main' || view.execution.style === 'scissors') &&
+        view.execution.phase === 'active'
+      );
     if (view.phase !== 'active') return false;
     if (view.state === 'heavy') return hand === 'main' || this.def.offhand;
     if (view.state !== 'light') return false;
@@ -560,6 +583,16 @@ export class FppBlade {
       this.ignition.get(name)?.(length ?? 1);
       if (view.flight !== null) rig.setPose('open', 'open', 0);
       else rig.setPose('gripBlade', 'looseBlade', equip?.open ?? 0);
+      if (
+        name === 'off' &&
+        view.execution?.style === 'plunge' &&
+        !this.def.offhand
+      ) {
+        rig.root.visible = true;
+        m.copy(this.hands.main.matrix).multiply(
+          spin.makeTranslation(0, 0, plungeGripOffsetM),
+        );
+      }
       rig.placeAt(m, 'socket_blade', cameraMatrix);
       m.compose(v, q, name === 'off' ? mirror : s);
       if (turn !== 0) {
@@ -632,4 +665,26 @@ export class FppBlade {
       for (const child of hand.children) this.disposeBuilt(child);
     this.root.removeFromParent();
   }
+}
+
+export function executionCamera(
+  camera: PerspectiveCamera,
+  e: BladeView['execution'],
+  t: Tuning['melee'],
+) {
+  if (!e?.style) return;
+  const time = e.timeS!,
+    k =
+      time < e.contactS!
+        ? time / e.contactS!
+        : 1 - (time - e.contactS!) / (e.durationS! - e.contactS!);
+  const impulse = easeInOut(Math.max(0, Math.min(1, k)));
+  if (e.style === 'pierce')
+    camera.translateZ(-impulse * Math.max(0, Math.min(0.12, t.executePushM)));
+  if (e.style === 'plunge')
+    camera.rotation.x -=
+      (impulse * Math.max(0, Math.min(3, t.executePitchDeg)) * Math.PI) / 180;
+  if (['whirl', 'cleave', 'behead'].includes(e.style))
+    camera.rotation.z +=
+      (impulse * Math.max(0, Math.min(2, t.executeRollDeg)) * Math.PI) / 180;
 }

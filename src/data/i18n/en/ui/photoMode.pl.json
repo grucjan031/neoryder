@@ -1,0 +1,33 @@
+{
+  "button": "Photo mode",
+  "title": "Photo mode",
+  "filter": "Filter",
+  "filters": {
+    "none": "No filter",
+    "neon": "Neon",
+    "rain": "Rain",
+    "crt": "CRT",
+    "noir": "Noir",
+    "faded": "Faded"
+  },
+  "brightness": "Brightness",
+  "contrast": "Contrast",
+  "saturation": "Saturation",
+  "vignette": "Vignette",
+  "frame": "Frame",
+  "frames": {
+    "full": "Full"
+  },
+  "grid": "Rule of thirds",
+  "signature": "“NEORYDER” caption",
+  "signatureMark": "NEORYDER",
+  "shoot": "Take photo",
+  "hide": "Hide panel",
+  "reset": "Reset",
+  "back": "Back",
+  "saved": "Photo saved",
+  "savedNoFilter": "Photo saved without the filter: this browser cannot add it to the file",
+  "failed": "Could not save the photo",
+  "controls": "WASD move · Q/E down and up · Shift faster · drag the mouse to look · wheel field of view · Z/C tilt · R camera start",
+  "controlsPad": "Left stick move · right stick look · LB/RB down and up · LT/RT field of view · A select or shoot · Y hide panel · B back"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "chain-reaction",
+  "name": "Reakcja łańcuchowa",
+  "description": "Pokonani przez ciebie wrogowie wybuchają i ranią innych, ale wszyscy biją mocniej.",
+  "effect": {
+    "target": "enemies",
+    "stat": "damage",
+    "value": 1.2
+  },
+  "triggers": [
+    {
+      "when": {
+        "event": "enemy_killed"
+      },
+      "effects": [
+        {
+          "kind": "explode",
+          "at": "target",
+          "radiusM": 3.5,
+          "damage": 16,
+          "knockback": 2,
+          "tags": ["#fire"]
+        }
+      ],
+      "cooldownS": 0.05
+    }
+  ]
+}

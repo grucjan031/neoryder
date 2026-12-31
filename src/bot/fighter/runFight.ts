@@ -1,3 +1,6 @@
+import { choiceStatus } from '../../progression/runEvents';
+import { runBoons, type EventChoice } from '../../world/runEventSchema';
+import { RARITIES } from '../../core/runTypes';
 import { Scene } from 'three';
 import { FeelSystem } from '../../core/feel';
 import { EventBus } from '../../core/events';
@@ -109,6 +112,39 @@ export interface FightResult extends FightConfig {
 const ROOM_LIMIT_S = 420;
 const IDLE_MIN_S = 6;
 const VIEW_HALF_DEG = 50;
+function eventValue(choice: EventChoice, hurt: boolean): number {
+  let total = 0,
+    value = 0;
+  for (const { weight, effects } of choice.outcomes) {
+    total += weight;
+    for (const effect of effects) {
+      switch (effect.kind) {
+        case 'health':
+          if (hurt && effect.fraction > 0) value += weight * 100;
+          break;
+        case 'nextFight':
+          if (hurt && (effect.budgetMult ?? 1) < 1) value += weight * 40;
+          break;
+        case 'implant':
+          value += weight * (2 + RARITIES.indexOf(effect.rarity));
+          break;
+        case 'upgradeImplant':
+          value += weight * 3;
+          break;
+        case 'boon':
+          value +=
+            weight *
+            (runBoons.find((b) => b.id === effect.id)?.tone === 'bad' ? -3 : 3);
+          break;
+        case 'credits':
+          value += (weight * effect.amount) / 100;
+          break;
+      }
+    }
+  }
+  return value / total;
+}
+
 const FIGHT = new Set(['combat', 'elite', 'boss']);
 
 class BotScreens implements RunScreens {
@@ -510,16 +546,32 @@ export async function runFight(
               ? hurt
                 ? 1
                 : 4
-              : type === 'elite'
-                ? config.skill === 'good' && config.level >= 10 && !hurt
-                  ? 1
-                  : 4
-                : 2;
+              : type === 'event'
+                ? 1.5
+                : type === 'elite'
+                  ? config.skill === 'good' && config.level >= 10 && !hurt
+                    ? 1
+                    : 4
+                  : 2;
         const next = [...nodes].sort(
           (a, b) => value(a.type) - value(b.type) || (a.id < b.id ? -1 : 1),
         )[0];
         if (!next) throw new Error('Mapa bez węzłów.');
         screens.actions.selectNode(next.id);
+        continue;
+      }
+      if (screen === 'event') {
+        const { definition, maxHp, result } = screens.view.event!;
+        if (result) screens.actions.next();
+        else {
+          const run = state();
+          const hurt = run.hp < maxHp * 0.55;
+          const choices = definition.choices.filter(
+            (c) => choiceStatus(c, run, maxHp).available,
+          );
+          choices.sort((a, b) => eventValue(b, hurt) - eventValue(a, hurt));
+          screens.actions.chooseEvent!(choices[0]!.id);
+        }
         continue;
       }
       if (screen === 'reward') {

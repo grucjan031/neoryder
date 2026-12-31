@@ -1,0 +1,18 @@
+{
+  "id": "resonance-storm",
+  "name": "Burza Rezonansu",
+  "description": "Energia odnawia się błyskawicznie, broń palna stygnie wolniej.",
+  "effect": {
+    "target": "player",
+    "stat": "energyRegen",
+    "value": 2.5
+  },
+  "also": [
+    {
+      "target": "player",
+      "stat": "coolingRate",
+      "value": 0.6
+    }
+  ],
+  "excludes": ["overheat"]
+}

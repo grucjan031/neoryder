@@ -143,22 +143,20 @@ const uid = z
 export const gearItemSchema = roll
   .extend({ uid, locked: z.boolean().catch(false) })
   .transform(repair);
-const items = z
-  .array(z.unknown())
-  .transform((raw) => {
-    const seen = new Set<string>();
-    const result: GearItem[] = [];
-    for (const value of raw) {
-      const item = gearItemSchema.safeParse(value);
-      if (item.success && !seen.has(item.data.uid)) {
-        seen.add(item.data.uid);
-        result.push(item.data);
-      }
+const items = z.array(z.unknown()).transform((raw) => {
+  const seen = new Set<string>();
+  const result: GearItem[] = [];
+  for (const value of raw) {
+    const item = gearItemSchema.safeParse(value);
+    if (item.success && !seen.has(item.data.uid)) {
+      seen.add(item.data.uid);
+      result.push(item.data);
     }
-    return result;
-  })
-  .catch([]);
+  }
+  return result;
+});
 export const runGearSchema = items
+  .catch([])
   .transform((list) => {
     const slots = new Set<string>();
     return list.filter((item) => {
@@ -169,12 +167,30 @@ export const runGearSchema = items
     });
   })
   .optional();
+/** Czy odczyt pominął przedmiot, jego cechę albo blokadę (schemat robi to po cichu). */
+export function gearLost(raw: unknown, parsed?: GearState): boolean {
+  const list = z.object({ items: z.array(z.unknown()) }).safeParse(raw);
+  if (!list.success) return false;
+  const kept = parsed?.items ?? [];
+  if (list.data.items.length !== kept.length) return true;
+  return kept.some((item, index) => {
+    const { affixes, locked } = Object(list.data.items[index]) as {
+      affixes?: unknown;
+      locked?: unknown;
+    };
+    return (
+      !Array.isArray(affixes) ||
+      affixes.length !== item.affixes.length ||
+      (locked !== undefined && locked !== item.locked)
+    );
+  });
+}
 export const gearStateSchema = z
   .object({
     items,
-    nextId: positive.catch(1),
-    pity: z.number().int().nonnegative().catch(0),
-    equipped: z.record(z.string(), z.unknown()).catch({}),
+    nextId: positive.default(1),
+    pity: z.number().int().nonnegative().default(0),
+    equipped: z.record(z.string(), z.unknown()).default({}),
   })
   .transform((s): GearState => {
     const equipped: GearState['equipped'] = {};
@@ -186,5 +202,4 @@ export const gearStateSchema = z
     }
     return { ...s, equipped, nextId };
   })
-  .optional()
-  .catch(undefined);
+  .optional();

@@ -1,0 +1,39 @@
+{
+  "title": "A Game Under the Overpass",
+  "text": "An old battery crate, two chairs, dice made from spent brass. A woman in a raincoat shuffles chips with one hand. She keeps the other under the table.",
+  "choices": [
+    {
+      "id": "small",
+      "label": "Play it safe",
+      "outcomes": [
+        {
+          "text": "Three rolls, all the same. She counts out your winnings without a flicker of regret."
+        },
+        {
+          "text": "The brass spins on its rim and tips the wrong way."
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "label": "Stake it all on one roll",
+      "outcomes": [
+        {
+          "text": "Silence. Then she lays something on the table you’ll never find in a shop."
+        },
+        {
+          "text": "“This district loves a daredevil,” she says, sweeping up the pot."
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Stay on your feet",
+      "outcomes": [
+        {
+          "text": "She shrugs and plays a round against herself."
+        }
+      ]
+    }
+  ]
+}

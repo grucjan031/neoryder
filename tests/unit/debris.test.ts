@@ -3,7 +3,7 @@ import { EventBus } from '../../src/core/events';
 import type { GameEvents } from '../../src/core/events';
 import type { Vec3 } from '../../src/core/math';
 import { tuning } from '../../src/core/tuning';
-import { DebrisSystem } from '../../src/vfx/debris';
+import { DebrisSystem, splitVelocity } from '../../src/vfx/debris';
 import type { DebrisBurst } from '../../src/vfx/debris';
 import { DebrisRenderer } from '../../src/vfx/debrisRenderer';
 import { EnemyShatter } from '../../src/vfx/enemyShatter';
@@ -300,4 +300,38 @@ describe('ustawienie Błyski ekranu', () => {
     shatter.dispose();
     renderer.dispose();
   });
+});
+
+it('obie połowy rozcięcia odlatują od płaszczyzny', () => {
+  const normal = { x: Math.SQRT1_2, y: Math.SQRT1_2, z: 0 };
+  for (const side of [-1, 1]) {
+    const v = { x: 2, y: -5, z: 0.7 };
+    splitVelocity(
+      { normal, point: { x: 0, y: 1, z: 0 }, min: 2.2, max: 3.4 },
+      { x: side, y: 1, z: 0 },
+      v,
+      0.5,
+    );
+    expect(v.x * normal.x + v.y * normal.y).toBeCloseTo(side * 2.8);
+    expect(v.z).toBe(0.7);
+  }
+});
+
+it('przebicie odrzuca od osi klingi i zachowuje mniejszą prędkość wzdłuż niej', () => {
+  const velocity = { x: 0, y: 0, z: -0.85 };
+  splitVelocity(
+    {
+      point: { x: 0, y: 1, z: 0 },
+      normal: { x: 1, y: 0, z: 0 },
+      radialAxis: { x: 0, y: 0, z: -1 },
+      min: 2.2,
+      max: 3.4,
+    },
+    { x: 1, y: 2, z: -3 },
+    velocity,
+    0.5,
+  );
+  expect(velocity.x).toBeCloseTo(2.8 * Math.SQRT1_2);
+  expect(velocity.y).toBeCloseTo(velocity.x);
+  expect(velocity.z).toBe(-0.85);
 });

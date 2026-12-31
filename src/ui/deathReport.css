@@ -1,0 +1,174 @@
+/* Raport po śmierci: ekran śmierci HUD, koniec runu i strefa nieskończona. Czerwień = obrażenia od wrogów. */
+.death-report {
+  display: grid;
+  gap: var(--sp-2);
+  box-sizing: border-box;
+  width: min(34rem, 100%);
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--outline);
+  background:
+    linear-gradient(var(--c-enemy), var(--c-enemy)) top / 100% 0.3rem no-repeat,
+    var(--tone),
+    var(--c-panel-solid);
+  color: var(--c-text);
+  font: 400 var(--fs-14) / 1.4 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  text-shadow: none;
+}
+.death-report p {
+  margin: 0;
+}
+.death-report__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.death-report__visual {
+  display: grid;
+  gap: var(--sp-2);
+}
+.death-report__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+}
+.death-report__title {
+  color: var(--c-warm);
+  font: 700 var(--fs-16) / 1.25 var(--font-display);
+}
+.death-report__total,
+.death-report__caption,
+.death-report__final-label {
+  color: var(--c-text-muted);
+  font-size: var(--fs-12);
+}
+.death-report__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+  align-items: center;
+}
+.death-report__sources {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.death-report__source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--sp-2);
+}
+.death-report__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.death-report__track {
+  grid-column: 1 / -1;
+  height: 0.55rem;
+  box-sizing: border-box;
+  border: 0.1rem solid var(--ink);
+  background: #2b3448;
+}
+.death-report__bar {
+  display: block;
+  height: 100%;
+  background: var(--c-enemy);
+}
+.death-report__compass {
+  display: grid;
+  grid-template-areas:
+    '. front .'
+    'left you right'
+    '. back .';
+  grid-template-columns: repeat(3, 3.4rem);
+  gap: 2px;
+}
+.death-report__direction {
+  display: grid;
+  justify-items: center;
+  padding: 0.1rem 0;
+  border: var(--outline);
+  background: rgb(224 38 43 / calc(var(--share) * 80%));
+  font-size: var(--fs-12);
+  line-height: 1.25;
+}
+.death-report__direction[data-direction='front'] {
+  grid-area: front;
+}
+.death-report__direction[data-direction='back'] {
+  grid-area: back;
+}
+.death-report__direction[data-direction='left'] {
+  grid-area: left;
+}
+.death-report__direction[data-direction='right'] {
+  grid-area: right;
+}
+.death-report__you {
+  grid-area: you;
+  place-self: center;
+  color: var(--c-player);
+  font: 600 var(--fs-12) / 1 var(--font-display);
+}
+.death-report__chart {
+  display: grid;
+  gap: 0.15rem;
+}
+.death-report__chart svg {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  border-bottom: var(--outline);
+}
+.death-report__line,
+.death-report__final {
+  fill: none;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.death-report__line {
+  stroke: var(--c-player);
+}
+.death-report__final {
+  stroke: var(--c-enemy);
+}
+.death-report__chart .death-report__final-label {
+  justify-self: end;
+  color: var(--c-text);
+  font-size: var(--fs-14);
+  text-align: right;
+}
+.death-report__advice b {
+  color: var(--c-accent);
+}
+/* Raport podaje ostatni cios i własną radę; pojedyncza przyczyna i wskazówka byłyby powtórką
+   (a przyczyna z archetypu potrafi nazwać wroga inaczej niż raport). */
+.run-screen p.run-screen__cause:has(~ .death-report),
+.run-screen p.run-screen__tip:has(+ .death-report) {
+  display: none;
+}
+/* Panel po odrodzeniu w misji: z boku, bez fokusu i bez zasłaniania celownika. */
+.hud__death-report {
+  position: absolute;
+  top: 32%;
+  left: var(--sp-4);
+  width: min(26rem, 34vw);
+  pointer-events: none;
+}
+.hud__death-report .death-report {
+  width: 100%;
+}
+.hud__death .death-report {
+  width: min(34rem, calc(100% - 32px));
+}
+.hud__death:has(.death-report) {
+  gap: var(--sp-3);
+}

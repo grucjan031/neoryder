@@ -1,0 +1,74 @@
+{
+  "id": "strayDrone",
+  "title": "Dron, który się zgubił",
+  "text": "Dron patrolowy krąży wokół latarni i co kilka sekund melduje komuś, że wszystko w porządku. Nikt mu nie odpowiada. Klapa serwisowa jest uchylona.",
+  "choices": [
+    {
+      "id": "salvage",
+      "label": "Rozbierz go na części",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Kamera, żyroskop, dwa silniki. Rynek przyjmie wszystko.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reprogram",
+      "label": "Każ mu meldować dalej",
+      "requires": {
+        "tag": "#gun",
+        "count": 2
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Dron odlatuje i zapewnia patrole, że twoja ulica jest pusta. Kasa po drodze też już nie jest zamknięta.",
+          "effects": [
+            {
+              "kind": "nextFight",
+              "budgetMult": 0.75,
+              "creditsMult": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "label": "Wyrwij rdzeń na gorąco",
+      "outcomes": [
+        {
+          "weight": 11,
+          "text": "Rdzeń wychodzi jednym ruchem i pasuje do twojego portu.",
+          "effects": [
+            {
+              "kind": "implant",
+              "rarity": "rare"
+            }
+          ]
+        },
+        {
+          "weight": 9,
+          "text": "Bateria pęka z hukiem. Zostają dymiące rękawice.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": -0.2
+            },
+            {
+              "kind": "credits",
+              "amount": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+import type { PhotoHost } from '../core/photo';
+import { createPhotoHost } from '../physics/photoHost';
+import { executionCamera } from '../render/fppBlade';
 import { DeathSequence } from './deathSequence';
 import { GearSystem } from '../progression/gear';
 import { separateSeams } from '../world/blockSeams';
@@ -144,12 +147,14 @@ import type { InputSnapshot } from '../core/input';
 import type { Vec3 } from '../core/math';
 import { loadSettings } from '../core/save';
 import { Stats, type StatModifier } from '../core/stats';
+import { applyBoons } from '../world/runEventSchema';
 import { DamageSystem, Health, Hurtboxes } from '../combat/damage';
 import { CombatQueries } from './combatQueries';
 import { PlasmaBlade } from '../combat/melee/plasmaBlade';
 import { ExecuteSystem, type ExecuteEnemy } from '../combat/melee/execute';
 import { HeldItem } from '../combat/heldItem';
 import type { HeldItemView } from '../combat/heldItem';
+import { traits } from '../enemies/traits/traitSchema';
 import { PlayerEnergy } from '../combat/powers/energy';
 import { PowerSlots } from '../combat/powers/slots';
 import { Weapon } from '../combat/weapons/weapon';
@@ -214,6 +219,7 @@ import { SimulationVoid } from '../render/simulationVoid';
 import { RiserField } from '../world/risers';
 import { BarrierRenderer } from '../render/barrierRenderer';
 import { LightningRenderer } from '../render/lightningRenderer';
+import { TraitView } from '../enemies/traits/traitView';
 import { OrdnanceView } from '../vfx/ordnanceView';
 import { BarrierPower } from '../combat/powers/barrier';
 import { SUMMON_KINDS } from '../combat/powers/registry';
@@ -227,6 +233,11 @@ import { modulePatches } from '../progression/moduleSchema';
 import type { ResolvedLoadout } from '../progression/patches';
 import type { DefinitionPatch } from '../core/metaTypes';
 import { SynergySystem } from '../progression/synergies';
+import {
+  mutatorModifiers,
+  mutatorTriggers,
+  type ArenaMutator,
+} from '../world/arenaMutators';
 import { talentIndex } from '../progression/talentSchema';
 import { TalentSystem } from '../progression/talents';
 import { ScenePerks } from './scenePerks';
@@ -234,6 +245,7 @@ import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { Hud } from '../ui/hud';
+import { DamageLog } from '../combat/damage/damageLog';
 import type { HudLoadout } from '../ui/hud';
 import { Minimap, type AddMark } from '../ui/minimap';
 import { addSummonMarks, addUnitMarks, openGoals } from '../ui/minimapMarks';
@@ -275,6 +287,7 @@ export type RoomCombatState = Pick<
   | 'threatLevel'
   | 'credits'
   | 'implants'
+  | 'boons'
   | 'modeId'
   | 'missionId'
   | 'objectives'
@@ -284,6 +297,8 @@ export type RoomCombatState = Pick<
 export interface RoomSceneOptions {
   allyProgress?: MetaState['allies'];
   savedAllies?: readonly SquadMemberState[];
+  /** Definicje wrogów zastępujące dane z plików (rewanże). */
+  enemyDefinitions?: EnemyDependencies['definitions'];
   /** Host Chóru tworzy nieruchomy tłum z układu i steruje atakami zsynchronizowanych jednostek. */
   chorus?: Pick<EnemyDependencies, 'attackGate' | 'onAttackStart'>;
   node?: MapNode;
@@ -303,6 +318,8 @@ export interface RoomSceneOptions {
   /** Host zamyka pokój lub odradza gracza po upadku. */
   hostedDeath?: boolean;
   hideCredits?: boolean;
+  /** Stałe warunki walki (rewanże). Amunicja i światło areny działają tylko w `Arena`. */
+  mutators?: readonly ArenaMutator[];
   loadModels?: boolean;
   /** Wrogowie spoza fal pokoju (spotkania misji), których modele ma objąć rozgrzewka. */
   expectedEnemies?: readonly string[];
@@ -391,6 +408,8 @@ export class RoomScene implements Scene {
   private lightningView!: LightningRenderer;
   private spellFx!: SpellFx;
   private powerWorld!: PowerWorld;
+  private waitingForBlast = false;
+  private traitView?: TraitView;
   private ordnanceView?: OrdnanceView;
   private explosionView!: ExplosionRenderer;
   private readonly playerStats = new Stats(playerDefaults);
@@ -442,6 +461,7 @@ export class RoomScene implements Scene {
   /** Sparowane ciosy wręcz gracza (zapytanie debug `meleeParries`, e2e). */
   private meleeParries = 0;
   private hud?: Hud;
+  private damageLog?: DamageLog;
   private minimap?: Minimap;
   private minimapAlpha = 1;
   private debris!: DebrisSystem;
@@ -453,6 +473,7 @@ export class RoomScene implements Scene {
   private hitSparks!: HitSparks;
   private hitSparksView!: HitSparksRenderer;
   private synergies!: SynergySystem;
+  private bodyGravityScale = 1;
   private readonly missionSignal: ((trigger: string) => void) | undefined;
   private mission?: MissionObjectives;
   private conquest?: Conquest;
@@ -828,8 +849,23 @@ export class RoomScene implements Scene {
     });
     this.gearSystem.set(this.run.gear ?? []);
     this.applyTalents();
+    const { movement, player } = mutatorModifiers(this.options.mutators ?? []);
+    for (const modifier of movement) this.player.stats.add(modifier);
+    for (const modifier of player) this.playerStats.add(modifier);
+    this.bodyGravityScale = movement
+      .filter(({ stat }) => stat === 'gravityScale')
+      .reduce((scale, { value }) => scale * value, 1);
     this.health.set(this.run.hp);
     this.registerPlayer();
+    this.damageLog = new DamageLog(ctx.bus, {
+      playerId,
+      yaw: () => this.player.getState().yaw,
+      health: this.health,
+      locate: (id) =>
+        id === playerId
+          ? this.player.getState().position
+          : (this.enemy(id)?.current.position ?? null),
+    });
     this.props?.activate();
     await this.buildScatter(this.pendingScatter);
     if (this.disposed) return;
@@ -947,6 +983,7 @@ export class RoomScene implements Scene {
               ? null
               : { id: playerId, ...this.player.getState() },
         ...this.options.chorus,
+        definitions: this.options.enemyDefinitions,
         // Każdy wróg wybiera cel z drużyny gracza; bez sojuszników to nadal gracz.
         getTargetFor: (enemy) => {
           if (this.passiveEncounter) return null;
@@ -968,6 +1005,9 @@ export class RoomScene implements Scene {
           : {}),
         run: this.run,
         hunt: true,
+        drainEnergy: (n) =>
+          this.energy.set(Math.max(0, this.energy.current - n)),
+        reinforce: (enemy, point) => this.spawnEnemy(enemy, point),
         spawnPoints: this.layout.spawnPoints.map((p) => ({
           x: p.x,
           y: p.y ?? 0,
@@ -1175,6 +1215,7 @@ export class RoomScene implements Scene {
     if (typeof document !== 'undefined')
       this.hud = new Hud(ctx.bus, {
         playerId,
+        damageLog: this.damageLog,
         threats: () => {
           const sources: Enemy[] = [];
           this.manager.forEach((enemy) => sources.push(enemy));
@@ -1186,7 +1227,7 @@ export class RoomScene implements Scene {
         totalWaves: this.waves.waves.length,
         deathScreen: !this.options.hostedDeath && !this.options.linearMission,
         ...(this.options.linearMission
-          ? { showWaves: false }
+          ? { showWaves: false, respawnReport: true }
           : {
               run: {
                 credits: this.run.credits,
@@ -1389,6 +1430,9 @@ export class RoomScene implements Scene {
       targets: () => this.enemyIds(),
       position: (id) => this.enemyPosition(id),
     });
+    this.synergies.setMutatorTriggers(
+      mutatorTriggers(this.options.mutators ?? []),
+    );
     this.refreshSynergyInputs();
 
     if (this.layout.arena && !this.navigation)
@@ -1396,7 +1440,8 @@ export class RoomScene implements Scene {
     this.director = new WaveDirector(
       this.waves,
       {
-        spawn: (enemy, position) => this.spawnEnemy(enemy, position),
+        spawn: (enemy, position, traits) =>
+          this.spawnEnemy(enemy, position, undefined, { traits }),
         playerPosition: () => this.player.getState().position,
         selectSpawn: this.selectWavePoint,
       },
@@ -1410,10 +1455,16 @@ export class RoomScene implements Scene {
         ),
       );
     this.off.push(
+      ctx.bus.on('trait_reinforcement', ({ id }) =>
+        this.director.trackReinforcement(id),
+      ),
       ctx.bus.on('wave_cleared', ({ wave }) => {
         // Po fali wracają sojusznicy, którzy nie doczekali podniesienia.
         this.squad.restore();
-        if (wave === this.director.totalWaves) this.completeRoom();
+        if (wave === this.director.totalWaves) {
+          this.waitingForBlast = this.manager.traits.hasBlast();
+          if (!this.waitingForBlast) this.completeRoom();
+        }
       }),
       ctx.bus.on('player_died', ({ id, cause }) => {
         if (id === playerId) this.onPlayerDied(cause);
@@ -1998,6 +2049,8 @@ export class RoomScene implements Scene {
       },
     );
     this.implantSystem.set(this.initialImplantIds, { adjustHealth: false });
+    for (const stats of [this.playerStats, this.player.stats])
+      applyBoons(stats, this.run.boons);
   }
 
   /** Talenty (ADR 0007 pkt 4): modyfikatory na obu instancjach `Stats` i tagi w synergiach; resztę liczy `perks`. */
@@ -2076,6 +2129,10 @@ export class RoomScene implements Scene {
       });
       entry.id = enemy.id;
       entry.kind = enemy.definition.kind;
+      entry.archetype = enemy.definition.id;
+      entry.modelScale = enemy.definition.modelScale;
+      entry.down = !!(enemy.current.knockdown || enemy.current.support?.deploy);
+      entry.yaw = enemy.current.bodyYaw ?? enemy.current.yaw;
       const position = enemy.current.position;
       entry.position.x = position.x;
       entry.position.y = position.y + (enemy.definition.body?.centerY ?? 0);
@@ -2083,6 +2140,9 @@ export class RoomScene implements Scene {
       enemies.push(entry);
     };
     this.execute = new ExecuteSystem({
+      blade: () => this.blade.definition,
+      reduceMotion: () => loadSettings().reduceMotion,
+      play: (name, point) => this.ctx.audio?.play(name, { point }),
       bus: this.ctx.bus,
       damage: this.damage,
       tuning: this.ctx.tuning,
@@ -2382,6 +2442,7 @@ export class RoomScene implements Scene {
   protected keepAlive(minimum: number): void {
     if (this.health.current >= minimum) return;
     this.health.reset();
+    this.damageLog?.reset();
     this.emitHealth();
   }
 
@@ -2537,6 +2598,14 @@ export class RoomScene implements Scene {
     this.metro?.step(dt);
     this.player.step(pdt, input, wind);
     this.recoverFall(pdt);
+    this.execute.advancePresentation(pdt);
+    if (
+      this.heldItem.held !== 'blade' ||
+      triggerHeld ||
+      input.pressed.has('swap') ||
+      (this.blade.executing && this.heldItem.view().swapping)
+    )
+      this.blade.interruptExecution();
     if (this.blade.definition.concealment)
       this.blade.stepConcealment(
         dt,
@@ -2592,6 +2661,7 @@ export class RoomScene implements Scene {
     this.synergies.step(pdt);
     this.perks.step(pdt);
     this.damage.step(dt);
+    this.damageLog?.step(dt);
     this.hazards.step(dt);
     if (this.risers) {
       const occupants = [this.player.getState().position];
@@ -2761,6 +2831,10 @@ export class RoomScene implements Scene {
         ? this.navigation
         : undefined,
     );
+    if (this.waitingForBlast && !this.manager.traits.hasBlast()) {
+      this.waitingForBlast = false;
+      this.completeRoom();
+    }
     if (this.civilians) {
       const state = this.player.getState();
       this.civilians.step(
@@ -2773,7 +2847,8 @@ export class RoomScene implements Scene {
             },
       );
     }
-    this.world.gravity.y = this.ctx.tuning.physics.gravity;
+    this.world.gravity.y =
+      this.ctx.tuning.physics.gravity * this.bodyGravityScale;
     this.world.timestep = dt;
     this.world.step();
     this.manager.captureControlled();
@@ -2990,6 +3065,11 @@ export class RoomScene implements Scene {
       this.root.add(this.ordnanceView.root);
     }
     this.ordnanceView.render(alpha);
+    if (!this.traitView && this.manager.traits.active.length) {
+      this.traitView = new TraitView();
+      this.root.add(this.traitView.root);
+    }
+    this.traitView?.render(this.manager.traits, this.views);
     for (const [id, view] of this.views)
       if (!ids.has(id)) {
         view.dispose();
@@ -3079,6 +3159,9 @@ export class RoomScene implements Scene {
       this.barrierView.render(barrier, pose);
     else this.barrierView.root.visible = false;
     camera.rotation.set(pose.pitch, pose.yaw, pose.roll, 'YXZ');
+    const execution = this.blade.executing ? this.blade.view().execution : null;
+    if (execution?.style && !loadSettings().reduceMotion)
+      executionCamera(camera, execution, this.ctx.tuning.melee);
     if (cameraOverride) {
       camera.position.copy(cameraOverride.position);
       camera.rotation.copy(cameraOverride.rotation);
@@ -3254,6 +3337,7 @@ export class RoomScene implements Scene {
     for (const weapon of this.weapons) weapon.reset();
     this.selectWeapon(startWeaponIndex(this.loadout));
     this.health.reset();
+    this.damageLog?.reset();
     this.registerPlayer();
     this.hud?.setLoadout(this.hudLoadout());
     this.energy.set(this.energy.max);
@@ -3592,6 +3676,7 @@ export class RoomScene implements Scene {
   private baseSpawnModifiers(boss = false): StatModifier[] {
     return [
       ...threatModifiers(this.run.threatLevel, boss),
+      ...mutatorModifiers(this.options.mutators ?? []).enemies,
       ...(this.run.modeId
         ? squadHealthModifiers(
             squadOf(this.run).length,
@@ -3610,6 +3695,16 @@ export class RoomScene implements Scene {
 
   get playerId(): EntityId {
     return this.player.id;
+  }
+
+  /** Stan gracza bez kopii, tylko do odczytu w obrębie kroku lub klatki. */
+  get playerView(): Readonly<PlayerState> {
+    return this.player.view;
+  }
+
+  /** Pełne zdrowie z ekwipunkiem, talentami i implantami (leczenie między walkami u hosta). */
+  get maxHealth(): number {
+    return this.health.max;
   }
 
   playerSnapshot(): PlayerState {
@@ -3651,6 +3746,7 @@ export class RoomScene implements Scene {
         source: 'debug:god',
       });
     this.health.reset();
+    this.damageLog?.reset();
     this.hud?.setLoadout(this.hudLoadout());
     this.energy.set(this.energy.max);
     this.player.stamina.set(this.player.stamina.max);
@@ -4119,10 +4215,19 @@ export class RoomScene implements Scene {
     );
     register(
       'spawn',
-      `spawn <id> [n] — ${availableEnemyIds().join(', ')}`,
+      `spawn <id> [n] [--trait id,id] — ${availableEnemyIds().join(', ')}`,
       (args) => {
         const kind = args[0] ?? '';
-        const n = args[1] === undefined ? 1 : Number(args[1]);
+        const flag = args.indexOf('--trait');
+        const ids = flag < 0 ? undefined : (args[flag + 1] ?? '').split(',');
+        if (
+          ids &&
+          (ids.length > 2 ||
+            new Set(ids).size !== ids.length ||
+            ids.some((id) => !traits.has(id)))
+        )
+          return [...traits.keys()].join(', ');
+        const n = flag === 1 || args[1] === undefined ? 1 : Number(args[1]);
         if (
           !enemyRegistry.has(kind) ||
           !Number.isSafeInteger(n) ||
@@ -4134,11 +4239,16 @@ export class RoomScene implements Scene {
         let made = 0;
         for (let i = 0; i < n; i++) {
           const offset = (i - (n - 1) / 2) * 1.5;
-          const id = this.spawnEnemy(kind, {
-            x: position.x - Math.sin(yaw) * 8 + Math.cos(yaw) * offset,
-            y: 0,
-            z: position.z - Math.cos(yaw) * 8 - Math.sin(yaw) * offset,
-          });
+          const id = this.spawnEnemy(
+            kind,
+            {
+              x: position.x - Math.sin(yaw) * 8 + Math.cos(yaw) * offset,
+              y: 0,
+              z: position.z - Math.cos(yaw) * 8 - Math.sin(yaw) * offset,
+            },
+            undefined,
+            { traits: ids },
+          );
           if (id !== null) made++;
         }
         return `Utworzono: ${made}`;
@@ -4284,7 +4394,15 @@ export class RoomScene implements Scene {
     return this.heldItem.view();
   }
 
+  photo(): PhotoHost | null {
+    const camera = this.ctx?.camera;
+    if (this.disposed || this.state !== 'playing' || !camera || !this.previous)
+      return null;
+    return createPhotoHost(this.world, camera, this.ctx.tuning);
+  }
+
   query(name: string): unknown {
+    if (name === 'traits') return this.manager.traits.query();
     if (name === 'spread') return this.weapon.halfAngleDeg;
     if (name === 'replayChecksum') {
       let count = 0,
@@ -4576,6 +4694,7 @@ export class RoomScene implements Scene {
     this.props?.dispose();
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.damageLog?.dispose();
     this.minimap?.dispose();
     this.synergies?.dispose();
     this.perks?.dispose();
@@ -4596,6 +4715,7 @@ export class RoomScene implements Scene {
     this.statusView?.dispose();
     this.hitSparks?.dispose();
     this.hitSparksView?.dispose();
+    this.traitView?.dispose();
     this.ordnanceView?.dispose();
     for (const view of this.views.values()) view.dispose();
     this.views.clear();

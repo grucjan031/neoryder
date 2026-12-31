@@ -32,7 +32,7 @@ Liczniki (`counter`) to zamknięty zbiór `ACHIEVEMENT_COUNTERS`: `parry_success
 | Upadek Brandta | Kurtyna Brandta |
 | Weteran hut    | Żar hut         |
 
-Naszywki mistrzowskie mają kategorię „Walka”. Każda wymaga 150 zabójstw jedną bronią i daje 10 NOX oraz jej własny skin. Liczniki `kills_blaster`, `kills_pistol`, `kills_rifle`, `kills_scatter`, `kills_sniper`, `kills_beam`, `kills_emp`, `kills_revolver` („Sześć komór”), `kills_smg` („Ulewa ołowiu”) i `kills_crossbow` („Cewka i bełt”) korzystają z broni gracza w chwili trafienia oznaczonego `#gun`. Zmiana broni między tym trafieniem a śmiercią celu zachowuje przypisanie.
+Naszywki mistrzowskie (także SG-8, PM-45 i R-90) mają kategorię „Walka”. Każda wymaga 150 zabójstw jedną bronią i daje 10 NOX oraz jej własny skin. Liczniki `kills_blaster`, `kills_pistol`, `kills_rifle`, `kills_scatter`, `kills_sniper`, `kills_beam`, `kills_emp`, `kills_revolver` („Sześć komór”), `kills_smg` („Ulewa ołowiu”) i `kills_crossbow` („Cewka i bełt”) korzystają z broni gracza w chwili trafienia oznaczonego `#gun`. Zmiana broni między tym trafieniem a śmiercią celu zachowuje przypisanie.
 
 Naszywka „Biały błysk” (`kills_pulseBow`) odblokowuje wykończenie „Zaćmienie”. Liczą się trafienia bezpośrednie oraz eliminacje falą impulsu, także po zmianie broni.
 

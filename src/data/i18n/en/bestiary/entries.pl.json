@@ -1,0 +1,444 @@
+{
+  "entries": [
+    {
+      "id": "assaulter",
+      "line": "Runs straight at you and swings a shock baton after a short windup.",
+      "counter": "Dodge out of reach or parry the hit, then answer with the blade at once.",
+      "lore": "The cheapest line in the Kurogane Arms security budget. They hire thousands and train them for two weeks."
+    },
+    {
+      "id": "hunter",
+      "line": "A fast tracker that never loses the trail and always comes from the side.",
+      "counter": "Do not run: turn to face it, parry the quick strike and finish it before it slips away.",
+      "lore": "The sensor on its back remembers a target's scent, heat and gait. Kurogane sends them after people who vanished from the records."
+    },
+    {
+      "id": "rozstrojony",
+      "name": "Detuned",
+      "line": "A person ruined by failed tuning who rushes you faster than a regular soldier.",
+      "counter": "Step back, wait for the windup, then parry or dodge.",
+      "lore": "The Choir looked for Resonance in them and found none. They kept shaking hands, a white half mask and one thought on repeat."
+    },
+    {
+      "id": "bomber",
+      "name": "Suicide Bomber",
+      "line": "Runs up with a charge and after a short signal blows up within 3 m.",
+      "counter": "Kill it from a distance before the signal starts; once it signals, run, because it explodes even if you kill it.",
+      "lore": "On the Boulevard there are many ways to pay off a debt. This is the last one."
+    },
+    {
+      "id": "leaper",
+      "name": "Leaper",
+      "line": "Leaps from a few metres onto the spot where you stood when it took off.",
+      "counter": "Dash sideways as it leaves the ground and strike before it recovers.",
+      "lore": "Kurogane tested the knee actuators on volunteers. The volunteers ran out quickly."
+    },
+    {
+      "id": "bladeDancer",
+      "name": "Blade Dancer",
+      "line": "Cuts fast and often with two blades, but every hit is weak.",
+      "counter": "Parry them one by one: the windup is short and a good parry opens a counter.",
+      "lore": "Once dancers in the Neon District clubs. Kurogane bought their contracts and their reflexes with them."
+    },
+    {
+      "id": "chainer",
+      "name": "Chainer",
+      "line": "Throws a hook from several metres and drags you into its blow.",
+      "counter": "Step off the hook's line or damage it during the windup to stop the throw.",
+      "lore": "He took the hook from the docks, winch and all. He says people load easier than crates."
+    },
+    {
+      "id": "shade",
+      "name": "Shade",
+      "line": "Nearly invisible, shows itself only when it attacks or gets hit.",
+      "counter": "Watch for shimmering air and an outline, and cut during the windup.",
+      "lore": "The Choir says Shades grew so quiet that even light cannot hear them. Technicians call it a military cloak."
+    },
+    {
+      "id": "monk",
+      "name": "Choir Monk",
+      "line": "Sidesteps when you aim or shoot at it and closes the distance.",
+      "counter": "Bait the dodge with one shot, then fire a burst or catch it with the blade up close.",
+      "lore": "The monks train for years to sense the intent to shoot. They call it Resonance, though none of them wields it."
+    },
+    {
+      "id": "tunnelRat",
+      "name": "Tunnel Rat",
+      "line": "Burrows and surfaces a few metres from you after a short warning.",
+      "counter": "When you see the ground stir, turn that way and aim low.",
+      "lore": "They live in old service sewers and know them better than any city map. They surface only for loot."
+    },
+    {
+      "id": "executor",
+      "line": "A huge enforcer that deflects light cuts and lands blows you cannot block.",
+      "counter": "Dodge the heavy blow (amber warning), then strike heavy or shoot.",
+      "lore": "Sent where Kurogane wants no witnesses. The report after his visit is usually one sentence long."
+    },
+    {
+      "id": "shielder",
+      "line": "Walks behind a large shield that stops bullets and cuts from the front.",
+      "counter": "Charge a heavy attack to lower the shield, or get to its side.",
+      "lore": "The shields come from riot control on the Boulevard. Kurogane never painted over the scratches."
+    },
+    {
+      "id": "chimera",
+      "line": "Stalks slowly, then suddenly sprints and swipes with its claws.",
+      "counter": "Dodge the swing, and when it loses its bearings and looks around, strike back.",
+      "lore": "It climbed out of a cryo pod in a lab that officially does not exist. Sometimes it turns on its own guards."
+    },
+    {
+      "id": "ram",
+      "name": "Ram",
+      "line": "After a warning it charges in a straight line and cannot turn.",
+      "counter": "Dash sideways; if it hits a wall it stands stunned and you can hit it freely.",
+      "lore": "A former pit fighter with a steel plate sewn into his skull. He only ever lost to walls."
+    },
+    {
+      "id": "crusher",
+      "name": "Crusher",
+      "line": "Slams a hammer down and sends a wave that hurts and slows within 5 m.",
+      "counter": "Jump over the wave as soon as you see it, or stay out of its reach.",
+      "lore": "The hammer is a pile driver taken from the Kurogane headquarters site. Nobody asked why it is on duty."
+    },
+    {
+      "id": "carapace",
+      "name": "Carapace",
+      "line": "Covers its front with a shell and a wide shield that stops bullets and light cuts.",
+      "counter": "Get behind it and hit the glowing pack, or break through the shield with a heavy attack.",
+      "lore": "The shell is a Helixa prototype for work in contaminated halls. The filters were removed, the plates stayed."
+    },
+    {
+      "id": "colossus",
+      "name": "Colossus",
+      "line": "A giant that hurls heavy crates which explode where they land.",
+      "counter": "Leave the landing spot or shoot the crate in flight; up close, circle him and aim for the head.",
+      "lore": "Orbis Grid employs him officially as a cargo operator. The papers do not say what he throws, or at whom."
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "line": "Raises an energy barrier in front of itself and fires from behind it.",
+      "counter": "Get to its side and destroy the emitter on its back to shut the barrier down.",
+      "lore": "A walking Orbis Grid checkpoint. Where it stops, the street ends."
+    },
+    {
+      "id": "gunner",
+      "line": "Fires short bursts from medium range and uses cover.",
+      "counter": "Break the line of fire with cover or deflect the shots, then close in during the pause.",
+      "lore": "Kurogane Arms issues the rifle and takes its price out of his pay. That is why he shoots sparingly."
+    },
+    {
+      "id": "helixGuard",
+      "line": "An elite guard in thick armour that takes cuts badly.",
+      "counter": "Close in behind cover and use the blade: melee hurts him noticeably more than bullets.",
+      "lore": "Helixa pays three times what Kurogane does and buys loyalty that ends with the contract."
+    },
+    {
+      "id": "sniper",
+      "line": "Paints you with a laser, freezes the line and fires a very heavy shot.",
+      "counter": "Step off the line once it freezes, or parry; blocking will not reduce the damage.",
+      "lore": "Orbis Grid sees every window in the city. The sniper only gets a number and a floor."
+    },
+    {
+      "id": "grenadier",
+      "name": "Grenadier",
+      "line": "Lobs grenades that burst after a moment and hurt everyone nearby.",
+      "counter": "Leave the red circle or shoot the grenade, ideally while it flies over his friends.",
+      "lore": "He builds his grenades in the back of a Boulevard workshop. He is two fingers short and calls that normal."
+    },
+    {
+      "id": "heavyGunner",
+      "name": "Heavy Gunner",
+      "line": "A slow shooter with a rotary gun and very long bursts.",
+      "counter": "Hide through the burst and flank him in the pause, because he turns sluggishly.",
+      "lore": "The magazine on his back weighs as much as a man. Kurogane counts on nobody reaching him."
+    },
+    {
+      "id": "shotgunner",
+      "name": "Shotgunner",
+      "line": "Gets close and sprays a wide spread.",
+      "counter": "Keep him at range and attack during the reload; from afar his pellets do little.",
+      "lore": "He guards gang gates for a cut of the takings. He does not aim, because he does not have to."
+    },
+    {
+      "id": "flamer",
+      "name": "Flamer",
+      "line": "Breathes a cone of fire several metres long that sets you alight.",
+      "counter": "Stay farther than 7 m or slip out of the side of the cone and punish him in the pause.",
+      "lore": "Kurogane calls it clearing workstations. Afterwards neither the station nor the data remains."
+    },
+    {
+      "id": "mortarman",
+      "name": "Mortarman",
+      "line": "Shells from far away, even over walls, marking where the shell will land.",
+      "counter": "Leave the marked circle and close in: up close the mortar is useless.",
+      "lore": "He fires on coordinates from the Orbis Grid network and never sees the target. They say he sleeps well."
+    },
+    {
+      "id": "spotter",
+      "name": "Spotter",
+      "line": "Does not shoot, but marks you with a laser so that you take more damage.",
+      "counter": "Kill him first or break line of sight before the laser locks.",
+      "lore": "He sells his eyes to Orbis Grid by the hour. One well marked target pays a week's bonus."
+    },
+    {
+      "id": "rocketeer",
+      "name": "Rocketeer",
+      "line": "Fires slow rockets that turn after you.",
+      "counter": "Shoot the rocket down or cut hard; better yet, lead it into his own people.",
+      "lore": "He bought a surplus launcher with a crate of faulty warheads. Even he does not know which he is firing."
+    },
+    {
+      "id": "pistolero",
+      "name": "Pistolero",
+      "line": "A mobile gunman with two pistols firing in turns.",
+      "counter": "He has little health: deflect a few shots or reach him with a single dash.",
+      "lore": "He thinks a gunfight is a song for two voices. The Choir took him in because he keeps time."
+    },
+    {
+      "id": "minelayer",
+      "name": "Minelayer",
+      "line": "Shoots and lays mines in your path.",
+      "counter": "Watch your step and shoot the mines; the blast hurts her and her friends too.",
+      "lore": "She used to defuse duds for the district. Now she does the same in reverse."
+    },
+    {
+      "id": "helixMedic",
+      "line": "Heals enemies with a beam and throws toxic fog.",
+      "counter": "Kill him first; a strong hit breaks the healing, and you must leave the fog.",
+      "lore": "A confidentiality clause replaced his medical oath. He treats only those listed in a Helixa policy."
+    },
+    {
+      "id": "poisoner",
+      "name": "Poisoner",
+      "line": "Throws canisters that leave a cloud of poison.",
+      "counter": "Do not fight inside the cloud: leave it and catch him, he can barely defend himself up close.",
+      "lore": "He tests compounds for Helixa that must not be tested. He takes notes even during a firefight."
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "line": "Wraps the nearest ally in an energy shield.",
+      "counter": "Kill the Warden instead of grinding through the bubble.",
+      "lore": "He insures Orbis Grid property. In his contract, people count as property."
+    },
+    {
+      "id": "signaler",
+      "name": "Signaller",
+      "line": "His aura speeds up enemies and shortens the pauses between their attacks.",
+      "counter": "Kill him first, before the whole group reaches you at once.",
+      "lore": "He sends orders straight into the implants in their necks. Whoever has one cannot refuse."
+    },
+    {
+      "id": "caller",
+      "name": "Caller",
+      "line": "Keeps calling in combat drones.",
+      "counter": "Reach him quickly, or the drones will keep coming.",
+      "lore": "He has an Orbis Grid air support subscription. He pays for every drone shot down, so he really dislikes that."
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "line": "Sets up turrets on the battlefield.",
+      "counter": "Hit him hard while he assembles to stop it, and kill him before he builds another.",
+      "lore": "He builds turrets from parts stolen from Orbis Grid. No warranty for anyone."
+    },
+    {
+      "id": "jammer",
+      "name": "Jammer",
+      "line": "Surrounds himself with a zone where your powers do not work.",
+      "counter": "Leave the dome, or fight inside with gun and blade until he drops.",
+      "lore": "Orbis Grid built jammers long before it admitted that Resonants exist. About the latter it still says nothing."
+    },
+    {
+      "id": "turret",
+      "line": "Rolls, stops, aims and fires a burst; it cannot be knocked back or grabbed.",
+      "counter": "Take cover during the burst and flank it.",
+      "lore": "A city model for watching car parks. The software was swapped, and it now writes its tickets in lead."
+    },
+    {
+      "id": "drone",
+      "line": "Flies around you and fires in bursts.",
+      "counter": "Shoot it down, deflect the shots or pull it in with Grip.",
+      "lore": "There are more of them over the city than birds. People stopped looking up."
+    },
+    {
+      "id": "hacker",
+      "line": "A drone whose aimed beam switches your powers off for a while.",
+      "counter": "A hit while it aims breaks the beam, and a wall stops it.",
+      "lore": "Orbis Grid calls it a remote service unit. The service consists of switching the customer off."
+    },
+    {
+      "id": "swarmNest",
+      "line": "A cloud of tiny drones, at most two of which attack at once.",
+      "counter": "Use a spread weapon, an area power or EMP, which knocks the orbs to the ground.",
+      "lore": "Each orb has a weaker chip than a wristwatch. Together they can remember a face."
+    },
+    {
+      "id": "bombDrone",
+      "name": "Bomb Drone",
+      "line": "Dives at you and explodes.",
+      "counter": "Shoot it down before it dives, or jump away from the impact.",
+      "lore": "Somebody strapped a charge to a delivery drone. The app still asks to rate the parcel."
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "line": "Hops between positions and shoots; its body and legs are heavily armoured.",
+      "counter": "Aim for the glowing abdomen, its weak spot.",
+      "lore": "It serviced pipelines until Orbis Grid added guns. It still squeezes into every gap."
+    },
+    {
+      "id": "sentinelMech",
+      "name": "Sentinel Mech",
+      "line": "A heavy machine with a rifle and a rocket launcher.",
+      "counter": "Destroy both radiators on its back: it overheats, kneels and takes more damage.",
+      "lore": "The pride of the Orbis Grid catalogue. The price next to it matches a mid-sized company's stock."
+    },
+    {
+      "id": "shieldDrone",
+      "name": "Shield Drone",
+      "line": "Hovers in front of an ally and soaks your bullets for them.",
+      "counter": "Go around it, shoot it down or disable it with EMP.",
+      "lore": "Cheaper than a vest for an employee and easier to replace. Orbis Grid tracks both items."
+    },
+    {
+      "id": "laserTurret",
+      "line": "Sweeps the hall with a continuous beam about a metre off the floor.",
+      "counter": "Crouch or slide under the beam and destroy the turret.",
+      "lore": "Guards the sample vaults. Helixa would rather lose an intruder than a vial."
+    },
+    {
+      "id": "blinker",
+      "name": "Blink",
+      "line": "Vanishes, appears behind your back and cuts.",
+      "counter": "Listen for the sound behind you, turn at once and parry.",
+      "lore": "The Choir speaks of a leap through Resonance. Kurogane would dearly love to know how he really does it."
+    },
+    {
+      "id": "illusionist",
+      "name": "Illusionist",
+      "line": "Makes copies that shoot along with him but deal no damage.",
+      "counter": "Look for the shadow under the feet: only the real one casts it.",
+      "lore": "He earned a living with tricks on the market square. The Choir gave him better mirrors and a worse audience."
+    },
+    {
+      "id": "netter",
+      "name": "Netter",
+      "line": "Fires a net that pins you to the ground for a moment.",
+      "counter": "Dash sideways while he aims; if the net catches you, swing the blade to tear it.",
+      "lore": "He catches people to order and is paid per living head. He takes great care of his nets."
+    },
+    {
+      "id": "absorber",
+      "name": "Absorber",
+      "line": "Soaks up your bullets and returns them as a blast around itself.",
+      "counter": "Do not shoot it: walk in and use the blade, and step away once it is charged.",
+      "lore": "The tank on its back is a failed Resonance storage project. Helixa did not close it, only renamed it."
+    },
+    {
+      "id": "broodMother",
+      "name": "Brood Mother",
+      "line": "A slow specimen that spills three crawlers when it dies.",
+      "counter": "Kill it with room to back off and keep a wide cut or an area power ready.",
+      "lore": "The files list it as an incubator. No staff member volunteered to feed it."
+    },
+    {
+      "id": "crawler",
+      "name": "Crawler",
+      "line": "Low and very fast, bites weakly but is hard to hit.",
+      "counter": "Cut in a wide arc or shoot low, it has very little health.",
+      "lore": "What is left when cloning stops halfway. Kurogane calls it waste."
+    },
+    {
+      "id": "securityChief",
+      "line": "Head of security: slams the ground, fires volleys, calls men and raises a shield.",
+      "counter": "Leave the slam circle, deflect the volleys, and break the shield with a power or reflected shots.",
+      "lore": "Twenty years without a single break-in the board ever heard of. The rest he handled personally."
+    },
+    {
+      "id": "orbisDirector",
+      "line": "Fires volleys, slices the hall with lasers, calls drones and jams the grid.",
+      "counter": "Jump the low line, slide under the high one, and reflect his shot to open a counter.",
+      "lore": "He runs the power and network for half the city. He thinks that makes him its owner."
+    },
+    {
+      "id": "orbisStrikeLead",
+      "line": "Leads the strike team: rifle volleys and jamming under your feet.",
+      "counter": "Deflect the volleys with the blade and leave the jamming circle before the pulse hits.",
+      "lore": "He cleans up after mistakes Orbis Grid officially never makes. His team has no name and no files."
+    },
+    {
+      "id": "paragon",
+      "line": "Guardian of the simulation: volleys, slams, laser lines, teleport and a shield.",
+      "counter": "Deflect volleys, jump the low line, slide under the high one, and break the shield with a power or a reflected shot.",
+      "lore": "Nobody admits to writing it. It learns from everyone who has lost to it."
+    },
+    {
+      "id": "scrapMech",
+      "line": "An old mech with heavy cannons, a stomp and a swarm of robots.",
+      "counter": "Reflect the heavy shells, stay clear of its legs and hit it while it jams.",
+      "lore": "Retired and dumped in a scrapyard. Nobody remembered to switch off its orders."
+    },
+    {
+      "id": "goliat",
+      "line": "A giant mutant: swipes, a charge, a leap, a wave and a fireball.",
+      "counter": "Lure the charge into a pillar, jump the wave and run from the leap zone.",
+      "lore": "Subject zero: the first attempt to make a Resonant that survived. Kurogane still cannot tell if that is a success."
+    },
+    {
+      "id": "infernex",
+      "line": "A fiery virus in an armoured shell; every hit it lands sets you alight.",
+      "counter": "Hide behind tall columns from the stream and the charge, and jump over pools of fire.",
+      "lore": "Bred as a weapon that cleans up after itself. It started cleaning with the laboratory."
+    },
+    {
+      "id": "lind",
+      "line": "A scientist who pushes, grabs with telekinesis and hides behind a barrier.",
+      "counter": "Break the barrier with a heavy attack, a power or EMP, and cancel the grab with a side dash or a strong hit.",
+      "lore": "She ran the tuning program at Helixa. She tested the last subject on the list on herself."
+    },
+    {
+      "id": "kane",
+      "line": "A rogue Resonant: blade combos, lunges, vanishing and lightning.",
+      "counter": "Parry the normal cuts, dodge the last one of the combo, and hide behind a rock from the lightning.",
+      "lore": "He read books the Echo Circle believes were burned. He is sure Resonance belongs to one alone."
+    },
+    {
+      "id": "twin",
+      "line": "Fights with two blades, throws them and can split into two.",
+      "counter": "Kill the other half before it returns, or he heals; reflect the thrown blades.",
+      "lore": "His Resonance cracked in two and neither half will yield. Which side he is on depends on which one you ask."
+    }
+  ],
+  "hidden": [
+    {
+      "id": "engineerTurret",
+      "reason": "Turret built by the Engineer: part of his entry."
+    },
+    {
+      "id": "illusionistDecoy",
+      "reason": "Copy of the Illusionist: not a separate enemy."
+    },
+    {
+      "id": "infernexSpore",
+      "reason": "Spore of the INFERNEX boss: a projectile shaped like a drone."
+    },
+    {
+      "id": "kamikazeDrone",
+      "reason": "Drone from the scrapyard mech swarm: a boss minion."
+    },
+    {
+      "id": "scrapBot",
+      "reason": "Robot called by the scrapyard mech: a boss minion."
+    },
+    {
+      "id": "swarmling",
+      "reason": "A single orb of the swarm: the whole nest counts."
+    },
+    {
+      "id": "twin_echo",
+      "reason": "Second half of the TWIN boss: part of his entry."
+    }
+  ]
+}

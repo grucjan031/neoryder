@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import type { MetaState } from '../../src/core/metaTypes';
 import m01Level from '../../src/data/levels/m01-maszty.json' with { type: 'json' };
 import achievements from '../../src/data/meta/achievements.json' with { type: 'json' };
-import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 import progression from '../../src/data/meta/progression.json' with { type: 'json' };
+import runRewards from '../../src/data/meta/runRewards.json' with { type: 'json' };
 import m01 from '../../src/data/missions/m01-maszty.json' with { type: 'json' };
 import m02 from '../../src/data/missions/m02-punkt-kontrolny.json' with { type: 'json' };
 import m03 from '../../src/data/missions/m03-list-przewozowy.json' with { type: 'json' };
@@ -508,7 +508,9 @@ function expectRewards(
   const rules = progression.rewards;
   const run = after.lastRuns[0]!.rewards;
   const multiplier = firstClear === null ? runRewards.missionRepeatMult : 1;
-  const ordinaryData = Math.round(rules.dataVictory + kills * rules.dataPerKill);
+  const ordinaryData = Math.round(
+    rules.dataVictory + kills * rules.dataPerKill,
+  );
   expect(run).toEqual({
     xp: Math.round(rules.xpVictory * multiplier),
     data: Math.round(ordinaryData * multiplier) + (firstClear?.data ?? 0),
@@ -626,29 +628,41 @@ async function tutorial(page: Page) {
   await step(6);
   await command(page, 'timescale 0.1');
   await command(page, 'tp 0 -7 0 0 0');
-  await expect
-    .poll(
-      async () => {
-        if ((await query(page, 'tutorialStep')) !== 6) return true;
-        await page
-          .getByLabel('Scena NEORYDER', { exact: true })
-          .dispatchEvent('mousedown', { button: 2 });
-        await waitSimSteps(page, 3);
-        await page
-          .getByLabel('Scena NEORYDER', { exact: true })
-          .dispatchEvent('mouseup', { button: 2 });
-        await waitSimSteps(page, 2);
-        return false;
-      },
-      {
-        // Przy timescale 0.1 pociski lecą co 16 s czasu ściennego.
-        // Zapas pozwala ponowić rzeczywisty blok po nietrafionym oknie.
-        timeout: 3 * SIM_TIMEOUT,
-        intervals: [1],
-        message: 'utknięto na: samouczek / parowanie',
-      },
-    )
-    .toBe(true);
+  // Blok wchodzi tuż przed trafieniem, liczone w stronie: opóźnienia zapytań testu nie psują okna parowania.
+  const parried = await page.evaluate(
+    (timeout) =>
+      new Promise<boolean>((resolve) => {
+        const canvas = document.querySelector('[aria-label="Scena NEORYDER"]')!;
+        const deadline = performance.now() + timeout;
+        let held = false;
+        const press = (down: boolean) => {
+          held = down;
+          canvas.dispatchEvent(
+            new MouseEvent(down ? 'mousedown' : 'mouseup', {
+              button: 2,
+              bubbles: true,
+            }),
+          );
+        };
+        const frame = () => {
+          const game = window.__neoryder;
+          const done = game?.query('tutorialStep') !== 6;
+          if (done || performance.now() > deadline) {
+            if (held) press(false);
+            resolve(done);
+            return;
+          }
+          const arrivesS = game?.query('tutorialShotS') as number;
+          if (!held && arrivesS > 0 && arrivesS < 0.08) press(true);
+          else if (held && arrivesS < -0.08) press(false);
+          requestAnimationFrame(frame);
+        };
+        frame();
+      }),
+    // Przy timescale 0.1 pociski lecą co 16 s czasu ściennego.
+    3 * SIM_TIMEOUT,
+  );
+  expect(parried, 'utknięto na: samouczek / parowanie').toBe(true);
   await step(7);
   await command(page, 'timescale 1');
   await page.keyboard.press('KeyR');

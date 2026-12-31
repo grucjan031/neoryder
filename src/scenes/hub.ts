@@ -1,3 +1,5 @@
+import type { PhotoHost } from '../core/photo';
+import { createPhotoHost } from '../physics/photoHost';
 import { separateSeams } from '../world/blockSeams';
 import { addBulletBlockers } from '../world/bulletBlockers';
 import {
@@ -34,8 +36,15 @@ import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
 import { HUB_STATION_IDS } from '../core/metaTypes';
 import type { HubStationId } from '../core/metaTypes';
-import { createIndexedDbSaveStore, loadSettings } from '../core/save';
+import {
+  createIndexedDbSaveStore,
+  dismissSaveWarning,
+  loadSettings,
+  SaveRefusedError,
+  showSaveWarning,
+} from '../core/save';
 import type { SaveStore } from '../core/save';
+import { settled } from '../core/settled';
 import type { BladeView } from '../combat/melee/plasmaBlade';
 import hideoutData from '../data/hub/hideout.json';
 import npcTextData from '../data/hub/npcs.pl.json';
@@ -65,7 +74,13 @@ import { PlayerController } from '../player/playerController';
 import type { PlayerState } from '../player/playerController';
 import type { MetaManager } from '../progression/meta';
 import { powerShop } from '../progression/powerShop';
-import { loadMetaManager, saveMetaManager } from '../progression/metaSave';
+import {
+  claimRewardAndSave,
+  isMetaUnreadable,
+  loadMetaManager,
+  saveMetaManager,
+} from '../progression/metaSave';
+import saveWarnings from '../data/ui/saveWarnings.pl.json';
 import { CityDressing } from '../render/city/dressing';
 import {
   HideoutAmbience,
@@ -195,7 +210,7 @@ import { createUpgradesPanel } from '../ui/hub/upgradesPanel';
 import { createGearPanel } from '../ui/hub/gearPanel';
 import { createMentorPanel } from '../ui/hub/mentorPanel';
 import { showHideoutReport, showHideoutToast } from '../ui/hub/hideoutReport';
-import { takeIdleTime } from '../ui/idleClockHost';
+import { returnIdleTime, takeIdleTime } from '../ui/idleClockHost';
 import {
   hideoutIncome,
   hideoutLevel,
@@ -350,8 +365,12 @@ export class HubScene implements Scene {
   private greetLines: { npc: string; text: string }[] = [];
   private greetsLeft = 0;
   private lastSave: Promise<void> = Promise.resolve();
-  /** Zapisy meta-progresu z ekranów kryjówki, które jeszcze trwają (zapytanie `savePending`). */
+  /** Zapisy meta-progresu, które jeszcze trwają (zapytanie `savePending`). */
   private pendingSaves = 0;
+  /** Ostatni zapis się nie udał: zmiany są tylko w pamięci, do następnego udanego zapisu. */
+  private unsaved = false;
+  /** Wyjście z kryjówki czeka na zapis. */
+  private leaving = false;
   private readonly params: URLSearchParams;
   private readonly navigate: (url: string) => void;
   private readonly loadModels: boolean;
@@ -554,15 +573,7 @@ export class HubScene implements Scene {
             store.endless?.loadBest(key) ?? Promise.resolve(null),
           freeplayBest: () =>
             store.endless?.loadBest('freeplay') ?? Promise.resolve(null),
-          save: async (draft) => {
-            this.pendingSaves++;
-            try {
-              this.lastSave = saveMetaManager(store, draft ?? this.meta);
-              await this.lastSave;
-            } finally {
-              this.pendingSaves--;
-            }
-          },
+          save: (draft) => this.saveMeta(draft),
           navigate: (url) =>
             this.go(new URLSearchParams(url.replace(/^\?/, ''))),
         },
@@ -976,7 +987,10 @@ export class HubScene implements Scene {
         this.off.push(
           showDebrief(mission, async () => {
             this.meta.clearDebrief();
-            await saveMetaManager(store, this.meta);
+            await this.saveMeta().catch((error: unknown) => {
+              this.reportSaveError('debrief', error);
+              throw error;
+            });
             this.reportIncome();
           }),
         );
@@ -1024,18 +1038,23 @@ export class HubScene implements Scene {
   }): HideoutPayout | null {
     if (!this.metaStore || (!time && typeof localStorage === 'undefined'))
       return null;
+    // Po błędzie odczytu nie znamy placówek gracza: zegar czeka na odświeżenie strony.
+    if (isMetaUnreadable(this.metaStore)) return null;
     if (hideoutIncome(this.meta.state.hideout).play <= 0) {
       // Bez placówek przepada tylko zmierzony czas, żeby pierwszy zakup nie płacił wstecz.
       // Zapisu nie ruszamy: nieczytelny stan meta musi zostać nietknięty.
       if (!time) takeIdleTime();
       return null;
     }
-    const payout = this.meta.collectHideout(time ?? takeIdleTime());
+    const spent = time ?? takeIdleTime();
+    const payout = this.meta.collectHideout(spent);
     if (!payout) return null;
-    this.lastSave = saveMetaManager(this.metaStore, this.meta);
-    this.lastSave.catch((error: unknown) =>
-      console.error('Zapis dochodu kryjówki', error),
-    );
+    this.saveMeta().catch((error: unknown) => {
+      // Odrzucony stan już się nie zapisze, więc czas wraca dla karty z aktualnym postępem.
+      // Po zwykłym błędzie dochód zostaje w stanie i pójdzie z ponowieniem.
+      if (!time && error instanceof SaveRefusedError) returnIdleTime(spent);
+      this.reportSaveError('income', error);
+    });
     return payout.total > 0 ? payout : null;
   }
 
@@ -1082,12 +1101,74 @@ export class HubScene implements Scene {
     return { clock: title, caption };
   }
 
+  /**
+   * Jedyna droga zapisu meta w kryjówce: zapisy idą po kolei, a każdy obejmuje cały bieżący stan,
+   * więc następny udany zabiera ze sobą zmiany po nieudanym.
+   */
+  private saveMeta(
+    draft: MetaManager = this.meta,
+    write = () => saveMetaManager(this.metaStore!, draft),
+  ): Promise<void> {
+    this.pendingSaves++;
+    this.lastSave = write()
+      .then(
+        () => {
+          if (this.unsaved) dismissSaveWarning();
+          this.unsaved = false;
+        },
+        (error: unknown) => {
+          this.unsaved = true;
+          throw error;
+        },
+      )
+      .finally(() => {
+        this.pendingSaves--;
+      });
+    return this.lastSave;
+  }
+
+  /** Zapis w tle, bez ekranu, który pokazałby błąd: o niepowodzeniu mówi komunikat o zapisie. */
   private storeMeta(what: string): void {
     if (!this.metaStore) return;
-    this.lastSave = saveMetaManager(this.metaStore, this.meta);
-    this.lastSave.catch((error: unknown) =>
-      console.error('Zapis rekordu kryjówki', what, error),
+    this.saveMeta().catch((error: unknown) =>
+      this.reportSaveError(what, error),
     );
+  }
+
+  private reportSaveError(what: string, error: unknown): void {
+    console.error('Zapis kryjówki', what, error);
+    if (!(error instanceof SaveRefusedError))
+      showSaveWarning(saveWarnings.failed);
+  }
+
+  /** Czeka na trwające zapisy i raz ponawia nieudany. */
+  private async flushSaves(): Promise<void> {
+    while (this.pendingSaves > 0) await this.lastSave.catch(() => undefined);
+    if (this.unsaved)
+      await this.saveMeta().catch((error: unknown) =>
+        this.reportSaveError('leave', error),
+      );
+  }
+
+  beforeLeave(): Promise<void> {
+    return this.flushSaves();
+  }
+
+  /** Zmiana sceny przeładowuje stronę i przerywa trwające zapisy, więc najpierw na nie czeka. */
+  private leave(url: string): void {
+    if (this.pendingSaves === 0 && !this.unsaved) {
+      this.navigate(url);
+      return;
+    }
+    if (this.leaving) return;
+    this.leaving = true;
+    void settled(
+      this.flushSaves(),
+      this.ctx.tuning.run.rewardSaveTimeoutS,
+    ).then(() => {
+      this.leaving = false;
+      if (!this.disposed) this.navigate(url);
+    });
   }
 
   /** Zapamiętuje usłyszane wspomnienie mentora i kwestię o graczu, żeby nie wracały jako nowe. */
@@ -1243,8 +1324,16 @@ export class HubScene implements Scene {
       }),
       ...pending,
       claim: async (card) => {
-        this.meta.claimRunRewardCard(pending.runId, card.id);
-        await saveMetaManager(this.metaStore!, this.meta);
+        await this.saveMeta(this.meta, () =>
+          claimRewardAndSave(
+            this.metaStore!,
+            this.meta,
+            pending.runId,
+            card.id,
+          ),
+        );
+        // Zapis w tle zlecony w trakcie odbioru nie znał jeszcze karty.
+        this.storeMeta('reward');
         this.metaBar?.refresh();
         this.screens.refresh?.();
         this.rewardChoice = null;
@@ -1614,9 +1703,7 @@ export class HubScene implements Scene {
     void this.favorsView?.refresh();
     if (!this.favorsSaved || !this.metaStore) return;
     this.meta.setHubFavor(line.favor, this.favors.stepOf(line.favor));
-    void saveMetaManager(this.metaStore, this.meta).catch((error) =>
-      console.error('Zapis spraw kryjówki', error),
-    );
+    this.storeMeta('favor');
   }
 
   /** Po drzemce (`?wake=<id łóżka>`) gracz wstaje przy swojej pryczy, nie na środku Kuźni. */
@@ -1692,11 +1779,7 @@ export class HubScene implements Scene {
     if (built !== null) {
       this.built = null;
       // Geometria sceny jest statyczna, więc nową salę pokazuje świeże wczytanie kryjówki.
-      void this.lastSave
-        .catch(() => undefined)
-        .then(() => {
-          if (!this.disposed) this.go({ scene: 'hub', built });
-        });
+      this.go({ scene: 'hub', built });
       return;
     }
     this.ctx.resume?.();
@@ -1913,7 +1996,7 @@ export class HubScene implements Scene {
     this.book = handle;
     if (this.chronicleUnread()) {
       this.meta.setHubRecord('chronicle', chronicleSize(this.chronicle));
-      this.saveHubRecords();
+      this.storeMeta('record');
     }
     return true;
   }
@@ -1991,14 +2074,7 @@ export class HubScene implements Scene {
     const best = this.toys?.knives?.best ?? 0;
     if (best <= (this.meta.state.hubRecords?.knives ?? 0)) return;
     this.meta.setHubRecord('knives', best);
-    this.saveHubRecords();
-  }
-
-  private saveHubRecords(): void {
-    if (!this.metaStore) return;
-    void saveMetaManager(this.metaStore, this.meta).catch((error) =>
-      console.error('Zapis rekordów kryjówki', error),
-    );
+    this.storeMeta('knives');
   }
 
   private toyAim(kind: HubPropDef['kind']): HubToyAim {
@@ -2081,7 +2157,7 @@ export class HubScene implements Scene {
         'shift',
         HUB_SHIFTS[(HUB_SHIFTS.indexOf(override) + 1) % HUB_SHIFTS.length]!,
       );
-    this.navigate(`?${query}`);
+    this.leave(`?${query}`);
   }
 
   /** Pora stacji: `?shift=` w debugu, poza tym liczba powrotów i drzemek. */
@@ -2244,7 +2320,7 @@ export class HubScene implements Scene {
     if (!outcome) return;
     if (outcome === 'arcadeRecord') {
       this.meta.setHubRecord('arcade', this.toys!.arcade!.best);
-      this.saveHubRecords();
+      this.storeMeta('record');
     }
     if (
       outcome === 'arcadeRecord' ||
@@ -2377,9 +2453,7 @@ export class HubScene implements Scene {
     }
     if (offer) {
       line.line = offer;
-      void saveMetaManager(this.metaStore!, this.meta).catch((error) =>
-        console.error('Zapis zlecenia', error),
-      );
+      this.storeMeta('contract');
     }
     this.chatter.interrupt();
     const state = this.npcById.get(id);
@@ -2583,7 +2657,7 @@ export class HubScene implements Scene {
     const query = new URLSearchParams(params);
     if (this.params.get('debug') === '1') query.set('debug', '1');
     preserveLiteFx(this.params, query);
-    this.navigate(`?${query}`);
+    this.leave(`?${query}`);
   }
 
   // ----------------------------------------------------------------- pętla
@@ -2915,7 +2989,9 @@ export class HubScene implements Scene {
       this.incomeAgeS >= this.ctx.tuning.hub.hideoutIncomeTickS
     ) {
       this.incomeAgeS = 0;
-      this.collectIncome();
+      // Po błędzie najpierw zaległy zapis; czas do rozliczenia czeka w zegarze.
+      if (this.unsaved) this.storeMeta('retry');
+      else this.collectIncome();
     }
     this.nightTrainView?.update(alpha);
     this.ferryView?.update(alpha, frameDt);
@@ -3084,6 +3160,13 @@ export class HubScene implements Scene {
     this.player.teleport(this.spawnPosition());
     this.pendingLook = this.spawnLook();
     this.previous = this.player.getState();
+  }
+
+  photo(): PhotoHost | null {
+    const camera = this.ctx?.camera;
+    if (this.disposed || this.cutaway?.active || !camera || !this.previous)
+      return null;
+    return createPhotoHost(this.world, camera, this.ctx.tuning);
   }
 
   query(name: string): unknown {
@@ -3378,9 +3461,8 @@ export class HubScene implements Scene {
                   ),
                 );
         this.meta.setHideoutTiers(tiers);
-        void saveMetaManager(this.metaStore!, this.meta).then(() =>
-          this.go({ scene: 'hub', ...(facility && { built: facility.id }) }),
-        );
+        this.storeMeta('upgrade');
+        this.go({ scene: 'hub', ...(facility && { built: facility.id }) });
         return `Poziom kryjówki: ${hideoutLevel(this.meta.state.hideout)}`;
       },
     );
@@ -3650,7 +3732,7 @@ export class HubScene implements Scene {
         const query = new URLSearchParams(this.params);
         query.set('scene', 'hub');
         query.set('shift', id);
-        this.navigate(`?${query}`);
+        this.leave(`?${query}`);
         return `Pora: ${id}`;
       },
     );

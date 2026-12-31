@@ -21,11 +21,13 @@ import { createSceneMenu } from './ui/sceneMenu';
 import { MainMenu } from './ui/mainMenu';
 import { ChallengeHistoryScreen } from './ui/challengeHistory';
 import { PauseMenu } from './ui/pauseMenu';
+import { PHOTO_ACTIVE_CLASS, PhotoMode } from './ui/photoMode';
 import { MapTestScreen } from './ui/mapTestScreen';
 import { SettingsScreen } from './ui/settingsScreen';
 import type { RunState } from './core/runTypes';
 import { missionCatalog } from './world/missionCatalog';
 import { speedrun } from './world/speedrun';
+import rematchData from './data/modes/rematch.json';
 import { runIdleClock } from './ui/idleClockHost';
 import { AudioSystem } from './audio/audioSystem';
 import { loadSfx } from './audio/sfxSchema';
@@ -42,6 +44,7 @@ import {
   loadSettings,
   saveSettings,
 } from './core/save';
+import { settled } from './core/settled';
 import { currentWeek, validWeek, weeklyChallenge } from './world/weekly';
 import { freeplayUnlocked } from './core/endlessSave';
 import { setDifficultyOverride } from './world/difficulty';
@@ -226,6 +229,14 @@ async function main(): Promise<void> {
       return;
     }
   }
+  if (requested === 'rematch' && !debug) {
+    const saved = await createIndexedDbSaveStore().loadMeta();
+    if (!saved?.meta.achievements.unlocked.includes(rematchData.unlock)) {
+      params.set('scene', 'hub');
+      location.replace(`?${params}`);
+      return;
+    }
+  }
   const sceneId = requested;
   const loadScene = Object.hasOwn(scenes, sceneId)
     ? scenes[sceneId]
@@ -270,6 +281,7 @@ async function main(): Promise<void> {
     getLiteFx() ? LITE_PIXEL_RATIO : window.devicePixelRatio,
   );
   renderer.domElement.tabIndex = 0;
+  renderer.domElement.className = 'game-canvas';
   renderer.domElement.setAttribute('aria-label', copy.sceneLabel);
   app.append(renderer.domElement);
   const pipeline = createRenderPipeline(renderer);
@@ -285,7 +297,12 @@ async function main(): Promise<void> {
     if (!autoResolutionAllowed || settings.autoResolution === false)
       autoResolution = undefined;
     else autoResolution ??= new AutoResolution(tuning.autoResolution);
-    setResolutionScale(autoResolution?.scale ?? 1);
+    // Zdjęcie powstaje w pełnej rozdzielczości płótna.
+    setResolutionScale(
+      document.body.classList.contains(PHOTO_ACTIVE_CLASS)
+        ? 1
+        : (autoResolution?.scale ?? 1),
+    );
     applyQuality(settings.quality, {
       renderer,
       pipeline,
@@ -404,7 +421,13 @@ async function main(): Promise<void> {
         feel.update(frameDt);
         profiler?.begin('sceneRender');
         try {
-          scene.render(alpha, frameDt);
+          const photoPose = photoMode.update(
+            frameDt,
+            input.activeDevice.device === 'gamepad' ? input.padFrame : null,
+          );
+          // W trybie foto czas świata stoi: deszcz, iskry i animacje zostają w kadrze.
+          scene.render(alpha, photoPose ? 0 : frameDt, photoPose);
+          if (photoPose) photoMode.frame(camera, three);
           audio.updateVoices(
             loop.paused ||
               (scene.id === 'mission' && scene.query?.('screen') !== 'playing'),
@@ -417,6 +440,7 @@ async function main(): Promise<void> {
         try {
           if (!renderWarmingUp()) pipeline.render(three, camera, frameDt);
           bugShot?.afterRender();
+          if (!renderWarmingUp()) photoMode.afterRender();
         } finally {
           profiler?.end();
           renderInfo?.endFrame();
@@ -573,7 +597,7 @@ async function main(): Promise<void> {
   if (!playback) app.append(hint);
   const ownsInterface = (): boolean =>
     document.querySelector(
-      '.run-screen:not([hidden]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-mission-debrief][open], [data-hideout-report][open], dialog.klaser[open], dialog.chronicle[open]',
+      '.run-screen:not([hidden]):not([data-loading]), .hub-screen:not([hidden]), .build-select:not([hidden]), .hud__death:not([hidden]), [data-mission-summary][open], [data-speedrun-summary][open], [data-rematch-summary][open], [data-mission-debrief][open], [data-hideout-report][open], dialog.klaser[open], dialog.chronicle[open]',
     ) !== null;
   /** Próba spella ze sklepu Seweryna: wraca się pod jego warsztat. */
   const spellTrial = scene.id === 'spell-test' && params.get('trial') === '1';
@@ -584,15 +608,23 @@ async function main(): Promise<void> {
     scene.id === 'endless' ||
     scene.id === 'freeplay' ||
     scene.id === 'weekly' ||
+    scene.id === 'rematch' ||
     (scene.id === 'run' &&
       (scene.query?.('runState') as RunState | undefined)?.loadoutId ===
         'custom');
+  /** Zmiana strony przerywa trwające zapisy, więc scena najpierw je kończy. */
+  const leaveTo = (url: string): void => {
+    void settled(
+      scene.beforeLeave?.() ?? Promise.resolve(),
+      tuning.run.rewardSaveTimeoutS,
+    ).then(() => location.assign(url));
+  };
   const returnToHub = (): void => {
     const query = new URLSearchParams({ scene: 'hub' });
     if (spellTrial) query.set('at', 'mentor');
     if (params.get('debug') === '1') query.set('debug', '1');
     preserveLiteFx(params, query);
-    location.assign(`/?${query}`);
+    leaveTo(`/?${query}`);
   };
   const buildBar = document.querySelector('.build-select__bar');
   if (buildBar && canReturnToHub()) {
@@ -622,8 +654,27 @@ async function main(): Promise<void> {
           });
       }
     },
-    () => pauseMenu.show(canReturnToHub()),
+    () => showPauseMenu(),
   );
+  const photoAvailable = (): boolean => !replay.playback && !!scene.photo?.();
+  const showPauseMenu = (): void =>
+    pauseMenu.show(canReturnToHub(), photoAvailable());
+  const openPhotoMode = (): void => {
+    const host = scene.photo?.();
+    if (!host) return;
+    pauseMenu.hide();
+    photoMode.open(host, camera);
+    updateQuality();
+  };
+  const photoMode = new PhotoMode({
+    canvas: renderer.domElement,
+    tuning,
+    sceneId: () => scene.id,
+    onClose: () => {
+      updateQuality();
+      showPauseMenu();
+    },
+  });
   const pauseMenu: PauseMenu = new PauseMenu({
     replay: debug ? (args) => replay.command(args) : undefined,
     infoProvider: () => ({
@@ -635,10 +686,11 @@ async function main(): Promise<void> {
       pauseMenu.hide();
       settingsScreen.show();
     },
+    photo: openPhotoMode,
     hub: returnToHub,
     freeReturn: spellTrial,
     // TODO: powrót do listy „Testy map” (tymczasowe, do usunięcia po audycie map).
-    menu: () => location.assign(scene.id === 'map-walk' ? '/?maps=1' : '/'),
+    menu: () => leaveTo(scene.id === 'map-walk' ? '/?maps=1' : '/'),
   });
   const pause = (): void => {
     loop.paused = true;
@@ -647,10 +699,11 @@ async function main(): Promise<void> {
     if (
       (!replay.playback && ownsInterface()) ||
       settingsScreen.visible ||
-      pauseMenu.visible
+      pauseMenu.visible ||
+      photoMode.visible
     )
       return;
-    pauseMenu.show(canReturnToHub());
+    showPauseMenu();
     if (input.pointerLocked) document.exitPointerLock();
   };
   const focusOff = input.onFocusLost(pause);
@@ -676,6 +729,7 @@ async function main(): Promise<void> {
       (!event.isTrusted && input.activeDevice.device === 'gamepad') ||
       settingsScreen.visible ||
       pauseMenu.visible ||
+      photoMode.visible ||
       (!replay.playback && ownsInterface()) ||
       padScope()?.matches('.hub-map, .sector-map, .mission-dialogue-player')
     )
@@ -687,7 +741,8 @@ async function main(): Promise<void> {
   };
   window.addEventListener('keydown', pauseKey, true);
   const resume = (): void => {
-    if (document.hidden) return;
+    // Tryb foto wychodzi tylko przez menu pauzy.
+    if (document.hidden || photoMode.visible) return;
     pauseMenu.hide();
     loop.paused = false;
     syncAudioPause();
@@ -905,6 +960,7 @@ async function main(): Promise<void> {
     window.removeEventListener('keydown', pauseKey, true);
     settingsScreen.dispose();
     pauseMenu.dispose();
+    photoMode.dispose();
     feel.dispose();
     director?.dispose();
     music?.dispose();

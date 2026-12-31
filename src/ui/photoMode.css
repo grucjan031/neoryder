@@ -1,0 +1,135 @@
+/* Tryb foto: sam obraz i wąski panel na dole; reszta interfejsu znika jedną klasą na body. */
+body.photo-active > :not(#app, script, .photo-mode, .debug-console),
+body.photo-active #app > :not(.game-canvas) {
+  display: none !important;
+}
+.photo-mode {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  overflow: hidden;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+/* Obraz z fokusem nie może mieć ramki: trafiłaby na kadr. */
+:root .photo-mode:focus-visible {
+  outline: none;
+}
+.photo-mode::backdrop {
+  background: transparent;
+}
+.photo-mode[data-dragging] {
+  cursor: grabbing;
+}
+.photo-mode__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Dwie klasy: `.ui-panel` ustawia własne `position`. */
+.photo-mode .photo-mode__panel {
+  position: absolute;
+  left: 50%;
+  bottom: var(--sp-4);
+  box-sizing: border-box;
+  width: min(66rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--sp-3) var(--sp-4);
+  transform: translateX(-50%);
+  cursor: default;
+}
+.photo-mode .photo-mode__panel[hidden] {
+  display: none;
+}
+.photo-mode__fields {
+  display: grid;
+  gap: var(--sp-3);
+}
+.photo-mode__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+@media (max-width: 800px) {
+  .photo-mode__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.photo-mode__field {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: end;
+  min-width: 0;
+}
+.photo-mode__label {
+  color: var(--c-text-muted);
+  font: 600 var(--fs-12) / 1.2 var(--font-display);
+}
+.photo-mode .ui-slider {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+}
+.photo-mode .ui-stepper,
+.photo-mode .ui-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.photo-mode .ui-stepper {
+  justify-content: space-between;
+}
+.photo-mode__row.photo-mode__buttons {
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+}
+.photo-mode__buttons .ui-button {
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding-inline: var(--sp-3);
+  white-space: nowrap;
+}
+.photo-mode__hint {
+  margin: 0;
+  color: var(--c-text-faint);
+  font: 400 var(--fs-12) / 1.4 var(--font-body);
+  text-align: center;
+}
+.photo-mode__toast {
+  position: absolute;
+  left: 50%;
+  top: var(--sp-5);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  transform: translateX(-50%);
+  border: var(--outline);
+  background: var(--tone), var(--c-panel-solid);
+  font: 600 var(--fs-14) / 1.4 var(--font-body);
+  text-align: center;
+  pointer-events: none;
+}
+.photo-mode__flash {
+  position: absolute;
+  inset: 0;
+  border: 0.75rem solid var(--c-warm);
+  pointer-events: none;
+  animation: photo-flash linear forwards;
+}
+.photo-mode__flash[hidden],
+.photo-mode__toast[hidden] {
+  display: none;
+}
+@keyframes photo-flash {
+  to {
+    opacity: 0;
+  }
+}

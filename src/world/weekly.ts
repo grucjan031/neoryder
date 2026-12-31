@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { Rng } from '../core/rng';
 import rules from '../data/modes/weekly.json';
-import { arenaMutators } from './arenaMutators';
+import { arenaMutators, mutatorsCompatible } from './arenaMutators';
 import { modeReward } from './speedrun';
 import { loadoutDefinitions } from '../progression/loadout';
 
@@ -43,13 +43,19 @@ export function weeklyChallenge(week: string) {
   if (!validWeek(week)) throw new Error('Niepoprawny tydzień ISO.');
   const key = `weekly:${week}` as const;
   const rng = new Rng(key);
+  const goal = rng.pick(weeklyRules.goalWaves);
+  // Pierwsza karta potasowanej talii, do niej pierwsza, która może z nią działać.
+  const [first, ...rest] = rng.shuffle([...arenaMutators.values()]);
   return {
     week,
     key,
-    goal: rng.pick(weeklyRules.goalWaves),
-    mutators: rng
-      .shuffle([...arenaMutators.values()])
-      .slice(0, weeklyRules.mutatorCount),
+    goal,
+    mutators: [
+      first!,
+      ...rest
+        .filter((other) => mutatorsCompatible(first!, other))
+        .slice(0, weeklyRules.mutatorCount - 1),
+    ],
     loadout: rng.pick(weeklyRules.loadouts),
   };
 }

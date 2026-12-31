@@ -5,6 +5,7 @@ import {
   SIM_TIMEOUT,
   waitSimSteps,
   claimRunReward,
+  passRunEvent,
 } from './helpers';
 
 const URL = '/?scene=run&seed=bot-1&loadout=classic&debug=1&fx=lite';
@@ -46,7 +47,7 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
             const game = window.__neoryder;
             if (!game || game.query('loading') !== false) return null;
             const screen = String(game.query('screen'));
-            if (!/^(room|shop|rest)$/.test(screen)) return null;
+            if (!/^(room|shop|rest|event)$/.test(screen)) return null;
             const room = game.query('room');
             if (screen === 'room' && !/^boss\d+$/.test(String(room)))
               game.command('run clear');
@@ -63,6 +64,8 @@ test('bot: cała mapa z cheatami do zwycięstwa nad bossem', async ({ page }) =>
         .poll(() => query('screen'), { timeout: SIM_TIMEOUT })
         .toBe('reward');
       await page.keyboard.press('Digit1');
+    } else if (screen === 'event') {
+      await passRunEvent(page);
     } else {
       await page.keyboard.press('Enter');
     }

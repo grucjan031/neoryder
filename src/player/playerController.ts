@@ -231,6 +231,11 @@ export class PlayerController {
     this.controller.setApplyImpulsesToDynamicBodies(true);
   }
 
+  /** Żywy stan bez kopii, tylko do odczytu w obrębie kroku lub klatki. */
+  get view(): Readonly<PlayerState> {
+    return this.state;
+  }
+
   getState(): PlayerState {
     return {
       ...this.state,

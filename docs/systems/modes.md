@@ -334,7 +334,7 @@ Mnożnik liczebności poziomu trudności skaluje wrogów zwykłych, ale łączna
 liczba nie przekracza limitu, a Egzekutor jest zawsze jeden. Zdrowie i
 obrażenia rosną także po osiągnięciu limitu liczebności. Co piąta fala
 zawiera Egzekutora. Od trzeciej fali i co trzy fale losuje się mutator
-z katalogu Areny wyzwań. Działa do kolejnego losowania. Mutator, mnożniki
+z katalogu Areny wyzwań ([arena.md](arena.md)). Działa do kolejnego losowania. Mutator, mnożniki
 wrogów i odnowienie limitowanej amunicji nakładają się w chwili startu
 przerwy przed daną falą, więc gracz widzi zmianę, zanim pojawią się wrogowie.
 Uszkodzony rekord lub rekord z nowszej wersji gry daje pusty rekord i
@@ -342,7 +342,7 @@ ostrzeżenie w konsoli, a zapis wyniku przy rekordzie z nowszej wersji jest
 odrzucany bez zmiany meta.
 
 Po co trzeciej ukończonej fali walka czeka na wybór jednego z maksymalnie
-trzech nieposiadanych implantów. Gracz może też pominąć ofertę. Po wyborze
+trzech nieposiadanych implantów. Gracz może też pominąć ofertę przyciskiem (Esc i „wstecz” na padzie nic nie robią, bo pominięcia nie da się cofnąć). Po wyborze
 rusza zwykła krótka przerwa. Zestaw implantów wpływa na statystyki i synergie
 przez resztę próby. Po wyczerpaniu katalogu pozostają zwykłe przerwy.
 Dane skalowania i częstotliwości są w `src/data/modes/endless.json`, a czasy
@@ -365,7 +365,7 @@ ataków innych wrogów.
 
 ### Freeplay po kampanii
 
-Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Dodatkowo każda ukończona fala powyżej piątej płaci NOX równe jednej trzeciej swojego numeru (`waveData`), np. 13 NOX do fali 10 i 150 do fali 30. W modelu daje to ok. 700–870 NOX/h przy każdej długości próby, czyli tyle co wygrany run bez zagrożenia (ok. 770). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
+Co trzy fale freeplay dobiera kolejny zestaw mutatorów z przetasowanej puli. Od fali 15 zestaw zawiera dwa mutatory, bez par wykluczonych polem `excludes`. Na falach 1, 5, 9 i kolejnych co cztery pojawia się rój dronów ze strzelcami. Nagrody za ukończone fale skalują się co 5 fal aż do 30. fali (`maxRewardRooms` = 6, w przeciwieństwie do podstawowej Nieskończonej strefy ograniczonej do 2). Dodatkowo każda ukończona fala powyżej piątej płaci NOX równe jednej trzeciej swojego numeru (`waveData`), np. 13 NOX do fali 10 i 150 do fali 30. W modelu daje to ok. 700–870 NOX/h przy każdej długości próby, czyli tyle co wygrany run bez zagrożenia (ok. 770). Wyniki dziesięciu godzin modelowych i porównanie z wcześniejszą rotacją zawiera [raport F6](../balance-freeplay.md).
 
 # Tryby R19
 
@@ -376,6 +376,16 @@ Tryb jest dostępny dla misji z progami medali w `src/data/modes/speedrun.json`.
 Na tablicy ukończona misja dostaje drugi przycisk w swoim kafelku. Przycisk pokazuje najlepszy czas i odznakę medalu. Próba startuje od zera, pomija odprawę, podpowiedzi misji i oczekiwanie na radio przy wyjściu. Licznik sumuje kroki symulacji po zastosowaniu skali czasu. Pauza zatrzymuje zegar. Znaczniki trasy nadal obsługują skrypty poziomu. Śmierć lub niepowodzenie celu kończy próbę. Zapis kampanii pozostaje dostępny po powrocie.
 
 Medal zależy od czasu z pełną precyzją. HUD pokazuje dziesiąte części sekundy i czas do progu złota. Pierwsze osiągnięcie wyższej klasy wypłaca od razu wszystkie nowo zdobyte progi (brąz 10 NOX, srebro +20, złoto +50), więc bezpośrednie złoto daje pełne 80 NOX bez kary za pominięcie niższych medali. Pięć różnych złotych misji odblokowuje naszywkę „Złoty kurier”. Podsumowanie pokazuje odznakę, różnicę do poprzedniego rekordu przy ukończeniu, progi misji, przyznaną nagrodę i tabelę pięciu najlepszych ukończeń. Z podsumowania można wrócić do kryjówki lub ponowić próbę tej samej misji z tym samym ziarnem.
+
+### Duch najlepszej próby
+
+Przy nowym rekordzie gra zapisuje przebieg próby (gdy misja ma rekord, ale nie ma ducha, zapisuje pierwszą ukończoną próbę i podmienia ją na każdą szybszą): co 0,1 s czasu misji pozycję stóp (cm), obrót (stopnie) i stan (stoi, biegnie, ślizg, skok, doskok) różnicowo, plus moment ukończenia każdego celu. W kolejnej próbie obok biegnie cyjanowy hologram z krótką smugą. Jest tylko obrazem (`src/render/ghostView.ts`): bez cienia, kolizji i wpływu na symulację, RNG i sumy odtworzeń; ściany go zasłaniają. Zanika od 2 m od kamery, a po dobiegnięciu do końca rozprasza się. Skok pozycji w jednym kroku (teleport) to przerwa: duch czeka i przeskakuje. Po 15 min nagrywanie ustaje.
+
+Po każdym celu zegar przez 2,5 s pokazuje różnicę do najlepszej próby ze znakiem i ikoną, a podsumowanie ma tabelę międzyczasów. Ustawienie rozgrywki „Duch najlepszej próby” (domyślnie włączone) chowa sylwetkę; międzyczasy zostają. Podczas odtwarzania zapisu próby duch jest wyłączony.
+
+Zapis (`src/core/ghostSave.ts`): osobny rekord `ghost:<missionId>` z własną wersją, jedna próba na misję. Uszkodzony rekord oznacza brak ducha; rekord nowszej wersji nie jest nadpisywany. Rekord pamięta skrót liczb mapy: po zmianie mapy sylwetka nie pojawia się, a międzyczasy służą dalej do porównania. Po nieudanym odczycie wolniejsza próba nie nadpisuje zapisu. Liczby: `tuning.ghost`.
+
+W trybie debug `ghost fake [przewaga s]` tworzy ducha biegnącego przez cele bieżącej misji (domyślnie 1 s przed graczem); nie zapisuje się. `query('ghost')` podaje liczbę próbek, wczytaną próbę i widoczność.
 
 ### Progi w sekundach
 
@@ -406,7 +416,7 @@ Podstawą jest mniejszy z dwóch czasów: modelu i ukończonej próby bota r24 n
 
 ## Wyzwanie tygodnia
 
-Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 80 NOX. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
+Po ukończeniu M20 tablica udostępnia arenę tygodnia. Rok i tydzień ISO w UTC wyznaczają seed fal, dwa różne, niewykluczające się mutatory, wyposażenie oraz cel 12, 15 lub 18 ukończonych fal. Przy opcji „Dowolny” gracz wybiera ekwipunek. Po ukończeniu docelowej fali gracz otrzymuje 80 NOX. Można grać dalej na wynik. Lokalna tabela przechowuje dziesięć prób na tydzień, sortuje po liczbie ukończonych fal, a przy remisie po czasie. Trening z komendami areny korzysta z istniejących zasad freeplay.
 
 ## Debug
 

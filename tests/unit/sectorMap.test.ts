@@ -3,7 +3,11 @@ import { readFileSync } from 'node:fs';
 import type { MapNode, SectorMap } from '../../src/core/runTypes';
 import { NODE_TYPES } from '../../src/core/runTypes';
 import { Rng } from '../../src/core/rng';
-import { generateSectorMap } from '../../src/world/sectorMap';
+import { missionDefinitions } from '../../src/world/missions';
+import {
+  generateMissionMap,
+  generateSectorMap,
+} from '../../src/world/sectorMap';
 import { kuroganeSector as def } from '../../src/world/sectors';
 import { loadSector } from '../../src/world/sectorSchema';
 
@@ -42,6 +46,10 @@ describe('generator mapy sektora', () => {
           expect(reachable.has(node.id)).toBe(true);
           if (i === 0) expect(node.type).toBe('combat');
           if (i === 6) expect(node.type).toBe('rest');
+          if (node.type === 'event') {
+            expect(node.layer).toBeGreaterThanOrEqual(3);
+            expect(node.layer).toBeLessThanOrEqual(6);
+          }
           expect(node.type === 'boss').toBe(i === 7);
           expect(new Set(node.next).size).toBe(node.next.length);
           if (i === 7) expect(node.next).toEqual([]);
@@ -91,6 +99,9 @@ describe('generator mapy sektora', () => {
         expect(
           route.filter((node) => node.type === 'elite').length,
         ).toBeLessThanOrEqual(def.limits.maxElitesPerPath);
+        expect(
+          route.filter((node) => node.type === 'event').length,
+        ).toBeLessThanOrEqual(def.limits.maxEventsPerPath);
         for (const node of route) seen.add(node.id);
         const duration = route.reduce(
           (sum, node) => sum + def.expectedDurationS[node.type],
@@ -105,6 +116,23 @@ describe('generator mapy sektora', () => {
     }
     expect(unique.size).toBeGreaterThanOrEqual(50);
     expect(durationInRange / totalPaths).toBeGreaterThanOrEqual(0.95);
+  });
+
+  it('misje ignorują wagę zdarzeń zarówno z sektora, jak i z misji', () => {
+    const mission = missionDefinitions.get('m01-maszty')!;
+    const typeWeights = [
+      { fromLayer: 1, toLayer: 6, weights: { combat: 1, event: 1e6 } },
+    ];
+    for (const own of [undefined, typeWeights]) {
+      const map = generateMissionMap(
+        { ...mission, layers: 6, fixedNodes: [], typeWeights: own },
+        { ...def, typeWeights },
+        'mission-event',
+      );
+      expect(map.layers.flat().every((node) => node.type === 'combat')).toBe(
+        true,
+      );
+    }
   });
 
   it('używa wyłącznie fork map i nie zmienia danych ani obcego RNG', () => {
@@ -190,7 +218,7 @@ describe('generator mapy sektora', () => {
 
   it('naprawia limity i gwarancje także dla skrajnych wag i szans krawędzi', () => {
     for (const extraEdgeChance of [0, 1]) {
-      for (const type of ['combat', 'elite', 'shop'] as const) {
+      for (const type of ['combat', 'elite', 'shop', 'event'] as const) {
         const sector = {
           ...def,
           extraEdgeChance,

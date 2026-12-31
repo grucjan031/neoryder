@@ -1,7 +1,9 @@
+import { traitPreview } from './traitPreview';
 import { setInputHint } from './inputGlyphs';
 import { z } from 'zod';
 import { NODE_TYPES } from '../core/runTypes';
-import type { RunState } from '../core/runTypes';
+import type { MapNode, RunState } from '../core/runTypes';
+import type { SectorDefinition } from '../world/sectorSchema';
 import data from '../data/ui/run.pl.json';
 import './mapScreen.css';
 
@@ -65,7 +67,11 @@ export class MapScreen {
     window.addEventListener('keydown', this.onKey);
   }
 
-  show(state: RunState, onSelect: (id: string) => void): void {
+  show(
+    state: RunState,
+    onSelect: (id: string) => void,
+    enemySector?: (node: MapNode) => SectorDefinition,
+  ): void {
     this.root.hidden = false;
     this.root.replaceChildren();
     const nodes = state.map.layers.flat();
@@ -168,6 +174,18 @@ export class MapScreen {
       symbol.textContent = text.map.symbols[node.type];
       const label = document.createElement('small');
       label.textContent = `${index >= 0 ? `${index + 1}. ` : ''}${text.types[node.type]}`;
+      const preview = traitPreview(state, node, enemySector?.(node));
+      if (preview.length) {
+        const detail = preview
+          .map((t) => t.name + ' — ' + t.description)
+          .join(' · ');
+        button.title += ' · ' + detail;
+        button.setAttribute(
+          'aria-label',
+          button.getAttribute('aria-label') + ' · ' + detail,
+        );
+        label.append(' ' + preview.map((t) => t.glyph).join(''));
+      }
       button.append(symbol, label);
       button.addEventListener('click', () => {
         if (!button.disabled) onSelect(node.id);

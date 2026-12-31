@@ -372,7 +372,7 @@ it('wznowienie checkpointu odtwarza wagon i ukończone blokady', async () => {
   expect(state(resumed.scene).openGates).toContain('gate-switch-1');
 });
 
-it.each(['retry', 'resume'])(
+it.each(['retry', 'resume', 'resume po starszej wersji'])(
   'przerwane rozliczenie porażki przy %s przyznaje XP drużynie tylko raz',
   async (mode) => {
     const store = await unlockedStore();
@@ -398,8 +398,17 @@ it.each(['retry', 'resume'])(
       const first = await store.loadMeta();
       expect(first?.meta.allies.szron?.xp).toBe(15);
       let navigateAfter = navigate;
-      if (mode === 'resume') {
+      if (mode !== 'retry') {
         scene.dispose();
+        if (mode !== 'resume') {
+          // Starsza wersja gry zapisywała rozliczoną porażkę pod samym `attemptId`.
+          const old = structuredClone(first!);
+          old.meta.appliedRunIds = old.meta.appliedRunIds.map((id) =>
+            id.replace(/:death$/, ''),
+          );
+          expect(old.meta.appliedRunIds).not.toEqual(first!.meta.appliedRunIds);
+          await store.saveMeta(old);
+        }
         navigateAfter = (await setup(store, true)).navigate;
       } else commands.execute('mission retry');
       await vi.waitFor(() =>

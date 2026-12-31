@@ -1,0 +1,19 @@
+{
+  "id": "mistrz-r90",
+  "achievement": "mistrz-r90",
+  "name": "Wzorzec: R-90 Dzwon",
+  "description": "Spiż odlany jak stary dzwon.",
+  "rarity": "mistrzowski",
+  "weapons": ["r90"],
+  "colors": {
+    "armor": "#3a2f22",
+    "trim": "#b08d57",
+    "grip": "#241a10",
+    "accent": "#ffd58a"
+  },
+  "pattern": "brushed",
+  "patternColor": "#6e5838",
+  "patternScale": 3,
+  "metalness": 0.5,
+  "roughness": 0.42
+}

@@ -25,6 +25,8 @@
   "screenShake": "Camera shake",
   "flashes": "Screen flashes",
   "cameraTilt": "Camera tilt and zoom",
+  "speedrunGhost": "Best run ghost",
+  "speedrunGhostHint": "A hologram of your best attempt runs alongside you in Time Trial.",
   "minimap": "Minimap",
   "minimapHint": "Dial in the top left corner. Circle: enemy, diamond: elite, crown: boss, square: ally, ring: objective, gate: exit. A hollow mark with a chevron is one floor up or down.",
   "minimapSize": "Minimap size",

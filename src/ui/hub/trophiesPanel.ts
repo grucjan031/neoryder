@@ -4,6 +4,14 @@ import type { TrophyCategory, TrophyStatus } from '../../world/hubTrophies';
 import type { MetaManager } from '../../progression/meta';
 import type { HubPanel } from './hubPanel';
 import './trophiesPanel.css';
+import bestiaryText from '../../data/ui/bestiary.pl.json';
+import {
+  bestiaryFamilyCounts,
+  bestiaryProgress,
+  BestiaryScreen,
+} from '../bestiary/bestiaryScreen';
+import { uiButton } from '../components/button';
+import { createTabs } from '../components/tabs';
 
 const data = loadTrophies(trophyData);
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -42,7 +50,8 @@ const fill = (template: string, values: Record<string, string | number>) =>
 
 /**
  * Panel stacji „Ściana trofeów”: pamiątki po bossach, medalach „Na czas” i zleceniach
- * pobocznych, wyliczane ze stanu meta. Niezdobyte są sylwetkami z „???”.
+ * pobocznych, wyliczane ze stanu meta. Niezdobyte są sylwetkami z „???”. Druga zakładka prowadzi
+ * do bestiariusza.
  */
 export function createTrophiesPanel(ctx: {
   manager: Pick<MetaManager, 'state'>;
@@ -52,6 +61,52 @@ export function createTrophiesPanel(ctx: {
   const root = el('div', 'trophy-panel');
   root.dataset.panel = 'trophies';
   let disposed = false;
+  let album: BestiaryScreen | null = null;
+  const page = el('div', 'trophy-panel__page');
+  page.id = 'trophy-panel';
+  page.setAttribute('role', 'tabpanel');
+  const tabs = createTabs({
+    prefix: 'trophy',
+    label: bestiaryText.tabs.label,
+    tabs: [
+      { id: 'trophies', label: bestiaryText.tabs.trophies },
+      { id: 'bestiary', label: bestiaryText.tabs.bestiary },
+    ],
+    onSelect: () => refresh(),
+  });
+
+  const bestiaryPage = (): HTMLElement[] => {
+    const tally = manager.state.bestiary;
+    const count = el('p', 'trophy-panel__count', bestiaryProgress(tally));
+    count.setAttribute('role', 'status');
+    const families = el('ul', 'trophy-families');
+    for (const family of bestiaryFamilyCounts(tally)) {
+      const item = el('li', 'trophy-families__item');
+      item.append(
+        el('span', undefined, family.label),
+        el('strong', undefined, `${family.done}/${family.total}`),
+      );
+      families.append(item);
+    }
+    const open = uiButton({
+      label: bestiaryText.open,
+      variant: 'primary',
+      onClick: () => {
+        album ??= new BestiaryScreen({
+          tally: manager.state.bestiary,
+          path: bestiaryText.paths.hub,
+          onClose: () => (album = null),
+        });
+      },
+    });
+    open.classList.add('trophy-panel__open');
+    return [
+      count,
+      el('p', 'trophy-panel__intro', bestiaryText.summary),
+      families,
+      open,
+    ];
+  };
 
   const card = (status: TrophyStatus): HTMLLIElement => {
     const { def, earned, medal } = status;
@@ -112,6 +167,10 @@ export function createTrophiesPanel(ctx: {
 
   function refresh(): void {
     if (disposed) return;
+    if (tabs.selected === 'bestiary') {
+      page.replaceChildren(...bestiaryPage());
+      return;
+    }
     const focusId = (document.activeElement as HTMLElement | null)?.dataset?.id;
     const statuses = evaluateTrophies(data.trophies, manager.state);
     const done = statuses.filter((s) => s.earned).length;
@@ -134,7 +193,7 @@ export function createTrophiesPanel(ctx: {
       section.append(grid);
       return section;
     });
-    root.replaceChildren(
+    page.replaceChildren(
       count,
       el('p', 'trophy-panel__intro', text.intro),
       ...sections,
@@ -145,12 +204,15 @@ export function createTrophiesPanel(ctx: {
     if (keep && root.isConnected) keep.focus();
   }
 
-  refresh();
+  root.append(tabs.root, page);
+  tabs.select('trophies');
   return {
     root,
     refresh,
+    cycleTab: (direction) => tabs.cycle(direction),
     dispose(): void {
       disposed = true;
+      album?.close();
       root.remove();
     },
   };

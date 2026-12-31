@@ -5,7 +5,11 @@ import data from '../data/modes/endless.json';
 import freeplayData from '../data/modes/freeplay.json';
 import { enemyRegistry } from '../enemies/registry';
 import { implantDefinitions } from '../progression/implants';
-import { arenaMutators, rollArenaMutator } from './arenaMutators';
+import {
+  arenaMutators,
+  mutatorsCompatible,
+  rollArenaMutator,
+} from './arenaMutators';
 import type { WavesDefinition } from './waves';
 
 const count = z.int().positive();
@@ -172,7 +176,10 @@ export function endlessMutators(wave: number, rng: Rng, profile = endless) {
       profile.stackMutatorsFromWave && wave >= profile.stackMutatorsFromWave;
     const sets = stacked
       ? catalog.flatMap((first, i) =>
-          catalog.slice(i + 1).map((second) => [first, second]),
+          catalog
+            .slice(i + 1)
+            .filter((second) => mutatorsCompatible(first, second))
+            .map((second) => [first, second]),
         )
       : catalog.map((m) => [m]);
     const index =
@@ -193,7 +200,7 @@ export function endlessMutators(wave: number, rng: Rng, profile = endless) {
   if (!profile.stackMutatorsFromWave || wave < profile.stackMutatorsFromWave)
     return [first];
   const others = [...arenaMutators.values()].filter(
-    ({ id }) => id !== first.id,
+    (other) => other.id !== first.id && mutatorsCompatible(first, other),
   );
   return [
     first,

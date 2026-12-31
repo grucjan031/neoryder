@@ -71,7 +71,11 @@ Migracje (tablica indeksowana wersją źródłową, każda podnosi `saveVersion`
   (nieznany preset = zapis nieczytelny); 3→4, 4→5, 5→6 neutralne.
 - mission: bez migracji (schemat wymaga dokładnie `saveVersion = 6`).
 
-Brakujące lub uszkodzone pola są odrzucane (`null`) z komunikatem w popoverze `#save-warning` (`role=alert`,
+Uszkodzone pola profilu (`meta`) są naprawiane pojedynczo: zły element listy znika, złe pole wraca do wartości
+startowej, liczba jest przycinana. Oryginał trafia do kopii, gracz widzi komunikat. Dopiero zapis, z którego nic
+nie da się odzyskać, jest odrzucany (`null`).
+
+Pozostałe zapisy z brakującymi lub uszkodzonymi polami są odrzucane (`null`) z komunikatem w popoverze `#save-warning` (`role=alert`,
 przycisk „Zamknij komunikat”) i `console.warn`. Nowszy zapis (`saveVersion > 6`) zwraca `null` z osobnym
 komunikatem; nie można go nadpisać ani skasować (`saveX`/`clearX` rzucają). Przy każdym odczycie i zapisie
 nieczytelny oryginał jest kopiowany pod kluczem tablicowym `['corrupt', klucz, Date.now(), uuid]` w tym samym

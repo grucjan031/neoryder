@@ -5,6 +5,7 @@ import {
   SIM_TIMEOUT,
   waitSimSteps,
   claimRunReward,
+  passRunEvent,
 } from './helpers';
 
 test('run: kontynuacja po zapisie odtwarza stan mapy', async ({ page }) => {
@@ -127,7 +128,7 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/?scene=run&seed=test1&loadout=classic&debug=1&fx=lite');
+  await page.goto('/?scene=run&seed=bot-1&loadout=classic&debug=1&fx=lite');
   const query = (name: string) =>
     page.evaluate((key) => window.__neoryder?.query(key), name);
   const command = (text: string) =>
@@ -149,9 +150,14 @@ test('run: dojście do bossa, kill all po progach faz i ekran zwycięstwa', asyn
       .toBe(false);
     await expect
       .poll(() => query('screen'), { timeout: LOAD_TIMEOUT })
-      .toMatch(/^(room|shop|rest)$/);
+      .toMatch(/^(room|shop|rest|event)$/);
     if (/^boss\d+$/.test(String(await query('room')))) break;
-    if ((await query('screen')) === 'room') {
+    const screen = await query('screen');
+    if (screen === 'event') {
+      await passRunEvent(page);
+      continue;
+    }
+    if (screen === 'room') {
       await command('run clear');
       await continueRoom(page);
       await expect

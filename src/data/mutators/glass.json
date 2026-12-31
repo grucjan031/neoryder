@@ -1,0 +1,18 @@
+{
+  "id": "glass",
+  "name": "Szkło",
+  "description": "Zadajesz i dostajesz o 60% większe obrażenia.",
+  "effect": {
+    "target": "player",
+    "stat": "damage",
+    "value": 1.6
+  },
+  "also": [
+    {
+      "target": "player",
+      "stat": "damageTaken",
+      "value": 1.6
+    }
+  ],
+  "excludes": ["blood-price"]
+}

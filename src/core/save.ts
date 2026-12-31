@@ -15,6 +15,8 @@ import type { GamepadBindingOverrides } from './input';
 import type { GamepadSettings } from './input/gamepad';
 import { loadoutDefinitions } from '../progression/loadout';
 import { runAchievementProgressSchema } from '../progression/achievementsSchema';
+import { gearLost } from '../progression/gearSchema';
+import { repairMetaState } from '../progression/metaRepair';
 import { metaStateSchema } from '../progression/metaStateSchema';
 import { seedAchievementsFromMeta } from '../progression/achievements';
 import { createStarterMetaState } from '../progression/progressionSchema';
@@ -42,6 +44,13 @@ import {
   type BoardResult,
   type EndlessScore,
 } from './endlessSave';
+import {
+  decodeGhost,
+  ghostKey,
+  isFutureGhost,
+  type GhostRun,
+  type GhostSavePort,
+} from './ghostSave';
 
 export type {
   ChallengeHistory,
@@ -153,20 +162,37 @@ export interface SaveStore {
    * startowym. Opcjonalny: bez niego `loadMetaManagerStrict` korzysta z `loadMeta`.
    */
   loadMetaStrict?(): Promise<MetaSave | null>;
-  saveMeta(data: MetaSave): Promise<void>;
+  /**
+   * `check` dostaje zapis obecny w bazie (null = brak albo nieczytelny) w tej samej transakcji
+   * co zapis; wyjątek przerywa zapis i zostawia bazę bez zmian.
+   */
+  saveMeta(
+    data: MetaSave,
+    check?: (saved: MetaSave | null) => void,
+  ): Promise<void>;
   /** Odczyt i opcjonalny zapis meta w jednej transakcji. Zwrócenie null pomija zapis. */
   updateMeta?(
     change: (saved: MetaSave | null) => MetaSave | null,
   ): Promise<boolean>;
   loadRun(): Promise<RunSave | null>;
-  saveRun(data: RunSave): Promise<void>;
-  clearRun(): Promise<void>;
+  /** `check` widzi run obecny w bazie w tej samej transakcji; wyjątek przerywa zapis lub kasowanie. */
+  saveRun(
+    data: RunSave,
+    check?: (saved: RunSave | null) => void,
+  ): Promise<void>;
+  clearRun(check?: (saved: RunSave | null) => void): Promise<void>;
   loadMission?(): Promise<MissionSave | null>;
-  saveMission?(data: MissionSave): Promise<void>;
-  clearMission?(): Promise<void>;
+  /** `check` jak w `saveRun`. */
+  saveMission?(
+    data: MissionSave,
+    check?: (saved: MissionSave | null) => void,
+  ): Promise<void>;
+  clearMission?(check?: (saved: MissionSave | null) => void): Promise<void>;
   /** Historia wyzwania dnia: osobny rekord `challenge` z własną wersją. */
   challenge?: ChallengeSavePort;
   endless?: EndlessSavePort;
+  /** Duch najlepszej próby „Na czas”: osobny rekord na misję. */
+  ghost?: GhostSavePort;
 }
 
 export const metaSchema: z.ZodType<MetaSave> = z.object({
@@ -308,7 +334,7 @@ const metaMigrations: readonly Migration[] = [
           .parse(meta.lastRuns)
           .map((run) => ({
             ...run,
-            rewards: coresToNox(recordSchema.parse(run.rewards)),
+            rewards: coresToNox(recordSchema.catch({}).parse(run.rewards)),
           })),
       },
     };
@@ -495,7 +521,15 @@ function isFuture(data: unknown): boolean {
   );
 }
 
-function showSaveWarning(message: string): void {
+/** Odmowa zapisu, o której gracz dostał już dokładny komunikat. */
+export class SaveRefusedError extends Error {}
+
+export function dismissSaveWarning(): void {
+  if (typeof document === 'undefined') return;
+  document.getElementById('save-warning')?.remove();
+}
+
+export function showSaveWarning(message: string): void {
   if (typeof document === 'undefined') return;
   let notice = document.getElementById('save-warning');
   if (!notice) {
@@ -503,10 +537,17 @@ function showSaveWarning(message: string): void {
     notice.id = 'save-warning';
     notice.setAttribute('role', 'alert');
     notice.setAttribute('popover', 'manual');
+    notice.className = 'ui-panel';
+    // Na dole ekranu, żeby nie zasłaniało celownika ani okien na środku.
+    notice.setAttribute(
+      'style',
+      'position: fixed; inset: auto 0 6vh; margin: 0 auto; border: 0; max-width: min(56rem, 92vw); padding: var(--sp-4); display: flex; align-items: center; gap: var(--sp-4)',
+    );
     document.body.append(notice);
   }
   const close = document.createElement('button');
   close.type = 'button';
+  close.className = 'ui-button ui-interactive';
   close.textContent = copy.dismiss;
   close.addEventListener('click', () => notice.remove());
   notice.replaceChildren(document.createTextNode(message), close);
@@ -543,18 +584,101 @@ function decode<T>(
   }
 }
 
-/** Jak `decode` dla meta, ale nieczytelny zapis rzuca zamiast udawać brak zapisu. */
+function decodeMeta(raw: unknown): MetaSave | null {
+  const repaired = repairMeta(raw);
+  if (!repaired) return decode(raw, metaSchema, metaMigrations);
+  showSaveWarning(copy.repaired);
+  console.warn('Naprawiono uszkodzone pola zapisu; oryginał ma kopię.');
+  return repaired;
+}
+
+/** Zapis z pojedynczymi uszkodzeniami po naprawie; null, gdy jest zdrowy albo nie do odzyskania. */
+function repairMeta(raw: unknown): MetaSave | null {
+  if (raw == null || isFuture(raw)) return null;
+  try {
+    decodeMetaStrict(raw);
+    return null;
+  } catch {
+    try {
+      const record = recordSchema.parse(raw);
+      recordSchema.parse(record.meta);
+      const version = record.saveVersion;
+      // Nieczytelny numer wersji przy zdrowym stanie: zapis zrobiła ta wersja gry.
+      const current =
+        !(Number.isInteger(version) && Number(version) >= 0) &&
+        metaStateSchema.safeParse(record.meta).success;
+      const data = current
+        ? record
+        : migrate(record, metaMigrations, SAVE_VERSION);
+      const meta = repairMetaState(data.meta);
+      const stamp = z.number().finite().catch(0);
+      return (
+        meta && {
+          saveVersion: SAVE_VERSION,
+          createdAt: stamp.parse(data.createdAt),
+          updatedAt: stamp.parse(data.updatedAt),
+          meta,
+        }
+      );
+    } catch {
+      return null;
+    }
+  }
+}
+
+/** Jak `decodeMeta`, ale zapis nie do odzyskania rzuca zamiast udawać brak zapisu. */
+const readMeta = (raw: unknown): MetaSave | null =>
+  repairMeta(raw) ?? decodeMetaStrict(raw);
+
+/** Zapis obecny w bazie dla `check` z `saveMeta`; nieczytelny liczy się jak brak. */
+function savedMeta(raw: unknown): MetaSave | null {
+  try {
+    return readMeta(raw);
+  } catch {
+    return null;
+  }
+}
+
+/** Run w postaci, jaką daje odczyt z bazy (także dla `check`); nieczytelny liczy się jak brak. */
+export function savedRun(raw: unknown): RunSave | null {
+  if (raw == null) return null;
+  try {
+    const record = recordSchema.parse(raw);
+    return runSchema.parse(migrate(record, runMigrations, SAVE_VERSION));
+  } catch {
+    return null;
+  }
+}
+
+export function savedMission(raw: unknown): MissionSave | null {
+  if (raw == null) return null;
+  try {
+    const record = recordSchema.parse(raw);
+    return missionSaveSchema.parse(
+      migrate(record, missionMigrations, SAVE_VERSION),
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** Zapis bez żadnej naprawy; uszkodzenie rzuca (po tym poznaje się potrzebę kopii). */
 function decodeMetaStrict(raw: unknown): MetaSave | null {
   if (raw == null) return null;
   if (isFuture(raw)) throw new Error('Zapis pochodzi z nowszej wersji gry.');
   const record = recordSchema.parse(raw);
-  return metaSchema.parse(migrate(record, metaMigrations, SAVE_VERSION));
+  const migrated = migrate(record, metaMigrations, SAVE_VERSION);
+  const save = metaSchema.parse(migrated);
+  if (gearLost(recordSchema.parse(migrated.meta).gear, save.meta.gear))
+    throw new Error('Zapis ma uszkodzone przedmioty ekwipunku.');
+  return save;
 }
 
 function assertWritable(raw: unknown): void {
   if (isFuture(raw)) {
     console.warn('Odmowa nadpisania zapisu z nowszej wersji gry.');
-    throw new Error('Zapis pochodzi z nowszej wersji gry.');
+    showSaveWarning(copy.future);
+    throw new SaveRefusedError('Zapis pochodzi z nowszej wersji gry.');
   }
 }
 
@@ -593,7 +717,15 @@ export function createMemorySaveStore(): SaveStore {
   };
   let challenge: unknown = null;
   let endless: unknown = null;
+  const ghosts = new Map<string, GhostRun>();
   return {
+    ghost: {
+      load: async (missionId) =>
+        decodeGhost(structuredClone(ghosts.get(missionId)), missionId),
+      save: async (run) => {
+        ghosts.set(run.missionId, structuredClone(run));
+      },
+    },
     replays: {
       list: async (key = 'replays') => structuredClone(entries[key]),
       put: async (entry, key = 'replays') => {
@@ -611,7 +743,7 @@ export function createMemorySaveStore(): SaveStore {
         if (current.status === 'future')
           throw new Error('Zapis pochodzi z nowszej wersji gry.');
         const next = insertEndless(current.boards, profile, score);
-        const nextMeta = updateMeta?.(decodeMetaStrict(meta));
+        const nextMeta = updateMeta?.(readMeta(meta));
         if (nextMeta) meta = metaSchema.parse(nextMeta);
         endless = next.record;
         return structuredClone(next.result);
@@ -633,33 +765,38 @@ export function createMemorySaveStore(): SaveStore {
       mission == null
         ? null
         : missionSaveSchema.parse(structuredClone(mission)),
-    saveMission: async (data) => {
+    saveMission: async (data, check) => {
       assertWritable(mission);
+      check?.(savedMission(mission));
       mission = structuredClone(missionSaveSchema.parse(data));
     },
-    clearMission: async () => {
+    clearMission: async (check) => {
       assertWritable(mission);
+      check?.(savedMission(mission));
       mission = null;
     },
-    loadMeta: async () => decode(meta, metaSchema, metaMigrations),
-    loadMetaStrict: async () => decodeMetaStrict(meta),
+    loadMeta: async () => decodeMeta(meta),
+    loadMetaStrict: async () => readMeta(meta),
     updateMeta: async (change) => {
-      const next = change(decodeMetaStrict(meta));
+      const next = change(readMeta(meta));
       if (next === null) return false;
       meta = metaSchema.parse(next);
       return true;
     },
-    saveMeta: async (data) => {
+    saveMeta: async (data, check) => {
       assertWritable(meta);
+      check?.(savedMeta(meta));
       meta = structuredClone(metaSchema.parse(data));
     },
     loadRun: async () => decode(run, runSchema, runMigrations),
-    saveRun: async (data) => {
+    saveRun: async (data, check) => {
       assertWritable(run);
+      check?.(savedRun(run));
       run = structuredClone(runSchema.parse(data));
     },
-    clearRun: async () => {
+    clearRun: async (check) => {
       assertWritable(run);
+      check?.(savedRun(run));
       run = null;
     },
   };
@@ -731,7 +868,16 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       | MetaSave
       | RunSave
       | MissionSave
-      | ((raw: unknown) => MetaSave | ReplayEntry[] | null),
+      | ((
+          raw: unknown,
+        ) =>
+          | MetaSave
+          | RunSave
+          | MissionSave
+          | ReplayEntry[]
+          | GhostRun
+          | null
+          | undefined),
   ): Promise<void> {
     const db = await open();
     return new Promise((resolve, reject) => {
@@ -741,7 +887,11 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       let failure: unknown;
       request.onsuccess = () => {
         try {
-          if (key !== 'replays' && key !== 'replayImports') {
+          if (
+            key !== 'replays' &&
+            key !== 'replayImports' &&
+            !key.startsWith('ghost:')
+          ) {
             assertWritable(request.result);
             backupCorrupt(store, key, request.result);
           }
@@ -817,6 +967,14 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
   }
 
   return {
+    ghost: {
+      load: async (missionId) =>
+        decodeGhost(await readRaw(ghostKey(missionId)), missionId),
+      save: (run) =>
+        write(ghostKey(run.missionId), (raw) =>
+          isFutureGhost(raw) ? null : run,
+        ),
+    },
     endless: {
       loadBoard: async (profile) =>
         boardOrWarn(decodeEndless(await readRaw('endless')), profile),
@@ -838,9 +996,11 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
               if (current.status === 'future')
                 throw new Error('Zapis pochodzi z nowszej wersji gry.');
               const next = insertEndless(current.boards, profile, score);
-              const nextMeta =
-                meta && updateMeta(decodeMetaStrict(meta.result));
-              if (nextMeta) store.put(metaSchema.parse(nextMeta), 'meta');
+              const nextMeta = meta && updateMeta(readMeta(meta.result));
+              if (nextMeta) {
+                backupCorrupt(store, 'meta', meta!.result);
+                store.put(metaSchema.parse(nextMeta), 'meta');
+              }
               if (current.status === 'corrupt')
                 store.put(request.result, [
                   'corrupt',
@@ -879,26 +1039,50 @@ export function createIndexedDbSaveStore(dbName = 'neoryder'): SaveStore {
       const raw = await read('mission');
       return decode(raw, missionSaveSchema, missionMigrations);
     },
-    saveMission: async (data) =>
-      write('mission', missionSaveSchema.parse(data)),
-    clearMission: () => write('mission'),
-    loadMeta: async () =>
-      decode(await read('meta'), metaSchema, metaMigrations),
-    loadMetaStrict: async () => decodeMetaStrict(await read('meta')),
+    saveMission: async (data, check) => {
+      const parsed = missionSaveSchema.parse(data);
+      await write('mission', (raw) => {
+        check?.(savedMission(raw));
+        return parsed;
+      });
+    },
+    clearMission: (check) =>
+      write('mission', (raw) => {
+        check?.(savedMission(raw));
+        return undefined;
+      }),
+    loadMeta: async () => decodeMeta(await read('meta')),
+    loadMetaStrict: async () => readMeta(await read('meta')),
     updateMeta: async (change) => {
       let changed = false;
       await write('meta', (raw) => {
-        const next = change(decodeMetaStrict(raw));
+        const next = change(readMeta(raw));
         if (next === null) return null;
         changed = true;
         return metaSchema.parse(next);
       });
       return changed;
     },
-    saveMeta: async (data) => write('meta', metaSchema.parse(data)),
+    saveMeta: async (data, check) => {
+      const parsed = metaSchema.parse(data);
+      await write('meta', (raw) => {
+        check?.(savedMeta(raw));
+        return parsed;
+      });
+    },
     loadRun: async () => decode(await read('run'), runSchema, runMigrations),
-    saveRun: async (data) => write('run', runSchema.parse(data)),
-    clearRun: () => write('run'),
+    saveRun: async (data, check) => {
+      const parsed = runSchema.parse(data);
+      await write('run', (raw) => {
+        check?.(savedRun(raw));
+        return parsed;
+      });
+    },
+    clearRun: (check) =>
+      write('run', (raw) => {
+        check?.(savedRun(raw));
+        return undefined;
+      }),
   };
 }
 
@@ -946,6 +1130,8 @@ export interface Settings {
   cameraTilt: boolean;
   autoReplay?: boolean;
   missionHints: boolean;
+  /** Hologram najlepszej próby w trybie „Na czas”. */
+  speedrunGhost: boolean;
   minimap: MinimapSettings;
   seenMissionHints: Record<string, string[]>;
   quality: 'low' | 'medium' | 'high';
@@ -1023,6 +1209,7 @@ export const settingsSchema = z.object({
   flashes: z.boolean().catch(true),
   cameraTilt: z.boolean().catch(true),
   missionHints: z.boolean().catch(true),
+  speedrunGhost: z.boolean().catch(true),
   minimap: minimapSettingsSchema.catch(defaultMinimap),
   seenMissionHints: z.record(z.string(), z.array(z.string())).catch({}),
   quality: z.enum(['low', 'medium', 'high']).catch('high'),
@@ -1059,6 +1246,7 @@ export const defaultSettings = (): Settings => ({
   cameraTilt: true,
   autoReplay: true,
   missionHints: true,
+  speedrunGhost: true,
   minimap: defaultMinimap(),
   seenMissionHints: {},
   quality: 'medium',

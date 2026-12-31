@@ -1,6 +1,7 @@
 import { gearRollSchema, gearStateSchema } from './gearSchema';
 import { droneSelectionSchema } from '../allies/drone/droneSchema';
 import { z } from 'zod';
+import { bestiaryTallySchema } from './bestiarySchema';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { hideoutStateSchema } from './hideout';
 import { coreSlotsSchema } from './coreDefinitions';
@@ -98,6 +99,14 @@ export const pendingRewardChoiceSchema = z
     return new Set(cards.map((card) => card.id)).size === cards.length;
   }, 'Powtórzone karty nagrody.');
 
+/** Braki uzupełniają się osobno, żeby jeden zły licznik nie kasował rekordów i nie oddawał nagród drugi raz. */
+const rematchRecord = z
+  .object({
+    bestS: z.number().nonnegative().nullable().default(null),
+    bosses: z.int().min(0).max(6).default(0),
+  })
+  .default({ bestS: null, bosses: 0 });
+
 /** Strukturalna walidacja stanu meta do zapisu; zawartość (id odblokowań) sprawdza MetaManager i dane. */
 export const metaStateSchema: z.ZodType<MetaState> = z
   .object({
@@ -115,6 +124,10 @@ export const metaStateSchema: z.ZodType<MetaState> = z
         }),
       )
       .default({}),
+    rematch: z
+      .object({ '1': rematchRecord, '2': rematchRecord, '3': rematchRecord })
+      .optional(),
+    rematchConditions: ids.optional(),
     weekly: z
       .object({
         lastClaimedWeek: z
@@ -136,27 +149,25 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     sideMissions: z
       .object({ accepted: z.array(z.string()), completed: z.array(z.string()) })
       .default({ accepted: [], completed: [] }),
-    // Uszkodzone sprawy kryjówki nie unieważniają reszty zapisu meta.
-    hubFavors: z.record(z.string().min(1), count).optional().catch(undefined),
-    hubRecords: z.record(z.string().min(1), count).optional().catch(undefined),
-    recentRooms: ids.optional().catch(undefined),
-    defeatedBosses: ids.optional().catch(undefined),
-    hideout: hideoutStateSchema.optional().catch(undefined),
+    // Bez `.catch`: uszkodzone pole naprawia `repairMetaState`, z kopią oryginału i komunikatem.
+    hubFavors: z.record(z.string().min(1), count).optional(),
+    hubRecords: z.record(z.string().min(1), count).optional(),
+    bestiary: bestiaryTallySchema.optional(),
+    recentRooms: ids.optional(),
+    defeatedBosses: ids.optional(),
+    hideout: hideoutStateSchema.optional(),
     campaign: z.object({
       completed: ids,
       pendingDebrief: z.string().min(1).nullable(),
-      paidBonuses: ids.optional().catch(undefined),
+      paidBonuses: ids.optional(),
     }),
     xp: count,
     data: count,
     talents: ids,
     drone: droneSelectionSchema.nullable().default(null),
     unlocks: ids,
-    // Uszkodzone poziomy spelli wracają do 1, reszta zapisu zostaje.
-    powerLevels: powerLevelsSchema.optional().catch(undefined),
-    // Uszkodzona nagroda po runie nie unieważnia reszty zapisu meta.
-    pendingRewardChoice: pendingRewardChoiceSchema.nullable().catch(null),
-    // Klaser: uszkodzone fragmenty nie unieważniają reszty zapisu meta.
+    powerLevels: powerLevelsSchema.optional(),
+    pendingRewardChoice: pendingRewardChoiceSchema.nullable().default(null),
     legendFragments: z
       .record(
         z.string().min(1),
@@ -170,8 +181,8 @@ export const metaStateSchema: z.ZodType<MetaState> = z
           )
           .max(LEGEND_FRAGMENTS),
       )
-      .catch({}),
-    legendPity: count.catch(0),
+      .default({}),
+    legendPity: count.default(0),
     gear: gearStateSchema,
     loadout: loadoutChoiceSchema,
     savedBuilds: z
@@ -195,13 +206,12 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     }),
     lastRuns: z.array(metaRunRecordSchema).max(MAX_LAST_RUNS),
     appliedRunIds: ids.max(MAX_APPLIED_RUN_IDS),
-    // Uszkodzone osiągnięcia nie unieważniają reszty zapisu meta.
     achievements: z
       .object({
         unlocked: ids,
         counters: z.record(z.string().min(1), count),
       })
-      .catch({ unlocked: [], counters: {} }),
+      .default({ unlocked: [], counters: {} }),
   })
   .refine((state) => state.threat.selected <= state.threat.max, {
     message: 'Wybrany Poziom zagrożenia przekracza maksymalny.',

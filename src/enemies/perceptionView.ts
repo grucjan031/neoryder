@@ -18,6 +18,7 @@ export function perceptionView(enemy: Enemy, root: Object3D, height: number) {
   const texture = new CanvasTexture(canvas);
   const material = new SpriteMaterial({ map: texture, toneMapped: false });
   const marker = new Sprite(material);
+  marker.name = 'perceptionMarker';
   marker.position.y = height;
   marker.scale.setScalar(0.5);
   const radians = (p.angle * Math.PI) / 180;
@@ -35,6 +36,7 @@ export function perceptionView(enemy: Enemy, root: Object3D, height: number) {
     side: DoubleSide,
   });
   const cone = new Mesh(geometry, tint);
+  cone.name = 'perceptionMarker';
   cone.rotation.x = -Math.PI / 2;
   // Płaskie nakładki bez konturu cel-shadingu (inaczej kwadratowa ramka wokół sprite'a).
   marker.userData.noOutline = true;

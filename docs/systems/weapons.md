@@ -80,13 +80,13 @@ zajęty), **2 — broń główna**, **3 — broń podręczna**. Każda broń ma 
 | Kategoria                    | Klasa     | Bronie                   |
 | ---------------------------- | --------- | ------------------------ |
 | `rifle` — Karabiny           | główna    | `rifle`                  |
-| `smg` — Pistolety maszynowe  | główna    | `smg`                    |
-| `shotgun` — Strzelby         | główna    | `scatter`                |
+| `smg` — Pistolety maszynowe  | główna    | `smg`, `pm45`            |
+| `shotgun` — Strzelby         | główna    | `scatter`, `sg8`         |
 | `sniper` — Snajperki i kusze | główna    | `sniper`, `crossbow`     |
 | `energy` — Broń energetyczna | główna    | `beam`, `arcCaster`, `pulseBow` |
 | `launcher` — Granatniki      | główna    | `emp`, `clusterLauncher` |
 | `pistol` — Pistolety         | podręczna | `blaster`, `pistol`      |
-| `revolver` — Rewolwery       | podręczna | `revolver`               |
+| `revolver` — Rewolwery       | podręczna | `revolver`, `r90`        |
 
 Reguły (`src/combat/weapons/weaponSlots.ts`, czyste funkcje): zestaw ma 1–2
 bronie, najwyżej jedną podręczną; drugą broń główną (w slocie 3, zamiast
@@ -106,6 +106,34 @@ aktywnej broni jej nie chowa (chowa ją klawisz 1 albo R). Gotowe zestawy
 (zapis runu sprzed slotów) jest przycinany do broni głównej i podręcznej.
 Sprawdzenie w 30 s: `?scene=arena&debug=1&loadout=gunner` (2 — Karabin,
 3 — Rozpraszacz, 1 — ostrze) oraz kryjówka → Warsztat → Arsenał.
+
+## Trzy bronie do pustych kategorii: SG-8, PM-45, R-90
+
+Liczby w `src/data/weapons/{sg8,pm45,r90}.json`, ceny w `unlocks.json`.
+
+| Broń | Sposób gry | Liczby | Sklep |
+|---|---|---|---|
+| SG-8 Zawieja (`shotgun`) | ogień ciągły, słaby pojedynczy strzał | 6 śrucin × 9, 3,2/s, rozrzut 7°, ciepło 11, zasięg 13,5 m | 170 NOX, poziom 6 |
+| PM-45 Szerszeń (`smg`) | celny w biegu i ślizgu | 9 obrażeń, 8/s, rozrzut 2,1°, głowa ×2,2, ciepło 5 | 180 NOX, poziom 7 |
+| R-90 Dzwon (`revolver`) | jeden potężny strzał, silny odrzut | 120 obrażeń, 1,35/s, ciepło 40, spadek od 12 m do 0,45 przy 30 m | 200 NOX, poziom 8 |
+
+Pole `sprintSpreadScale` (opcjonalne, ≥ 1) zastępuje dla jednej broni
+`tuning.weapons.sprintSpreadScale`. PM-45 ma 1: z biodra w sprincie strzela jak stojąc.
+Skok nadal rozrzuca (`airSpreadScale`).
+
+Skuteczność (`measure` z `src/balance/weaponEffective.ts`, średnia geometryczna TTK) trzyma się
+w ±10% broni z tej samej kategorii: SG-8 względem Rozpraszacza w zasięgu strzelby, PM-45
+względem pistoletu maszynowego na wszystkich dystansach, R-90 względem rewolweru do 20 m
+(dalej z założenia słabnie). Pilnuje tego `tests/unit/newWeapons.test.ts`. `measure` przyjmuje
+też strzelby i listę scenariuszy; raport zbiorczy (`guns`) nadal obejmuje tylko broń
+jednopociskową.
+
+Modele wszystkich trzech w `tools/blender/weapons_v2.py`: `auto_shotgun` (SG-8),
+`machine_pistol` (PM-45) i `break_pistol` (R-90; węzeł `grip_wood` z własnym materiałem drewna).
+Dźwięki: `python tools/audio/categoryShots.py`.
+
+Sprawdzenie w 30 s: `?scene=weapons-test&debug=1`, potem `weapon sg8` / `pm45` / `r90`,
+`mod <id>` i `ads optic <id>`.
 
 ## Łuk impulsowy
 

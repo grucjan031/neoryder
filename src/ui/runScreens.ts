@@ -1,3 +1,4 @@
+import type { SectorDefinition } from '../world/sectorSchema';
 import { progression } from '../progression/progressionSchema';
 import { getLanguage } from '../core/i18n';
 import copy from '../data/ui/gameplay.pl.json';
@@ -10,6 +11,11 @@ import textData from '../data/ui/run.pl.json';
 import metaTextData from '../data/ui/meta.pl.json';
 import './runScreens.css';
 import { MapScreen } from './mapScreen';
+import {
+  appendRunEffects,
+  renderRunEvent,
+  type RunEventView,
+} from './runEventScreen';
 import { createRunPanel } from './runPanel';
 import { createActionBar } from './components/actionBar';
 import { bindUiFeedback } from './components/feedback';
@@ -23,6 +29,7 @@ import { createAchievementIcon } from './achievementIcons';
 import { achievementText, fill, rewardLabel } from './achievementText';
 import { achievementDefinitions } from '../progression/achievementsSchema';
 import { defeatMessage } from './runHud';
+import { appendDeathReport } from './deathReport';
 import { challengeText } from './challengeText';
 import { showRunRewardChoice } from './runRewardChoice';
 import type { RewardChoiceHandle } from './runRewardChoice';
@@ -31,6 +38,7 @@ import type { PendingRewardChoice, RewardCard } from '../core/metaTypes';
 const text = z
   .object({
     titles: z.object({
+      event: z.string(),
       map: z.string(),
       room: z.string(),
       reward: z.string(),
@@ -39,6 +47,7 @@ const text = z
       summary: z.string(),
     }),
     types: z.object({
+      event: z.string(),
       combat: z.string(),
       elite: z.string(),
       shop: z.string(),
@@ -46,6 +55,7 @@ const text = z
       boss: z.string(),
     }),
     kickers: z.object({
+      event: z.string(),
       map: z.string(),
       room: z.string(),
       reward: z.string(),
@@ -138,9 +148,12 @@ export type RunMetaView = Pick<
 };
 
 export interface RunScreenView {
+  event?: RunEventView;
   screen: RunScreen;
   state: RunState;
   nodes: readonly MapNode[];
+  /** Zestaw wrogów węzła do zapowiedzi elity; brak = sektor runu. */
+  enemySector?: (node: MapNode) => SectorDefinition;
   summary: RunSummary | null;
   dailyChallenge?: boolean;
   /** Przyczyna z run_ended; brak w starym zapisie daje uczciwy komunikat zastępczy. */
@@ -180,6 +193,7 @@ export interface RunScreenView {
 }
 
 export interface RunScreenActions {
+  chooseEvent?(choiceId: string): void;
   selectNode(id: string): void;
   next(): void;
   chooseReward?(id?: string): void;
@@ -331,10 +345,25 @@ export class HtmlRunScreens implements RunScreens {
     const head = el('div', 'run-screen__head');
     const titles = el('div');
     const heading = el('h1', 'ui-title');
+    const title = view.event?.definition.title ?? text.titles[view.screen];
     heading.textContent = view.dailyChallenge
-      ? `${challengeText.title} · ${text.titles[view.screen]}`
-      : text.titles[view.screen];
-    titles.append(el('p', 'ui-kicker', text.kickers[view.screen]), heading);
+      ? `${challengeText.title} · ${title}`
+      : title;
+    titles.append(
+      el(
+        'p',
+        'ui-kicker',
+        fill(text.kickers[view.screen], {
+          n: view.event
+            ? (view.state.map.layers
+                .flat()
+                .find((node) => node.id === view.state.currentNodeId)?.layer ??
+              view.state.visited.length)
+            : '',
+        }),
+      ),
+      heading,
+    );
     head.append(titles);
     this.panel.append(head);
     this.vitals(head, view.state.hp, view.state.credits);
@@ -350,8 +379,21 @@ export class HtmlRunScreens implements RunScreens {
         );
       this.line(text.loading).classList.add('run-screen__loading');
     } else if (view.screen === 'map') {
+      appendRunEffects(this.panel, view.state);
       this.panel.append(this.map.root);
-      this.map.show(view.state, actions.selectNode);
+      this.map.show(view.state, actions.selectNode, view.enemySector);
+    } else if (view.screen === 'event' && view.event) {
+      renderRunEvent(
+        this.panel,
+        head,
+        view.event,
+        view.state,
+        this.button.bind(this),
+        actions,
+      );
+      this.buttons
+        .find((button) => !button.disabled)
+        ?.focus({ preventScroll: true });
     } else if (view.screen === 'summary') {
       const summary = view.summary;
       const layout = this.group('run-summary');
@@ -369,6 +411,7 @@ export class HtmlRunScreens implements RunScreens {
           const message = defeatMessage(view.cause);
           this.line(message.cause).className = 'run-screen__cause';
           this.line(message.tip).className = 'run-screen__tip';
+          appendDeathReport(this.host, view.cause);
         }
         const stats = document.createElement('div');
         stats.className = 'run-screen__stats';

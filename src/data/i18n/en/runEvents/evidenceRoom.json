@@ -1,0 +1,33 @@
+{
+  "title": "The Evidence Locker",
+  "text": "Someone’s stepped out for a smoke and propped the station’s back door open with a fire extinguisher. Inside, boxes line the shelves to the ceiling. A case number on every one.",
+  "choices": [
+    {
+      "id": "quick",
+      "label": "Grab the nearest box",
+      "outcomes": [
+        {
+          "text": "Ten seconds and you’re gone. Nobody will miss it before Monday."
+        }
+      ]
+    },
+    {
+      "id": "thorough",
+      "label": "Search the whole shelf",
+      "outcomes": [
+        {
+          "text": "You find what you came for. You also find a motion sensor."
+        }
+      ]
+    },
+    {
+      "id": "erase",
+      "label": "Wipe the wanted list",
+      "outcomes": [
+        {
+          "text": "The terminal doesn’t even have a password. For the next hour, the patrols will be looking for someone else."
+        }
+      ]
+    }
+  ]
+}

@@ -1607,6 +1607,40 @@
         "shot_revolver_3.mp3": 6.7
       }
     },
+    "shot_r90": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_r90_1.mp3", "shot_r90_2.mp3", "shot_r90_3.mp3"],
+      "sampleGains": {
+        "shot_r90_1.mp3": 2.08,
+        "shot_r90_2.mp3": 2.2,
+        "shot_r90_3.mp3": 2.82
+      }
+    },
     "shot_rifle": {
       "volume": 0.4,
       "pitch": [0.93, 1.1],
@@ -2023,6 +2057,40 @@
         "shot_smg_3.mp3": 6.7
       }
     },
+    "shot_pm45": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_pm45_1.mp3", "shot_pm45_2.mp3", "shot_pm45_3.mp3"],
+      "sampleGains": {
+        "shot_pm45_1.mp3": 0.73,
+        "shot_pm45_2.mp3": 1.26,
+        "shot_pm45_3.mp3": 0.84
+      }
+    },
     "shot_scatter": {
       "volume": 0.4,
       "pitch": [0.93, 1.1],
@@ -2059,6 +2127,40 @@
         "shot_scatter_1.mp3": 15.78,
         "shot_scatter_2.mp3": 15.43,
         "shot_scatter_3.mp3": 9.55
+      }
+    },
+    "shot_sg8": {
+      "volume": 0.4,
+      "pitch": [0.93, 1.1],
+      "variants": [
+        [
+          {
+            "wave": "sawtooth",
+            "freq": 950,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.35,
+            "filter": {
+              "type": "lowpass",
+              "freq": 3000
+            }
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.035,
+            "gain": 0.35,
+            "filter": {
+              "type": "highpass",
+              "freq": 2500
+            }
+          }
+        ]
+      ],
+      "samples": ["shot_sg8_1.mp3", "shot_sg8_2.mp3", "shot_sg8_3.mp3"],
+      "sampleGains": {
+        "shot_sg8_1.mp3": 1.53,
+        "shot_sg8_2.mp3": 1.48,
+        "shot_sg8_3.mp3": 1.17
       }
     },
     "shot_sniper": {
@@ -2168,66 +2270,230 @@
     "bow_ready": {
       "volume": 0.28,
       "pitch": [1, 1],
-      "variants": [[
-        { "wave": "sine", "freq": 820, "freqEnd": 1650, "durationS": 0.085, "gain": 0.5 },
-        { "wave": "triangle", "freq": 1760, "freqEnd": 1680, "durationS": 0.13, "gain": 0.15 }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 820,
+            "freqEnd": 1650,
+            "durationS": 0.085,
+            "gain": 0.5
+          },
+          {
+            "wave": "triangle",
+            "freq": 1760,
+            "freqEnd": 1680,
+            "durationS": 0.13,
+            "gain": 0.15
+          }
+        ]
+      ]
     },
     "shot_loom": {
       "volume": 0.47,
       "pitch": [0.94, 1.06],
-      "variants": [[
-        { "wave": "triangle", "freq": 1820, "freqEnd": 180, "durationS": 0.12, "gain": 0.53 },
-        { "wave": "noise", "durationS": 0.09, "gain": 0.47, "filter": { "type": "bandpass", "freq": 3900, "freqEnd": 550, "q": 2 } },
-        { "wave": "sine", "freq": 340, "freqEnd": 70, "durationS": 0.17, "gain": 0.7 }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 1820,
+            "freqEnd": 180,
+            "durationS": 0.12,
+            "gain": 0.53
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.09,
+            "gain": 0.47,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3900,
+              "freqEnd": 550,
+              "q": 2
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 340,
+            "freqEnd": 70,
+            "durationS": 0.17,
+            "gain": 0.7
+          }
+        ]
+      ]
     },
     "loom_link": {
       "volume": 0.38,
       "pitch": [0.99, 1.01],
-      "variants": [[
-        { "wave": "sine", "freq": 480, "freqEnd": 1550, "durationS": 0.19, "gain": 0.55 },
-        { "wave": "triangle", "freq": 1030, "freqEnd": 550, "durationS": 0.22, "delayS": 0.07, "gain": 0.2 }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 480,
+            "freqEnd": 1550,
+            "durationS": 0.19,
+            "gain": 0.55
+          },
+          {
+            "wave": "triangle",
+            "freq": 1030,
+            "freqEnd": 550,
+            "durationS": 0.22,
+            "delayS": 0.07,
+            "gain": 0.2
+          }
+        ]
+      ]
     },
     "shot_kineticScatter": {
       "volume": 0.58,
       "pitch": [0.94, 1.04],
-      "variants": [[
-        { "wave": "noise", "durationS": 0.17, "gain": 0.88, "filter": { "type": "lowpass", "freq": 5900, "freqEnd": 430 } },
-        { "wave": "triangle", "freq": 280, "freqEnd": 44, "durationS": 0.23, "gain": 0.8 },
-        { "wave": "noise", "delayS": 0.09, "durationS": 0.14, "gain": 0.29, "filter": { "type": "bandpass", "freq": 3300, "freqEnd": 830, "q": 4 } },
-        { "wave": "noise", "delayS": 0.35, "durationS": 0.052, "gain": 0.39, "filter": { "type": "highpass", "freq": 1700 } },
-        { "wave": "triangle", "delayS": 0.36, "freq": 530, "freqEnd": 129, "durationS": 0.057, "gain": 0.33 }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "noise",
+            "durationS": 0.17,
+            "gain": 0.88,
+            "filter": { "type": "lowpass", "freq": 5900, "freqEnd": 430 }
+          },
+          {
+            "wave": "triangle",
+            "freq": 280,
+            "freqEnd": 44,
+            "durationS": 0.23,
+            "gain": 0.8
+          },
+          {
+            "wave": "noise",
+            "delayS": 0.09,
+            "durationS": 0.14,
+            "gain": 0.29,
+            "filter": {
+              "type": "bandpass",
+              "freq": 3300,
+              "freqEnd": 830,
+              "q": 4
+            }
+          },
+          {
+            "wave": "noise",
+            "delayS": 0.35,
+            "durationS": 0.052,
+            "gain": 0.39,
+            "filter": { "type": "highpass", "freq": 1700 }
+          },
+          {
+            "wave": "triangle",
+            "delayS": 0.36,
+            "freq": 530,
+            "freqEnd": 129,
+            "durationS": 0.057,
+            "gain": 0.33
+          }
+        ]
+      ]
     },
     "shot_parallax": {
       "volume": 0.44,
       "pitch": [0.98, 1.02],
-      "variants": [[
-        { "wave": "triangle", "freq": 870, "freqEnd": 160, "durationS": 0.13, "gain": 0.8 },
-        { "wave": "noise", "durationS": 0.08, "gain": 0.54, "filter": { "type": "lowpass", "freq": 4200, "freqEnd": 920 } },
-        { "wave": "sine", "freq": 260, "freqEnd": 1020, "durationS": 0.32, "gain": 0.16 }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 870,
+            "freqEnd": 160,
+            "durationS": 0.13,
+            "gain": 0.8
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.08,
+            "gain": 0.54,
+            "filter": { "type": "lowpass", "freq": 4200, "freqEnd": 920 }
+          },
+          {
+            "wave": "sine",
+            "freq": 260,
+            "freqEnd": 1020,
+            "durationS": 0.32,
+            "gain": 0.16
+          }
+        ]
+      ]
     },
     "parallax_echo": {
       "volume": 0.49,
       "pitch": [0.98, 1.02],
-      "variants": [[
-        { "wave": "sine", "freq": 1150, "freqEnd": 195, "durationS": 0.24, "gain": 0.53 },
-        { "wave": "triangle", "freq": 250, "freqEnd": 65, "durationS": 0.22, "gain": 0.71 },
-        { "wave": "noise", "durationS": 0.14, "gain": 0.49, "filter": { "type": "bandpass", "freq": 5200, "freqEnd": 820, "q": 2 } }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "sine",
+            "freq": 1150,
+            "freqEnd": 195,
+            "durationS": 0.24,
+            "gain": 0.53
+          },
+          {
+            "wave": "triangle",
+            "freq": 250,
+            "freqEnd": 65,
+            "durationS": 0.22,
+            "gain": 0.71
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.14,
+            "gain": 0.49,
+            "filter": {
+              "type": "bandpass",
+              "freq": 5200,
+              "freqEnd": 820,
+              "q": 2
+            }
+          }
+        ]
+      ]
     },
     "shot_pulseBow": {
       "volume": 0.53,
       "pitch": [0.96, 1.04],
-      "variants": [[
-        { "wave": "triangle", "freq": 1080, "freqEnd": 80, "durationS": 0.19, "gain": 0.64 },
-        { "wave": "noise", "durationS": 0.14, "gain": 0.6, "filter": { "type": "bandpass", "freq": 5200, "freqEnd": 700, "q": 2.5 } },
-        { "wave": "sine", "freq": 200, "freqEnd": 53, "durationS": 0.28, "gain": 0.73 },
-        { "wave": "sine", "freq": 1350, "freqEnd": 390, "delayS": 0.026, "durationS": 0.27, "gain": 0.13 }
-      ]]
+      "variants": [
+        [
+          {
+            "wave": "triangle",
+            "freq": 1080,
+            "freqEnd": 80,
+            "durationS": 0.19,
+            "gain": 0.64
+          },
+          {
+            "wave": "noise",
+            "durationS": 0.14,
+            "gain": 0.6,
+            "filter": {
+              "type": "bandpass",
+              "freq": 5200,
+              "freqEnd": 700,
+              "q": 2.5
+            }
+          },
+          {
+            "wave": "sine",
+            "freq": 200,
+            "freqEnd": 53,
+            "durationS": 0.28,
+            "gain": 0.73
+          },
+          {
+            "wave": "sine",
+            "freq": 1350,
+            "freqEnd": 390,
+            "delayS": 0.026,
+            "durationS": 0.27,
+            "gain": 0.13
+          }
+        ]
+      ]
     },
     "shot_crossbow": {
       "volume": 0.4,
@@ -11933,7 +12199,8 @@
     {
       "event": "damage_dealt",
       "when": {
-        "killed": true
+        "killed": true,
+        "tagsNone": ["#execute"]
       },
       "sound": "kill"
     },
@@ -11954,7 +12221,8 @@
     {
       "event": "damage_dealt",
       "when": {
-        "tagsAny": ["#melee", "#power"]
+        "tagsAny": ["#melee", "#power"],
+        "tagsNone": ["#execute"]
       },
       "sound": "hitLight"
     },
@@ -11995,6 +12263,14 @@
         "weapon": "revolver"
       },
       "sound": "shot_revolver"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "r90"
+      },
+      "sound": "shot_r90"
     },
     {
       "event": "weapon_fired",
@@ -12096,9 +12372,25 @@
       "event": "weapon_fired",
       "when": {
         "actorIsPlayer": true,
+        "weapon": "pm45"
+      },
+      "sound": "shot_pm45"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
         "weapon": "scatter"
       },
       "sound": "shot_scatter"
+    },
+    {
+      "event": "weapon_fired",
+      "when": {
+        "actorIsPlayer": true,
+        "weapon": "sg8"
+      },
+      "sound": "shot_sg8"
     },
     {
       "event": "weapon_fired",

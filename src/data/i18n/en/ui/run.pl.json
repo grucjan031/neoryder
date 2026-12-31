@@ -1,6 +1,7 @@
 {
   "titles": {
     "map": "Sector map",
+    "event": "Event",
     "room": "Room",
     "reward": "Choose an implant",
     "shop": "Shop",
@@ -12,10 +13,12 @@
     "elite": "Elite",
     "shop": "Shop",
     "rest": "Rest",
+    "event": "Event",
     "boss": "Boss"
   },
   "kickers": {
     "map": "Run · map",
+    "event": "Event · layer {n}",
     "room": "Run · node",
     "reward": "System · modification",
     "shop": "Black market · contract",
@@ -68,6 +71,7 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
+      "event": "!",
       "boss": "⬟"
     }
   },

@@ -1,0 +1,66 @@
+{
+  "id": "voiceInTheWire",
+  "title": "Głos w przewodzie",
+  "text": "Z rozdzielni wystaje wiązka przewodów i cicho nuci. Melodia zmienia się, kiedy wyciągasz rękę. Starsi mówią o tych, którzy słyszą miasto. Zwykle przy butelce i zwykle ze śmiechem.",
+  "choices": [
+    {
+      "id": "listen",
+      "label": "Dotknij i słuchaj",
+      "requires": {
+        "healthAbove": 0.3
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Świat gaśnie na jedno uderzenie serca. Kiedy wraca, coś w tobie dalej nuci.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": -0.2
+            },
+            {
+              "kind": "boon",
+              "id": "echoTouch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "label": "Odpowiedz tą samą melodią",
+      "requires": {
+        "tag": "#power",
+        "count": 2
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Przewody milkną, potem układają się w twojej dłoni w gotowy splot. Ktoś po drugiej stronie na to czekał.",
+          "effects": [
+            {
+              "kind": "implant",
+              "rarity": "epic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "label": "Wytnij miedź i sprzedaj",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Nucenie urywa się w pół taktu. Miedź to miedź.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 40
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

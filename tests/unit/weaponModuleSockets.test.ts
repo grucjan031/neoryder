@@ -26,6 +26,9 @@ const MODELS = [
   'revolver',
   'stunner',
   'emp_pistol',
+  'r90',
+  'pm45',
+  'sg8',
 ] as const;
 /** Tolerancja podstawy względem gniazda z GLB (m): 2 mm z B-Z6. */
 const SOCKET_TOLERANCE = 0.002;
@@ -74,8 +77,8 @@ const cases = MODELS.flatMap((model) =>
 );
 
 describe('dodatki na gniazdach GLB (socket_optic / socket_under / muzzle)', () => {
-  it('pokrywa 15 modeli i każdy ma gniazda optyki i podwieszenia', async () => {
-    expect(MODELS).toHaveLength(15);
+  it('pokrywa 18 modeli i każdy ma gniazda optyki i podwieszenia', async () => {
+    expect(MODELS).toHaveLength(18);
     for (const model of MODELS) {
       const scene = await load(model);
       for (const name of ['socket_optic', 'socket_under', 'muzzle'])

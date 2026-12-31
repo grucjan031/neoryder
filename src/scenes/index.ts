@@ -1,5 +1,6 @@
 import type { PerspectiveCamera, Scene as ThreeScene } from 'three';
 import type { GameContext } from '../core/context';
+import type { PhotoHost } from '../core/photo';
 import type { InputSnapshot } from '../core/input';
 
 export type CameraPose = Pick<PerspectiveCamera, 'position' | 'rotation'>;
@@ -11,7 +12,11 @@ export interface Scene {
   render(alpha: number, frameDt?: number, cameraOverride?: CameraPose): void;
   dispose(): void;
   query?(name: string): unknown;
+  /** Tryb foto: punkt startu i blokada ruchu kamery. Tylko odczyt świata. null = teraz niedostępny. */
+  photo?(): PhotoHost | null;
   reset?(): void;
+  /** Kończy zapisy przed wyjściem z menu pauzy; zmiana sceny przeładowuje stronę i by je przerwała. */
+  beforeLeave?(): Promise<unknown>;
 }
 export type SceneFactory = () => Scene;
 /** Pobiera chunk sceny i zwraca jej fabrykę; `main.ts` buduje scenę dopiero po rendererze i kamerze. */
@@ -24,6 +29,7 @@ export const scenes: Record<string, SceneLoader> = {
   'fire-test': () => import('./fireTest').then((m) => () => new m.FireTest()),
   'scientist-test': () =>
     import('./scientistTest').then((m) => () => m.createScientistTest()),
+  rematch: () => import('./rematch').then((m) => () => new m.RematchScene()),
   'ragdoll-test': () =>
     import('./ragdollTest').then((m) => () => new m.RagdollTest()),
   'map-audit': () =>
@@ -101,6 +107,8 @@ export const scenes: Record<string, SceneLoader> = {
   'grab-test': () => import('./grabTest').then((m) => () => new m.GrabTest()),
   'elevator-test': () =>
     import('./elevatorTest').then((m) => () => new m.ElevatorTest()),
+  'trait-test': () =>
+    import('./traitTest').then((m) => () => new m.TraitTest()),
   'room-test': () => import('./roomTest').then((m) => () => m.createRoomTest()),
   'stealth-test': () =>
     import('./stealthTest').then((m) => () => new m.StealthTest()),

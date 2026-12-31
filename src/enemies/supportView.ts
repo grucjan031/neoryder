@@ -27,7 +27,7 @@ const emitterAt = new Vector3(0, 1.62, -0.34);
 const antennaAt = new Vector3(0.12, 2.12, -0.3);
 
 /** Półprzezroczysta kopuła z jasną krawędzią (Fresnel), błysk przy trafieniu. */
-function fresnelMaterial(color: number, rim: number): ShaderMaterial {
+export function fresnelMaterial(color: number, rim: number): ShaderMaterial {
   return new ShaderMaterial({
     uniforms: {
       color: { value: new Color(color) },

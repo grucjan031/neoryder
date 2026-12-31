@@ -1,0 +1,76 @@
+{
+  "id": "underpassShrine",
+  "title": "Znicze pod wiaduktem",
+  "text": "Setki lampek i zdjęcia przyklejone taśmą do filaru. Pod każdym imię i data z tego roku. W blaszanym pudełku leżą drobne na nowe świece.",
+  "choices": [
+    {
+      "id": "light",
+      "label": "Zapal lampkę i usiądź na chwilę",
+      "requires": {
+        "credits": 10
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Przez kilka minut nikt cię nie szuka. Oddech wraca do normy.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -10
+            },
+            {
+              "kind": "health",
+              "fraction": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offering",
+      "label": "Zostaw implant dla potrzebujących",
+      "requires": {
+        "implants": 1
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Starszy mężczyzna przy filarze kiwa głową. Wieczorem cała ulica będzie wiedzieć, kto to był.",
+          "effects": [
+            {
+              "kind": "loseImplant"
+            },
+            {
+              "kind": "boon",
+              "id": "streetFavor"
+            },
+            {
+              "kind": "credits",
+              "amount": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steal",
+      "label": "Opróżnij pudełko",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Ktoś na schodach wszystko widział. W tej dzielnicy takie rzeczy rozchodzą się szybciej niż patrole.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 80
+            },
+            {
+              "kind": "boon",
+              "id": "badName"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

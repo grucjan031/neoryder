@@ -8,7 +8,14 @@ import type { RoomDefinition } from '../world/roomSchema';
 import type { SectorDefinition } from '../world/sectorSchema';
 import type { WavesDefinition } from '../world/waves';
 
-export const NODE_TYPES = ['combat', 'elite', 'shop', 'rest', 'boss'] as const;
+export const NODE_TYPES = [
+  'combat',
+  'elite',
+  'shop',
+  'rest',
+  'event',
+  'boss',
+] as const;
 export type NodeType = (typeof NODE_TYPES)[number];
 
 export interface MapNode {
@@ -38,6 +45,10 @@ export interface RunDamageStats {
 }
 
 export interface RunState {
+  /** Rozstrzygnięte zdarzenia i aktywne skutki, bez powtórzeń. */
+  events?: string[];
+  boons?: string[];
+  nextFight?: { budgetMult: number; creditsMult: number; rarityUp: boolean };
   modeId?: ModeId;
   missionId?: string;
   objectives?: Record<string, 'pending' | 'active' | 'done'>;
@@ -87,6 +98,8 @@ export interface RunState {
 
 /** Przyrosty liczników i spełnione flagi osiągnięć z jednego runu (S4b-01). */
 export interface RunAchievementProgress {
+  /** Spotkania i zabójstwa do bestiariusza z tego runu (zbiera je ten sam tracker). */
+  bestiary?: Record<string, number>;
   counters: Record<string, number>;
   /** Id osiągnięć-flag spełnionych w runie. */
   flags: string[];
@@ -125,5 +138,6 @@ export interface RoomPlanner {
     rng: Rng,
     /** F4-05: Poziom zagrożenia z RunState (mnożnik budżetu); domyślnie 0 = F3. */
     threatLevel?: number,
+    forcedTrait?: string,
   ): WavesDefinition;
 }

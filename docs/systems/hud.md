@@ -593,3 +593,17 @@ test jsdom `splash.test.ts` sprawdza rotację zegarem pozorowanym.
 ## Celownik broni
 
 HUD otrzymuje bieżący półkąt symulacji w stopniach. Odległość ramion skaluje weapons.crosshairPxPerDeg. Przy zabójstwie znacznik rośnie. Krótki ton interfejsu sygnalizuje trafienie w głowę, słaby punkt lub krytyk z talentu.
+
+## Raport po śmierci
+
+`src/ui/deathReport.ts` pokazuje paski źródeł, różę czterech kierunków, linię zdrowia z ostatnich
+8 s z zaznaczonym ostatnim ciosem i radę. Grafiki są ukryte przed czytnikiem ekranu, który dostaje
+tę samą treść jako jeden akapit. Raport nie ma przycisków i nie przejmuje fokusu.
+
+- Ekran śmierci HUD (areny): raport zastępuje przyczynę i wskazówkę (ostatni cios i rada są w nim); fokus zostaje na
+  „Jeszcze raz”.
+- Misja z samoczynnym odrodzeniem (`respawnReport`): panel z lewej strony na
+  `tuning.damageLog.respawnPanelS` sekund, bez wstrzymywania gry.
+- Koniec runu i strefa nieskończona: `appendDeathReport` w kolumnie podsumowania.
+
+Przy pustym dzienniku zostaje dotychczasowa przyczyna i wskazówka.

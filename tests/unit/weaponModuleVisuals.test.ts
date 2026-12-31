@@ -213,6 +213,9 @@ describe('elementy modułów na modelach GLB', () => {
     'cluster_launcher',
     'mag_crossbow',
     'beam',
+    'sg8',
+    'pm45',
+    'r90',
   ])(
     '%s: kształty wszystkich modułów, położenie, usunięcie i zwolnienie zasobów',
     async (name) => {

@@ -1,0 +1,73 @@
+{
+  "title": "Bestiariusz",
+  "hint": "Album wrogów: modele, zachowania i sposoby walki",
+  "loadError": "Nie udało się wczytać bestiariusza. Odśwież stronę.",
+  "paths": { "menu": "Menu główne", "hub": "Kryjówka · Ściana trofeów" },
+  "progress": "Poznani {done}/{total}",
+  "familyCount": "{done}/{total}",
+  "unknown": "???",
+  "unknownLine": "Nie spotkałeś jeszcze tego wroga. Pojawi się w albumie, gdy stanie ci na drodze.",
+  "new": "Nowe",
+  "close": "Wróć",
+  "family": "Rodzina",
+  "pick": "Wybierz wroga",
+  "states": {
+    "unknown": "Nieznany",
+    "met": "Spotkany",
+    "identified": "Rozpoznany",
+    "studied": "Zbadany"
+  },
+  "ranks": { "normal": "", "elite": "Elita", "boss": "Boss" },
+  "next": {
+    "met": "Pokonani: {kills}. Do kontry i słabości: {left}.",
+    "identified": "Pokonani: {kills}. Do pełnego zbadania: {left}.",
+    "studied": "Pokonani: {kills}. Wpis kompletny."
+  },
+  "sections": {
+    "line": "Zachowanie",
+    "counter": "Jak walczyć",
+    "weak": "Słabości",
+    "resist": "Odporności",
+    "lore": "Zapiski Iskry",
+    "numbers": "Pomiary"
+  },
+  "locked": {
+    "counter": "Kontra i słabości po pokonaniu: {target}.",
+    "lore": "Zapiski i pomiary po pokonaniu: {target}."
+  },
+  "none": "Brak",
+  "numbers": {
+    "health": "Zdrowie",
+    "damage": "Obrażenia",
+    "speed": "Prędkość",
+    "speedValue": "{value} m/s"
+  },
+  "traits": {
+    "head": "Głowa",
+    "body": "Korpus i nogi",
+    "melee": "Ostrze",
+    "ranged": "Broń palna",
+    "back": "Plecak",
+    "radiators": "Chłodnice na plecach",
+    "shield": "Tarcza z przodu",
+    "deflect": "Odbija pociski",
+    "knockback": "Ledwie się cofa",
+    "noGrab": "Nie da się chwycić",
+    "grab": "Można chwycić",
+    "emp": "EMP"
+  },
+  "preview": {
+    "label": "Model wroga: {name}",
+    "unknownLabel": "Sylwetka nieznanego wroga",
+    "scale": "Obok: człowiek 1,8 m",
+    "rotate": "Obracaj myszą lub prawą gałką",
+    "unavailable": "Podgląd 3D niedostępny w tej przeglądarce."
+  },
+  "tabs": {
+    "label": "Ściana trofeów",
+    "trophies": "Trofea",
+    "bestiary": "Bestiariusz"
+  },
+  "summary": "Każdy spotkany wróg trafia do albumu. Pokonuj go, aby poznać kontrę, słabości i zapiski Iskry.",
+  "open": "Otwórz album"
+}

@@ -38,7 +38,7 @@ describe('Ekonomia warsztatu R28', () => {
     expect(sim.rows.filter((x) => x.session === 'side')).toHaveLength(6);
     // Z ostrzami żywiołów i dwoma rdzeniami ostrza, które odsłaniają w warsztacie.
     // Łuk i cztery dedykowane moduły powiększają ofertę o pięć pozycji.
-    expect(sim.total).toBe(132);
+    expect(sim.total).toBe(135);
     expect(sim.missing).toEqual([]);
     expect(sim.marks.path).toBeGreaterThanOrEqual(sim.marks.drone!);
     expect(sim.marks.all).toBeGreaterThanOrEqual(sim.marks.half!);

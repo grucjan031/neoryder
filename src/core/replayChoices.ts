@@ -3,6 +3,7 @@ const id = z.string().max(256);
 const optionalId = id.nullish().transform((v) => v ?? undefined);
 export const choiceSchemas = {
   selectNode: z.tuple([id]),
+  chooseEvent: z.tuple([id]),
   buy: z.tuple([id]),
   reroll: z.tuple([id]),
   next: z.tuple([]),

@@ -1,6 +1,7 @@
 {
   "titles": {
     "map": "Mapa sektora",
+    "event": "Zdarzenie",
     "room": "Pokój",
     "reward": "Wybierz implant",
     "shop": "Sklep",
@@ -12,10 +13,12 @@
     "elite": "Elita",
     "shop": "Sklep",
     "rest": "Odpoczynek",
+    "event": "Zdarzenie",
     "boss": "Boss"
   },
   "kickers": {
     "map": "Run · mapa",
+    "event": "Zdarzenie · warstwa {n}",
     "room": "Run · węzeł",
     "reward": "System · modyfikacja",
     "shop": "Czarny rynek · kontrakt",
@@ -68,6 +71,7 @@
       "elite": "◆",
       "shop": "¤",
       "rest": "+",
+      "event": "!",
       "boss": "⬟"
     }
   },

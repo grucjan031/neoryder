@@ -2,7 +2,10 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { loadoutDefinitions } from '../../src/progression/loadout';
 import { HtmlRunScreens } from '../../src/ui/runScreens';
+import { runEvents } from '../../src/world/runEventSchema';
+import { navigationCandidates } from '../../src/ui/padNavigation';
 import { ReplayChoices } from '../../src/core/replayChoices';
+import { Input } from '../../src/core/input';
 import type { RunScreenView } from '../../src/ui/runScreens';
 
 const active = new Set<HtmlRunScreens>();
@@ -43,6 +46,119 @@ afterEach(() => {
   for (const screens of active) screens.dispose();
   active.clear();
   document.body.replaceChildren();
+});
+
+it('zdarzenie blokuje płatne opcje dla myszy, klawiatury i pada, a po wyborze pokazuje wynik', () => {
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const definition = runEvents.find((e) => e.id === 'alleyTable')!;
+  const event = { definition, maxHp: 100 };
+  const chooseEvent = vi.fn();
+  const next = vi.fn();
+  const actions = { chooseEvent, next, selectNode() {}, menu() {} };
+  const state = { ...view.state, visited: ['L1N1'], currentNodeId: 'L1N1' };
+  const show = () =>
+    screens.show({ ...view, state, screen: 'event', event }, actions);
+  screens.show(view, { ...actions, selectNode: show });
+  const key = (code: string) =>
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { code, cancelable: true }),
+    );
+  key('Digit1');
+  const panel = document.querySelector<HTMLElement>('.run-event')!;
+  const blocked = panel.querySelector<HTMLButtonElement>(
+    '[data-choice="small"]',
+  )!;
+  expect(blocked.getAttribute('aria-disabled')).toBe('true');
+  expect(blocked.textContent).toContain('Potrzeba 40 kredytów');
+  expect(
+    [...blocked.querySelectorAll('strong')].map((n) => n.textContent),
+  ).toEqual(['50%', '50%']);
+  expect(blocked.textContent).toContain('−40 kredytów');
+  expect(blocked.textContent).toContain('+55 kredytów');
+  expect(navigationCandidates(panel)).toEqual([
+    panel.querySelector('[data-choice="leave"]'),
+  ]);
+  blocked.click();
+  key('Digit1');
+  key('Digit2');
+  expect(chooseEvent).not.toHaveBeenCalled();
+  key('Digit3');
+  key('Enter');
+  expect(chooseEvent.mock.calls).toEqual([['leave'], ['leave']]);
+  screens.show(
+    {
+      ...view,
+      state,
+      screen: 'event',
+      event: {
+        ...event,
+        result: {
+          text: 'Wynik',
+          effects: [{ kind: 'health', fraction: 0.4, amountApplied: 7 }],
+        },
+      },
+    },
+    actions,
+  );
+  expect(document.querySelector('[data-choice]')).toBeNull();
+  expect(document.querySelector('.run-event__result')?.textContent).toContain(
+    '+7 zdrowia',
+  );
+  key('Enter');
+  expect(next).toHaveBeenCalledOnce();
+});
+
+it('cyfra przypisana też do broni wybiera nagrodę i opcję zdarzenia', () => {
+  const input = new Input(document.createElement('canvas'));
+  const screens = new HtmlRunScreens();
+  active.add(screens);
+  const press = () => {
+    const event = new KeyboardEvent('keydown', {
+      code: 'Digit1',
+      cancelable: true,
+    });
+    window.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+  };
+  try {
+    const chooseReward = vi.fn();
+    const chooseEvent = vi.fn();
+    const base = { selectNode() {}, next() {}, menu() {} };
+    screens.show(
+      {
+        ...view,
+        screen: 'reward',
+        offers: [{ id: 'capacitor', label: 'A', description: 'B' }],
+      },
+      { ...base, chooseReward },
+    );
+    press();
+    expect(chooseReward).toHaveBeenCalledOnce();
+    const definition = runEvents.find((e) => e.id === 'evidenceRoom')!;
+    const state = { ...view.state, visited: ['L1N1'], currentNodeId: 'L1N1' };
+    screens.show(view, {
+      ...base,
+      selectNode: () =>
+        screens.show(
+          {
+            ...view,
+            state,
+            screen: 'event',
+            event: { definition, maxHp: 100 },
+          },
+          { ...base, chooseEvent },
+        ),
+    });
+    // To samo wciśnięcie otwiera zdarzenie, ale nie wybiera w nim opcji.
+    press();
+    expect(document.querySelector('.run-event')).not.toBeNull();
+    expect(chooseEvent).not.toHaveBeenCalled();
+    press();
+    expect(chooseEvent.mock.calls).toEqual([[definition.choices[0]!.id]]);
+  } finally {
+    input.dispose();
+  }
 });
 
 it('obsługuje mysz, 1/2/3 i Enter, także dla czwartego węzła', () => {

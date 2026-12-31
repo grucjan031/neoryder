@@ -38,7 +38,12 @@ const HURRY = 'hurry';
 /** Liczba tokenów typowego pokoju walki dziś (`src/data/rooms/*.json`). */
 export const REFERENCE_TOKENS = { melee: 3, shot: 2 } as const;
 
-export interface EnemyManagerOptions {
+import {
+  TraitSystem,
+  traitModifiers,
+  type TraitHooks,
+} from './traits/traitSystem';
+export interface EnemyManagerOptions extends TraitHooks {
   /** Symulacja porównawcza sprzed wprowadzenia taktyki oddziału. */
   squadTactics?: boolean;
   difficulty?: DifficultyId;
@@ -57,6 +62,7 @@ export interface EnemyManagerOptions {
 }
 
 export interface SpawnOptions {
+  traits?: string[];
   /** Stanowisko stałe zamiast podwozia (pole `mounted` spotkania lub straży). */
   mounted?: boolean;
   /** Początkowy kierunek patrzenia (rad). */
@@ -64,6 +70,7 @@ export interface SpawnOptions {
 }
 
 export class EnemyManager {
+  readonly traits: TraitSystem;
   readonly medicFog: MedicFog;
   readonly ordnance: OrdnanceSystem;
   readonly support: SupportHub;
@@ -198,6 +205,7 @@ export class EnemyManager {
       ...(options.spawnPoints ? { spawnPoints: options.spawnPoints } : {}),
       ...(this.director ? { director: this.director } : {}),
     };
+    this.traits = new TraitSystem(ctx.bus, this.deps, options);
     if (this.director && options.squadTactics !== false) {
       const squad = new SquadTactics(
         ctx.tuning.enemies,
@@ -371,6 +379,14 @@ export class EnemyManager {
         ...localDeps,
         spawnModifiers: [...this.difficultyMods, ...this.bossSpawnModifiers],
       };
+    if (options.traits)
+      localDeps = {
+        ...localDeps,
+        spawnModifiers: [
+          ...(localDeps.spawnModifiers ?? []),
+          ...traitModifiers(options.traits),
+        ],
+      };
     const enemy = createEnemy({ ...this.ctx, rng }, localDeps, id, position);
     if (options.yaw !== undefined)
       enemy.current.yaw = enemy.previous.yaw = options.yaw;
@@ -389,12 +405,15 @@ export class EnemyManager {
       );
     this.nearby = undefined;
     this.enemies.push(enemy);
+    if (options.traits) this.traits.spawn(enemy, options.traits);
     this.director?.squad?.spawn(enemy);
+    this.ctx.bus.emit('enemy_spawned', { id: enemy.id, enemyId: id });
     return enemy;
   }
   step(dt: number, navigation?: ArenaNavigation): void {
     this.medicFog.step(dt);
     if (this.frozen) return;
+    this.traits.step(dt, this.enemies);
     this.ordnance.step(dt);
     this.control.step(dt);
     this.stealth?.step(dt);
@@ -464,6 +483,7 @@ export class EnemyManager {
     for (const enemy of this.enemies) enemy.syncControlled?.();
   }
   despawnAll(): void {
+    this.traits.clear();
     this.medicFog.clear();
     this.ordnance.clear();
     this.support.clear();
@@ -484,6 +504,7 @@ export class EnemyManager {
     this.batch.dispose();
     this.despawnAll();
     this.ordnance.dispose();
+    this.traits.dispose();
     this.support.dispose();
     this.control.dispose();
     this.director?.dispose();

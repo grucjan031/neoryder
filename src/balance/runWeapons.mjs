@@ -35,10 +35,19 @@ await withBalanceModule(
     measure,
     violations,
   }) => {
-    const results = guns.map((g) => measure(g));
+    // Dystans poza zasięgiem pocisku (Krosno na 55 m) zostaje w tabeli jako „—”.
+    const results = guns.map((g) => {
+      const reachM = g.projectileSpeed * g.projectileLifetimeS;
+      const cases = scenarios.filter((s) => s.d <= reachM);
+      const row = measure(g, undefined, undefined, cases);
+      return {
+        ...row,
+        cells: scenarios.map((s) => row.cells[cases.indexOf(s)] ?? null),
+      };
+    });
     const errors = violations(results);
     const error = Math.max(
-      ...results.flatMap((r) => r.cells.map((c) => c.error)),
+      ...results.flatMap((r) => r.cells.map((c) => c?.error ?? 0)),
     );
     const verdict =
       'Bramka R28-B — ' + (errors.length ? 'NIEZALICZONA' : 'ZALICZONA');
@@ -67,7 +76,7 @@ await withBalanceModule(
         100 * m.compensation +
         '%, poziomu 0%. W krokach bez strzału odchylenie wraca po prostej z prędkością recoverDegPerS. Model rozszerza powrót również na trzymany spust i obie osie. Przy małym odrzucie celownik może w pełni wrócić między strzałami. Bez aktywnego chłodzenia. Limit ' +
         m.maxSeconds +
-        ' s przerywa pomiar błędem.',
+        ' s przerywa pomiar błędem. „—” oznacza dystans poza zasięgiem pocisku.',
       '',
       'Kolejno ' +
         m.pack +
@@ -93,13 +102,14 @@ await withBalanceModule(
             (r.g.name ?? r.g.id) +
             ' | ' +
             r.cells
-              .map(
-                (c) =>
-                  c.ttk.toFixed(3) +
-                  ' / ' +
-                  (100 * c.hit).toFixed(1) +
-                  '% / ' +
-                  c.locks.toFixed(2),
+              .map((c) =>
+                c
+                  ? c.ttk.toFixed(3) +
+                    ' / ' +
+                    (100 * c.hit).toFixed(1) +
+                    '% / ' +
+                    c.locks.toFixed(2)
+                  : '—',
               )
               .join(' | ') +
             ' |',

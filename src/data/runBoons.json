@@ -1,0 +1,96 @@
+{
+  "boons": [
+    {
+      "id": "streetFavor",
+      "name": "Wdzięczność ulicy",
+      "tone": "good",
+      "modifiers": [
+        {
+          "stat": "maxHealth",
+          "type": "flat",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "scarTissue",
+      "name": "Blizna z gabinetu",
+      "tone": "mixed",
+      "modifiers": [
+        {
+          "stat": "damage",
+          "type": "percent",
+          "value": 0.12
+        },
+        {
+          "stat": "maxHealth",
+          "type": "flat",
+          "value": -15
+        }
+      ]
+    },
+    {
+      "id": "echoTouch",
+      "name": "Echo w dłoniach",
+      "tone": "good",
+      "modifiers": [
+        {
+          "stat": "maxEnergy",
+          "type": "flat",
+          "value": 15
+        },
+        {
+          "stat": "energyRegen",
+          "type": "percent",
+          "value": 0.12
+        }
+      ]
+    },
+    {
+      "id": "adrenaline",
+      "name": "Ampułka bez nazwy",
+      "tone": "mixed",
+      "modifiers": [
+        {
+          "stat": "moveSpeed",
+          "type": "percent",
+          "value": 0.07
+        },
+        {
+          "stat": "attackSpeed",
+          "type": "percent",
+          "value": 0.06
+        },
+        {
+          "stat": "damageTaken",
+          "type": "percent",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "id": "tunedServos",
+      "name": "Lekcja z dachu",
+      "tone": "good",
+      "modifiers": [
+        {
+          "stat": "attackSpeed",
+          "type": "percent",
+          "value": 0.08
+        }
+      ]
+    },
+    {
+      "id": "badName",
+      "name": "Złe imię",
+      "tone": "bad",
+      "modifiers": [
+        {
+          "stat": "damageTaken",
+          "type": "percent",
+          "value": 0.06
+        }
+      ]
+    }
+  ]
+}

@@ -43,10 +43,11 @@ test('escort-test: uwolnienie, marsz po nawigacji i ewakuacja więźnia', async 
   test.setTimeout(6 * SIM_TIMEOUT);
   const errors: string[] = [];
   await open(page, 'escort-test', errors);
-  expect(await query<EscortState>(page, 'escort')).toMatchObject({
-    state: 'waiting',
-  });
+  const start = await query<EscortState>(page, 'escort');
+  expect(start).toMatchObject({ state: 'waiting' });
   await command(page, 'god');
+  // Gracz startuje dalej niż smycz więźnia: bez podejścia uwolniony od razu czeka.
+  await command(page, `tp ${start.position.x + 4} ${start.position.z}`);
   await command(page, 'escort free');
   await expect
     .poll(async () => (await query<EscortState>(page, 'escort')).state)

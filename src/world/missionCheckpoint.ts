@@ -1,5 +1,6 @@
 import { runGearSchema } from '../progression/gearSchema';
 import { z } from 'zod';
+import { bestiaryTallySchema } from '../progression/bestiarySchema';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { squadStateSchema } from '../allies/roster';
 import { echoChargeSchema } from '../progression/coreDefinitions';
@@ -7,6 +8,8 @@ import { perkCountersSchema } from '../progression/perks/counters';
 import { savedLoadoutSchema } from '../progression/loadout';
 
 export const missionCheckpointSchema = z.object({
+  /** Bestiariusz: spotkania i zabójstwa z tego podejścia, jeszcze nierozliczone. */
+  bestiary: bestiaryTallySchema.optional().catch(undefined),
   attemptId: z.string().min(1),
   missionId: z.string().min(1),
   levelId: z.string().min(1),

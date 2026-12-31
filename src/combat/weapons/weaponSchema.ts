@@ -181,6 +181,11 @@ const projectileFields = {
   /** System broni B: mnożnik rozrzutu z biodra w ruchu (bieg/skok mnożą dalej wg tuningu). */
   moveSpreadScale: z.number().finite().min(1).optional(),
   /**
+   * Mnożnik rozrzutu z biodra w sprincie (i ślizgu z wciśniętym sprintem); zastępuje
+   * `tuning.weapons.sprintSpreadScale`. 1 = broń bez kary za bieg.
+   */
+  sprintSpreadScale: z.number().finite().min(1).optional(),
+  /**
    * System broni B: tryb serii — jedno wciśnięcie spustu (przy `automatic: false`) oddaje
    * `count` strzałów z tempem `rateHz`; `fireRateHz` to wtedy tempo między seriami.
    */

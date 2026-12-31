@@ -62,11 +62,13 @@ describe('pokoje F3: format, loader i układ', () => {
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f'])
       for (const layer of generateSectorMap(kuroganeSector, seed).layers)
         for (const node of layer) used.add(node.type);
-    // Sklep i odpoczynek to same ekrany, więc nie mają map.
+    expect(used.has('event')).toBe(true);
+    // Zdarzenie, sklep i odpoczynek to same ekrany, więc nie mają map.
+    expect(pools.event).toBeUndefined();
     expect(pools.shop).toBeUndefined();
     expect(pools.rest).toBeUndefined();
     for (const id of pools.elite ?? []) expect(pools.combat).toContain(id);
-    for (const type of ['shop', 'rest']) used.delete(type);
+    for (const type of ['shop', 'rest', 'event']) used.delete(type);
     for (const type of used)
       expect(pools[type as keyof typeof pools]?.length, type).toBeGreaterThan(
         0,

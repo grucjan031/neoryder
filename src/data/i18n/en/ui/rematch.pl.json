@@ -1,0 +1,71 @@
+{
+  "title": "Rematches",
+  "description": "Six boss fights back to back, on the clock. Between fights you recover some health and pick an implant. Death ends the attempt.",
+  "locked": "Finish a run first (the “First Victory” badge)",
+  "tierHeading": "Tier",
+  "tier": "Tier {n}",
+  "tierLocked": "Clear tier {n} to unlock",
+  "tiers": {
+    "1": "Bosses as they appear in a run at threat 3.",
+    "2": "Every boss fights differently than in a run: each has a named twist.",
+    "3": "Twists, shorter gaps between attacks and the final attack one phase early."
+  },
+  "recommendedLevel": "Recommended character level: {n}",
+  "bestTime": "Best time",
+  "noTime": "No completed attempt",
+  "bestBosses": "Furthest: {n}/6",
+  "reward": "First clear reward: {n} NOX",
+  "rewardClaimed": "Reward claimed",
+  "conditionHeading": "Fight condition",
+  "conditionCount": "cleared {n}/{all}",
+  "conditionNone": "No condition",
+  "conditionHint": "Make the whole attempt harder or simply different.",
+  "conditionNoRecord": "This attempt does not count towards the best time or tiers.",
+  "conditionReward": "First clear: {n} NOX.",
+  "conditionClaimed": "Already cleared.",
+  "conditionMarked": "New condition cleared: {name}",
+  "conditionAgain": "Condition “{name}” was already cleared",
+  "start": "Start rematches",
+  "counter": "Rematch {n}/6",
+  "loading": "Loading arena",
+  "summaryWin": "All bosses defeated",
+  "summaryDeath": "Attempt over",
+  "defeated": "Bosses defeated: {n}/6",
+  "firstRecord": "First record",
+  "newRecord": "New record · previous {time}",
+  "record": "Record · {time}",
+  "gained": "Reward: +{n} NOX",
+  "practice": "Practice attempt: the result and reward are not saved.",
+  "saving": "Saving result…",
+  "saveError": "Could not save the result.",
+  "saveRetry": "Retry save",
+  "loadError": "Could not load the fight.",
+  "retry": "Try again",
+  "back": "Back",
+  "twists": {
+    "scrapMech": {
+      "name": "Open Hangar",
+      "description": "A drone swarm from the very start: shoot down what flies first, then hit the mech."
+    },
+    "paragon": {
+      "name": "Two Heights",
+      "description": "Lasers at two heights in every phase: jump the low one, duck under the high one."
+    },
+    "goliat": {
+      "name": "Battering Ram",
+      "description": "Charges again and again: stand in front of a wall and step aside at the last moment."
+    },
+    "infernex": {
+      "name": "Scorched Earth",
+      "description": "Fire from charges and leaps lingers: keep track of where the floor is still clear."
+    },
+    "kane": {
+      "name": "Iron Guard",
+      "description": "Deflects almost every shot from the front: parry, flank him and strike after his combos."
+    },
+    "twin": {
+      "name": "Inseparable",
+      "description": "Splits from the start: destroy the half before it returns and heals him."
+    }
+  }
+}

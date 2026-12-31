@@ -1,0 +1,16 @@
+{
+  "id": "selfRepair",
+  "name": "Samonaprawa",
+  "description": "Po 3 s bez trafień odzyskuje 3% zdrowia na sekundę do 70%.",
+  "glyph": "✚",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.25,
+  "healthMult": 1,
+  "effect": {
+    "kind": "selfRepair",
+    "delayS": 3,
+    "rate": 0.03,
+    "cap": 0.7
+  }
+}

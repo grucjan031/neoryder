@@ -45,6 +45,30 @@ export const tuning = {
     waitS: 100,
   },
   replay: { checksumEveryS: 1 },
+  photo: {
+    moveSpeedMps: 3,
+    fastMultiplier: 3,
+    moveSmoothing: 10,
+    rangeM: 12,
+    radiusM: 0.3,
+    lookSmoothing: 18,
+    mouseRadPerPx: 0.0025,
+    padLookRadPerS: 2,
+    maxPitchDeg: 89,
+    minFovDeg: 20,
+    maxFovDeg: 100,
+    wheelFovDeg: 4,
+    padFovDegPerS: 35,
+    fovSmoothing: 12,
+    maxRollDeg: 45,
+    rollDegPerS: 30,
+    maxFrameS: 0.1,
+    levelMinPct: 50,
+    levelMaxPct: 150,
+    saturationMaxPct: 200,
+    flashMs: 260,
+    toastMs: 2600,
+  },
   range: {
     windowS: 5,
     minSpanS: 0.5,
@@ -1830,6 +1854,20 @@ export const tuning = {
   },
   /** Ostrze plazmowe (#07). Fazy ciosu w s; obrażenia i zasięg w src/data/blades/plasmaBlade.json. */
   melee: {
+    executeStyles: {
+      pierce: { contactS: 0.07, holdS: 0.14, durationS: 0.46 },
+      cleave: { contactS: 0.06, holdS: 0.05, durationS: 0.36 },
+      behead: { contactS: 0.07, holdS: 0.05, durationS: 0.38 },
+      plunge: { contactS: 0.11, holdS: 0.16, durationS: 0.54 },
+      rip: { contactS: 0.07, holdS: 0.06, durationS: 0.38 },
+      scissors: { contactS: 0.08, holdS: 0.1, durationS: 0.42 },
+      whirl: { contactS: 0.08, holdS: 0.18, durationS: 0.52 },
+    },
+    executePushM: 0.1,
+    executePitchDeg: 2.5,
+    executeRollDeg: 1.7,
+    executeTurnDeg: 25,
+    executeReplayS: 1.6,
     executeHpFrac: 0.25,
     executeHpFracElite: 0.15,
     executeRangeM: 2.8,
@@ -2377,6 +2415,17 @@ export const tuning = {
     playerInvulnMs: 250,
     respawnS: 1.5,
   },
+  /** Raport po śmierci (`src/combat/damage/damageLog.ts`). */
+  damageLog: {
+    /** Ile sekund czasu symulacji przed śmiercią obejmuje raport. */
+    windowS: 8,
+    /** Pojemność bufora wpisów; odczytywana przy tworzeniu dziennika. */
+    capacity: 256,
+    /** Kolejne tiki z tego samego źródła w tym odstępie łączą się w jeden wpis. */
+    mergeS: 0.1,
+    /** Jak długo po odrodzeniu w misji zostaje panel raportu. */
+    respawnPanelS: 7,
+  },
   hazards: {
     flood: { warnS: 3, riseS: 0.6, damagePerS: 12 },
     electricTickS: 0.5,
@@ -2599,6 +2648,13 @@ export const tuning = {
     },
   },
   enemies: {
+    traits: {
+      pulseHz: 0.6,
+      riseS: 0.5,
+      lineWidthM: 0.025,
+      rimBoost: 0.7,
+      pulseAmount: 0.3,
+    },
     /**
      * Podwozia wieżyczek jezdnych (src/enemies/wheelDrive.ts); prędkości, dystanse i progi terenu są w danych
      * wroga (`drive`). `reverseM`/`reverseRad` kiedy cofa zamiast zawracać, `pivotRad` od tej odchyłki skręca
@@ -3440,6 +3496,10 @@ export const tuning = {
     hitFlashStarSizeM: 0.55,
     /** Gwiazda trafienia bliżej kamery niż tyle metrów nie jest rysowana (zasłaniałaby ekran). */
     hitFlashCameraMinM: 1,
+    executeSplitMin: 2.2,
+    executeSplitMax: 3.4,
+    executeForward: 0.85,
+    executeTraceS: 0.12,
     killFlashS: 0.34,
     killFlashCoreM: 0.55,
     killFlashRingM: 1.7,
@@ -3620,6 +3680,7 @@ export const tuning = {
   },
   /** Pętla runu (F3): czasy przejść między ekranami i pokojami (s). */
   run: {
+    traitCredits: 12,
     emptyBreakCapS: 1.5,
     transitionS: 0.6,
     fadeS: 0.35,
@@ -4477,6 +4538,29 @@ export const tuning = {
       markerHeightM: 10,
       stopPostHeightM: 4,
     },
+  },
+  /** Duch najlepszej próby w trybie „Na czas”. */
+  ghost: {
+    /** Po tym czasie próby nagrywanie ustaje (s). */
+    limitS: 900,
+    /** Przesunięcie w jednym kroku uznawane za skok pozycji (m). */
+    breakStepM: 1.5,
+    runMinMps: 0.8,
+    /** Czas widoczności różnicy po celu (s). */
+    splitShowS: 2.5,
+    color: '#36dce7',
+    opacity: 0.55,
+    /** Zanikanie przy kamerze: pełny od `fadeFarM`, niewidoczny od `fadeNearM`. */
+    fadeFarM: 2,
+    fadeNearM: 0.9,
+    scanLineM: 0.07,
+    blendS: 0.15,
+    trailS: 0.8,
+    trailWidthM: 0.34,
+    dissolveS: 1.2,
+    fakeSpeedMps: 7,
+    /** Przewaga ducha z komendy `ghost fake` (s). */
+    fakeLeadS: 1,
   },
 };
 export type Tuning = typeof tuning;

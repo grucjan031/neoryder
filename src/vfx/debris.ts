@@ -12,6 +12,13 @@ export interface DebrisBurst {
   count: number;
   size: number;
   spread?: number;
+  split?: {
+    radialAxis?: Vec3;
+    normal: Vec3;
+    point: Vec3;
+    min: number;
+    max: number;
+  };
   bounds?: { halfX: number; halfY: number; halfZ: number };
   /**
    * Barwa odłamka: 0 = czerwień wroga, 1 = magenta Rezonansu (zabicie mocą),
@@ -37,6 +44,7 @@ export interface DebrisWallHit {
 }
 /** Kosmetyczny błysk walki: trafienie (błysk sylwetki) albo zabicie (rozbłysk rozpadu). */
 export interface CombatFlash {
+  trace?: { axis: Vec3; color: string };
   kind: 'hit' | 'kill';
   /** Środek bryły wroga. */
   origin: Vec3;
@@ -144,6 +152,7 @@ export class DebrisSystem {
 
   /** Rejestruje błysk walki (czysto kosmetyczny, nie zużywa puli odłamków). */
   flash(spec: {
+    trace?: CombatFlash['trace'];
     kind: 'hit' | 'kill';
     origin: Vec3;
     point?: Vec3 | null;
@@ -165,6 +174,7 @@ export class DebrisSystem {
       slot = this.flashes[this.flashCursor]!;
       this.flashCursor = (this.flashCursor + 1) % FLASH_SLOTS;
     }
+    slot.trace = spec.trace;
     slot.kind = spec.kind;
     Object.assign(slot.origin, spec.origin);
     slot.point = spec.point ? Object.assign(slot.pointBuf, spec.point) : null;
@@ -241,6 +251,13 @@ export class DebrisSystem {
         fragment.scale[axis] =
           spec.size * (0.7 + this.random() * 0.6) * (axis === 'y' ? 0.25 : 1);
       }
+      if (spec.split)
+        splitVelocity(
+          spec.split,
+          fragment.pos,
+          fragment.velocity,
+          this.random(),
+        );
       // Jednostkowy kwaternion: losowa oś i kąt początkowy.
       const axisLength =
         Math.hypot(fragment.spin.x, fragment.spin.y, fragment.spin.z) || 1;
@@ -425,4 +442,40 @@ export class DebrisSystem {
     for (const f of this.flashes) f.life = 0;
     this.count = 0;
   }
+}
+
+export function splitVelocity(
+  split: NonNullable<DebrisBurst['split']>,
+  p: Vec3,
+  v: Vec3,
+  r: number,
+) {
+  const { normal: n, point: o, min, max } = split;
+  // Przy przebiciu kierunek odrzutu wyznacza odległość od osi klingi.
+  const axis = split.radialAxis;
+  if (axis) {
+    const dx = p.x - o.x,
+      dy = p.y - o.y,
+      dz = p.z - o.z;
+    const along = dx * axis.x + dy * axis.y + dz * axis.z;
+    const x = dx - along * axis.x,
+      y = dy - along * axis.y,
+      z = dz - along * axis.z;
+    const length = Math.hypot(x, y, z);
+    if (length > 1e-6) {
+      const forward = v.x * axis.x + v.y * axis.y + v.z * axis.z;
+      const speed = (min + r * (max - min)) / length;
+      v.x = x * speed + axis.x * forward;
+      v.y = y * speed + axis.y * forward;
+      v.z = z * speed + axis.z * forward;
+      return;
+    }
+  }
+  const sign =
+    (p.x - o.x) * n.x + (p.y - o.y) * n.y + (p.z - o.z) * n.z < 0 ? -1 : 1;
+  const change =
+    sign * (min + r * (max - min)) - (v.x * n.x + v.y * n.y + v.z * n.z);
+  v.x += n.x * change;
+  v.y += n.y * change;
+  v.z += n.z * change;
 }

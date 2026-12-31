@@ -90,3 +90,31 @@
 .trophy-card__text {
   color: var(--c-text-muted);
 }
+
+/* Zakładka bestiariusza: liczniki rodzin i wejście do albumu. */
+.trophy-panel__page {
+  display: contents;
+}
+.trophy-families {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trophy-families__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--outline);
+  background: var(--tone), var(--c-panel-raise);
+}
+.trophy-families__item strong {
+  color: var(--c-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+.trophy-panel__open {
+  justify-self: start;
+}

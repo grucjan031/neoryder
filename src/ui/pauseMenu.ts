@@ -1,5 +1,6 @@
 import text from '../data/ui/settings.pl.json';
 import uiText from '../data/ui/ui.pl.json';
+import photoText from '../data/ui/photoMode.pl.json';
 import './pauseMenu.css';
 import { aboutDemoText } from '../data/ui/aboutDemoSchema';
 import { appBuild, buildInfoText } from './buildInfo';
@@ -14,6 +15,7 @@ import { uiConfirm } from './components/modal';
 export class PauseMenu {
   private readonly root = document.createElement('dialog');
   private readonly hub: HTMLButtonElement;
+  private readonly photo: HTMLButtonElement;
   private readonly infoLine = el('p', 'pause-menu__version');
   private readonly about = new AboutDemo();
   private info: BuildInfo = appBuild;
@@ -23,6 +25,7 @@ export class PauseMenu {
       replay?(args: string[]): string;
       resume(): void;
       settings(): void;
+      photo?(): void;
       hub(): void;
       /** Powrót do kryjówki niczego nie przerywa (próba spella), więc nie pyta o zgodę. */
       freeReturn?: boolean;
@@ -49,6 +52,7 @@ export class PauseMenu {
     };
     button(text.resume, actions.resume, 'primary');
     button(text.title, actions.settings);
+    this.photo = button(photoText.button, () => actions.photo?.());
     if (actions.replay) {
       const details = document.createElement('details');
       const summary = el('summary', '', 'Zapis przebiegu');
@@ -129,8 +133,9 @@ export class PauseMenu {
   get visible(): boolean {
     return this.root.open;
   }
-  show(canReturnToHub: boolean): void {
+  show(canReturnToHub: boolean, canPhoto = false): void {
     this.hub.hidden = !canReturnToHub;
+    this.photo.hidden = !canPhoto;
     if (!this.root.open) this.root.showModal();
     this.root.querySelector('button')?.focus();
     this.refreshInfo();

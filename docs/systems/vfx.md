@@ -147,8 +147,7 @@ zabitego wroga jest zapamiętany, więc para zdarzeń daje jeden rozpad.
 Samotne `enemy_killed` daje minimalny rozpad z kierunkiem zdarzenia, jeśli go
 podano. Arena, pokoje i scena `ai-test` synchronizują główny rozpad z upadkiem
 wroga. W momencie śmierci pojawia się błysk i około 25% fragmentów z miejsca
-trafienia. Po 0,14 s reszta wylatuje z przesuniętej sylwetki. Egzekucje
-i wieżyczki rozpadają się od razu. Pozycja musi być
+trafienia. Po 0,14 s reszta wylatuje z przesuniętej sylwetki. Wieżyczki rozpadają się od razu. Przy egzekucji cały budżet odłamków czeka do końca przytrzymania. Normalna płaszczyzny zależy od kierunku patrzenia i rodzaju cięcia. Odłamki dostają składową 2,2–3,4 m/s po swojej stronie oraz mniejszą wzdłuż ciosu. Przy przebiciach odrzut rozchodzi się promieniście od osi klingi. Przy `plunge` odłamki powstają przy ziemi. Ślad korzysta z puli błysków i koloru żywiołu przez 0,12 s. Ograniczony ruch lub wyłączone błyski ukrywają ślad. Pozycja musi być
 dostępna podczas obsługi zdarzenia: twórz `EnemyShatter` przed subskrypcją,
 która usuwa wroga ze sceny. `entity_spawned` i `entity_despawned` czyszczą
 zapamiętane ID; `dispose()` odpina wszystkie subskrypcje.

@@ -98,13 +98,22 @@ export interface GameEvents {
   /** Wieczorny koncert: początek, wyjście z zasięgu i powrót, koniec. */
   hub_concert: { phase: 'start' | 'near' | 'far' | 'end'; point: Vec3 };
   enemy_executable: { id: EntityId; ready: boolean };
-  execute_performed: { attacker: EntityId; target: EntityId; point: Vec3 };
+  execute_performed: {
+    attacker: EntityId;
+    target: EntityId;
+    point: Vec3;
+    style?: import('../combat/melee/executionStyle').ExecutionStyle;
+  };
   alarm_raised: { groupId: string };
   // F0
   run_started: { seed: string };
   scene_loaded: { sceneId: string };
   entity_spawned: { id: EntityId; kind: string };
+  /** Wróg z `EnemyManager`: `enemyId` to wariant z danych (`entity_spawned.kind` to tylko archetyp). */
+  enemy_spawned: { id: EntityId; enemyId: string };
   entity_despawned: { id: EntityId };
+  /** Ładunek `id` (granat, rakieta, mina) należy do wroga `owner`. */
+  enemy_ordnance: { id: EntityId; owner: EntityId };
   damage_dealt: {
     distanceM?: number;
     powerId?: string;
@@ -269,6 +278,13 @@ export interface GameEvents {
       | 'no_space';
   };
   // F1 — wrogowie (#08)
+  enemy_trait: {
+    id: EntityId;
+    trait: string;
+    phase: 'spawned' | 'telegraph' | 'triggered' | 'broken';
+  };
+  trait_message: { text: string };
+  trait_reinforcement: { id: EntityId };
   enemy_telegraph: {
     id: EntityId;
     kind: string;
@@ -383,6 +399,7 @@ export interface GameEvents {
   };
   // F3 — pętla runu (#01)
   node_selected: { nodeId: string; type: NodeType };
+  run_event: { nodeId: string; eventId: string; choiceId: string };
   room_entered: {
     nodeId: string;
     roomId: string;
@@ -394,7 +411,7 @@ export interface GameEvents {
   implant_acquired: {
     id: string;
     rarity: Rarity;
-    source: 'reward' | 'shop' | 'upgrade';
+    source: 'reward' | 'shop' | 'upgrade' | 'event';
   };
   currency_changed: { currency: 'credits'; amount: number; delta: number };
   shop_purchase: { item: string; kind: 'implant' | 'heal'; price: number };

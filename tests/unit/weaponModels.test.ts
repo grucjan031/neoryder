@@ -67,7 +67,14 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
     'rifle_qbz195',
     'rifle_acrx',
   ];
-  const sidearms = ['pistol', 'blaster', 'revolver', 'stunner', 'emp_pistol'];
+  const sidearms = [
+    'pistol',
+    'blaster',
+    'revolver',
+    'stunner',
+    'emp_pistol',
+    'r90',
+  ];
   const guns = [
     ...rifles,
     ...sidearms,
@@ -79,11 +86,18 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
     'arc_caster',
     'cluster_launcher',
     'mag_crossbow',
+    'sg8',
+    'pm45',
     'pulse_bow',
     'kinetic_scatter',
     'loom',
     'parallax',
   ];
+  /** Bronie z zestawu weapons_v2 spoza karabinów i pistoletów: własny budżet. */
+  const ownBudgets: Record<string, [number, number]> = {
+    pm45: [4000, 6000],
+    sg8: [6000, 9000],
+  };
   const blades = ['plasma_blade', 'blade_twin', 'blade_staff'];
 
   it.each(guns)('%s: węzły dla kodu i budżet trójkątów', async (model) => {
@@ -98,7 +112,11 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
       'support',
     ])
       expect(root.getObjectByName(name), `${model}: ${name}`).toBeDefined();
-    if (rifles.includes(model) || sidearms.includes(model)) {
+    if (
+      rifles.includes(model) ||
+      sidearms.includes(model) ||
+      model in ownBudgets
+    ) {
       for (const socket of [
         'socket_under',
         'socket_optic',
@@ -123,6 +141,10 @@ describe('modele broni: kontrakt GLB po szlifie', () => {
       ) {
         expect(count).toBeGreaterThanOrEqual(3000);
         expect(count).toBeLessThanOrEqual(7000);
+      } else if (model in ownBudgets) {
+        const [min, max] = ownBudgets[model]!;
+        expect(count).toBeGreaterThanOrEqual(min);
+        expect(count).toBeLessThanOrEqual(max);
       } else if (model === 'sniper_rifle') {
         expect(count).toBeLessThanOrEqual(GUN_BUDGET);
       } else {

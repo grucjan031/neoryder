@@ -67,6 +67,7 @@ export class ZoneMarker {
     pole.position.y = heightM / 2;
     pole.userData.noOutline = true;
     this.root.add(ring, pole);
+    this.root.name = 'zoneMarker';
   }
 
   place(position: Vec3): void {
@@ -247,6 +248,7 @@ export class PayloadView {
     this.ring.rotation.x = -Math.PI / 2;
     this.ring.position.y = 0.08;
     this.ring.userData.noOutline = true;
+    this.ring.name = 'zoneMarker';
     this.root.add(this.ring);
   }
 

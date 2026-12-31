@@ -1,0 +1,22 @@
+{
+  "id": "adrenaline",
+  "name": "Adrenalina",
+  "description": "Biegasz szybciej, a unik wraca dwa razy szybciej, ale wrogowie częściej atakują.",
+  "effect": {
+    "target": "player",
+    "stat": "dashCooldown",
+    "value": 0.45
+  },
+  "also": [
+    {
+      "target": "player",
+      "stat": "moveSpeed",
+      "value": 1.15
+    },
+    {
+      "target": "enemies",
+      "stat": "attackSpeed",
+      "value": 1.25
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { EventBus } from '../../src/core/events';
 import { Rng } from '../../src/core/rng';
 import type { MapNode, RoomPlanner } from '../../src/core/runTypes';
 import { tuning } from '../../src/core/tuning';
-import sectorRaw from '../../src/data/sectors/kurogane.json';
+import sectorData from '../../src/data/sectors/kurogane.json';
 import roomRaw from '../../src/data/rooms/combatYard.json';
 import { enemySchema } from '../../src/enemies/enemySchema';
 import { loadRoom } from '../../src/world/roomSchema';
@@ -12,6 +12,8 @@ import { planWaves, roomPlanner } from '../../src/world/threat';
 import { WaveDirector, wavesSchema } from '../../src/world/waves';
 import type { WavesDefinition } from '../../src/world/waves';
 
+// Test bazowych kosztów i dokładnego składu sprzed cech.
+const sectorRaw = { ...sectorData, eliteTraits: undefined };
 const sector = loadSector(sectorRaw);
 const room = loadRoom(roomRaw);
 const enemies = Object.values(

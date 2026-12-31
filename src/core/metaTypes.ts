@@ -119,6 +119,10 @@ export interface MetaState {
       history: { s: number; date: string }[];
     }
   >;
+  /** Rekordy rewanży na stopień; brak pola = tryb nierozegrany. */
+  rematch?: Record<'1' | '2' | '3', { bestS: number | null; bosses: number }>;
+  /** Warunki walki, z którymi ukończono rewanże (id mutatorów). */
+  rematchConditions?: string[];
   weekly: { lastClaimedWeek: string | null };
   allies: Record<string, AllyProgress>;
   /** W starszych stanach pole jest pominięte. */
@@ -128,6 +132,8 @@ export interface MetaState {
   hubFavors?: Record<string, number>;
   /** Rekordy zabawek kryjówki, np. `knives`; brak pola = nic nie zagrane. */
   hubRecords?: Record<string, number>;
+  /** Bestiariusz: liczba zabójstw według wroga; 0 = tylko spotkany. */
+  bestiary?: Record<string, number>;
   /** Kolejka ostatnio granych map runów, najnowsza na końcu (`src/world/roomChain.ts`); brak = pusta. */
   recentRooms?: string[];
   /** Mapy bossów, na których gracz wygrał run (`boss1`–`boss6`); brak = żadna. */

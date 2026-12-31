@@ -1,3 +1,4 @@
+import type { PhotoHost } from '../core/photo';
 import { continuePrompt } from '../ui/endPrompt';
 import { ZodError } from 'zod';
 import { modeIdSchema, selectArena } from '../world/modeSchema';
@@ -32,12 +33,15 @@ import {
 } from '../progression/metaSave';
 import missionStatus from '../data/ui/missionStatus.pl.json';
 import { StartBlockedError } from '../core/startBlocked';
-import { createIndexedDbSaveStore } from '../core/save';
+import { createIndexedDbSaveStore, SaveRefusedError } from '../core/save';
 import type { RunEnded, SaveStore } from '../core/save';
 import { localChallengeDate } from '../core/challengeDate';
 import { pathToNode, pickRoomChain, rememberRoom } from '../world/roomChain';
 import { loadoutDefinitions } from '../progression/loadout';
 import { createRunSavePort } from '../ui/runSave';
+import { choiceStatus } from '../progression/runEvents';
+import { runEvents } from '../world/runEventSchema';
+import { eventSector } from '../world/eventSector';
 import { HtmlRunScreens } from '../ui/runScreens';
 import { pickSplash, unlockedSplashAct, type SplashArt } from '../ui/splash';
 import type { RunScreens } from '../ui/runScreens';
@@ -48,6 +52,7 @@ import type { MetaCommandsHandle } from '../ui/metaCommands';
 import { roomDefinitions } from '../world/rooms';
 import type { RoomDefinition } from '../world/roomSchema';
 import { RunManager } from '../world/run';
+import { watchTraits } from '../enemies/traits/runTraits';
 import { generateSectorMap, generateMissionMap } from '../world/sectorMap';
 import { missionDefinitions } from '../world/missions';
 import { MissionRadio } from '../ui/missionUi';
@@ -62,7 +67,7 @@ import {
 } from '../world/sectors';
 import { roomPlanner } from '../world/threat';
 import type { WavesDefinition } from '../world/waves';
-import type { Scene } from './index';
+import type { CameraPose, Scene } from './index';
 import { getLiteFx } from '../render/fxMode';
 import { warmUpRender } from '../render/renderWarmUp';
 import { RoomScene } from './roomScene';
@@ -92,6 +97,8 @@ export interface RunSavePort {
   clearRun(): Promise<void>;
   /** Zakończenie zapisanego runu (null = run w toku albo brak zapisu); brak metody = jak null. */
   loadEnded?(): Promise<RunEnded | null>;
+  /** Run i jego zakończenie z jednego odczytu, żeby inna karta nie weszła pomiędzy. */
+  loadSaved?(): Promise<{ run: RunState; ended?: RunEnded } | null>;
 }
 
 export interface RunRoom extends Scene {
@@ -146,6 +153,7 @@ export class RunScene implements Scene {
   private manager!: RunManager;
   private economy!: RunEconomy;
   private screens!: RunScreens;
+  private debugEvent?: string;
   private meta!: MetaManager;
   private metaCommands: MetaCommandsHandle | null = null;
   private tracker: AchievementTracker | null = null;
@@ -177,6 +185,7 @@ export class RunScene implements Scene {
   private godRun = false;
   private roomReady = false;
   private roomCommands: CommandRegistry | null = null;
+  private forcedTrait?: string;
   private playerId: EntityId | null = null;
   private readonly friendlyIds = new Set<EntityId>();
   private readonly enemyKinds = new Map<EntityId, string>();
@@ -218,10 +227,13 @@ export class RunScene implements Scene {
       new URLSearchParams(
         typeof location === 'undefined' ? '' : location.search,
       );
+    if (ctx.debug && params.get('debug') === '1' && params.has('trait'))
+      this.forcedTrait = params.get('trait')!;
     this.meta = await loadMetaManager(this.getMetaStore(), ctx.bus);
     const continuing =
       !this.options.dailyChallenge && params.get('continue') === '1';
-    const checkpoint = continuing ? await this.save.loadRun() : null;
+    const saved = continuing ? await this.loadSaved() : null;
+    const checkpoint = saved?.state ?? null;
     if (this.disposed) return;
     if (!this.options.sector && !this.options.dailyChallenge) {
       if (checkpoint) {
@@ -238,6 +250,13 @@ export class RunScene implements Scene {
           this.sector = bulwarSector;
       }
     }
+    if (
+      ctx.debug &&
+      !params.has('mission') &&
+      !params.has('mode') &&
+      !this.options.dailyChallenge
+    )
+      this.debugEvent = runEvents.find((e) => e.id === params.get('event'))?.id;
     this.screens = this.options.screens ?? new HtmlRunScreens();
     if (typeof document !== 'undefined' && !ctx.replayChoices?.playback)
       this.inventory = new RunInventoryMenu(ctx, () =>
@@ -262,9 +281,10 @@ export class RunScene implements Scene {
         const id = params.get('mission');
         const mission = id ? missionDefinitions.get(id) : undefined;
         if (id && !mission) throw new Error(`Nieznana misja: ${id}`);
-        return mission
-          ? generateMissionMap(mission, this.sector, seed)
-          : generateSectorMap(this.sector, seed);
+        if (mission) return generateMissionMap(mission, this.sector, seed);
+        const map = generateSectorMap(this.sector, seed);
+        if (this.debugEvent) map.layers[0]![0]!.type = 'event';
+        return map;
       },
       sector: this.sector,
       initialHp: playerData.maxHealth,
@@ -276,7 +296,18 @@ export class RunScene implements Scene {
       this.sector,
       this.options.implantDefinitions ?? implantDefinitions,
     );
+    const traits = watchTraits(
+      ctx.bus,
+      ctx.tuning.run.traitCredits,
+      (n) => this.manager.addCredits(n),
+      () => ({
+        state: this.manager.state,
+        sector: this.sector,
+        forced: this.forcedTrait,
+      }),
+    );
     this.off.push(
+      traits.dispose,
       ctx.bus.on('entity_spawned', ({ id, kind }) => {
         if (kind === 'player') {
           this.playerId = id;
@@ -295,7 +326,7 @@ export class RunScene implements Scene {
         const byTeam =
           killer === this.playerId ||
           (killer !== null && this.friendlyIds.has(killer));
-        if (byTeam && kind)
+        if (byTeam && kind && traits.credit(id))
           this.manager.creditKill(enemyDefinitions.get(kind)?.threatCost ?? 0);
       }),
       ctx.bus.on('node_selected', (payload) =>
@@ -403,8 +434,7 @@ export class RunScene implements Scene {
       this.achievementToast = new AchievementToast(ctx.bus);
     if (continuing) {
       const state = checkpoint;
-      const ended = state ? ((await this.save.loadEnded?.()) ?? null) : null;
-      if (this.disposed) return;
+      const ended = saved?.ended ?? null;
       if (!state) {
         // Np. odświeżenie podsumowania po rozliczeniu: nie ma czego wznawiać.
         console.warn('Brak zapisu runu do wznowienia; powrót do menu.');
@@ -734,17 +764,27 @@ export class RunScene implements Scene {
     });
   }
 
+  private async loadSaved(): Promise<{
+    state: RunState;
+    ended: RunEnded | null;
+  } | null> {
+    if (this.save.loadSaved) {
+      const saved = await this.save.loadSaved();
+      return saved && { state: saved.run, ended: saved.ended ?? null };
+    }
+    const state = await this.save.loadRun();
+    return state && { state, ended: (await this.save.loadEnded?.()) ?? null };
+  }
+
   /** Zostawiony w zapisie zakończony run (błąd odczytu wstrzymuje nowy run). */
   private async loadLeftover(): Promise<{
     state: RunState;
     ended: RunEnded;
   } | null> {
-    if (!this.save.loadEnded) return null;
+    if (!this.save.loadSaved && !this.save.loadEnded) return null;
     try {
-      const ended = await this.save.loadEnded();
-      if (!ended) return null;
-      const state = await this.save.loadRun();
-      return state ? { state, ended } : null;
+      const saved = await this.loadSaved();
+      return saved?.ended ? { state: saved.state, ended: saved.ended } : null;
     } catch (error) {
       throw new Error(
         'Nie można odczytać zapisu runu; nowy run wstrzymany, żeby nie nadpisać nierozliczonej nagrody.',
@@ -800,6 +840,14 @@ export class RunScene implements Scene {
     this.screens.show(
       {
         screen: this.manager.screen,
+        enemySector: (node) => this.enemySector(node),
+        event: this.manager.event
+          ? {
+              definition: this.manager.event,
+              maxHp: this.economy.maxHealth(),
+              result: this.manager.eventResult,
+            }
+          : undefined,
         state: this.manager.serialize(),
         nodes: structuredClone(this.manager.availableNodes()),
         summary: this.manager.summary,
@@ -885,6 +933,13 @@ export class RunScene implements Scene {
         selectNode: replayChoice(this.ctx.replayChoices, 'selectNode', (id) => {
           this.selectNode(id);
         }),
+        chooseEvent: replayChoice(
+          this.ctx.replayChoices,
+          'chooseEvent',
+          (id) => {
+            if (this.manager.resolveEvent(id, this.economy)) this.saveAndShow();
+          },
+        ),
         chooseReward: (id) => pickReward(id, undefined),
         reroll: replayChoice(this.ctx.replayChoices, 'reroll', (id) => {
           if (!this.economy.reroll(id)) return;
@@ -1000,6 +1055,10 @@ export class RunScene implements Scene {
   }
 
   private showMap(): void {
+    this.saveAndShow();
+  }
+
+  private saveAndShow(): void {
     this.cancelRewardSave();
     if (this.challengeDay) {
       this.show();
@@ -1071,7 +1130,16 @@ export class RunScene implements Scene {
   }
 
   private selectNode(id: string, resume = true): boolean {
-    if (this.disposed || this.loading || !this.manager.selectNode(id))
+    if (this.disposed || this.loading) return false;
+    const forced =
+      this.debugEvent &&
+      this.manager.state.map.layers[0]?.[0]?.id === id &&
+      this.manager.state.map.layers[0][0].type === 'event';
+    if (
+      !(forced
+        ? this.manager.forceEvent(id, this.debugEvent!)
+        : this.manager.selectNode(id))
+    )
       return false;
     const type = this.manager.currentNode!.type;
     if (type === 'shop' || type === 'rest') {
@@ -1080,6 +1148,7 @@ export class RunScene implements Scene {
       return true;
     }
     this.show();
+    if (this.manager.screen === 'event') return true;
     if (resume) this.ctx.resume?.();
     this.loading = this.openRoom()
       .catch((error: unknown) => {
@@ -1100,7 +1169,7 @@ export class RunScene implements Scene {
     const path = pathToNode(this.manager.state.visited, node.id).filter(
       (id) => {
         const type = nodes.get(id)?.type;
-        return type !== 'shop' && type !== 'rest';
+        return type !== 'shop' && type !== 'rest' && type !== 'event';
       },
     );
     const ids = pickRoomChain(
@@ -1130,6 +1199,13 @@ export class RunScene implements Scene {
       !modeId &&
       this.sector === kuroganeSector
     );
+  }
+
+  /** Zestaw wrogów węzła; ten sam dla fal i dla zapowiedzi elity na mapie. */
+  private enemySector(node: MapNode): SectorDefinition {
+    return this.mixesEnemies()
+      ? pickEnemySector(this.manager.state.seed, node.id)
+      : this.sector;
   }
 
   /** Mapa bossa pokonanego w zwykłym runie; misje i tryby mają własne finały. */
@@ -1234,9 +1310,8 @@ export class RunScene implements Scene {
     // Pokój bossa (layout.bossEnemy) nie ma fal: walkę prowadzi boss, nie WaveDirector.
     const bossRoom = node.type === 'boss' && layout.bossEnemy !== undefined;
     const mission = missionDefinitions.get(state.missionId ?? '');
-    const missionSector = structuredClone(
-      this.mixesEnemies() ? pickEnemySector(state.seed, node.id) : this.sector,
-    );
+    const missionSector = structuredClone(this.enemySector(node));
+    if (state.missionId || state.modeId) delete missionSector.eliteTraits;
     if (mission?.enemies && missionSector.threat) {
       missionSector.threat.unlockLayer = {};
       for (const type of ['combat', 'elite'] as const) {
@@ -1269,12 +1344,13 @@ export class RunScene implements Scene {
           }
         : (this.options.planner ?? roomPlanner).planWaves(
             layout,
-            missionSector,
+            eventSector(missionSector, node, state, layout),
             node.type === 'combat' || node.type === 'elite'
               ? node
               : { ...node, type: 'combat' },
             rng,
             state.threatLevel,
+            this.forcedTrait,
           );
     // Drużyna gracza: więcej wrogów w falach (tryby bez fal dostają mocniejszych wrogów w pokoju).
     const waves = scaleWavesForSquad(
@@ -1464,9 +1540,38 @@ export class RunScene implements Scene {
     this.flushTransitions();
   }
 
-  render(alpha: number, frameDt?: number): void {
+  render(alpha: number, frameDt?: number, cameraOverride?: CameraPose): void {
     if (this.roomReady && (this.manager.screen === 'room' || this.ending))
-      this.room?.render(alpha, frameDt);
+      this.room?.render(alpha, frameDt, cameraOverride);
+  }
+
+  photo(): PhotoHost | null {
+    if (!this.roomReady || this.manager.screen !== 'room' || this.wait)
+      return null;
+    return this.room?.photo?.() ?? null;
+  }
+
+  /** Wyjście do kryjówki: kredyty czekające na opóźniony zapis trafiają do niego od razu. */
+  async beforeLeave(): Promise<void> {
+    await this.saving;
+    if (
+      this.rewardSaveTimer !== null ||
+      this.immediateRewardSave ||
+      this.saveError
+    ) {
+      this.cancelRewardSave();
+      if (this.manager.active && !this.challengeDay) {
+        const state = this.manager.checkpoint();
+        // Po wyjściu nie będzie kolejnej okazji, więc chwilowy błąd bazy dostaje drugą próbę.
+        this.persist(() =>
+          this.save.saveRun(state).catch((error: unknown) => {
+            if (error instanceof SaveRefusedError) throw error;
+            return this.save.saveRun(state);
+          }),
+        );
+      }
+    }
+    await this.saving;
   }
 
   async whenReady(): Promise<void> {
@@ -1494,6 +1599,24 @@ export class RunScene implements Scene {
         ]),
       );
     switch (name) {
+      case 'event': {
+        const event = this.manager.event;
+        if (!event) return null;
+        const max = this.economy.maxHealth();
+        return structuredClone({
+          id: event.id,
+          choices: event.choices.map((c) => ({
+            id: c.id,
+            ...choiceStatus(
+              c,
+              this.manager.state,
+              max,
+              this.economy.definitions,
+            ),
+          })),
+          result: this.manager.eventResult ?? null,
+        });
+      }
       case 'mission':
         return this.manager.state.missionId
           ? {
@@ -1567,6 +1690,19 @@ export class RunScene implements Scene {
       );
       this.off.push(() => this.metaCommands?.dispose());
     }
+    if (this.ctx.debug)
+      register('event', 'event <id> — otwórz zdarzenie na mapie', (args) => {
+        const node = this.manager.availableNodes()[0];
+        if (
+          !node ||
+          node.type === 'boss' ||
+          args.length !== 1 ||
+          !this.manager.forceEvent(node.id, args[0]!)
+        )
+          return 'Zdarzenie niedostępne.';
+        this.show();
+        return this.manager.event!.title;
+      });
     register('run node', 'run node <id> — wybierz dostępny węzeł', (args) =>
       args.length === 1 && this.selectNode(args[0]!)
         ? 'Wczytywanie pokoju.'

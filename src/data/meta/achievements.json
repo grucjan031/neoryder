@@ -465,6 +465,51 @@
     }
   },
   {
+    "id": "mistrz-sg8",
+    "title": "Osiem komór",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "kills_sg8",
+    "target": 150,
+    "description": "Pokonaj 150 wrogów bronią „SG-8 Zawieja”.",
+    "hint": "Wybierz broń „SG-8 Zawieja” i zadawaj nią kończące trafienia.",
+    "icon": "gun",
+    "reward": {
+      "data": 10,
+      "unlocks": ["skin:mistrz-sg8"]
+    }
+  },
+  {
+    "id": "mistrz-pm45",
+    "title": "Żądło w biegu",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "kills_pm45",
+    "target": 150,
+    "description": "Pokonaj 150 wrogów bronią „PM-45 Szerszeń”.",
+    "hint": "Wybierz broń „PM-45 Szerszeń” i zadawaj nią kończące trafienia.",
+    "icon": "gun",
+    "reward": {
+      "data": 10,
+      "unlocks": ["skin:mistrz-pm45"]
+    }
+  },
+  {
+    "id": "mistrz-r90",
+    "title": "Jedno uderzenie",
+    "category": "walka",
+    "kind": "counter",
+    "counter": "kills_r90",
+    "target": 150,
+    "description": "Pokonaj 150 wrogów bronią „R-90 Dzwon”.",
+    "hint": "Wybierz broń „R-90 Dzwon” i zadawaj nią kończące trafienia.",
+    "icon": "gun",
+    "reward": {
+      "data": 10,
+      "unlocks": ["skin:mistrz-r90"]
+    }
+  },
+  {
     "id": "mistrz-arc-caster",
     "title": "Zamknięty obwód",
     "category": "walka",

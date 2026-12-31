@@ -1,0 +1,33 @@
+{
+  "title": "Candles Under the Overpass",
+  "text": "Hundreds of little lights. Photos taped to a pillar, each with a name beneath it and a date from this year. A tin holds loose change for fresh candles.",
+  "choices": [
+    {
+      "id": "light",
+      "label": "Light a candle and sit a while",
+      "outcomes": [
+        {
+          "text": "For a few minutes nobody’s looking for you. Your breathing settles."
+        }
+      ]
+    },
+    {
+      "id": "offering",
+      "label": "Leave an implant for someone in need",
+      "outcomes": [
+        {
+          "text": "An old man by the pillar nods. By tonight the whole street will know who left it."
+        }
+      ]
+    },
+    {
+      "id": "steal",
+      "label": "Empty the tin",
+      "outcomes": [
+        {
+          "text": "Someone on the stairs saw everything. Around here, word travels faster than the patrols."
+        }
+      ]
+    }
+  ]
+}

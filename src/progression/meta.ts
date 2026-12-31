@@ -36,6 +36,11 @@ import {
 } from '../core/metaTypes';
 import type { RunAchievementProgress, RunSummary } from '../core/runTypes';
 import { medalAt, speedrun } from '../world/speedrun';
+import {
+  emptyRematchRecords,
+  rematchRules,
+  type RematchTier,
+} from '../world/rematch';
 import { validWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
 import {
   ACHIEVEMENT_IDS,
@@ -43,6 +48,8 @@ import {
   mergeProgress,
   summaryProgress,
 } from './achievements';
+import { addTally } from './bestiary';
+import type { BestiaryTally } from './bestiary';
 import {
   ACHIEVEMENT_COUNTERS,
   MAX_RUN_COUNTER,
@@ -358,6 +365,58 @@ export class MetaManager {
       history,
       reward,
       rank: rank || null,
+    };
+  }
+
+  /**
+   * Wynik próby rewanży: czas liczy się tylko po sześciu bossach, nagroda tylko za pierwsze ukończenie.
+   * Próba z warunkiem walki nie rusza rekordów stopnia: daje znaczek i osobną nagrodę.
+   */
+  recordRematch(
+    tier: RematchTier,
+    s: number,
+    bosses: number,
+    condition?: string,
+  ) {
+    if (!Number.isFinite(s) || s < 0 || !Number.isInteger(bosses) || bosses < 0)
+      throw new Error('Niepoprawny wynik próby.');
+    if (condition !== undefined) {
+      if (!rematchRules.conditions.mutators.includes(condition))
+        throw new Error(`Nieznany warunek rewanży: ${condition}`);
+      const completed = bosses === rematchRules.bosses.length;
+      const done = this.current.rematchConditions ?? [];
+      const marked = completed && !done.includes(condition);
+      const reward = marked ? rematchRules.conditions.reward : 0;
+      if (marked) this.current.rematchConditions = [...done, condition];
+      this.current.data += reward;
+      return {
+        s,
+        bosses,
+        completed,
+        previousS: null,
+        bestS: null,
+        reward,
+        marked,
+      };
+    }
+    const records = this.current.rematch ?? emptyRematchRecords();
+    const record = records[tier];
+    const previousS = record.bestS;
+    const completed = bosses === rematchRules.bosses.length;
+    record.bosses = Math.max(record.bosses, Math.min(bosses, 6));
+    const reward =
+      completed && previousS === null ? rematchRules.tiers[tier].reward : 0;
+    if (completed) record.bestS = Math.min(previousS ?? s, s);
+    this.current.rematch = records;
+    this.current.data += reward;
+    return {
+      s,
+      bosses,
+      completed,
+      previousS,
+      bestS: record.bestS,
+      reward,
+      marked: false,
     };
   }
 
@@ -971,6 +1030,7 @@ export class MetaManager {
     // Postęp z podsumowania liczy tu `MetaManager`; tracker dostarcza tylko przyrosty ze zdarzeń
     // (tylko znane liczniki i flagi zdarzeniowe, ograniczone wartości).
     const tracked = summary.achievements;
+    this.addBestiary(tracked?.bestiary);
     const achievements = this.addAchievementProgress(
       mergeProgress(summaryProgress(summary), {
         counters: tracked?.counters ?? {},
@@ -1131,6 +1191,22 @@ export class MetaManager {
   setHubRecord(id: string, score: number): void {
     const records = (this.current.hubRecords ??= {});
     records[id] = Math.max(records[id] ?? 0, score);
+  }
+
+  /** Dolicza spotkania i zabójstwa do bestiariusza. */
+  addBestiary(tally: BestiaryTally | undefined): void {
+    if (tally && Object.keys(tally).length > 0)
+      addTally((this.current.bestiary ??= {}), tally);
+  }
+
+  /** Ustawia licznik jednego wroga (konsola debug). */
+  debugSetBestiary(id: string, kills: number): void {
+    (this.current.bestiary ??= {})[id] = kills;
+  }
+
+  /** Zeruje bestiariusz (konsola debug). */
+  debugResetBestiary(): void {
+    delete this.current.bestiary;
   }
 
   /** Podmienia kolejkę ostatnio granych map runów. */

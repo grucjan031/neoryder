@@ -6,6 +6,7 @@
   --map-boss: var(--c-enemy-text);
   --map-shop: var(--c-accent);
   --map-rest: var(--c-success);
+  --map-event: var(--c-neutral-info);
   font-variant-numeric: tabular-nums;
 }
 .run-screen--enter .sector-map {
@@ -94,6 +95,16 @@
 }
 .run-screen .sector-map__node[data-type='rest'] {
   --node-color: var(--map-rest);
+}
+.run-screen .sector-map__node[data-type='event'] {
+  --node-color: var(--map-event);
+}
+.sector-map__node[data-type='event'] span,
+.sector-map__legend-item[data-type='event'] b {
+  border-radius: 0.6em 0;
+}
+.sector-map__legend-item[data-type='event'] b {
+  color: var(--map-event);
 }
 .sector-map__node span {
   position: relative;

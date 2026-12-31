@@ -4,6 +4,15 @@ import { format } from '../../core/i18n';
 import { z } from 'zod';
 import { weeklyChallenge, currentWeek, weeklyRules } from '../../world/weekly';
 import { raceTime } from '../../world/speedrun';
+import rematchText from '../../data/ui/rematch.pl.json';
+import {
+  highestRematchTier,
+  rematchConditions,
+  rematchRules,
+  rematchUnlocked,
+  REMATCH_TIERS,
+  type RematchTier,
+} from '../../world/rematch';
 import speedrunText from '../../data/ui/speedrun.pl.json';
 import { medalBadge } from '../speedrunSummary';
 import { loadoutDefinitions } from '../../progression/loadout';
@@ -24,6 +33,7 @@ import type { ThreatLevel } from '../../progression/threatSchema';
 import { playUiSound } from '../../audio/uiSounds';
 import uiText from '../../data/ui/ui.pl.json';
 import { uiButton } from '../components/button';
+import { createStepper } from '../components/controls';
 import { el, uniqueId } from '../components/dom';
 import { bindUiFeedback } from '../components/feedback';
 import type { HubPanel, HubPanelFactory } from './hubPanel';
@@ -346,6 +356,14 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     }),
     launch: text.carousel.start,
   });
+  add({
+    key: 'rematch',
+    title: rematchText.title,
+    icon: 'assault',
+    type: text.types.mode,
+    description: rematchText.description,
+    launch: rematchText.start,
+  });
   for (const title of modeText.soon) {
     add({
       key: 'soon',
@@ -447,6 +465,132 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     return { level, button, note };
   });
 
+  const highestTier = () => highestRematchTier(manager.state.rematch);
+  let rematchTier = String(highestTier()) as RematchTier;
+  const rematchSection = el('section', 'missions-panel__rematch');
+  const rematchList = el('div', 'missions-panel__levels');
+  rematchList.setAttribute('role', 'group');
+  rematchList.setAttribute('aria-label', rematchText.tierHeading);
+  const rematchCaption = el('p', 'missions-panel__caption');
+  const rematchDetails = el('ul', 'missions-panel__details');
+  rematchDetails.setAttribute('aria-live', 'polite');
+  rematchSection.append(
+    el('h3', 'missions-panel__heading ui-heading', rematchText.tierHeading),
+    rematchList,
+    rematchCaption,
+    rematchDetails,
+  );
+  /** Warunek walki: mutator areny na całą próbę. Pierwsza pozycja to próba bez warunku. */
+  let condition: (typeof rematchConditions)[number] | null = null;
+  const conditionDone = (id: string) =>
+    manager.state.rematchConditions?.includes(id) ?? false;
+  const conditionCaption = el('p', 'missions-panel__caption');
+  conditionCaption.setAttribute('aria-live', 'polite');
+  const conditionPicker = createStepper({
+    label: rematchText.conditionHeading,
+    values: [null, ...rematchConditions],
+    index: 0,
+    format: (value) =>
+      value
+        ? `${value.name}${conditionDone(value.id) ? ' ✓' : ''}`
+        : rematchText.conditionNone,
+    onChange: (value) => {
+      condition = value;
+      refreshRematch();
+    },
+  });
+  conditionPicker.node.classList.add('missions-panel__condition');
+  const conditionHeading = el('h3', 'missions-panel__heading ui-heading');
+  rematchSection.append(
+    conditionHeading,
+    conditionPicker.node,
+    conditionCaption,
+  );
+  const rematchTiers = REMATCH_TIERS.map((id) => {
+    const button = el('button', 'missions-panel__level ui-interactive');
+    button.type = 'button';
+    button.dataset.tier = id;
+    button.append(
+      el('strong', 'ui-num', id),
+      el('span', 'ui-sr', fill(rematchText.tier, { n: id })),
+    );
+    button.addEventListener('click', () => {
+      if (Number(id) > highestTier()) {
+        playUiSound('error');
+        return;
+      }
+      rematchTier = id;
+      refresh();
+    });
+    bindUiFeedback(button, false);
+    rematchList.append(button);
+    return { id, button };
+  });
+  function rematchTime(): string {
+    const record = manager.state.rematch?.[rematchTier];
+    return record?.bestS === undefined || record.bestS === null
+      ? rematchText.noTime
+      : `${rematchText.bestTime} ${raceTime(record.bestS)}`;
+  }
+  /** Stopnie, rekord i nagroda rewanży pod opisem karty. */
+  function refreshRematch(): void {
+    const highest = highestTier();
+    const record = manager.state.rematch?.[rematchTier];
+    for (const { id, button } of rematchTiers) {
+      const locked = Number(id) > highest;
+      button.setAttribute('aria-disabled', String(locked));
+      button.setAttribute('aria-pressed', String(id === rematchTier));
+      button.dataset.state = locked
+        ? 'locked'
+        : id === rematchTier
+          ? 'selected'
+          : 'available';
+      button.title = locked
+        ? fill(rematchText.tierLocked, { n: Number(id) - 1 })
+        : fill(rematchText.tier, { n: id });
+    }
+    conditionHeading.textContent = `${rematchText.conditionHeading} · ${fill(
+      rematchText.conditionCount,
+      {
+        n: rematchConditions.filter(({ id }) => conditionDone(id)).length,
+        all: rematchConditions.length,
+      },
+    )}`;
+    conditionCaption.textContent = condition
+      ? `${condition.description} ${
+          conditionDone(condition.id)
+            ? rematchText.conditionClaimed
+            : fill(rematchText.conditionReward, {
+                n: rematchRules.conditions.reward,
+              })
+        }`
+      : rematchText.conditionHint;
+    rematchCaption.textContent = rematchText.tiers[rematchTier];
+    rematchDetails.replaceChildren(
+      ...[
+        fill(rematchText.recommendedLevel, {
+          n: rematchRules.recommendedLevel,
+        }),
+        ...(condition
+          ? [rematchText.conditionNoRecord]
+          : [
+              rematchTime(),
+              ...(record?.bosses
+                ? [fill(rematchText.bestBosses, { n: record.bosses })]
+                : []),
+              record?.bestS !== undefined && record.bestS !== null
+                ? rematchText.rewardClaimed
+                : fill(rematchText.reward, {
+                    n: rematchRules.tiers[rematchTier].reward,
+                  }),
+              ...(highest < 3
+                ? [fill(rematchText.tierLocked, { n: highest })]
+                : []),
+            ]),
+      ].map((line) => el('li', undefined, line)),
+    );
+  }
+
   const seedLabel = el('label', 'missions-panel__seed', text.seed.label);
   const seedInput = el('input', 'missions-panel__seed-input');
   seedInput.type = 'text';
@@ -486,6 +630,16 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ctx.navigate('?scene=weekly');
         return;
       }
+      if (key === 'rematch') {
+        const params = new URLSearchParams({
+          scene: 'rematch',
+          tier: rematchTier,
+        });
+        if (condition) params.set('condition', condition.id);
+        if (seedInput.value.trim()) params.set('seed', seedInput.value.trim());
+        ctx.navigate(`?${params}`);
+        return;
+      }
       if (key === 'freeplay') {
         const params = new URLSearchParams({ scene: 'freeplay' });
         const picks = squadPicker.selected();
@@ -516,7 +670,13 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
   start.dataset.padAdjust = '';
   const footer = el('div', 'missions-panel__footer');
   footer.append(seedLabel, race, start);
-  content.append(sector, threatOptions, status, squadPicker.root);
+  content.append(
+    sector,
+    threatOptions,
+    rematchSection,
+    status,
+    squadPicker.root,
+  );
   side.append(content, footer);
   tile.append(cover, briefing, side);
 
@@ -690,6 +850,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     const { mission, key, shortcut } = current;
     const briefingOpen = !!dialogue;
     const weekly = key === 'weekly';
+    const rematch = key === 'rematch';
     const title = key === 'regular' ? text.sector.name : current.title;
     tile.dataset.selection = key;
     tile.dataset.state = shortcut.dataset.state;
@@ -711,7 +872,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ? `${current.type} ${String(mission.number).padStart(2, '0')}`
         : current.type,
     );
-    threat.hidden = weekly || key === 'freeplay' || key === 'soon';
+    threat.hidden = weekly || rematch || key === 'freeplay' || key === 'soon';
     threat.textContent = fill(text.threatBadge, {
       level: manager.state.threat.selected,
     });
@@ -744,14 +905,15 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         : fill(text.firstClear.reward, {
             data: mission.rewards.firstClear.data,
           });
-    squadPicker.root.hidden = !!mission || weekly;
+    squadPicker.root.hidden = !!mission || weekly || rematch;
+    rematchSection.hidden = !rematch || unavailable;
     threatToggle.hidden =
       threatOptions.hidden =
       heading.hidden =
       list.hidden =
       caption.hidden =
       details.hidden =
-        briefingOpen || weekly || key === 'freeplay';
+        briefingOpen || weekly || rematch || key === 'freeplay';
     seedLabel.hidden = weekly;
     start.setAttribute('aria-disabled', String(unavailable));
     const label = briefingOpen
@@ -851,6 +1013,13 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
                 ]
                   .filter(Boolean)
                   .join(' · ');
+      } else if (key === 'rematch') {
+        if (rematchUnlocked(state.achievements.unlocked))
+          label = `${fill(rematchText.tier, { n: rematchTier })} · ${rematchTime()}`;
+        else {
+          status = 'locked';
+          label = rematchText.locked;
+        }
       } else if (key === 'soon') {
         status = 'soon';
         label = missionText.soon;
@@ -863,6 +1032,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
       entry.state.textContent = label;
       shortcut.title = `${entry.title} · ${label}`;
     }
+    refreshRematch();
     visible = entries.filter((entry) => !entry.shortcut.hidden);
     sideTitle.hidden = !visible.some((entry) => entry.mission?.kind === 'side');
     count.textContent = `${text.groups.story}  ${done} / ${total}`;

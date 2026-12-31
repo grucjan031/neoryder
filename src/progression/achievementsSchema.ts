@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { bestiaryTallySchema } from './bestiarySchema';
 import { unlockIdSchema } from './unlocksSchema';
 import achievementsData from '../data/meta/achievements.json';
 
@@ -27,6 +28,9 @@ export const ACHIEVEMENT_COUNTERS = [
   'kills_emp',
   'kills_revolver',
   'kills_smg',
+  'kills_sg8',
+  'kills_pm45',
+  'kills_r90',
   'kills_arcCaster',
   'kills_clusterLauncher',
   'kills_crossbow',
@@ -62,6 +66,7 @@ export const runAchievementProgressSchema = z.object({
       'Nieznany licznik osiągnięć.',
     ),
   flags: z.array(z.enum(RUN_EVENT_FLAGS)),
+  bestiary: bestiaryTallySchema.optional().catch(undefined),
 });
 
 /** Klucze ikon rysowanych w `src/ui/achievementIcons.ts` (paleta: bursztyn, ciepła biel, zieleń). */

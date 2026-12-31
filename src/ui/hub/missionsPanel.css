@@ -613,3 +613,10 @@
     display: none;
   }
 }
+.missions-panel__rematch {
+  display: grid;
+  gap: var(--sp-2);
+}
+.missions-panel__rematch[hidden] {
+  display: none;
+}

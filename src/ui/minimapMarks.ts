@@ -24,7 +24,7 @@ export function addUnitMarks(
     if (!revealed(enemy)) return;
     const { boss, elite } = enemy.definition;
     add(
-      boss ? 'boss' : elite ? 'elite' : 'enemy',
+      boss ? 'boss' : elite || enemy.traits?.length ? 'elite' : 'enemy',
       between(enemy.previous.position, enemy.current.position, alpha),
     );
   });

@@ -60,7 +60,7 @@ import {
 import { EnemyFlinch } from './enemyFlinch';
 import { ReloadProp } from './reloadProp';
 import { HealBeamView } from './healBeamView';
-import { deathPose, deathSlide } from './enemyDeath';
+import { heldCue, deathPose, deathSlide } from './enemyDeath';
 import type { EventBus } from '../core/events';
 import {
   HeldShield,
@@ -916,8 +916,11 @@ export class EnemyView {
       );
       this.fallbackShield.rotation.y = this.torsoYaw;
     }
+    const cue = heldCue(b.death);
     const death =
-      b.state === 'dead' && b.death && b.stateTimeS < b.death.durationS
+      b.state === 'dead' &&
+      b.death &&
+      (cue ? cue.timeS < cue.endS : b.stateTimeS < b.death.durationS)
         ? b.death
         : null;
     const collapsed =
@@ -987,8 +990,20 @@ export class EnemyView {
       if (!death) this.applyGaitMotion();
     }
     if (death) {
-      const progress = b.stateTimeS / death.durationS;
-      const slide = deathSlide(progress, tuning.enemies, definition);
+      const progress = cue
+        ? cue.timeS / cue.endS
+        : b.stateTimeS / death.durationS;
+      if (cue) {
+        const delta =
+          Math.atan2(-death.dir.x, -death.dir.z) - this.root.rotation.y;
+        const limit = (tuning.melee.executeTurnDeg * Math.PI) / 180;
+        this.root.rotation.y +=
+          Math.min(
+            limit,
+            Math.max(-limit, Math.atan2(Math.sin(delta), Math.cos(delta))),
+          ) * progress;
+      }
+      const slide = cue ? 0 : deathSlide(progress, tuning.enemies, definition);
       this.root.position.set(
         b.position.x + death.dir.x * slide,
         b.position.y,
@@ -1443,6 +1458,16 @@ export class EnemyView {
           ? a.shotTimeS + (b.shotTimeS - a.shotTimeS) * alpha
           : b.shotTimeS;
       const name = sample.select(definition, b, time, shot);
+      const cue = heldCue(b.death);
+      const head = this.actions.get('Hit_Head');
+      if (cue?.style === 'behead' && head) {
+        if (this.action !== head) {
+          this.mixer!.stopAllAction();
+          this.action = head.reset().play();
+        }
+        head.time = Math.max(0, cue.timeS - cue.contactS);
+        return;
+      }
       if (definition.boss) this.flinch.restore();
       const speedChange = Math.abs(b.speed - a.speed);
       this.motions.before(

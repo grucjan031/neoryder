@@ -1,3 +1,6 @@
+import type { PhotoHost } from '../core/photo';
+import { createPhotoHost } from '../physics/photoHost';
+import { executionCamera } from '../render/fppBlade';
 import { DeathSequence } from './deathSequence';
 import { continuePrompt } from '../ui/endPrompt';
 import {
@@ -133,13 +136,15 @@ import { SynergySystem } from '../progression/synergies';
 import { ImplantSystem, type ImplantDefinition } from '../progression/implants';
 import { MetaManager } from '../progression/meta';
 import { currentWeek, weeklyChallenge, weeklyRules } from '../world/weekly';
-import { updateMetaManager } from '../progression/metaSave';
+import { nextStamp, updateMetaManager } from '../progression/metaSave';
+import { addTally, BestiaryTracker } from '../progression/bestiary';
 import { createStarterMetaState } from '../progression/progressionSchema';
 import { createStyleLights } from '../render/lights';
 import { getMaterial } from '../render/materials';
 import { ProjectileRenderer } from '../render/projectileRenderer';
 import { BuildSelect } from '../ui/buildSelect';
 import { Hud } from '../ui/hud';
+import { DamageLog, demoDeathReport } from '../combat/damage/damageLog';
 import { Minimap } from '../ui/minimap';
 import { addSummonMarks, addUnitMarks } from '../ui/minimapMarks';
 import {
@@ -192,6 +197,9 @@ import {
 } from '../world/endless';
 import {
   arenaMutators,
+  mutatorModifiers,
+  mutatorSource,
+  mutatorTriggers,
   rollArenaMutator,
   type ArenaMutator,
 } from '../world/arenaMutators';
@@ -219,7 +227,6 @@ export const arenaLayoutSchema = z.object({
 });
 const layout = arenaLayoutSchema.parse(sceneData);
 const waves = loadWaves(wavesData);
-const MUTATOR_SOURCE = 'arena:mutator';
 
 export const ARENA_MUTATORS_SCENE = 'arena-mutators';
 
@@ -340,6 +347,7 @@ export class Arena implements Scene {
   private god = false;
   private kills = 0;
   private hud?: Hud;
+  private damageLog?: DamageLog;
   private minimap?: Minimap;
   private minimapAlpha = 1;
   private debris!: DebrisSystem;
@@ -365,6 +373,8 @@ export class Arena implements Scene {
   private readonly allyProgress = new SceneAllyProgress();
   private roundId = '';
   private roundPractice = false;
+  private bestiary?: BestiaryTracker;
+  private bestiarySave: Promise<unknown> = Promise.resolve();
   private readonly pendingRounds = new Map<string, () => Promise<void>>();
   private allyNav: AllyNavigation | null | undefined;
   private scaledWaves: { scale: number; def: WavesDefinition } = {
@@ -381,6 +391,9 @@ export class Arena implements Scene {
   private offers: ImplantDefinition[] = [];
   private preparedWave = 0;
   private secondMutator?: ArenaMutator;
+  /** Zestaw mutatorów, o którym gracz już wie; zmiana w przerwie pokazuje komunikat. */
+  private announced = '';
+  private noticeShown = false;
   private seed: string | null = null;
   private weekly?: ReturnType<typeof weeklyChallenge>;
   private get canChooseBuild() {
@@ -543,6 +556,15 @@ export class Arena implements Scene {
       ctx.tuning,
     );
     this.registerPlayer();
+    this.damageLog = new DamageLog(ctx.bus, {
+      playerId,
+      yaw: () => this.player.getState().yaw,
+      health: this.health,
+      locate: (id) =>
+        id === playerId
+          ? this.player.getState().position
+          : (this.enemy(id)?.current.position ?? null),
+    });
     this.props?.activate();
     if ((this.props?.bodyCount ?? 0) > 0)
       this.player.enableDynamicPush(ctx.tuning.player.pushMassKg);
@@ -714,6 +736,7 @@ export class Arena implements Scene {
         affords: (cost) => this.perks?.spells.affords(cost) ?? true,
         totalWaves: this.infinite ? undefined : waves.waves.length,
         deathScreen: false,
+        damageLog: this.damageLog,
         waveCaption:
           this.id === 'freeplay'
             ? (wave) =>
@@ -1000,12 +1023,16 @@ export class Arena implements Scene {
       ctx.bus.on('wave_cleared', ({ wave }) => {
         this.perks.blade.waveCleared(wave);
         this.squad.restore();
+        this.saveBestiary();
         if (!this.infinite && wave === this.director.totalWaves)
           this.finishArena('victory');
       }),
     );
     this.joinSquad();
     this.startArenaRound();
+    this.bestiary = new BestiaryTracker(ctx.bus, {
+      active: () => !this.roundPractice && !this.attempt?.practice,
+    });
     this.registerCommands(playerId);
     this.emitHealth();
     this.heldItem.reset(this.loadout.startHeld);
@@ -1234,6 +1261,10 @@ export class Arena implements Scene {
       });
       entry.id = enemy.id;
       entry.kind = enemy.definition.kind;
+      entry.archetype = enemy.definition.id;
+      entry.modelScale = enemy.definition.modelScale;
+      entry.down = !!(enemy.current.knockdown || enemy.current.support?.deploy);
+      entry.yaw = enemy.current.bodyYaw ?? enemy.current.yaw;
       const position = enemy.current.position;
       entry.position.x = position.x;
       entry.position.y = position.y + (enemy.definition.body?.centerY ?? 0);
@@ -1241,6 +1272,9 @@ export class Arena implements Scene {
       enemies.push(entry);
     };
     this.execute = new ExecuteSystem({
+      blade: () => this.blade.definition,
+      reduceMotion: () => loadSettings().reduceMotion,
+      play: (name, point) => this.ctx.audio?.play(name, { point }),
       bus: this.ctx.bus,
       damage: this.damage,
       tuning: this.ctx.tuning,
@@ -1489,6 +1523,14 @@ export class Arena implements Scene {
       ),
     );
     this.player.step(pdt, input);
+    this.execute.advancePresentation(pdt);
+    if (
+      this.heldItem.held !== 'blade' ||
+      triggerHeld ||
+      input.pressed.has('swap') ||
+      (this.blade.executing && this.heldItem.view().swapping)
+    )
+      this.blade.interruptExecution();
     if (this.blade.definition.concealment)
       this.blade.stepConcealment(
         dt,
@@ -1525,6 +1567,7 @@ export class Arena implements Scene {
     this.synergies.step(pdt);
     this.perks.step(pdt);
     this.damage.step(dt);
+    this.damageLog?.step(dt);
     this.statuses.step(dt);
     this.execute.step(dt);
     this.projectileView.capturePrevious();
@@ -1561,6 +1604,7 @@ export class Arena implements Scene {
     this.executeTarget = this.execute.targetId();
     if (!this.death && this.attempt && this.offers.length > 0)
       this.openEndlessIntermission();
+    this.syncMutatorNotice();
   }
 
   render(alpha: number, frameDt = 1 / 60, cameraOverride?: CameraPose): void {
@@ -1705,6 +1749,9 @@ export class Arena implements Scene {
       this.barrierView.render(barrier, pose);
     else this.barrierView.root.visible = false;
     camera.rotation.set(pose.pitch, pose.yaw, pose.roll, 'YXZ');
+    const execution = this.blade.executing ? this.blade.view().execution : null;
+    if (execution?.style && !loadSettings().reduceMotion)
+      executionCamera(camera, execution, this.ctx.tuning.melee);
     if (cameraOverride) {
       camera.position.copy(cameraOverride.position);
       camera.rotation.copy(cameraOverride.rotation);
@@ -1902,7 +1949,7 @@ export class Arena implements Scene {
                 attempt.rewards = result.rewards;
               }
               updated = meta.state.allies;
-              const stamp = Date.now();
+              const stamp = nextStamp(Date.now(), saved);
               return {
                 saveVersion: SAVE_VERSION,
                 createdAt: saved?.createdAt ?? stamp,
@@ -1917,6 +1964,7 @@ export class Arena implements Scene {
       const best = result.board[0]!;
       this.best = { wave: best.wave, elapsedS: best.elapsedS };
       attempt.settlement = 'saved';
+      this.saveBestiary();
       if (!this.disposed)
         this.buildSelect?.setBriefing(
           `${this.briefing} ${endlessRecordLabel(this.best)}`,
@@ -1970,6 +2018,7 @@ export class Arena implements Scene {
     this.hud?.setLoadout(this.loadout);
     this.explosionView.render(this.ctx.tuning.vfx.explosionDurationS);
     this.health.reset();
+    this.damageLog?.reset();
     this.registerPlayer();
     this.perks.reset();
     this.energy.set(this.energy.max);
@@ -1979,6 +2028,7 @@ export class Arena implements Scene {
     this.state = 'playing';
     this.kills = 0;
     this.director.start(1, this.ctx.rng.fork('waves'));
+    this.announced = '';
     this.emitHealth();
     this.heldItem.reset(this.loadout.startHeld);
     this.joinSquad();
@@ -2052,7 +2102,27 @@ export class Arena implements Scene {
     this.roundId = `arena:${this.ctx.rng.getState()}:${this.ctx.attemptStartedAt ?? Date.now()}:${++this.attemptNumber}`;
   }
 
+  /** Dopisuje do meta spotkania i zabójstwa zebrane od ostatniego zapisu. */
+  beforeLeave(): Promise<unknown> {
+    this.saveBestiary();
+    return this.bestiarySave;
+  }
+
+  private saveBestiary(): void {
+    if (!this.bestiary || this.bestiary.empty) return;
+    const tally = this.bestiary.drain();
+    this.bestiarySave = updateMetaManager(this.metaStore, (meta) => {
+      meta.addBestiary(tally);
+      return true;
+    }).catch((error: unknown) => {
+      // Przyrosty wracają do licznika i pójdą z następnym zapisem.
+      this.bestiary?.restore(addTally(tally, this.bestiary.tally));
+      console.warn('Nie udało się zapisać bestiariusza.', error);
+    });
+  }
+
   private finishArena(outcome: 'victory' | 'death'): void {
+    this.saveBestiary();
     if (!this.roundId || this.roundPractice || !this.squad.size) return;
     const id = this.roundId;
     const allies = this.squad
@@ -2091,23 +2161,23 @@ export class Arena implements Scene {
   private applyMutator(spawnModifiers: StatModifier[] = []): void {
     const mutator = this.mutator;
     if (!mutator && !this.infinite) return;
+    const previousMax = this.health.max;
+    const healthFraction = this.health.current / previousMax;
     for (const id of arenaMutators.keys()) {
-      this.player.stats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
-      this.playerStats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
+      this.player.stats.removeBySource(mutatorSource(id));
+      this.playerStats.removeBySource(mutatorSource(id));
     }
     const active = this.activeMutators;
-    for (const { id, effect } of active) {
-      const { stat, value } = effect;
-      const modifier: StatModifier = {
-        stat,
-        value,
-        type: stat === 'ammoCapacity' ? 'flat' : 'mult',
-        source: `${MUTATOR_SOURCE}:${id}`,
-      };
-      if (stat === 'moveSpeed') spawnModifiers.push(modifier);
-      else if (stat === 'gravityScale') this.player.stats.add(modifier);
-      else this.playerStats.add(modifier);
+    const { enemies, movement, player } = mutatorModifiers(active);
+    spawnModifiers.push(...enemies);
+    for (const modifier of movement) this.player.stats.add(modifier);
+    for (const modifier of player) this.playerStats.add(modifier);
+    // Zmiana maksimum zachowuje procent zdrowia, więc nigdy nie zabija.
+    if (this.health.max !== previousMax) {
+      this.health.set(this.health.max * healthFraction);
+      this.emitHealth();
     }
+    this.synergies.setMutatorTriggers(mutatorTriggers(active));
     this.manager.setSpawnModifiers(spawnModifiers);
     this.world.gravity.y = this.player.gravity;
     this.ammoRemaining = active.some(
@@ -2118,6 +2188,25 @@ export class Arena implements Scene {
     if (this.id === ARENA_MUTATORS_SCENE && mutator)
       this.buildSelect?.setBriefing(`${mutator.name}. ${mutator.description}`);
     this.updateMutatorHud();
+  }
+
+  /** Opis nowych warunków walki: tylko w przerwie przed falą, start walki go chowa. */
+  private syncMutatorNotice(): void {
+    if (this.state !== 'playing' || this.director.currentPhase !== 'break') {
+      if (this.noticeShown) this.hud?.notice('');
+      this.noticeShown = false;
+      return;
+    }
+    const active = this.activeMutators;
+    const key = active.map(({ id }) => id).join();
+    if (key === this.announced) return;
+    this.announced = key;
+    this.noticeShown = key !== '';
+    this.hud?.notice(
+      active
+        .map(({ name, description }) => `${name}: ${description}`)
+        .join('\n'),
+    );
   }
 
   private updateMutatorHud(): void {
@@ -2280,6 +2369,17 @@ export class Arena implements Scene {
         return 'Uzycie: look <yawDeg> [pitchDeg]';
       return `Kamera: ${yaw}, ${pitch}`;
     });
+    register(
+      'death demo',
+      'death demo <1..5> — podgląd raportu po śmierci dla każdej rady',
+      (args) => {
+        const report =
+          args.length === 1 ? demoDeathReport(Number(args[0])) : null;
+        if (!report || !this.hud) return 'Użycie: death demo <1..5>';
+        this.hud.showDeath(undefined, report);
+        return `Raport: ${report.advice.rule}`;
+      },
+    );
     register('execute', 'execute ready — gotowi do wykończenia', (args) =>
       args.length === 1 && args[0] === 'ready'
         ? JSON.stringify(this.execute.readyIds())
@@ -2446,6 +2546,12 @@ export class Arena implements Scene {
 
   heldView(): HeldItemView {
     return this.heldItem.view();
+  }
+
+  photo(): PhotoHost | null {
+    const camera = this.ctx?.camera;
+    if (this.state !== 'playing' || !camera || !this.previous) return null;
+    return createPhotoHost(this.world, camera, this.ctx.tuning);
   }
 
   query(name: string): unknown {
@@ -2655,8 +2761,11 @@ export class Arena implements Scene {
     if (this.disposed) return;
     this.resetDeath();
     this.disposed = true;
+    this.saveBestiary();
+    this.bestiary?.dispose();
     for (const off of this.off.splice(0)) off();
     this.hud?.dispose();
+    this.damageLog?.dispose();
     this.minimap?.dispose();
     this.inventory?.dispose();
     this.buildSelect?.dispose();

@@ -2,6 +2,10 @@
   "id": "kurogane",
   "name": "Kurogane Arms",
   "layers": 8,
+  "eliteTraits": {
+    "elite": { "count": 1, "secondFromLayer": 6, "secondFromThreat": 4 },
+    "champion": { "fromLayer": 3, "chance": 0.25 }
+  },
   "nodesPerLayer": {
     "min": 2,
     "max": 4
@@ -22,7 +26,8 @@
         "combat": 7,
         "elite": 3,
         "shop": 1,
-        "rest": 0
+        "rest": 0,
+        "event": 1.5
       }
     }
   ],
@@ -38,19 +43,28 @@
       "min": 2,
       "fromLayer": 3,
       "toLayer": 6
+    },
+    {
+      "type": "event",
+      "min": 2,
+      "fromLayer": 3,
+      "toLayer": 6
     }
   ],
   "limits": {
     "maxPerLayer": {
-      "elite": 1
+      "elite": 1,
+      "event": 1
     },
-    "maxElitesPerPath": 2
+    "maxElitesPerPath": 2,
+    "maxEventsPerPath": 1
   },
   "expectedDurationS": {
     "combat": 150,
     "elite": 210,
     "shop": 60,
     "rest": 45,
+    "event": 40,
     "boss": 300
   },
   "threat": {

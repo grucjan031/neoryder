@@ -1,10 +1,15 @@
 import 'fake-indexeddb/auto';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { Rng } from '../../src/core/rng';
 import { EventBus } from '../../src/core/events';
 import { createIndexedDbSaveStore, SAVE_VERSION } from '../../src/core/save';
 import { gearConfig, rollGear } from '../../src/progression/gear';
 import { MetaManager } from '../../src/progression/meta';
+import {
+  isMetaUnreadable,
+  loadMetaManager,
+} from '../../src/progression/metaSave';
+import { repairMetaState } from '../../src/progression/metaRepair';
 import {
   metaStateSchema,
   rewardCardSchema,
@@ -139,7 +144,7 @@ it('migracja 13 do 14 i izolacja uszkodzeń', async () => {
     nextId: 4,
     pity: 2,
   });
-  expect(metaStateSchema.parse({ ...meta, gear: 'bad' }).data).toBe(123);
+  expect(repairMetaState({ ...meta, gear: 'bad' })!.data).toBe(123);
 });
 it('kopia w runie i misji, pełne HP, wyzwanie dnia i czasówka bez sprzętu', () => {
   const manager = new MetaManager(createStarterMetaState());
@@ -257,4 +262,85 @@ it('naprawia te same dodatki w schowku, na karcie i w kopii runu', () => {
     expect(runStateSchema.parse({ ...run, gear: [item] }).gear).toEqual([]);
   }
   manager.dispose();
+});
+
+/** Baza z surowym rekordem profilu, którego gra sama by nie zapisała. */
+async function rawProfile(name: string, record: unknown) {
+  const db = await new Promise<IDBDatabase>((resolve, reject) => {
+    const open = indexedDB.open(name, 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('saves');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => resolve(open.result);
+  });
+  const run = <T>(
+    mode: IDBTransactionMode,
+    action: (saves: IDBObjectStore) => IDBRequest<T>,
+  ) =>
+    new Promise<T>((resolve, reject) => {
+      const request = action(
+        db.transaction('saves', mode).objectStore('saves'),
+      );
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => resolve(request.result);
+    });
+  await run('readwrite', (saves) => saves.put(record, 'meta'));
+  const keys = await run('readonly', (saves) => saves.getAllKeys());
+  expect(keys).toEqual(['meta']);
+  return {
+    store: createIndexedDbSaveStore(name),
+    copies: async () =>
+      (await run('readonly', (saves) => saves.getAllKeys())).filter(
+        (key) => Array.isArray(key) && key[0] === 'corrupt',
+      ).length,
+  };
+}
+
+it('uszkodzony przedmiot nie znika po cichu: reszta zostaje, a oryginał ma kopię', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const good = {
+    uid: 'g1',
+    defId: 'fang_core',
+    rarity: 2,
+    affixes: [{ id: 'moveSpeed', roll: 0.4 }],
+    locked: true,
+  };
+  const record = (items: unknown[]) => ({
+    saveVersion: SAVE_VERSION,
+    createdAt: 1,
+    updatedAt: 1,
+    meta: { ...createStarterMetaState(), gear: { items, equipped: {} } },
+  });
+  const healthy = await rawProfile('gear-healthy', record([good]));
+  await healthy.store.loadMeta();
+  expect(await healthy.copies()).toBe(0);
+  for (const [index, bad] of [
+    { rarity: 9 },
+    { defId: 'missing' },
+    { locked: 'tak' },
+    { affixes: null },
+  ].entries()) {
+    const { store, copies } = await rawProfile(
+      `gear-broken-${index}`,
+      record([good, { ...good, uid: 'g2', ...bad }]),
+    );
+    const loaded = await store.loadMeta();
+    expect(loaded?.meta.gear?.items[0]).toEqual(good);
+    expect(await copies()).toBe(1);
+    const manager = await loadMetaManager(store);
+    expect(isMetaUnreadable(store)).toBe(false);
+    expect(manager.gearItems()[0]).toEqual(good);
+  }
+});
+
+it('profil z nowszej wersji gry liczy się jako nieczytelny, a brak profilu nie', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const { store } = await rawProfile('profile-future', {
+    saveVersion: SAVE_VERSION + 1,
+    meta: createStarterMetaState(),
+  });
+  await loadMetaManager(store);
+  expect(isMetaUnreadable(store)).toBe(true);
+  const empty = createIndexedDbSaveStore('profile-none');
+  await loadMetaManager(empty);
+  expect(isMetaUnreadable(empty)).toBe(false);
 });

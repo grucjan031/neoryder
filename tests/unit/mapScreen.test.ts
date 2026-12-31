@@ -100,3 +100,18 @@ it('na starcie udostępnia warstwę 1; Enter, hide, dispose i wpisywanie w polu'
   window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter' }));
   expect(select.mock.calls).toEqual([['b']]);
 });
+
+import { traitPreview } from '../../src/ui/traitPreview';
+it('tylko elita zdradza opis, nazwę i znak', () => {
+  const map = new MapScreen(document.body);
+  active.push(map);
+  const run = { ...state, sectorId: 'kurogane' };
+  map.show(run, vi.fn());
+  const t = traitPreview(run, layers[1]![0]!)[0]!;
+  expect(button('c').title).toContain(t.name);
+  expect(button('c').getAttribute('aria-label')).toContain(t.description);
+  expect(button('c').textContent).toContain(t.glyph);
+  expect(button('a').title).not.toContain(t.name);
+  map.show({ ...run, missionId: 'm' }, vi.fn());
+  expect(button('c').title).not.toContain(t.name);
+});

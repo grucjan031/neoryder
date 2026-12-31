@@ -1,0 +1,27 @@
+{
+  "id": "overclocked",
+  "name": "Przetaktowany",
+  "description": "Porusza się o 22% szybciej. Przerwy między atakami są o 18% krótsze.",
+  "glyph": "»",
+  "weight": 1,
+  "minLayer": 1,
+  "costMult": 1.3,
+  "healthMult": 1,
+  "effect": {
+    "kind": "overclocked"
+  },
+  "modifiers": [
+    {
+      "stat": "moveSpeed",
+      "type": "mult",
+      "value": 1.22,
+      "source": "trait:overclocked"
+    },
+    {
+      "stat": "attackSpeed",
+      "type": "mult",
+      "value": 1.2195121951219512,
+      "source": "trait:overclocked"
+    }
+  ]
+}

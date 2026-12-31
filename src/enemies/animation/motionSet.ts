@@ -1,3 +1,4 @@
+import { heldCue } from '../enemyDeath';
 import type { EventBus } from '../../core/events';
 import type { Vec3 } from '../../core/math';
 import { tuning } from '../../core/tuning';
@@ -419,6 +420,23 @@ export class MotionSample {
     const state = b.state;
     if (state === 'dead') {
       if (!d.boss?.deathStyle) {
+        const cue = heldCue(b.death);
+        if (cue) {
+          const elapsed = Math.max(0, cue.timeS - cue.contactS);
+          if (cue.style === 'plunge')
+            return this.play(
+              set === 'rifle' ? 'Rifle_Knockdown' : 'Knockdown',
+              0.48,
+            );
+          if (cue.style === 'scissors' || cue.style === 'pierce')
+            return this.play(
+              set === 'rifle' ? 'Rifle_Stagger_B' : 'Stagger_B',
+              elapsed,
+            );
+          if (cue.style === 'behead')
+            return this.play(deathClip(d, b, true), elapsed);
+          return this.play(deathClip(d, b), elapsed * 0.7);
+        }
         const name = deathClip(d, b, ctx?.headshot);
         return this.play(
           name,

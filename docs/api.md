@@ -1919,7 +1919,7 @@ Fabryka dostaje definicję pokoju, kopię RunState i WavesDefinition.
 `dispose()`; view zawiera ekran, kopię stanu, dostępne węzły, podsumowanie i stan ładowania.
 Akcje: `selectNode(id)`, `next()`, `menu()`. `RunSavePort` udostępnia asynchroniczne
 `loadRun(): Promise<RunState | null>`, `saveRun(state, ended?): Promise<void>`, `clearRun(): Promise<void>`
-oraz opcjonalne `loadEnded(): Promise<RunEnded | null>`. `RunSave.ended?: RunEnded` (`{ runId, summary }`,
+oraz opcjonalne `loadEnded(): Promise<RunEnded | null>` i `loadSaved(): Promise<{ run, ended? } | null>` (oba z jednego odczytu). `RunSave.ended?: RunEnded` (`{ runId, summary }`,
 `src/core/save.ts`) oznacza zakończony, nierozliczony run; pole jest opcjonalne, więc zapisy bez niego
 wczytują się jak dotąd (bez zmiany `SAVE_VERSION`). `continue=1` z `ended` pokazuje podsumowanie i rozlicza
 run zamiast go wznawiać; `RunManager.restoreEnded(state, summary)` odtwarza ekran `summary` bez `run_ended`.
@@ -2395,7 +2395,7 @@ Opis: `docs/systems/meta.md` (zapis i integracja), `docs/systems/run.md`.
 // src/progression/metaSave.ts — jedyna droga odczytu i zapisu meta (RunScene, kryjówka, komendy debug)
 loadMetaManager(store: SaveStore, bus?: EventBus, rules?: MetaRules): Promise<MetaManager>;
 // Brak zapisu → stan startowy z danych. Zapis nieczytelny (uszkodzony, nowszej wersji, błąd bazy)
-// → stan startowy + console.warn, bez nadpisywania zapisu do pierwszego saveMetaManager.
+// → stan startowy + console.warn, ale po błędzie odczytu istniejący zapis nie zostanie nadpisany (SaveRefusedError).
 saveMetaManager(store: SaveStore, manager: MetaManager, now?: () => number): Promise<void>;
 // MetaSave v3: zachowuje createdAt istniejącego zapisu, ustawia updatedAt. Migawka stanu powstaje w chwili
 // wywołania, a zapisy do jednego SaveStore idą kolejno (starszy stan nie nadpisze nowszego). Błąd odrzuca obietnicę.
@@ -2443,10 +2443,10 @@ Szczegóły: `docs/systems/hazards.md`.
 ## Z3: wykończenia ostrzem
 
 - `enemy_executable: { id: EntityId; ready: boolean }` — wyłącznie zmiana gotowości.
-- `execute_performed: { attacker: EntityId; target: EntityId; point: Vec3 }` — udane wykończenie; dla synergii zdarzenie bez celu.
+- `execute_performed: { attacker: EntityId; target: EntityId; point: Vec3; style?: ExecutionStyle }` — udane wykończenie; dla synergii zdarzenie bez celu.
 - `DamageSystem.isInvulnerable(id): boolean` — odczyt okna po trafieniu i callbacku nietykalności, bez zmiany stanu.
 - `BladeDeps.tryExecute?: () => boolean` — przed startem lekkiego combo; true konsumuje atak i resetuje combo. Rzut, ciężki i dash-cięcie nie wołają haka.
-- `BladeView.execution?: { phase: 'active' | 'recovery'; phaseT: number } | null` — postęp osobnego cięcia FPP (0–1), liczony w czasie gracza z `tuning.melee.executeActiveS` i `executeRecoveryS`, skalowany przez `BladeDefinition.timeScale`. Viewmodel odczytuje go przy `state === 'idle'`.
+- `BladeView.execution` zawiera `style, timeS, durationS, contactS, endS, phase, phaseT` lub null. Starsze wywołania bez stylu zachowują parę phase i phaseT. Zegar korzysta z czasu gracza i `BladeDefinition.timeScale`.
 - `ExecuteSystem` (`combat/melee/execute.ts`): konstruktor przyjmuje bus, damage, tuning, owner, statuses (`StatusQuery`), `enemies()` (id, kind, position), `aim()` (origin, dir), `addEnergy`, `heal`; opcjonalny `castWall` odrzuca zasłonięte cele.
 - `src/data/melee/executeRewards.json`: `energy` i `heal` to skończone, nieujemne liczby walidowane przy ładowaniu. System przekazuje je do `addEnergy` i `heal` po potwierdzonej śmierci celu.
 - `step(dt)`, `tryExecute(): boolean`, `readyIds(): readonly EntityId[]`, `targetId(): EntityId | null` (odczyt celu dla HUD), `invulnerable(): boolean` (odczyt dla rejestracji gracza), `dispose()`.
@@ -3674,3 +3674,81 @@ Opcjonalne `BladeDefinition.mist` definiuje kolory `glow` i `core` dla klingi, p
 ### Ostrza Volta i Kręgu Echa
 
 Model `volt.glb` używa gniazd `blade` i `blade_tip`. Flaga `extras.arcEdge` na `blade` włącza łuki między elektrodami. `attachEchoBlade` zakłada klingę Kręgu Echa na lokalnej osi +Y od 0 do 1. Widoki Kane’a i Twin odpowiadają za jej skalę, światło, smugi i zwalnianie zasobów.
+
+## Pewny zapis (28 XII 2026)
+
+```ts
+// SaveStore
+saveMeta(data: MetaSave, check?: (saved: MetaSave | null) => void): Promise<void>;
+// `check` dostaje zapis obecny w bazie, w tej samej transakcji; wyjątek przerywa zapis.
+class SaveRefusedError extends Error {} // odmowa zapisu, gracz dostał już dokładny komunikat
+showSaveWarning(message: string): void;
+dismissSaveWarning(): void;
+claimRewardAndSave(store, manager, runId, cardId); // manager zmienia się dopiero po udanym zapisie
+repairMetaState(raw: unknown): MetaState | null; // src/progression/metaRepair.ts
+```
+
+`saveMetaManager` odrzuca (`SaveRefusedError`), gdy profil w bazie zmienił się od ostatniego odczytu lub zapisu tej karty. `updatedAt` rośnie ściśle i służy jako numer wersji.
+
+## Bestiariusz
+
+`EnemyManager.spawn` emituje na końcu `enemy_spawned { id: EntityId; enemyId: string }` (`entity_spawned.kind` to tylko archetyp). `BestiaryTracker(bus, { active? })` (`progression/bestiary.ts`): `tally`, `empty`, `restore()`, `drain()`, `dispose()`; liczy spotkania (0) i zabójstwa gracza oraz sojuszników. `RunAchievementProgress.bestiary?` i `MissionSave.bestiary?` przenoszą przyrosty. Meta: `bestiary?: Record<string, number>`, `MetaManager.addBestiary(tally)`; dla debug `debugSetBestiary`, `debugResetBestiary`.
+
+## Raport śmierci
+
+Zdarzenie `enemy_ordnance { id, owner }`: ładunek (granat, rakieta, mina) należy do wroga `owner`. `combat/damage/damageLog`: `new DamageLog(bus, { playerId, yaw, health, locate? })`, `step(dt)`, `reset()`, `dispose()`; `buildDeathReport(log, cause?)`, `latestDeathReport(cause?)`. `locate(id)` podaje pozycję wroga: z niej liczy się kierunek ataku, który sam go nie ma (lasery, fale, ciosy bossów).
+
+## Rewanże
+
+- `rematchBoss(base: EnemyDefinition, tier: RematchTier, cooldownMult = 1): EnemyDefinition` (`src/world/rematch.ts`): klon z łatkami stopnia, walidowany `enemySchema`. `cooldownMult` pochodzi z warunku walki (`conditionCooldownMult`).
+- `RoomSceneOptions.enemyDefinitions?` i `EnemyDependencies.definitions?: ReadonlyMap<string, EnemyDefinition>`: nadpisane definicje wrogów dla jednej sceny.
+- `RoomScene.maxHealth: number`.
+- `MetaState.rematch?: Record<'1'|'2'|'3', { bestS: number | null; bosses: number }>`.
+- `MetaState.rematchConditions?: string[]`: id warunków walki, z którymi ukończono rewanże.
+- `MetaManager.recordRematch(tier, s, bosses, condition?)` zwraca `{ s, bosses, completed, previousS, bestS, reward, marked }`. Z `condition` nie rusza rekordów stopnia.
+- `RoomSceneOptions.mutators?: readonly ArenaMutator[]`: stałe warunki walki pokoju. Efekty dzieli `mutatorModifiers`, wyzwalacze `mutatorTriggers` (`src/world/arenaMutators.ts`), wspólne z `Arena`.
+- Scena `rematch`: `?scene=rematch&tier=1|2|3` i `&condition=<id mutatora>`, w debug także `&from=boss4` (trening bez zapisu) i `&loadout=`. `query('rematch')`, komenda debug `rematch pick`.
+
+## Duch „Na czas”
+
+`SaveStore.ghost?: GhostSavePort` (`load(missionId): Promise<GhostRun | null>`, `save(run)`), format w `src/core/ghostSave.ts`. Nagranie i odczyt: `src/world/ghost.ts` (`GhostRecorder`, `ghostTrack`, `sampleGhost`). `RoomScene.playerView` i `PlayerController.view` dają stan gracza bez kopii, tylko do odczytu. `query('ghost')` w misji: próbki, wczytana próba, widoczność, pozycja.
+
+## Bronie: rozrzut w biegu
+
+Broń pociskowa: opcjonalne `sprintSpreadScale` (liczba >= 1) zastępuje `tuning.weapons.sprintSpreadScale` dla tej broni. `measure(gun, runs, compensation, cases = scenarios)` w `balance/weaponEffective.ts` przyjmuje też broń `spread` i rzuca błąd, gdy scenariusz przekracza zasięg pocisku. Liczniki osiągnięć: `kills_sg8`, `kills_pm45`, `kills_r90`.
+
+## Tryb foto
+
+`Scene.photo?(): PhotoHost | null` (`src/scenes/index.ts`), tylko odczyt świata; `null` = teraz niedostępny. `PhotoHost { origin: { position, yaw, pitch }; sweep(from, to): Vec3 }` (`src/core/photo.ts`). Scena z `photo()` musi w `render` przyjmować obcą kamerę i chować wtedy ręce gracza. `PauseMenu.show(canReturnToHub, canPhoto)`. Znaczniki w świecie chowa się po nazwie obiektu (`WORLD_MARKERS` w `src/ui/photoMode.ts`).
+
+## Mutatory areny: efekty, wyzwalacze, pary
+
+- `arenaMutatorSchema`: `effect` i opcjonalne `also` (efekt z `target: 'player' | 'enemies'` albo starszy bez celu), `triggers` w kształcie `implantTriggerSchema`, `excludes`. `mutatorEffects(m)` zwraca wszystkie efekty, `mutatorsCompatible(a, b)` mówi, czy para jest dozwolona, `loadArenaMutators(raws)` waliduje katalog.
+- `SynergySystem.setMutatorTriggers([{ mutatorId, trigger }])`: drugie źródło wyzwalaczy obok `setImplantTriggers`. Nie emituje `synergy_triggered`. Wyzwalacz `enemy_killed` złożony tylko z `heal` liczy odnowienie osobno dla każdego pokonanego i łapie też zabójstwa z tagiem `#synergy`.
+- `Hud.notice(text)`: opis nowych warunków walki (3 s, wiersze po znaku nowej linii); pusty tekst chowa tylko ten opis.
+
+## Wyjście ze sceny i zaległe zapisy
+
+- `Scene.beforeLeave?(): Promise<unknown>`: menu pauzy („Menu główne”, „Kryjówka”) woła je przed zmianą strony i czeka najwyżej `tuning.run.rewardSaveTimeoutS`. Kryjówka ponawia nieudany zapis, rewanż dopisuje zaległe wyniki, a arena, rewanż i misja pokonanych wrogów.
+- `settled(work, timeoutS)` (`src/core/settled.ts`): czeka na koniec pracy albo na limit, nigdy nie rzuca.
+- `returnIdleTime(time)` (`src/ui/idleClockHost.ts`): oddaje do zegara kryjówki czas z rozliczenia, które odrzuciła kontrola dwóch kart.
+- `rematch` i `bestiary` w zapisie nie mają cichego `.catch`: uszkodzenie naprawia `repairMetaState`, z kopią i komunikatem.
+
+## Zdarzenia na trasie
+
+Węzeł `event` kieruje z mapy na ekran `event`. Host przekazuje do RunScreens
+`event?: { definition: RunEvent, maxHp: number, result?: EventResult }` i akcję
+`chooseEvent?(choiceId: string)`. Po wyborze RunManager emituje
+`run_event { nodeId, eventId, choiceId }`, host zapisuje pełny stan, a `next()` wraca na mapę.
+RunState zachowuje opcjonalne `events`, `boons` i `nextFight` (budgetMult, creditsMult, rarityUp).
+RunEconomy obsługuje źródło implantu `event`. RoomScene nakłada źródła `boon:<id>`.
+
+## Cechy elit
+
+`planTraits(sector, node, seed, threatLevel)` zwraca przydział jednostki i identyfikatory cech lub null. `waves[].groups[].traits?: string[]` wymaga jednej sztuki. Trzeci argument `WaveDirectorDeps.spawn` przenosi listę do `SpawnOptions.traits`. `EnemyManager.traits` obsługuje stan i zapytania. Zdarzenie `enemy_trait { id, trait, phase }` ma fazy spawned, telegraph, triggered i broken. Zapowiedzi emitują również enemy_telegraph. Pokój udostępnia limit żywych i pobór energii, run rozlicza premię przez addCredits.
+
+`RoomPlanner.planWaves` przyjmuje na końcu opcjonalne `forcedTrait` dla debugowania elit. `EnemyManagerOptions.drainEnergy` obsługuje Pijawkę, a `reinforce` zwraca id lub null po sprawdzeniu limitów. `trait_reinforcement { id }` dołącza posiłki do fali przez `WaveDirector.trackReinforcement` i wyłącza ich kredyty. `trait_message { text }` trafia do kolejki komunikatów HUD. `SupportHub.grantShield` przyjmuje opcjonalny callback trafienia, `refillShield(sourceId)` uzupełnia istniejącą osłonę. `query('traits')` zwraca wpisy dla par wróg–cecha z odliczaniem, stanem aktywacji, HP osłony i listą chronionych.
+
+## Egzekucje
+
+`pickExecution(context)` wybiera pierce, cleave, plunge, behead, scissors, whirl albo rip. ExecuteSystem rejestruje przed deal zegar prezentacji dla pary bus i cel. Odczytują go śmierć i EnemyShatter, a scena przesuwa go przez advancePresentation(pdt) przed krokiem ostrza. BladeView.execution udostępnia style, timeS i durationS w czasie gracza oraz phase i phaseT dla smugi. Przerwanie widoku nie anuluje rozpadu.

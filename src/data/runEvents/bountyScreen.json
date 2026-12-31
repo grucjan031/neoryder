@@ -1,0 +1,59 @@
+{
+  "id": "bountyScreen",
+  "title": "Twarz na telebimie",
+  "text": "Telebim Orbis nad skrzyżowaniem przerywa reklamę. Przez chwilę widać na nim twoją sylwetkę, niewyraźną, ale wystarczy. Pod spodem miga kwota i rośnie.",
+  "choices": [
+    {
+      "id": "raise",
+      "label": "Pomachaj do kamery",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Kwota podwaja się na oczach całego skrzyżowania. Przyjdą wszyscy, i to z dobrym sprzętem.",
+          "effects": [
+            {
+              "kind": "nextFight",
+              "budgetMult": 1.4,
+              "creditsMult": 2,
+              "rarityUp": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jam",
+      "label": "Kup od chłopaka z rowerem zagłuszacz",
+      "requires": {
+        "credits": 35
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Telebim śnieży, a potem wraca do reklamy zupy.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -35
+            },
+            {
+              "kind": "nextFight",
+              "budgetMult": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Zniknij w tłumie",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Kaptur, głowa w dół, równy krok. Kwota rośnie dalej bez ciebie.",
+          "effects": []
+        }
+      ]
+    }
+  ]
+}

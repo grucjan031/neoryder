@@ -1,0 +1,67 @@
+{
+  "id": "rooftopDuelist",
+  "title": "Trening na dachu",
+  "text": "Ktoś ćwiczy cięcia w deszczu, z zamkniętymi oczami i zgaszonym ostrzem. Zatrzymuje się, zanim zdążysz zrobić krok. „Jedna wymiana. Do pierwszego trafienia”.",
+  "choices": [
+    {
+      "id": "master",
+      "label": "Pokaż, co umiesz",
+      "requires": {
+        "tag": "#melee",
+        "count": 2
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Trzy zwarcia i cisza. Nieznajomy pokazuje ci jeszcze jeden ruch nadgarstka i odchodzi.",
+          "effects": [
+            {
+              "kind": "boon",
+              "id": "tunedServos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "label": "Przyjmij wyzwanie",
+      "requires": {
+        "healthAbove": 0.35
+      },
+      "outcomes": [
+        {
+          "weight": 3,
+          "text": "Twoje cięcie zatrzymuje się centymetr od jego kaptura. Dostajesz lekcję w nagrodę.",
+          "effects": [
+            {
+              "kind": "boon",
+              "id": "tunedServos"
+            }
+          ]
+        },
+        {
+          "weight": 2,
+          "text": "Nie widzisz nawet, skąd przyszło. „Za wolno” — słyszysz bez złości.",
+          "effects": [
+            {
+              "kind": "health",
+              "fraction": -0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Ukłoń się i zejdź",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Za plecami znowu słychać tylko deszcz i świst.",
+          "effects": []
+        }
+      ]
+    }
+  ]
+}

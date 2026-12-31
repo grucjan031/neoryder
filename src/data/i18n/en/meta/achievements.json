@@ -210,6 +210,24 @@
     "hint": "Equip the Submachine Gun and land the killing shots."
   },
   {
+    "id": "mistrz-sg8",
+    "title": "Eight Chambers",
+    "description": "Defeat 150 enemies with the SG-8 Blizzard.",
+    "hint": "Equip the SG-8 Blizzard and land the killing shots."
+  },
+  {
+    "id": "mistrz-pm45",
+    "title": "Running Sting",
+    "description": "Defeat 150 enemies with the PM-45 Hornet.",
+    "hint": "Equip the PM-45 Hornet and land the killing shots."
+  },
+  {
+    "id": "mistrz-r90",
+    "title": "One Toll",
+    "description": "Defeat 150 enemies with the R-90 Bell.",
+    "hint": "Equip the R-90 Bell and land the killing shots."
+  },
+  {
     "id": "mistrz-arc-caster",
     "title": "Closed Circuit",
     "description": "Defeat 150 enemies with the Arc Caster.",

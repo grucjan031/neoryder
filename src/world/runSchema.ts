@@ -1,4 +1,5 @@
 import { runGearSchema } from '../progression/gearSchema';
+import { runEvents, runBoons } from './runEventSchema';
 import { z } from 'zod';
 import { powerLevelsSchema } from '../combat/powers/powerSchema';
 import { echoChargeSchema } from '../progression/coreDefinitions';
@@ -56,8 +57,28 @@ export type CheckpointRunState = RunState & {
   squad?: SquadMemberState[];
 };
 
+function knownIds(entries: readonly { id: string }[]) {
+  return z
+    .array(z.string())
+    .transform((ids) =>
+      [...new Set(ids)].filter((id) =>
+        entries.some((entry) => entry.id === id),
+      ),
+    )
+    .optional();
+}
+
 export const runStateSchema: z.ZodType<CheckpointRunState> = z
   .object({
+    events: knownIds(runEvents),
+    boons: knownIds(runBoons),
+    nextFight: z
+      .object({
+        budgetMult: z.number().positive(),
+        creditsMult: z.number().positive(),
+        rarityUp: z.boolean(),
+      })
+      .optional(),
     difficulty: difficultyIdSchema.optional(),
     modeId: modeIdSchema.optional(),
     missionId: z.string().min(1).optional(),

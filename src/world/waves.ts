@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { traits as traitDefinitions } from '../enemies/traits/traitSchema';
 import type { EntityId, EventBus } from '../core/events';
 import type { Vec3 } from '../core/math';
 import type { Rng } from '../core/rng';
@@ -39,10 +40,21 @@ export const wavesSchema = z.object({
         spawnIntervalS: z.number().finite().positive(),
         groups: z
           .array(
-            z.object({
-              enemy: z.string().min(1),
-              count: z.number().int().positive(),
-            }),
+            z
+              .object({
+                enemy: z.string().min(1),
+                count: z.number().int().positive(),
+                traits: z
+                  .array(z.string().refine((id) => traitDefinitions.has(id)))
+                  .min(1)
+                  .max(2)
+                  .optional(),
+              })
+              .refine(
+                (g) =>
+                  !g.traits ||
+                  (g.count === 1 && new Set(g.traits).size === g.traits.length),
+              ),
           )
           .min(1),
       }),
@@ -69,14 +81,15 @@ export const scaledCount = (count: number, difficulty: DifficultyId): number =>
  * fala z samych pojedynczych wrogów też rośnie. Jednostki z `maxPerWave` zostają bez zmian.
  */
 export function scaledCounts(
-  groups: readonly { enemy: string; count: number }[],
+  groups: readonly { enemy: string; count: number; traits?: string[] }[],
   difficulty: DifficultyId,
 ): number[] {
   const { count: scale } = difficulties[difficulty];
   if (scale <= 1)
     return groups.map((group) => scaledCount(group.count, difficulty));
   let carry = 0;
-  return groups.map(({ enemy, count }) => {
+  return groups.map(({ enemy, count, traits }) => {
+    if (traits) return 1;
     carry += count * (scale - 1);
     if (enemyMaxPerWave(enemy) !== undefined) return count;
     const extra = Math.floor(carry + 0.5);
@@ -101,7 +114,7 @@ export interface WaveDirectorDeps {
     countScale: number,
   ): WavesDefinition['waves'][number];
   /** Tworzy wroga danego archetypu w punkcie; zwraca id encji albo null (np. limit ciał). */
-  spawn(enemy: string, position: Vec3): EntityId | null;
+  spawn(enemy: string, position: Vec3, traits?: string[]): EntityId | null;
   playerPosition(): Vec3;
   selectSpawn?(
     points: WavesDefinition['spawnPoints'],
@@ -125,7 +138,7 @@ export class WaveDirector {
   private waveIndex = -1;
   private timerS = 0;
   private spawnIntervalS = 0;
-  private queue: string[] = [];
+  private queue: { enemy: string; traits?: string[] }[] = [];
   private readonly alive = new Set<EntityId>();
   /** Spawny bieżącego runu w kolejności (debug, testy powtarzalności). */
   readonly spawnLog: { wave: number; enemy: string; x: number; z: number }[] =
@@ -148,6 +161,11 @@ export class WaveDirector {
 
   get currentPhase(): WavePhase {
     return this.phase;
+  }
+
+  trackReinforcement(id: EntityId): void {
+    if (this.phase === 'spawning' || this.phase === 'fighting')
+      this.alive.add(id);
   }
 
   get aliveCount(): number {
@@ -220,13 +238,15 @@ export class WaveDirector {
       this.queue.length > 0 &&
       this.alive.size < scaledMaxAlive(this.def.maxAlive, this.difficulty)
     ) {
-      const enemy = this.queue[0] as string;
+      const { enemy, traits } = this.queue[0]!;
       const point = this.pickSpawnPoint();
       if (!point) {
         this.timerS = this.spawnIntervalS;
         break;
       }
-      const id = this.deps.spawn(enemy, point);
+      const id = traits
+        ? this.deps.spawn(enemy, point, traits)
+        : this.deps.spawn(enemy, point);
       if (id === null) break; // limit świata — spróbuj w następnym kroku
       this.spawnLog.push({ wave: this.wave, enemy, x: point.x, z: point.z });
       this.queue.shift();
@@ -261,12 +281,12 @@ export class WaveDirector {
       this.deps.endlessWave?.(this.wave, difficulties[this.difficulty].count) ??
       this.currentWave();
     this.spawnIntervalS = wave.spawnIntervalS;
-    const queue: string[] = [];
+    const queue: { enemy: string; traits?: string[] }[] = [];
     const counts = this.deps.endlessWave
       ? wave.groups.map((group) => group.count)
       : scaledCounts(wave.groups, this.difficulty);
     wave.groups.forEach((group, g) => {
-      for (let i = 0; i < counts[g]!; i++) queue.push(group.enemy);
+      for (let i = 0; i < counts[g]!; i++) queue.push(group);
     });
     this.queue = this.rng.shuffle(queue);
     this.phase = 'spawning';

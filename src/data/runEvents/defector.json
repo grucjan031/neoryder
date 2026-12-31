@@ -1,0 +1,76 @@
+{
+  "id": "defector",
+  "title": "Technik bez identyfikatora",
+  "text": "Mężczyzna w kombinezonie Kurogane trzyma ręce na widoku. Identyfikator ma zerwany razem z kieszenią. Mówi szybko: zna trasy patroli i chce tylko wyjść z dzielnicy.",
+  "choices": [
+    {
+      "id": "hire",
+      "label": "Zapłać za godzinę pracy",
+      "requires": {
+        "credits": 50,
+        "upgradable": true
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Rozkłada narzędzia na kocu i pracuje bez słowa. Zna te implanty, bo sam je projektował.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -50
+            },
+            {
+              "kind": "upgradeImplant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "label": "Przepuść go w zamian za trasy",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Rysuje na dłoni trzy skrzyżowania i godziny zmian. Zgadza się co do minuty.",
+          "effects": [
+            {
+              "kind": "nextFight",
+              "budgetMult": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threaten",
+      "label": "Zabierz mu wszystko, co ma",
+      "outcomes": [
+        {
+          "weight": 3,
+          "text": "Oddaje kartę płatniczą i skrzynkę z częściami. Nie patrzy ci w oczy.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 65
+            }
+          ]
+        },
+        {
+          "weight": 2,
+          "text": "W kieszeni miał nadajnik alarmowy. Już go nacisnął.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 25
+            },
+            {
+              "kind": "nextFight",
+              "budgetMult": 1.3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

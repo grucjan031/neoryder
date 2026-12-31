@@ -1,0 +1,36 @@
+{
+  "title": "The Man Without a Badge",
+  "text": "A man in Kurogane coveralls keeps his hands where you can see them. Someone tore his badge off, pocket and all. He talks fast. He knows the patrol routes. All he wants is out.",
+  "choices": [
+    {
+      "id": "hire",
+      "label": "Pay for an hour of his time",
+      "outcomes": [
+        {
+          "text": "He lays his tools out on a blanket and works in silence. He knows these implants. He designed them."
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "label": "Let him through for the routes",
+      "outcomes": [
+        {
+          "text": "He sketches three intersections on your palm and jots down the shift changes. Right to the minute."
+        }
+      ]
+    },
+    {
+      "id": "threaten",
+      "label": "Take everything he’s got",
+      "outcomes": [
+        {
+          "text": "He hands over a bank card and a box of parts. He won’t meet your eyes."
+        },
+        {
+          "text": "He had a panic button in his pocket. He’s already pressed it."
+        }
+      ]
+    }
+  ]
+}

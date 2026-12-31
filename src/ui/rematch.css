@@ -1,0 +1,79 @@
+.rematch-hud {
+  position: fixed;
+  inset: 0;
+  /* Nad HUD-em: jego przyciemnienie w rogach gasiło licznik. */
+  z-index: var(--z-hud-panel);
+  pointer-events: none;
+}
+.rematch-hud[hidden] {
+  display: none;
+}
+.rematch-hud__status {
+  position: absolute;
+  top: var(--sp-5);
+  right: var(--sp-5);
+  display: grid;
+  justify-items: end;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-4);
+}
+.rematch-hud__counter {
+  color: var(--c-text-muted);
+  font: 700 var(--fs-14) / 1.2 var(--font-display);
+}
+.rematch-hud__clock {
+  color: var(--c-text);
+  font: 700 var(--fs-20) / 1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.rematch-hud__condition {
+  color: var(--c-accent);
+  font: 700 var(--fs-14) / 1.2 var(--font-display);
+}
+.rematch-hud__condition[hidden] {
+  display: none;
+}
+.rematch-hud__intro {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  /* Węziej niż do ostrza trzymanego na prawo od środka. */
+  width: min(34rem, 29vw);
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 2px 10px #000;
+}
+.rematch-hud__intro[hidden] {
+  display: none;
+}
+.rematch-hud__boss {
+  margin: 0;
+  color: var(--c-text);
+  font: 700 var(--fs-20) / 1.2 var(--font-display);
+}
+.rematch-hud__twist {
+  width: fit-content;
+  margin: var(--sp-2) auto 0;
+  padding: 0.1em 0.6em 0.14em;
+  background: linear-gradient(var(--c-warm) 0 52%, #ead9b8 52%);
+  outline: 0.2rem solid var(--ink);
+  color: var(--ink);
+  font: 700 var(--fs-34) / 1.1 var(--font-display);
+  text-shadow: none;
+  transform: skewX(var(--slant));
+}
+.rematch-hud__detail {
+  margin: var(--sp-3) 0 0;
+  color: var(--c-text);
+  font: 700 var(--fs-20) / 1.3 var(--font-display);
+  text-wrap: balance;
+}
+.rematch-hud__boss,
+.rematch-hud__detail {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--ink);
+}
+/* Tabliczka z wynikiem nie dotyka zegara. */
+.rematch-summary .ui-title {
+  margin-bottom: var(--sp-3);
+}

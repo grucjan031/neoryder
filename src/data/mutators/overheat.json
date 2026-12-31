@@ -1,0 +1,29 @@
+{
+  "id": "overheat",
+  "name": "Przegrzanie",
+  "description": "Broń stygnie wolniej, a przegrzana razi falą wszystkich wrogów wokół.",
+  "effect": {
+    "target": "player",
+    "stat": "coolingRate",
+    "value": 0.7
+  },
+  "triggers": [
+    {
+      "when": {
+        "event": "overheated"
+      },
+      "effects": [
+        {
+          "kind": "explode",
+          "at": "user",
+          "radiusM": 5,
+          "damage": 21,
+          "knockback": 14,
+          "tags": ["#elektrycznosc"]
+        }
+      ],
+      "cooldownS": 3
+    }
+  ],
+  "excludes": ["resonance-storm", "limited-ammo"]
+}

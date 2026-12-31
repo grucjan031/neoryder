@@ -22,8 +22,8 @@ uwzględnia [planer fal](threat.md#budżet-i-losowanie).
 3. Typy pośrednich warstw są losowane proporcjonalnie do wag. Każda z tych
    warstw wymaga dokładnie jednego pasującego przedziału z dodatnią sumą wag.
    Boss poza ostatnią warstwą jest zabroniony. Wagi zerowe nie są losowane.
-4. Typ łamiący `maxPerLayer` lub `maxElitesPerPath` jest zamieniany na `combat`
-   w stabilnej kolejności warstw i indeksów. Maksymalna liczba elit propagowana
+4. Typ łamiący `maxPerLayer`, `maxEventsPerPath` lub `maxElitesPerPath` jest zamieniany na `combat`
+   w stabilnej kolejności warstw i indeksów. Maksymalna liczba elit i zdarzeń osobno propagowana
    jest przez cały graf, więc kontrola uwzględnia także rozgałęzienia i scalenia.
 5. Gwarancje liczą węzły w domkniętym przedziale warstw, nie na każdej ścieżce.
    Braki uzupełniane są przez zamianę walk w kolejności id, z nawrotami przy
@@ -46,7 +46,7 @@ Jeden strumień `rng = new Rng(seed).fork('map')`, zużywany w tej kolejności:
    (`(Δindex_from)·(Δindex_to) < 0`). Listy `next` sortowane wg indeksów następników.
 3. Typy: dla każdego węzła zmiennego (warstwy 2…`layers−2`, w kolejności warstw i
    indeksów) jedno `rng.float(0, sumaWag)`; typ wybierany przez odejmowanie wag w
-   kolejności `NODE_TYPES` = `combat, elite, shop, rest, boss`. Zaraz po
+   kolejności `NODE_TYPES` = `combat, elite, shop, rest, event, boss`. Zaraz po
    przypisaniu, gdy graf narusza `limits`, węzeł wraca do `combat` (bez
    losowania). Gwarancje nie losują.
 
@@ -62,6 +62,7 @@ węzłów sektora, potem dla każdego węzła `rng.float(0, suma)` po typach o w
 (wagi `mission.typeWeights ?? sector.typeWeights`, wymagany dokładnie jeden wpis
 na warstwę; kolejność `NODE_TYPES`). Krawędzie jak wyżej, po zbudowaniu wszystkich
 warstw (cała pętla losowań liczby węzłów i typów poprzedza `chance` krawędzi).
+Losowanie misji pomija `event` niezależnie od źródła wag.
 Nie obowiązują limity, gwarancje, odpoczynek przed bossem ani boss na końcu —
 chyba że wynikają z `fixedNodes`. `RunScene` wywołuje to dla runów z `missionId`
 (seed runu), inaczej `generateSectorMap`.
@@ -73,13 +74,16 @@ chyba że wynikają z `fixedNodes`. `RunScene` wywołuje to dla runów z `missio
 (boss: 1), gwarantowany sklep i dwie elity w warstwach 3–6, maksymalnie jedną
 elitę na warstwę i dwie elity na ścieżkę.
 Wagi typów: warstwy 1–2 `combat` 1; warstwy 3–6 `combat` 7, `elite` 3, `shop` 1,
-`rest` 0. `extraEdgeChance` wynosi 0,3. Sekcje `threat` ([threat.md](threat.md)),
+`rest` 0, `event` 1,5. W obu sektorach warstwy 3–6 zawierają łącznie
+co najmniej dwa [zdarzenia](runEvents.md), najwyżej jedno na warstwę
+i najwyżej jedno na ścieżkę. Na 500 mapach zdarzenie leży na 61% tras i zastępuje
+głównie walkę (4,63 → 4,09 na trasę), a każda trasa mieści się w 15–25 min. `extraEdgeChance` wynosi 0,3. Sekcje `threat` ([threat.md](threat.md)),
 `rewardWeights`, `economy` (`creditsPerThreat` 3 w Kurogane i 4 w Bulwarze, `eliteBonusCredits` 30, ceny sklepu
 40/75/120/180, leczenie 35 kr za 30% HP, `restHealFraction` 0,4, `emptyRewardCredits` 60)
 i `roomPools` ([rooms.md](rooms.md)) są wypełnione w tym samym pliku.
 
 Szacowany czas ścieżki to suma `expectedDurationS` jej węzłów: walka 150 s,
-elita 210 s, sklep 60 s, odpoczynek 45 s, boss 300 s.
+elita 210 s, sklep 60 s, odpoczynek 45 s, zdarzenie 40 s, boss 300 s.
 Test enumeruje wszystkie ścieżki na 200 seedach i wymaga 900–1500 s dla
 co najmniej 95% ścieżek każdej mapy oraz całej próbki. Rzeczywisty czas i feel
 walki pozostają do oceny podczas playtestu bramki F3.

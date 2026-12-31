@@ -1,5 +1,9 @@
 {
+  "conflict": "Your progress changed in another game tab. Refresh this page to keep playing; the latest changes from this tab were not saved.",
   "dismiss": "Dismiss",
+  "failed": "Could not save your progress. Your latest changes exist only in this tab, so keep it open. The game will try to save them again.",
   "future": "This save is from a newer game version. Open that version to continue. Your save is protected.",
-  "invalid": "Could not read your save. The original and a backup have been kept. This progress cannot be resumed."
+  "invalid": "Could not read your save. The original and a backup have been kept. This progress cannot be resumed.",
+  "repaired": "Part of your save was damaged and has been repaired. The rest of your progress is intact and a backup of the original was kept.",
+  "unreadable": "Could not load your progress. Refresh the page; the save in your browser is untouched."
 }

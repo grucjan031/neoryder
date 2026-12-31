@@ -16,6 +16,7 @@ import { el } from './components/dom';
 import { bindUiFeedback } from './components/feedback';
 import { createRunPanel } from './runPanel';
 import './runScreens.css';
+import { appendDeathReport } from './deathReport';
 
 export function endlessRecordLabel(best: EndlessScore | null): string {
   return best
@@ -137,6 +138,11 @@ function leaderboard({ board, rank }: BoardResult): HTMLElement {
   return scroll;
 }
 
+function primary(button: HTMLButtonElement): HTMLButtonElement {
+  button.classList.replace('ui-button--secondary', 'ui-button--primary');
+  return button;
+}
+
 type SettlementView =
   | { status: 'saving' | 'error' | 'practice' }
   | { status: 'saved'; rewards?: RunRewards; result?: BoardResult };
@@ -189,9 +195,11 @@ export class EndlessScreens {
       }
       cards.append(card);
     }
-    const skip = this.button(text.skip, () => choose());
-    skip.dataset.padBack = '';
-    this.panel.append(cards, skip);
+    // Esc i „wstecz” na padzie nic tu nie robią: przypadkowe pominięcie jest nieodwracalne.
+    this.panel.append(
+      cards,
+      this.button(text.skip, () => choose(), 'skip'),
+    );
     cards.querySelector('button')?.focus();
   }
 
@@ -221,6 +229,7 @@ export class EndlessScreens {
     if (score.threatTier !== null)
       stats.append(el('span', undefined, threatLabel(score.threatTier)));
     this.panel.append(stats);
+    appendDeathReport(this.panel);
     if (result.status === 'saved' && result.result) {
       const { rank } = result.result;
       const place = el('div', 'endless-place', rankLabel(rank));
@@ -234,9 +243,12 @@ export class EndlessScreens {
       this.line(text.savePending, 'status', 'run-screen__reward-pending');
     if (result.status === 'practice')
       this.line(text.debugResult, undefined, 'run-screen__meta-line');
-    if (result.status === 'error') {
+    const failed = result.status === 'error';
+    if (failed) {
       this.line(text.saveError, 'alert', 'run-screen__reward-error');
-      buttons.append(this.button(text.saveRetry, actions.save, 'save'));
+      buttons.append(
+        primary(this.button(text.saveRetry, actions.save, 'save')),
+      );
     }
     if (result.status === 'saved' && result.rewards) {
       const box = el('div', 'run-screen__rewards');
@@ -253,8 +265,8 @@ export class EndlessScreens {
       this.panel.append(box);
     }
     const retry = this.button(text.retry, actions.retry, 'retry');
-    retry.classList.add('ui-button--primary');
-    retry.classList.remove('ui-button--secondary');
+    // Nowa próba porzuca niezapisany wynik, więc po błędzie główny jest ponowny zapis.
+    if (!failed) primary(retry);
     buttons.append(
       retry,
       ...(actions.build

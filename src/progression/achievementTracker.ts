@@ -13,6 +13,7 @@ import {
 } from './achievements';
 import type { DamageCategory } from './achievements';
 import { achievementDefinitions } from './achievementsSchema';
+import { BestiaryTracker } from './bestiary';
 import type { AchievementDefinition } from './achievementsSchema';
 
 export interface AchievementTrackerOptions {
@@ -47,12 +48,14 @@ export class AchievementTracker {
   private eliteRoom = false;
   private eliteHit = false;
   private readonly off: (() => void)[] = [];
+  private readonly bestiary: BestiaryTracker;
 
   constructor(
     private readonly bus: EventBus,
     private readonly options: AchievementTrackerOptions,
   ) {
     this.definitions = options.definitions ?? achievementDefinitions;
+    this.bestiary = new BestiaryTracker(bus, { active: () => this.live() });
     this.off.push(
       bus.on('entity_spawned', ({ id, kind }) => {
         if (kind === 'player') {
@@ -137,13 +140,17 @@ export class AchievementTracker {
 
   /** Bieżące przyrosty z runu (kopia), bez danych z podsumowania. */
   get tracked(): RunAchievementProgress {
-    return mergeProgress(this.progress);
+    return {
+      ...mergeProgress(this.progress),
+      ...(!this.bestiary.empty && { bestiary: this.bestiary.tally }),
+    };
   }
 
   /** Odtwarza przyrosty z zapisanego runu (`continue=1`); progi już przekroczone nie wywołają komunikatu. */
   restore(progress: RunAchievementProgress | undefined): void {
     this.progress.counters = { ...(progress?.counters ?? {}) };
     this.progress.flags = [...(progress?.flags ?? [])];
+    this.bestiary.restore(progress?.bestiary);
     this.flags.clear();
     for (const flag of this.progress.flags) this.flags.add(flag);
     this.announce(false);
@@ -156,6 +163,7 @@ export class AchievementTracker {
   }
 
   dispose(): void {
+    this.bestiary.dispose();
     for (const off of this.off.splice(0)) off();
   }
 

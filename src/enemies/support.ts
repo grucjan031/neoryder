@@ -4,7 +4,7 @@ import type { Vec3 } from '../core/math';
 import { Health } from '../combat/damage';
 import { Stats } from '../core/stats';
 import { EnemyBody } from './enemyBody';
-import { deathDirection, deathDuration } from './enemyDeath';
+import { deathDirection, deathDuration, heldDeath } from './enemyDeath';
 import { turnToward, updateBodyPose } from './locomotion';
 import { clearWorld, RouteNudge } from './tactics';
 import type { EnemyDefinition } from './enemySchema';
@@ -106,6 +106,7 @@ export class Supporter implements Enemy {
         this.current.death = {
           dir: deathDirection(dir),
           durationS: deathDuration(tags, ctx.tuning.enemies, this.definition),
+          ...heldDeath(ctx.bus, this.id),
         };
         this.change('dead');
       }),

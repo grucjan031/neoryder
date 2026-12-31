@@ -1,3 +1,5 @@
+import { executionCue } from './executionStyle';
+import type { ExecutionStyle } from './executionStyle';
 import { BladeElement } from './bladeElement';
 import type { StatusSystem } from '../status';
 import type { EntityId, EventBus, GameEvents, Team } from '../../core/events';
@@ -106,7 +108,15 @@ export interface BladeView {
   /** Zegar gracza: efekty FPP starzeją się razem z ostrzem, także w slowmo/hitstopie. */
   animationTimeS?: number;
   /** Czysto wizualne cięcie wykończenia; nie otwiera hitboxa ani combo. */
-  execution?: { phase: 'active' | 'recovery'; phaseT: number } | null;
+  execution?: {
+    style?: ExecutionStyle;
+    timeS?: number;
+    durationS?: number;
+    contactS?: number;
+    endS?: number;
+    phase: 'active' | 'recovery';
+    phaseT: number;
+  } | null;
   flight: {
     previous: Vec3;
     position: Vec3;
@@ -159,6 +169,19 @@ export class PlasmaBlade {
   private waveCooldown = 0;
   private readonly waveHits = new Set<EntityId>();
   private animationTimeS = 0;
+  private style?: ExecutionStyle;
+  private readonly offExecution: () => void;
+  get executing() {
+    return this.executionS !== null;
+  }
+  interruptExecution() {
+    this.executionS = null;
+    this.style = undefined;
+  }
+  showExecution(style: ExecutionStyle) {
+    this.style = style;
+    this.executionS = 0;
+  }
   private executionS: number | null = null;
   private flight: NonNullable<BladeView['flight']> | null = null;
   private flightDir: Vec3 = { x: 0, y: 0, z: -1 };
@@ -248,7 +271,19 @@ export class PlasmaBlade {
   ) {
     this.offGuard =
       deps.damage.addGuard?.(deps.owner, this.meleeParryGuard) ?? (() => {});
+    this.offExecution = bus.on('execute_performed', (e) => {
+      if (e.attacker !== deps.owner || !e.style) return;
+      const cue = executionCue(bus, e.target);
+      if (cue) {
+        const timing = tuning.melee.executeStyles[e.style];
+        cue.contactS = timing.contactS * this.def.timeScale;
+        cue.endS = (timing.contactS + timing.holdS) * this.def.timeScale;
+        cue.color = this.def.element?.glow;
+      }
+      this.showExecution(e.style);
+    });
     this.offDash = bus.on('dash_used', ({ user, dir }) => {
+      if (user === deps.owner) this.interruptExecution();
       if (user !== deps.owner || !deps.dashActive) return;
       this.dashDir = normalizeVec(dir);
       this.dashStart = { ...deps.aim().origin };
@@ -278,6 +313,23 @@ export class PlasmaBlade {
     this.def = def;
   }
 
+  private styledView(style: ExecutionStyle, timeS: number) {
+    const t = this.tuning.melee.executeStyles[style],
+      scale = this.def.timeScale;
+    const contactS = t.contactS * scale,
+      endS = (t.contactS + t.holdS) * scale,
+      durationS = t.durationS * scale;
+    const active = timeS < endS;
+    return {
+      style,
+      timeS,
+      contactS,
+      endS,
+      durationS,
+      phase: active ? ('active' as const) : ('recovery' as const),
+      phaseT: active ? timeS / endS : (timeS - endS) / (durationS - endS),
+    };
+  }
   view(): BladeView {
     const { executeActiveS, executeRecoveryS } = this.tuning.melee;
     const activeS = Math.max(0, executeActiveS) * this.def.timeScale;
@@ -301,15 +353,17 @@ export class PlasmaBlade {
       execution:
         this.executionS === null
           ? null
-          : this.executionS < activeS
-            ? { phase: 'active', phaseT: this.executionS / activeS }
-            : {
-                phase: 'recovery',
-                phaseT:
-                  recoveryS > 0
-                    ? Math.min(1, (this.executionS - activeS) / recoveryS)
-                    : 1,
-              },
+          : this.style
+            ? this.styledView(this.style, this.executionS)
+            : this.executionS < activeS
+              ? { phase: 'active', phaseT: this.executionS / activeS }
+              : {
+                  phase: 'recovery',
+                  phaseT:
+                    recoveryS > 0
+                      ? Math.min(1, (this.executionS - activeS) / recoveryS)
+                      : 1,
+                },
       flight: this.flight
         ? {
             ...this.flight,
@@ -500,7 +554,9 @@ export class PlasmaBlade {
         this.executionS += dt;
         if (
           this.executionS >=
-          (Math.max(0, m.executeActiveS) + Math.max(0, m.executeRecoveryS)) *
+          (this.style
+            ? m.executeStyles[this.style].durationS
+            : Math.max(0, m.executeActiveS) + Math.max(0, m.executeRecoveryS)) *
             this.def.timeScale
         )
           this.executionS = null;
@@ -589,6 +645,7 @@ export class PlasmaBlade {
 
     // Blok: tylko gdy nie trwa faza aktywna ciosu.
     const wantsBlock = input.held.has('block') && this.guardBrokenS <= 0;
+    if (wantsBlock || this.throwBufferS > 0) this.interruptExecution();
     if (this.state === 'blocking') {
       if (!wantsBlock || this.attackBufferS > 0) this.exitBlock();
       else this.blockAgeS += dt;
@@ -717,6 +774,7 @@ export class PlasmaBlade {
 
   dispose(): void {
     this.off();
+    this.offExecution();
     this.offDash();
     this.offGuard();
     this.exitBlock();
@@ -901,7 +959,7 @@ export class PlasmaBlade {
   }
 
   private startLight(): void {
-    this.executionS = null;
+    this.interruptExecution();
     if (this.deps.tryExecute?.()) {
       this.unseenS = 0;
       this.endSwing();

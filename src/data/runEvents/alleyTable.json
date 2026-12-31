@@ -1,0 +1,76 @@
+{
+  "id": "alleyTable",
+  "title": "Stolik pod wiaduktem",
+  "text": "Skrzynka po bateriach, dwa krzesła i kości z łusek. Kobieta w płaszczu przeciwdeszczowym tasuje żetony jedną ręką. Drugą ma pod stołem.",
+  "choices": [
+    {
+      "id": "small",
+      "label": "Zagraj ostrożnie",
+      "requires": {
+        "credits": 40
+      },
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Trzy razy to samo. Kobieta odlicza wygraną bez cienia żalu.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": 55
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "text": "Łuska kręci się na krawędzi i spada nie tą stroną.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "label": "Postaw wszystko na jeden rzut",
+      "requires": {
+        "credits": 90
+      },
+      "outcomes": [
+        {
+          "weight": 9,
+          "text": "Cisza. Potem na stole ląduje coś, czego nie sprzedaje żaden sklep.",
+          "effects": [
+            {
+              "kind": "implant",
+              "rarity": "epic"
+            }
+          ]
+        },
+        {
+          "weight": 11,
+          "text": "„Dzielnica lubi odważnych” — mówi i zgarnia pulę.",
+          "effects": [
+            {
+              "kind": "credits",
+              "amount": -90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "label": "Nie siadaj",
+      "outcomes": [
+        {
+          "weight": 1,
+          "text": "Kobieta wzrusza ramionami i rzuca sama ze sobą.",
+          "effects": []
+        }
+      ]
+    }
+  ]
+}

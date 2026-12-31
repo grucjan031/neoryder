@@ -1,0 +1,33 @@
+{
+  "title": "Wounded Courier",
+  "text": "A girl with an Iskra patch sits under the stairs, one hand pressed to her side. A sealed parcel lies beside her. Up the street you can already hear the patrol’s boots.",
+  "choices": [
+    {
+      "id": "help",
+      "label": "Use your own kit to patch her up",
+      "outcomes": [
+        {
+          "text": "She gets to her feet unaided. “I’ll tell my people who put me back together.” From then on, hands reach out of doorways with water and bandages."
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "label": "Take the parcel and draw the patrol away",
+      "outcomes": [
+        {
+          "text": "It’s heavier than it looks. The patrol gives chase as the girl slips into a cellar."
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "label": "Pay for a discreet ride",
+      "outcomes": [
+        {
+          "text": "An unmarked ambulance picks her up within two minutes. The mechanic at the wheel has a way of saying thanks."
+        }
+      ]
+    }
+  ]
+}

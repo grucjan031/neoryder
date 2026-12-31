@@ -84,6 +84,13 @@ export async function commandUntilFrozen(
   expect(reached, `${line} → ${query.key}.${query.field}`).toBe(true);
 }
 
+/** Zdarzenie na trasie: Enter wybiera pierwszą dostępną opcję, drugi Enter zamyka wynik. */
+export async function passRunEvent(page: Page): Promise<void> {
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.run-event__result')).toBeVisible();
+  await page.keyboard.press('Enter');
+}
+
 /**
  * Odbiera nagrodę po runie, jeśli nakładka wyboru kart jest widoczna (karta 1 + Enter);
  * bez nakładki nic nie robi. Wołać przed kliknięciem przycisków podsumowania runu.
