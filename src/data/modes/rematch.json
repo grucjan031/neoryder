@@ -4,6 +4,19 @@
   "healMissing": 0.35,
   "implantChoices": 3,
   "introS": 3,
+  "conditions": {
+    "reward": 40,
+    "mutators": [
+      "adrenaline",
+      "colossi",
+      "fast-enemies",
+      "glass",
+      "low-gravity",
+      "mirror",
+      "overheat",
+      "resonance-storm"
+    ]
+  },
   "tiers": {
     "1": {
       "twist": false,

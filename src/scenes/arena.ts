@@ -197,7 +197,9 @@ import {
 } from '../world/endless';
 import {
   arenaMutators,
-  mutatorEffects,
+  mutatorModifiers,
+  mutatorSource,
+  mutatorTriggers,
   rollArenaMutator,
   type ArenaMutator,
 } from '../world/arenaMutators';
@@ -225,7 +227,6 @@ export const arenaLayoutSchema = z.object({
 });
 const layout = arenaLayoutSchema.parse(sceneData);
 const waves = loadWaves(wavesData);
-const MUTATOR_SOURCE = 'arena:mutator';
 
 export const ARENA_MUTATORS_SCENE = 'arena-mutators';
 
@@ -2163,41 +2164,20 @@ export class Arena implements Scene {
     const previousMax = this.health.max;
     const healthFraction = this.health.current / previousMax;
     for (const id of arenaMutators.keys()) {
-      this.player.stats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
-      this.playerStats.removeBySource(`${MUTATOR_SOURCE}:${id}`);
+      this.player.stats.removeBySource(mutatorSource(id));
+      this.playerStats.removeBySource(mutatorSource(id));
     }
     const active = this.activeMutators;
-    for (const definition of active)
-      for (const effect of mutatorEffects(definition)) {
-        const { stat, value } = effect;
-        const modifier: StatModifier = {
-          stat,
-          value,
-          type: stat === 'ammoCapacity' ? 'flat' : 'mult',
-          source: `${MUTATOR_SOURCE}:${definition.id}`,
-        };
-        // Bez jawnego celu: moveSpeed dotyczy wrogów, grawitacja ruchu gracza.
-        const target = 'target' in effect ? effect.target : undefined;
-        if (target === 'enemies' || (!target && stat === 'moveSpeed'))
-          spawnModifiers.push(modifier);
-        else if (
-          stat === 'gravityScale' ||
-          stat === 'moveSpeed' ||
-          stat === 'dashCooldown'
-        )
-          this.player.stats.add(modifier);
-        else this.playerStats.add(modifier);
-      }
+    const { enemies, movement, player } = mutatorModifiers(active);
+    spawnModifiers.push(...enemies);
+    for (const modifier of movement) this.player.stats.add(modifier);
+    for (const modifier of player) this.playerStats.add(modifier);
     // Zmiana maksimum zachowuje procent zdrowia, więc nigdy nie zabija.
     if (this.health.max !== previousMax) {
       this.health.set(this.health.max * healthFraction);
       this.emitHealth();
     }
-    this.synergies.setMutatorTriggers(
-      active.flatMap(({ id, triggers }) =>
-        (triggers ?? []).map((trigger) => ({ mutatorId: id, trigger })),
-      ),
-    );
+    this.synergies.setMutatorTriggers(mutatorTriggers(active));
     this.manager.setSpawnModifiers(spawnModifiers);
     this.world.gravity.y = this.player.gravity;
     this.ammoRemaining = active.some(

@@ -29,6 +29,15 @@ Zagrożenie jest zawsze 3 (`threatLevel`), a ustawiona trudność działa jak w 
 
 Finał na stopniu 3: Złomiarz salwa czterech pocisków, Paragon tarcza, Goliat wezwanie miotacza ognia, Infernex szeroki strumień ognia (230°), Kane deszcz kolców, Bliźniak seria czterech doskoków.
 
+## Warunki walki
+
+Na karcie rewanży można wybrać jeden warunek na całą próbę. To mutatory areny (`src/data/mutators/`), lista i nagroda są w `rematch.json` (`conditions`): Adrenalina, Kolosy, Szybsi wrogowie, Szkło, Niska grawitacja, Lustro, Przegrzanie, Burza Rezonansu. Poza listą zostają te, które w walce z jednym bossem nie mają sensu (Reakcja łańcuchowa, Cena krwi) albo działają tylko w `Arena` (Ciemność, Ograniczona amunicja).
+
+- Próba z warunkiem nie zmienia najlepszego czasu, stopni ani nagród za stopień. Ukończenie daje znaczek na karcie i raz 40 NOX za każdy warunek, na dowolnym stopniu.
+- Bossowie nie czytają statystyki `attackSpeed`, więc „częściej atakują” skraca im przerwy między wzorcami (`conditionCooldownMult`). Czas zapowiedzi się nie zmienia.
+- Podział efektów na wrogów, ruch i resztę gracza jest wspólny z areną (`mutatorModifiers` w `src/world/arenaMutators.ts`). `RoomScene` dostaje je opcją `mutators`.
+- Zapis: opcjonalne pole meta `rematchConditions` (id ukończonych). `SAVE_VERSION` bez zmian.
+
 ## Dane i kod
 
 - `src/data/modes/rematch.json`: kolejność, stopnie i łatki. Operacje: `add` (kopia wzorca z innej fazy), `set` (pola `pool`, `minRangeM`, `echoS`, `mergeHeal`), `deflect`.
@@ -42,4 +51,4 @@ Finał na stopniu 3: Złomiarz salwa czterech pocisków, Paragon tarcza, Goliat 
 
 ## Sprawdzanie
 
-`?scene=rematch&tier=2&debug=1`, od wybranego bossa: `&from=boss4` (próba treningowa bez zapisu). `&loadout=classic` pomija ekwipunek z kryjówki. Komendy: `god`, `kill all`, `boss phase <n>`, `boss pattern <rodzaj>`, `run clear`, `rematch pick [id]`. Testy: `tests/unit/rematch.test.ts`, `tests/e2e/rematch.spec.ts`.
+`?scene=rematch&tier=2&debug=1`, od wybranego bossa: `&from=boss4` (próba treningowa bez zapisu). `&condition=glass` włącza warunek walki. `&loadout=classic` pomija ekwipunek z kryjówki. Komendy: `god`, `kill all`, `boss phase <n>`, `boss pattern <rodzaj>`, `run clear`, `rematch pick [id]`. Testy: `tests/unit/rematch.test.ts`, `tests/e2e/rematch.spec.ts`.

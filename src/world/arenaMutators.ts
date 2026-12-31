@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Rng } from '../core/rng';
+import type { StatModifier } from '../core/stats';
 import { implantTriggerSchema } from '../progression/implantSchema';
 
 const multiplier = z.number().positive();
@@ -64,6 +65,48 @@ export type ArenaMutator = z.infer<typeof arenaMutatorSchema>;
 export function mutatorEffects(mutator: ArenaMutator): ArenaEffect[] {
   return [mutator.effect, ...(mutator.also ?? [])];
 }
+
+/** Źródło modyfikatorów mutatora w `Stats`. */
+export const mutatorSource = (id: string): string => `arena:mutator:${id}`;
+
+/** Efekty mutatorów według tego, czyje statystyki zmieniają: wrogów, ruchu gracza albo reszty gracza. */
+export function mutatorModifiers(mutators: readonly ArenaMutator[]): {
+  enemies: StatModifier[];
+  movement: StatModifier[];
+  player: StatModifier[];
+} {
+  const enemies: StatModifier[] = [];
+  const movement: StatModifier[] = [];
+  const player: StatModifier[] = [];
+  for (const mutator of mutators)
+    for (const effect of mutatorEffects(mutator)) {
+      const { stat, value } = effect;
+      const modifier: StatModifier = {
+        stat,
+        value,
+        type: stat === 'ammoCapacity' ? 'flat' : 'mult',
+        source: mutatorSource(mutator.id),
+      };
+      // Bez jawnego celu: moveSpeed dotyczy wrogów, grawitacja ruchu gracza.
+      const target = 'target' in effect ? effect.target : undefined;
+      if (target === 'enemies' || (!target && stat === 'moveSpeed'))
+        enemies.push(modifier);
+      else if (
+        stat === 'gravityScale' ||
+        stat === 'moveSpeed' ||
+        stat === 'dashCooldown'
+      )
+        movement.push(modifier);
+      else player.push(modifier);
+    }
+  return { enemies, movement, player };
+}
+
+/** Wyzwalacze mutatorów w postaci dla `SynergySystem.setMutatorTriggers`. */
+export const mutatorTriggers = (mutators: readonly ArenaMutator[]) =>
+  mutators.flatMap(({ id, triggers }) =>
+    (triggers ?? []).map((trigger) => ({ mutatorId: id, trigger })),
+  );
 
 /** Czy dwa mutatory mogą działać razem. */
 export function mutatorsCompatible(a: ArenaMutator, b: ArenaMutator): boolean {

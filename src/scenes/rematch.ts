@@ -26,8 +26,11 @@ import {
 } from '../ui/rematchSummary';
 import { createRunPanel } from '../ui/runPanel';
 import { endless, endlessImplantOffers } from '../world/endless';
+import type { ArenaMutator } from '../world/arenaMutators';
 import {
+  conditionCooldownMult,
   highestRematchTier,
+  parseRematchCondition,
   parseRematchTier,
   rematchBoss,
   rematchRules,
@@ -92,6 +95,7 @@ export class RematchScene implements Scene {
   private holdLeftS = 0;
   private phase: RematchPhase = 'loading';
   private outcome: 'cleared' | 'dead' | null = null;
+  private condition: ArenaMutator | null = null;
   private room: RoomScene | null = null;
   private roomCommands: CommandRegistry | null = null;
   private playerId: EntityId | null = null;
@@ -136,6 +140,7 @@ export class RematchScene implements Scene {
     if (this.disposed) return;
     const state = meta.state;
     this.tier = parseRematchTier(this.params.get('tier'));
+    this.condition = parseRematchCondition(this.params.get('condition'));
     if (!ctx.debug)
       this.tier = String(
         Math.min(Number(this.tier), highestRematchTier(state.rematch)),
@@ -231,7 +236,16 @@ export class RematchScene implements Scene {
 
   private definitions(): ReadonlyMap<string, EnemyDefinition> {
     const id = rematchRules.bosses[this.index]!.enemy;
-    return new Map([[id, rematchBoss(enemyDefinitions.get(id)!, this.tier)]]);
+    return new Map([
+      [
+        id,
+        rematchBoss(
+          enemyDefinitions.get(id)!,
+          this.tier,
+          conditionCooldownMult(this.condition),
+        ),
+      ],
+    ]);
   }
 
   private openRoom(warm = true): Promise<void> {
@@ -275,6 +289,7 @@ export class RematchScene implements Scene {
       {
         enemyDefinitions: definitions,
         hideCredits: true,
+        mutators: this.condition ? [this.condition] : [],
         loadModels: this.options.loadModels,
       },
     );
@@ -317,6 +332,7 @@ export class RematchScene implements Scene {
       twist: rematchRules.tiers[this.tier].twist
         ? text.twists[entry.enemy as keyof typeof text.twists]
         : undefined,
+      condition: this.condition ?? undefined,
     });
     this.hud?.update(this.elapsedS, true);
   }
@@ -427,6 +443,7 @@ export class RematchScene implements Scene {
     this.hud?.hide();
     this.summary = {
       tier: Number(this.tier),
+      condition: this.condition?.name,
       s: this.elapsedS,
       bosses: this.bosses,
       completed,
@@ -467,7 +484,7 @@ export class RematchScene implements Scene {
         await updateMetaManager(this.store, (meta) => {
           let reward = 0;
           for (const { s, bosses } of results) {
-            last = meta.recordRematch(this.tier, s, bosses);
+            last = meta.recordRematch(this.tier, s, bosses, this.condition?.id);
             reward += last.reward;
           }
           if (last) last = { ...last, reward };
@@ -576,6 +593,7 @@ export class RematchScene implements Scene {
       case 'rematch':
         return {
           tier: Number(this.tier),
+          condition: this.condition?.id ?? null,
           index: this.index,
           room: rematchRules.bosses[this.index]!.room,
           phase: this.phase,

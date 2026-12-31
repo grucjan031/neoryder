@@ -127,6 +127,7 @@ export const metaStateSchema: z.ZodType<MetaState> = z
     rematch: z
       .object({ '1': rematchRecord, '2': rematchRecord, '3': rematchRecord })
       .optional(),
+    rematchConditions: ids.optional(),
     weekly: z
       .object({
         lastClaimedWeek: z

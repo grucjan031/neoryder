@@ -7,6 +7,7 @@ import { raceTime } from '../../world/speedrun';
 import rematchText from '../../data/ui/rematch.pl.json';
 import {
   highestRematchTier,
+  rematchConditions,
   rematchRules,
   rematchUnlocked,
   REMATCH_TIERS,
@@ -32,6 +33,7 @@ import type { ThreatLevel } from '../../progression/threatSchema';
 import { playUiSound } from '../../audio/uiSounds';
 import uiText from '../../data/ui/ui.pl.json';
 import { uiButton } from '../components/button';
+import { createStepper } from '../components/controls';
 import { el, uniqueId } from '../components/dom';
 import { bindUiFeedback } from '../components/feedback';
 import type { HubPanel, HubPanelFactory } from './hubPanel';
@@ -478,6 +480,32 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
     rematchCaption,
     rematchDetails,
   );
+  /** Warunek walki: mutator areny na całą próbę. Pierwsza pozycja to próba bez warunku. */
+  let condition: (typeof rematchConditions)[number] | null = null;
+  const conditionDone = (id: string) =>
+    manager.state.rematchConditions?.includes(id) ?? false;
+  const conditionCaption = el('p', 'missions-panel__caption');
+  conditionCaption.setAttribute('aria-live', 'polite');
+  const conditionPicker = createStepper({
+    label: rematchText.conditionHeading,
+    values: [null, ...rematchConditions],
+    index: 0,
+    format: (value) =>
+      value
+        ? `${value.name}${conditionDone(value.id) ? ' ✓' : ''}`
+        : rematchText.conditionNone,
+    onChange: (value) => {
+      condition = value;
+      refreshRematch();
+    },
+  });
+  conditionPicker.node.classList.add('missions-panel__condition');
+  const conditionHeading = el('h3', 'missions-panel__heading ui-heading');
+  rematchSection.append(
+    conditionHeading,
+    conditionPicker.node,
+    conditionCaption,
+  );
   const rematchTiers = REMATCH_TIERS.map((id) => {
     const button = el('button', 'missions-panel__level ui-interactive');
     button.type = 'button';
@@ -521,20 +549,41 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
         ? fill(rematchText.tierLocked, { n: Number(id) - 1 })
         : fill(rematchText.tier, { n: id });
     }
+    conditionHeading.textContent = `${rematchText.conditionHeading} · ${fill(
+      rematchText.conditionCount,
+      {
+        n: rematchConditions.filter(({ id }) => conditionDone(id)).length,
+        all: rematchConditions.length,
+      },
+    )}`;
+    conditionCaption.textContent = condition
+      ? `${condition.description} ${
+          conditionDone(condition.id)
+            ? rematchText.conditionClaimed
+            : fill(rematchText.conditionReward, {
+                n: rematchRules.conditions.reward,
+              })
+        }`
+      : rematchText.conditionHint;
     rematchCaption.textContent = rematchText.tiers[rematchTier];
     rematchDetails.replaceChildren(
-      ...[
-        rematchTime(),
-        ...(record?.bosses
-          ? [fill(rematchText.bestBosses, { n: record.bosses })]
-          : []),
-        record?.bestS !== undefined && record.bestS !== null
-          ? rematchText.rewardClaimed
-          : fill(rematchText.reward, {
-              n: rematchRules.tiers[rematchTier].reward,
-            }),
-        ...(highest < 3 ? [fill(rematchText.tierLocked, { n: highest })] : []),
-      ].map((line) => el('li', undefined, line)),
+      ...(condition
+        ? [rematchText.conditionNoRecord]
+        : [
+            rematchTime(),
+            ...(record?.bosses
+              ? [fill(rematchText.bestBosses, { n: record.bosses })]
+              : []),
+            record?.bestS !== undefined && record.bestS !== null
+              ? rematchText.rewardClaimed
+              : fill(rematchText.reward, {
+                  n: rematchRules.tiers[rematchTier].reward,
+                }),
+            ...(highest < 3
+              ? [fill(rematchText.tierLocked, { n: highest })]
+              : []),
+          ]
+      ).map((line) => el('li', undefined, line)),
     );
   }
 
@@ -582,6 +631,7 @@ export const createMissionsPanel: HubPanelFactory = (ctx): HubPanel => {
           scene: 'rematch',
           tier: rematchTier,
         });
+        if (condition) params.set('condition', condition.id);
         if (seedInput.value.trim()) params.set('seed', seedInput.value.trim());
         ctx.navigate(`?${params}`);
         return;

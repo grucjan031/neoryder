@@ -3700,12 +3700,14 @@ Zdarzenie `enemy_ordnance { id, owner }`: ładunek (granat, rakieta, mina) nale�
 
 ## Rewanże
 
-- `rematchBoss(base: EnemyDefinition, tier: RematchTier): EnemyDefinition` (`src/world/rematch.ts`): klon z łatkami stopnia, walidowany `enemySchema`.
+- `rematchBoss(base: EnemyDefinition, tier: RematchTier, cooldownMult = 1): EnemyDefinition` (`src/world/rematch.ts`): klon z łatkami stopnia, walidowany `enemySchema`. `cooldownMult` pochodzi z warunku walki (`conditionCooldownMult`).
 - `RoomSceneOptions.enemyDefinitions?` i `EnemyDependencies.definitions?: ReadonlyMap<string, EnemyDefinition>`: nadpisane definicje wrogów dla jednej sceny.
 - `RoomScene.maxHealth: number`.
 - `MetaState.rematch?: Record<'1'|'2'|'3', { bestS: number | null; bosses: number }>`.
-- `MetaManager.recordRematch(tier, s, bosses)` zwraca `{ s, bosses, completed, previousS, bestS, reward }`.
-- Scena `rematch`: `?scene=rematch&tier=1|2|3`, w debug także `&from=boss4` (trening bez zapisu) i `&loadout=`. `query('rematch')`, komenda debug `rematch pick`.
+- `MetaState.rematchConditions?: string[]`: id warunków walki, z którymi ukończono rewanże.
+- `MetaManager.recordRematch(tier, s, bosses, condition?)` zwraca `{ s, bosses, completed, previousS, bestS, reward, marked }`. Z `condition` nie rusza rekordów stopnia.
+- `RoomSceneOptions.mutators?: readonly ArenaMutator[]`: stałe warunki walki pokoju. Efekty dzieli `mutatorModifiers`, wyzwalacze `mutatorTriggers` (`src/world/arenaMutators.ts`), wspólne z `Arena`.
+- Scena `rematch`: `?scene=rematch&tier=1|2|3` i `&condition=<id mutatora>`, w debug także `&from=boss4` (trening bez zapisu) i `&loadout=`. `query('rematch')`, komenda debug `rematch pick`.
 
 ## Duch „Na czas”
 
