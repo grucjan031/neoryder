@@ -1539,6 +1539,15 @@ export class RunScene implements Scene {
     return this.room?.photo?.() ?? null;
   }
 
+  /** Wyjście do kryjówki: kredyty czekające na opóźniony zapis trafiają do niego od razu. */
+  async beforeLeave(): Promise<void> {
+    if (this.rewardSaveTimer !== null || this.immediateRewardSave) {
+      this.cancelRewardSave();
+      this.saveRewards();
+    }
+    await this.saving;
+  }
+
   async whenReady(): Promise<void> {
     await this.loading;
     this.flushTransitions();

@@ -61,6 +61,7 @@ Rekord z `saveVersion` większym niż `SAVE_VERSION` nie jest uszkodzony: odczyt
 - Misja liniowa (`src/scenes/mission.ts`): kontynuacja (`continue=1`) bez pasującego punktu kontrolnego (brak, inna misja lub inny poziom) rzuca „Brak punktu kontrolnego tej misji.”; zabezpieczenie magazynu nie odtwarza brakujących danych. Nowa próba przy istniejącym ukończonym punkcie kontrolnym przechodzi najpierw na `continue=1`, żeby rozliczyć przerwane zapisanie meta. Walidacja zapisu (`validateSnapshot`): znany punkt kontrolny, zgodny zestaw celów, ukończony zapis ma wszystkie cele `done`.
 
 - Dwie karty gry naraz: zapis runu (`src/ui/runSave.ts`) porównuje run w bazie z tym, który ta karta ostatnio czytała lub zapisała, w tej samej transakcji co zapis. Gdy inna karta zapisała swój run, ta karta go nie nadpisze ani nie skasuje: postęp jest odrzucany z komunikatem jak przy meta, a zakończenie runu od razu rozlicza nagrodę w meta (pilnuje jej `runId`). Nowy run nadpisuje poprzedni normalnie, bo wcześniej go czyta. Punkt kontrolny misji działa podobnie (`writeMission` w `src/scenes/mission.ts`), a swoją próbę poznaje po `attemptId`: gra toczy się dalej z komunikatem, ukończenie i porażka rozliczają się w meta.
+- Wyjście z runu do kryjówki (`RunScene.beforeLeave`) od razu zapisuje kredyty czekające na zapis co 2 s i czeka na jego koniec, najwyżej `tuning.run.rewardSaveTimeoutS`.
 
 ## Ograniczenia znane
 

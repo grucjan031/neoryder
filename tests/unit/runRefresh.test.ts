@@ -163,6 +163,17 @@ it('kredyty zapisują się po najwyżej 2 s czasu rzeczywistego, również bez k
   expect(saveRun).toHaveBeenCalledTimes(2);
 });
 
+it('wyjście do kryjówki zapisuje kredyty czekające na opóźniony zapis', async () => {
+  const { commands, port, saveRun, scene } = await setup();
+  commands.execute('credits 10');
+  await scene.beforeLeave();
+  expect(saveRun).toHaveBeenCalledTimes(1);
+  expect(await port.loadRun()).toMatchObject({ credits: 10 });
+  await vi.advanceTimersByTimeAsync(2000);
+  await scene.beforeLeave();
+  expect(saveRun).toHaveBeenCalledTimes(1);
+});
+
 it('zakup zapisuje koszt i implant natychmiast w jednej migawce', async () => {
   const { bus, commands, scene, port, saveRun } = await setup();
   const run = Reflect.get(scene, 'manager') as RunManager;
