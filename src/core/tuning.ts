@@ -1774,6 +1774,8 @@ export const tuning = {
     knockedImmuneS: 1.2,
     stepHeight: 0.35,
     maxSlopeDeg: 45,
+    /** Kontakt ucina skok dopiero, gdy normalna patrzy w dół mocniej niż tyle (0,5 = 30° od pionu). */
+    ceilingNormalMinY: 0.5,
     lookSensitivity: 0.0022,
     maxPitchDeg: 89,
     controllerOffset: 0.02,

@@ -10,6 +10,7 @@ import { EventBus } from '../../src/core/events';
 import type { GameEvents } from '../../src/core/events';
 import type { Action, InputSnapshot } from '../../src/core/input';
 import { SIM_DT } from '../../src/core/loop';
+import type { MovingPlatform } from '../../src/physics/platformMotion';
 import { tuning } from '../../src/core/tuning';
 
 const input = (held: Action[] = [], pressed: Action[] = []): InputSnapshot => ({
@@ -26,7 +27,11 @@ afterEach(() => {
   }
 });
 
-async function setup(ledge = false, mouseSensitivity = 1) {
+async function setup(
+  ledge = false,
+  mouseSensitivity = 1,
+  floors?: MovingPlatform[],
+) {
   const rapier = await initPhysics();
   const ctx = { bus: new EventBus(), tuning: structuredClone(tuning) };
   const world = new rapier.World({ x: 0, y: ctx.tuning.physics.gravity, z: 0 });
@@ -61,6 +66,8 @@ async function setup(ledge = false, mouseSensitivity = 1) {
       z: 0,
     },
     { mouseSensitivity },
+    {},
+    floors,
   );
   player.stats.setBase('extraJumps', 1);
   active.push({ player, world });
@@ -339,6 +346,139 @@ describe('kontroler FPP — prawdziwy Rapier', () => {
     } else {
       expect(p.y).toBeLessThan(1.3);
       expect(p.z).toBeGreaterThan(-5.5);
+    }
+  });
+
+  it('ściana i przechylona bryła obok nie ucinają skoku, a sufit tak', async () => {
+    const jump = async (
+      place?: (box: Awaited<ReturnType<typeof setup>>['box']) => void,
+      lookPx = 0,
+    ): Promise<number> => {
+      const { player, world, box, tick, frames } = await setup();
+      place?.(box);
+      world.step();
+      const start = player.getState().position.y;
+      tick({ ...input(), lookDelta: { x: lookPx, y: 0 } });
+      frames(25, input(['moveForward']));
+      tick(input(['moveForward', 'jump'], ['jump']));
+      let peak = 0;
+      for (let i = 0; i < 60; i++) {
+        tick(input(['moveForward', 'jump']));
+        peak = Math.max(peak, player.getState().position.y - start);
+      }
+      return peak;
+    };
+    const free = await jump();
+    // Pionowa ściana i skrzynie przechylone nad gracza o 3° i 15°, bieg na wprost i pod kątem.
+    for (const lean of [0, 0.05, 0.26])
+      for (const lookPx of [-180, -90, 0, 90, 180])
+        expect(
+          await jump((box) => box(0, 2, -2.2, 6, 2.5, 0.5, lean), lookPx),
+          `${lean} ${lookPx}`,
+        ).toBeGreaterThan(free * 0.8);
+    expect(await jump((box) => box(0, 2.6, 0, 6, 0.2, 6))).toBeLessThan(
+      free * 0.6,
+    );
+  });
+
+  it('ślizg wjeżdża po stopniach bez utraty pędu, a wyższy próg i niski nawis go zatrzymują', async () => {
+    const slide = async (boxes: [number, number, number, number][]) => {
+      const { player, world, box, tick, frames } = await setup();
+      // [spód, wierzch, odległość lica od startu, głębokość]
+      for (const [bottom, top, face, depth] of boxes)
+        box(
+          0,
+          (bottom + top) / 2,
+          -face - depth / 2,
+          6,
+          (top - bottom) / 2,
+          depth / 2,
+        );
+      world.step();
+      frames(30, input(['moveForward', 'sprint']));
+      tick(input(['moveForward', 'sprint', 'crouch'], ['crouch']));
+      let slowest = Infinity;
+      let kept = 1;
+      let last = -player.getState().velocity.z;
+      for (let i = 0; i < 30; i++) {
+        tick(input(['moveForward', 'sprint', 'crouch']));
+        const speed = -player.getState().velocity.z;
+        slowest = Math.min(slowest, speed);
+        kept = Math.min(kept, speed / last);
+        last = speed;
+      }
+      return { slowest, kept, z: player.getState().position.z };
+    };
+    for (const rise of [0.26, 0.3, 0.33])
+      for (const face of [6, 6.4, 6.8]) {
+        const stairs = await slide(
+          [0, 1, 2, 3, 4, 5].map((k) => [
+            0,
+            rise * (k + 1),
+            face + k * 0.5,
+            k === 5 ? 10 : 0.5,
+          ]),
+        );
+        // Zostaje samo tarcie ślizgu (ok. 2% na krok), bez skoku prędkości na krawędzi.
+        expect(stairs.kept, `${rise} ${face}`).toBeGreaterThan(0.95);
+        expect(stairs.z, `${rise} ${face}`).toBeLessThan(-face - 1);
+      }
+    for (const [bottom, top] of [
+      [0, 0.5],
+      [0.5, 2],
+    ] as const) {
+      const stopped = await slide([[bottom, top, 7, 10]]);
+      expect(stopped.slowest, `${bottom}-${top}`).toBeLessThan(1);
+      expect(stopped.z, `${bottom}-${top}`).toBeGreaterThan(-7);
+    }
+  });
+
+  it('skok i podwójny skok na jadącej platformie mają tę samą wysokość co na postoju', async () => {
+    const peak = async (speed: number, double: boolean) => {
+      const floor = {
+        floorHandle: -1,
+        def: { x: 0, z: 0, width: 8, depth: 8 },
+        previousY: 2,
+        state: { y: 2 },
+      };
+      const rapier = await initPhysics();
+      const { player, world, tick } = await setup(false, 1, [floor]);
+      const body = world.createRigidBody(
+        rapier.RigidBodyDesc.kinematicPositionBased().setTranslation(0, 1.9, 0),
+      );
+      floor.floorHandle = world.createCollider(
+        rapier.ColliderDesc.cuboid(4, 0.1, 4),
+        body,
+      ).handle;
+      player.teleport({ x: 0, y: 2.92, z: 0 });
+      const ride = (snapshot = input()) => {
+        floor.previousY = floor.state.y;
+        floor.state.y += speed * SIM_DT;
+        body.setNextKinematicTranslation({
+          x: 0,
+          y: floor.state.y - 0.1,
+          z: 0,
+        });
+        tick(snapshot);
+      };
+      for (let i = 0; i < 20; i++) ride();
+      ride(input(['jump'], ['jump']));
+      let best = 0;
+      for (let i = 0; i < 120; i++) {
+        ride(input(['jump'], double && i === 20 ? ['jump'] : []));
+        const s = player.getState();
+        best = Math.max(best, s.position.y - s.height / 2 - floor.state.y);
+        if (s.grounded && i > 3) break;
+      }
+      return best;
+    };
+    for (const double of [false, true]) {
+      const still = await peak(0, double);
+      for (const speed of [1.08, -1.08])
+        expect(await peak(speed, double), `${speed} ${double}`).toBeCloseTo(
+          still,
+          1,
+        );
     }
   });
 
